@@ -28,7 +28,7 @@ export function Logo({
       width={6367}
       height={1044}
       priority
-      className={cn("h-6 w-auto md:h-7", className)}
+      className={cn("h-[20px] w-auto sm:h-[22px] md:h-6 lg:h-7", className)}
     />
   );
 }

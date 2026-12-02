@@ -70,7 +70,7 @@ export function Header() {
             : "border-b border-transparent bg-transparent"
         )}
       >
-        <div className="mx-auto flex h-[72px] max-w-[1400px] items-center justify-between px-5 md:px-10">
+        <div className="mx-auto flex h-16 max-w-[1400px] items-center justify-between px-5 sm:h-[68px] md:h-[72px] md:px-10">
           <a href="#top" aria-label="Intactic — home">
             <Logo />
           </a>
@@ -78,21 +78,21 @@ export function Header() {
           <div className="flex items-center gap-3">
             <a
               href="#contact"
-              className="bg-gradient-brand hidden items-center gap-2 rounded-full px-5 py-2.5 text-sm font-medium text-white transition-transform duration-200 hover:scale-[1.03] sm:inline-flex"
+              className="bg-gradient-brand hidden items-center gap-2 rounded-full px-4 py-2 text-[13px] font-medium text-white transition-transform duration-200 hover:scale-[1.03] sm:inline-flex md:px-5 md:py-2.5 md:text-sm"
             >
-              <TrailArrow />
+              <TrailArrow className="h-2.5 w-[22px] md:h-3 md:w-[26px]" />
               Contact us
             </a>
             <button
               onClick={() => setOpen(true)}
               aria-expanded={open}
               aria-label="Open menu"
-              className="inline-flex items-center gap-3 rounded-full bg-white py-2.5 pl-5 pr-2.5 text-sm font-semibold tracking-wide text-ink transition-transform duration-200 hover:scale-[1.03]"
+              className="inline-flex items-center gap-2.5 rounded-full bg-white py-1.5 pl-4 pr-1.5 text-xs font-semibold tracking-wide text-ink transition-transform duration-200 hover:scale-[1.03] md:gap-3 md:py-2 md:pl-5 md:pr-2 md:text-sm"
             >
               MENU
-              <span className="flex h-7 w-10 items-center justify-center rounded-full bg-ink">
-                <span className="h-1.5 w-1.5 rounded-full bg-white" />
-                <span className="ml-1 h-1.5 w-1.5 rounded-full bg-white" />
+              <span className="flex h-6 w-9 items-center justify-center rounded-full bg-ink md:h-7 md:w-10">
+                <span className="h-1 w-1 rounded-full bg-white md:h-1.5 md:w-1.5" />
+                <span className="ml-1 h-1 w-1 rounded-full bg-white md:ml-1.5 md:h-1.5 md:w-1.5" />
               </span>
             </button>
           </div>
@@ -113,24 +113,24 @@ export function Header() {
             aria-label="Site menu"
           >
             <div className="noise-overlay" />
-            <div className="relative mx-auto flex h-[72px] w-full max-w-[1400px] items-center justify-between px-5 md:px-10">
+            <div className="relative mx-auto flex h-16 w-full max-w-[1400px] items-center justify-between px-5 sm:h-[68px] md:h-[72px] md:px-10">
               <Logo />
               <div className="flex items-center gap-3">
                 <a
                   href="#contact"
                   onClick={() => setOpen(false)}
-                  className="bg-gradient-brand hidden items-center gap-2 rounded-full px-5 py-2.5 text-sm font-medium text-white sm:inline-flex"
+                  className="bg-gradient-brand hidden items-center gap-2 rounded-full px-4 py-2 text-[13px] font-medium text-white sm:inline-flex md:px-5 md:py-2.5 md:text-sm"
                 >
-                  <TrailArrow />
+                  <TrailArrow className="h-2.5 w-[22px] md:h-3 md:w-[26px]" />
                   Contact us
                 </a>
                 <button
                   onClick={() => setOpen(false)}
                   aria-label="Close menu"
-                  className="inline-flex items-center gap-3 rounded-full bg-white py-2.5 pl-5 pr-2.5 text-sm font-semibold tracking-wide text-ink"
+                  className="inline-flex items-center gap-2.5 rounded-full bg-white py-1.5 pl-4 pr-1.5 text-xs font-semibold tracking-wide text-ink md:gap-3 md:py-2 md:pl-5 md:pr-2 md:text-sm"
                 >
                   CLOSE
-                  <span className="flex h-7 w-7 items-center justify-center rounded-full bg-ink">
+                  <span className="flex h-6 w-6 items-center justify-center rounded-full bg-ink md:h-7 md:w-7">
                     <svg viewBox="0 0 12 12" className="h-3 w-3 text-white">
                       <path
                         d="M2 2 L10 10 M10 2 L2 10"

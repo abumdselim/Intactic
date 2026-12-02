@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import Image from "next/image";
 import { motion } from "framer-motion";
 import { Star } from "lucide-react";
 import { PixelGrid, TrailArrow } from "./icons";
@@ -113,31 +112,13 @@ export function Hero() {
     >
       <Aurora />
 
-      <div className="relative mx-auto flex w-full max-w-[1400px] flex-1 flex-col px-5 pb-8 pt-32 md:px-10 md:pt-36">
-        <motion.div variants={fadeUp} initial="hidden" animate="show" custom={0}>
-          <div className="inline-flex items-center rounded-2xl border border-white/12 bg-white/[0.05] p-1.5 pr-6 shadow-[0_12px_44px_-14px_rgba(245,165,36,0.5)] backdrop-blur-md">
-            <span className="bg-gradient-brand flex h-9 w-9 items-center justify-center rounded-xl">
-              <Image
-                src="/brand/intactic-mark.png"
-                alt=""
-                width={912}
-                height={1003}
-                className="h-4 w-auto"
-              />
-            </span>
-            <span aria-hidden="true" className="mx-4 h-4 w-px bg-white/15" />
-            <span className="text-[10px] font-medium uppercase tracking-[0.24em] text-white/80 md:text-xs">
-              Software design &amp; development company
-            </span>
-          </div>
-        </motion.div>
-
+      <div className="relative mx-auto flex w-full max-w-[1400px] flex-1 flex-col px-5 pb-8 pt-28 md:px-10 md:pt-40">
         <motion.h1
           variants={fadeUp}
           initial="hidden"
           animate="show"
-          custom={1}
-          className="font-heading mt-8 max-w-[13ch] text-[13.5vw] font-medium leading-[1.02] tracking-[-0.02em] sm:text-[11vw] md:mt-12 lg:text-[6.6rem]"
+          custom={0}
+          className="font-heading max-w-[13ch] text-[13.5vw] font-medium leading-[1.02] tracking-[-0.02em] sm:text-[11vw] lg:text-[6.6rem]"
         >
           Software, crafted{" "}
           <span className="text-gradient-brand">end to end.</span>
@@ -147,7 +128,7 @@ export function Hero() {
           variants={fadeUp}
           initial="hidden"
           animate="show"
-          custom={2}
+          custom={1}
           className="mt-6 max-w-[46ch] text-base leading-relaxed text-white/70 md:text-lg"
         >
           Intactic is a design-led software company. We help ambitious teams
@@ -159,7 +140,7 @@ export function Hero() {
           variants={fadeUp}
           initial="hidden"
           animate="show"
-          custom={3}
+          custom={2}
           className="mt-10 flex flex-wrap items-center gap-6"
         >
           <a
