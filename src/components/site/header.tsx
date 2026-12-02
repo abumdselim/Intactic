@@ -144,7 +144,9 @@ export function Header() {
               </div>
             </div>
 
-            <div className="relative mx-auto grid w-full max-w-[1400px] flex-1 content-center gap-10 px-5 py-10 md:grid-cols-[1.2fr_1fr] md:px-10">
+            <div className="relative w-full flex-1 overflow-y-auto">
+            <div className="mx-auto flex min-h-full w-full max-w-[1400px] flex-col px-5 pb-8 pt-4 md:grid md:grid-cols-[1.2fr_1fr] md:gap-10 md:px-10 md:py-10">
+              <div className="my-auto flex w-full flex-col md:contents">
               <nav aria-label="Primary">
                 <ul className="flex flex-col">
                   {NAV_LINKS.map((link, i) => (
@@ -158,9 +160,9 @@ export function Header() {
                       <a
                         href={link.href}
                         onClick={() => setOpen(false)}
-                        className="group flex items-center justify-between py-4"
+                        className="group flex items-center justify-between py-3 md:py-4"
                       >
-                        <span className="font-heading text-3xl font-medium text-white transition-colors group-hover:text-amber-brand md:text-5xl">
+                        <span className="font-heading text-[1.45rem] font-medium text-white transition-colors group-hover:text-amber-brand sm:text-3xl md:text-5xl">
                           {link.label}
                         </span>
                         <span className="hidden items-center gap-4 md:flex">
@@ -175,7 +177,7 @@ export function Header() {
                 </ul>
               </nav>
 
-              <div className="flex flex-col justify-end gap-6 self-center border-t border-white/10 pt-8 md:border-l md:border-t-0 md:pl-12 md:pt-0">
+              <div className="mt-8 flex flex-col gap-5 border-t border-white/10 pt-6 md:mt-0 md:gap-6 md:self-center md:border-l md:border-t-0 md:pl-12 md:pt-0">
                 <div>
                   <p className="text-xs uppercase tracking-[0.2em] text-white/40">
                     New business
@@ -199,6 +201,8 @@ export function Header() {
                 </div>
                 <Clock />
               </div>
+              </div>
+            </div>
             </div>
           </motion.div>
         )}

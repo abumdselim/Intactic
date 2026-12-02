@@ -41,3 +41,18 @@ async def main():
         await browser.close()
 
 asyncio.run(main())
+
+async def menu_shot():
+    from playwright.async_api import async_playwright
+    async with async_playwright() as p:
+        browser = await p.chromium.launch()
+        m = await browser.new_page(viewport={"width": 390, "height": 844})
+        await m.goto(URL, wait_until="networkidle")
+        await m.wait_for_timeout(1500)
+        await m.click("button[aria-label='Open menu']")
+        await m.wait_for_timeout(1200)
+        await m.screenshot(path="/tmp/render/i-mobile-menu.png")
+        await browser.close()
+
+import asyncio
+asyncio.run(menu_shot())
