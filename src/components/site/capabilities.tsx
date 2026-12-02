@@ -1,24 +1,39 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { TriArrow } from "./header";
+import type { ComponentType } from "react";
+import {
+  IconDesign,
+  IconDiscover,
+  IconEngineer,
+  IconScale,
+  TrailArrow,
+} from "./icons";
 
-const CAPABILITIES = [
+const CAPABILITIES: {
+  title: string;
+  body: string;
+  icon: ComponentType<{ className?: string }>;
+}[] = [
   {
     title: "Discover, strategize and validate.",
     body: "Product thinking, user research and roadmaps that de-risk your investment before a single screen is designed.",
+    icon: IconDiscover,
   },
   {
     title: "Design experiences users trust.",
     body: "UX architecture, UI systems and brand-grade visual craft — validated with real users, not assumptions.",
+    icon: IconDesign,
   },
   {
     title: "Engineer and ship production software.",
     body: "Web platforms, SaaS products, mobile apps and APIs built with modern TypeScript stacks and clean architecture.",
+    icon: IconEngineer,
   },
   {
     title: "Scale, optimize and support.",
     body: "Performance tuning, cloud infrastructure, analytics and long-term product partnership after launch.",
+    icon: IconScale,
   },
 ];
 
@@ -255,8 +270,8 @@ export function Capabilities() {
                   className="dot-rule group py-5 last:border-0"
                 >
                   <div className="flex items-start gap-4">
-                    <span className="mt-1 text-amber-brand transition-transform duration-300 group-hover:translate-x-1.5">
-                      <TriArrow />
+                    <span className="mt-0.5 flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-white/10 bg-white/[0.04] text-amber-brand transition-colors duration-300 group-hover:border-amber-brand/40 group-hover:bg-white/[0.08]">
+                      <cap.icon />
                     </span>
                     <div>
                       <h3 className="font-heading text-lg font-medium md:text-xl">
@@ -283,7 +298,7 @@ export function Capabilities() {
                 href="#services"
                 className="bg-gradient-brand inline-flex items-center gap-3 rounded-full px-7 py-3.5 text-[15px] font-medium text-white transition-transform duration-200 hover:scale-[1.04]"
               >
-                <TriArrow />
+                <TrailArrow />
                 Explore our services
               </a>
             </motion.div>

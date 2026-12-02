@@ -2,8 +2,8 @@
 
 import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import { ArrowRight, ArrowUpRight } from "lucide-react";
-import { Logo, LogoMark } from "./logo";
+import { Logo } from "./logo";
+import { ArrowDiag, TrailArrow } from "./icons";
 import { cn } from "@/lib/utils";
 
 const NAV_LINKS = [
@@ -80,7 +80,7 @@ export function Header() {
               href="#contact"
               className="bg-gradient-brand hidden items-center gap-2 rounded-full px-5 py-2.5 text-sm font-medium text-white transition-transform duration-200 hover:scale-[1.03] sm:inline-flex"
             >
-              <TriArrow />
+              <TrailArrow />
               Contact us
             </a>
             <button
@@ -121,7 +121,7 @@ export function Header() {
                   onClick={() => setOpen(false)}
                   className="bg-gradient-brand hidden items-center gap-2 rounded-full px-5 py-2.5 text-sm font-medium text-white sm:inline-flex"
                 >
-                  <TriArrow />
+                  <TrailArrow />
                   Contact us
                 </a>
                 <button
@@ -167,7 +167,7 @@ export function Header() {
                           <span className="text-xs uppercase tracking-[0.18em] text-white/40">
                             {link.note}
                           </span>
-                          <ArrowUpRight className="h-6 w-6 text-white/30 transition-all group-hover:translate-x-1 group-hover:text-amber-brand" />
+                          <ArrowDiag className="h-6 w-6 text-white/30 transition-all group-hover:translate-x-1 group-hover:translate-y-[-2px] group-hover:text-amber-brand" />
                         </span>
                       </a>
                     </motion.li>
@@ -207,23 +207,3 @@ export function Header() {
   );
 }
 
-export function TriArrow({ className }: { className?: string }) {
-  return (
-    <svg
-      viewBox="0 0 28 12"
-      fill="none"
-      aria-hidden="true"
-      className={cn("h-3 w-7", className)}
-    >
-      <path
-        d="M1 6h9M7 2l5 4-5 4M14 6h9M20 2l5 4-5 4"
-        stroke="currentColor"
-        strokeWidth="1.6"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
-    </svg>
-  );
-}
-
-export { ArrowRight };

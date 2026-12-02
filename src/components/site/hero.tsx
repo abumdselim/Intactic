@@ -1,9 +1,10 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import Image from "next/image";
 import { motion } from "framer-motion";
 import { Star } from "lucide-react";
-import { TriArrow } from "./header";
+import { PixelGrid, TrailArrow } from "./icons";
 
 function HeroClock() {
   const [time, setTime] = useState<string | null>(null);
@@ -114,13 +115,21 @@ export function Hero() {
 
       <div className="relative mx-auto flex w-full max-w-[1400px] flex-1 flex-col px-5 pb-8 pt-32 md:px-10 md:pt-36">
         <motion.div variants={fadeUp} initial="hidden" animate="show" custom={0}>
-          <span className="ring-gradient-brand-light inline-flex items-center gap-3 rounded-full px-5 py-2.5 text-sm text-white/85">
-            <span className="relative flex h-2 w-2">
-              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-amber-brand opacity-60" />
-              <span className="relative inline-flex h-2 w-2 rounded-full bg-amber-brand" />
+          <div className="inline-flex items-center rounded-2xl border border-white/12 bg-white/[0.05] p-1.5 pr-6 shadow-[0_12px_44px_-14px_rgba(245,165,36,0.5)] backdrop-blur-md">
+            <span className="bg-gradient-brand flex h-9 w-9 items-center justify-center rounded-xl">
+              <Image
+                src="/brand/intactic-mark.png"
+                alt=""
+                width={912}
+                height={1003}
+                className="h-4 w-auto"
+              />
             </span>
-            Software Design &amp; Development Company
-          </span>
+            <span aria-hidden="true" className="mx-4 h-4 w-px bg-white/15" />
+            <span className="text-[10px] font-medium uppercase tracking-[0.24em] text-white/80 md:text-xs">
+              Software design &amp; development company
+            </span>
+          </div>
         </motion.div>
 
         <motion.h1
@@ -157,14 +166,14 @@ export function Hero() {
             href="#contact"
             className="inline-flex items-center gap-3 rounded-full bg-white px-8 py-4 text-[15px] font-semibold text-ink transition-transform duration-200 hover:scale-[1.04]"
           >
-            <TriArrow className="text-ink" />
+            <TrailArrow className="text-ink" />
             Talk to us
           </a>
 
           <a href="#work" className="group flex items-center gap-3">
             <span className="flex h-11 w-11 items-center justify-center rounded-full border border-white/20 transition-colors group-hover:border-amber-brand">
-              <span className="flex h-5 w-5 items-center justify-center rounded-full bg-gradient-brand-soft text-[9px] font-bold text-navy-deep">
-                in
+              <span className="bg-gradient-brand-soft flex h-5 w-5 items-center justify-center rounded-md">
+                <PixelGrid className="h-2.5 w-2.5 text-navy-deep" />
               </span>
             </span>
             <span className="leading-tight">
