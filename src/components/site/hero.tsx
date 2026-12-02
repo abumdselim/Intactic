@@ -112,68 +112,72 @@ export function Hero() {
     >
       <Aurora />
 
-      <div className="relative mx-auto flex w-full max-w-[1400px] min-h-0 flex-1 flex-col px-5 pb-5 pt-[4.5rem] sm:pb-8 sm:pt-24 md:px-10 md:pt-36">
-        <motion.h1
-          variants={fadeUp}
-          initial="hidden"
-          animate="show"
-          custom={0}
-          className="font-heading max-w-[13ch] text-[13.5vw] font-medium leading-[1.02] tracking-[-0.02em] sm:text-[11vw] lg:text-[6.6rem]"
-        >
-          Software, crafted{" "}
-          <span className="text-gradient-brand">end to end.</span>
-        </motion.h1>
-
-        <motion.p
-          variants={fadeUp}
-          initial="hidden"
-          animate="show"
-          custom={1}
-          className="mt-4 max-w-[46ch] text-sm leading-relaxed text-white/70 sm:mt-6 sm:text-base md:text-lg"
-        >
-          Intactic is a design-led software company. We help ambitious teams
-          discover, design, engineer and scale digital products — from first
-          sketch to production and beyond.
-        </motion.p>
-
-        <motion.div
-          variants={fadeUp}
-          initial="hidden"
-          animate="show"
-          custom={2}
-          className="mt-7 flex flex-wrap items-center gap-x-6 gap-y-4 sm:mt-10"
-        >
-          <a
-            href="#contact"
-            className="inline-flex items-center gap-3 rounded-full bg-white px-6 py-3 text-sm font-semibold text-ink transition-transform duration-200 hover:scale-[1.04] sm:px-8 sm:py-4 sm:text-[15px]"
+      <div className="relative mx-auto flex w-full max-w-[1400px] min-h-0 flex-1 flex-col px-5 pb-4 pt-16 sm:pb-6 sm:pt-[68px] md:px-10 md:pb-8 md:pt-[72px]">
+        {/* content group — vertically centered between header and bottom bar */}
+        <div className="my-auto flex flex-col">
+          <motion.h1
+            variants={fadeUp}
+            initial="hidden"
+            animate="show"
+            custom={0}
+            className="font-heading max-w-[13ch] text-[13.5vw] font-medium leading-[1.02] tracking-[-0.02em] sm:text-[11vw] lg:text-[6.6rem]"
           >
-            <TrailArrow className="text-ink" />
-            Talk to us
-          </a>
+            Software, crafted{" "}
+            <span className="text-gradient-brand">end to end.</span>
+          </motion.h1>
 
-          <a href="#work" className="group flex items-center gap-3">
-            <span className="flex h-11 w-11 items-center justify-center rounded-full border border-white/20 transition-colors group-hover:border-amber-brand">
-              <span className="bg-gradient-brand-soft flex h-5 w-5 items-center justify-center rounded-md">
-                <PixelGrid className="h-2.5 w-2.5 text-navy-deep" />
-              </span>
-            </span>
-            <span className="leading-tight">
-              <span className="flex items-center gap-1.5 font-heading text-lg font-semibold">
-                4.9
-                <span className="flex gap-0.5 text-amber-brand" aria-label="4.9 out of 5 stars">
-                  {Array.from({ length: 5 }).map((_, i) => (
-                    <Star key={i} className="h-3.5 w-3.5 fill-current" />
-                  ))}
+          <motion.p
+            variants={fadeUp}
+            initial="hidden"
+            animate="show"
+            custom={1}
+            className="mt-4 max-w-[46ch] text-sm leading-relaxed text-white/70 sm:mt-6 sm:text-base md:text-lg"
+          >
+            Intactic is a design-led software company. We help ambitious teams
+            discover, design, engineer and scale digital products — from first
+            sketch to production and beyond.
+          </motion.p>
+
+          <motion.div
+            variants={fadeUp}
+            initial="hidden"
+            animate="show"
+            custom={2}
+            className="mt-7 flex flex-wrap items-center gap-x-6 gap-y-4 sm:mt-10"
+          >
+            <a
+              href="#contact"
+              className="inline-flex items-center gap-3 rounded-full bg-white px-6 py-3 text-sm font-semibold text-ink transition-transform duration-200 hover:scale-[1.04] sm:px-8 sm:py-4 sm:text-[15px]"
+            >
+              <TrailArrow className="text-ink" />
+              Talk to us
+            </a>
+
+            <a href="#work" className="group flex items-center gap-3">
+              <span className="flex h-11 w-11 items-center justify-center rounded-full border border-white/20 transition-colors group-hover:border-amber-brand">
+                <span className="bg-gradient-brand-soft flex h-5 w-5 items-center justify-center rounded-md">
+                  <PixelGrid className="h-2.5 w-2.5 text-navy-deep" />
                 </span>
               </span>
-              <span className="text-xs text-white/55">
-                Average client rating, 2024–2026
+              <span className="leading-tight">
+                <span className="flex items-center gap-1.5 font-heading text-lg font-semibold">
+                  4.9
+                  <span className="flex gap-0.5 text-amber-brand" aria-label="4.9 out of 5 stars">
+                    {Array.from({ length: 5 }).map((_, i) => (
+                      <Star key={i} className="h-3.5 w-3.5 fill-current" />
+                    ))}
+                  </span>
+                </span>
+                <span className="text-xs text-white/55">
+                  Average client rating, 2024–2026
+                </span>
               </span>
-            </span>
-          </a>
-        </motion.div>
+            </a>
+          </motion.div>
+        </div>
 
-        <div className="mt-auto pt-6 md:pt-16">
+        {/* bottom meta bar — pinned to the fold */}
+        <div className="pt-6 md:pt-10">
           <div className="dot-rule flex flex-wrap items-center justify-between gap-4 pb-5 text-[11px] uppercase tracking-[0.18em] text-white/55">
             <span className="flex items-center gap-3">
               Scroll
