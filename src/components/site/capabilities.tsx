@@ -66,7 +66,7 @@ function ProductMockup() {
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true, margin: "-80px" }}
         transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
-        className="relative rounded-2xl border border-white/12 bg-navy-soft/70 shadow-[0_40px_120px_-30px_rgba(245,165,36,0.25)] backdrop-blur-sm"
+        className="relative rounded-2xl border border-white/12 bg-navy-soft shadow-[0_40px_120px_-30px_rgba(12,22,44,0.45)]"
       >
         {/* window chrome */}
         <div className="flex items-center gap-2 border-b border-white/10 px-5 py-3.5">
@@ -186,7 +186,7 @@ function ProductMockup() {
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true }}
         transition={{ delay: 0.4, duration: 0.7 }}
-        className="absolute -left-10 top-16 rounded-2xl border border-white/12 bg-navy-deep/90 px-4 py-3 shadow-xl backdrop-blur"
+        className="absolute -left-10 top-16 rounded-2xl border border-white/12 bg-navy-deep/95 px-4 py-3 shadow-xl"
       >
         <p className="text-[10px] uppercase tracking-wider text-white/45">
           Sprint velocity
@@ -198,7 +198,7 @@ function ProductMockup() {
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true }}
         transition={{ delay: 0.55, duration: 0.7 }}
-        className="absolute -bottom-8 right-2 rounded-2xl border border-white/12 bg-navy-deep/90 px-4 py-3 shadow-xl backdrop-blur"
+        className="absolute -bottom-8 right-2 rounded-2xl border border-white/12 bg-navy-deep/95 px-4 py-3 shadow-xl"
       >
         <p className="text-[10px] uppercase tracking-wider text-white/45">
           Avg. delivery
@@ -215,7 +215,7 @@ export function Capabilities() {
   return (
     <section
       id="capabilities"
-      className="relative overflow-hidden bg-navy text-white"
+      className="relative overflow-hidden bg-[#d9eaf3] text-ink"
     >
       <div className="noise-overlay" />
       <div className="relative mx-auto max-w-[1400px] px-5 py-24 md:px-10 md:py-32">
@@ -227,7 +227,7 @@ export function Capabilities() {
               whileInView="show"
               viewport={{ once: true, margin: "-80px" }}
               custom={0}
-              className="text-xs uppercase tracking-[0.22em] text-amber-brand"
+              className="text-xs uppercase tracking-[0.22em] text-orange-brand"
             >
               Capabilities
             </motion.p>
@@ -238,10 +238,10 @@ export function Capabilities() {
               whileInView="show"
               viewport={{ once: true, margin: "-80px" }}
               custom={1}
-              className="font-heading mt-5 text-4xl font-medium leading-[1.08] tracking-tight md:text-6xl"
+              className="font-heading mt-5 text-4xl font-medium leading-[1.08] tracking-tight text-ink md:text-6xl"
             >
               Everything your product needs,{" "}
-              <span className="text-white/55">under one roof.</span>
+              <span className="text-ink/45">under one roof.</span>
             </motion.h2>
 
             <motion.p
@@ -250,7 +250,7 @@ export function Capabilities() {
               whileInView="show"
               viewport={{ once: true, margin: "-80px" }}
               custom={2}
-              className="mt-6 max-w-[52ch] leading-relaxed text-white/65"
+              className="mt-6 max-w-[52ch] leading-relaxed text-ink/65"
             >
               Design is in our DNA — but Intactic is a full-service software
               partner. Strategy, experience design, engineering and AI-driven
@@ -267,17 +267,17 @@ export function Capabilities() {
                   whileInView="show"
                   viewport={{ once: true, margin: "-40px" }}
                   custom={3 + i}
-                  className="dot-rule group py-5 last:border-0"
+                  className="dot-rule-dark group py-5 last:border-0"
                 >
                   <div className="flex items-start gap-4">
-                    <span className="mt-0.5 flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-white/10 bg-white/[0.04] text-amber-brand transition-colors duration-300 group-hover:border-amber-brand/40 group-hover:bg-white/[0.08]">
-                      <cap.icon />
+                    <span className="transition-colors duration-300">
+                      <cap.icon className="mt-1 h-6 w-6 shrink-0 text-navy transition-colors duration-300 group-hover:text-orange-brand" />
                     </span>
                     <div>
-                      <h3 className="font-heading text-lg font-medium md:text-xl">
+                      <h3 className="font-heading text-lg font-medium text-ink md:text-xl">
                         {cap.title}
                       </h3>
-                      <p className="mt-1.5 max-w-[48ch] text-sm leading-relaxed text-white/55">
+                      <p className="mt-1.5 max-w-[48ch] text-sm leading-relaxed text-ink/60">
                         {cap.body}
                       </p>
                     </div>
@@ -317,12 +317,12 @@ export function Capabilities() {
               whileInView="show"
               viewport={{ once: true, margin: "-60px" }}
               custom={i}
-              className="rounded-2xl border border-white/10 bg-navy-soft/50 p-6 md:p-8"
+              className="rounded-2xl border border-navy/10 bg-white/60 p-6 md:p-8"
             >
-              <p className="font-serif-display text-5xl italic text-white md:text-6xl">
+              <p className="font-serif-display text-5xl italic text-navy md:text-6xl">
                 {stat.value}
               </p>
-              <p className="mt-3 text-sm leading-snug text-white/55">
+              <p className="mt-3 text-sm leading-snug text-ink/60">
                 {stat.label}
               </p>
             </motion.div>

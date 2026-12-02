@@ -171,3 +171,48 @@ export function IconScale({ className }: IconProps) {
     </svg>
   );
 }
+
+/** Facebook — circled "f" glyph, stroke-and-fill house style. */
+export function IconFacebook({ className }: IconProps) {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true" className={cn("h-4 w-4", className)}>
+      <circle cx="12" cy="12" r="9" stroke="currentColor" strokeWidth="1.5" />
+      <path
+        d="M14.6 7.2h-1.7c-1.8 0-2.9 1.1-2.9 2.9v1.6H8.6v2.3H10v5.4h2.4v-5.4h1.9l.4-2.3h-2.3v-1.4c0-.7.4-1.1 1.1-1.1h1.1V7.2Z"
+        fill="currentColor"
+      />
+    </svg>
+  );
+}
+
+/** LinkedIn — rounded square with "in", house stroke style. */
+export function IconLinkedIn({ className }: IconProps) {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true" className={cn("h-4 w-4", className)}>
+      <rect x="3.5" y="3.5" width="17" height="17" rx="4.5" stroke="currentColor" strokeWidth="1.5" />
+      <circle cx="8.3" cy="8.5" r="1.3" fill="currentColor" />
+      <path d="M7.4 11.2h1.8V17H7.4v-5.8Z" fill="currentColor" />
+      <path
+        d="M12 17v-3.3c0-1.4.9-2.6 2.4-2.6 1.5 0 2.2 1 2.2 2.6V17"
+        stroke="currentColor"
+        strokeWidth="1.7"
+        strokeLinecap="round"
+      />
+    </svg>
+  );
+}
+
+/** Email — envelope with soft flap. */
+export function IconMail({ className }: IconProps) {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true" className={cn("h-4 w-4", className)}>
+      <rect x="3" y="5" width="18" height="14" rx="3.2" stroke="currentColor" strokeWidth="1.5" />
+      <path
+        d="m4.6 7.6 6.1 5c.7.6 1.9.6 2.6 0l6.1-5"
+        stroke="currentColor"
+        strokeWidth="1.5"
+        strokeLinecap="round"
+      />
+    </svg>
+  );
+}

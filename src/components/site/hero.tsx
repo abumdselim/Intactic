@@ -108,11 +108,11 @@ export function Hero() {
   return (
     <section
       id="top"
-      className="relative flex min-h-svh flex-col overflow-hidden bg-navy-deep text-white"
+      className="hero-vh relative flex flex-col overflow-hidden bg-navy-deep text-white"
     >
       <Aurora />
 
-      <div className="relative mx-auto flex w-full max-w-[1400px] flex-1 flex-col px-5 pb-8 pt-28 md:px-10 md:pt-40">
+      <div className="relative mx-auto flex w-full max-w-[1400px] min-h-0 flex-1 flex-col px-5 pb-5 pt-[4.5rem] sm:pb-8 sm:pt-24 md:px-10 md:pt-36">
         <motion.h1
           variants={fadeUp}
           initial="hidden"
@@ -129,7 +129,7 @@ export function Hero() {
           initial="hidden"
           animate="show"
           custom={1}
-          className="mt-6 max-w-[46ch] text-base leading-relaxed text-white/70 md:text-lg"
+          className="mt-4 max-w-[46ch] text-sm leading-relaxed text-white/70 sm:mt-6 sm:text-base md:text-lg"
         >
           Intactic is a design-led software company. We help ambitious teams
           discover, design, engineer and scale digital products — from first
@@ -141,11 +141,11 @@ export function Hero() {
           initial="hidden"
           animate="show"
           custom={2}
-          className="mt-10 flex flex-wrap items-center gap-6"
+          className="mt-7 flex flex-wrap items-center gap-x-6 gap-y-4 sm:mt-10"
         >
           <a
             href="#contact"
-            className="inline-flex items-center gap-3 rounded-full bg-white px-8 py-4 text-[15px] font-semibold text-ink transition-transform duration-200 hover:scale-[1.04]"
+            className="inline-flex items-center gap-3 rounded-full bg-white px-6 py-3 text-sm font-semibold text-ink transition-transform duration-200 hover:scale-[1.04] sm:px-8 sm:py-4 sm:text-[15px]"
           >
             <TrailArrow className="text-ink" />
             Talk to us
@@ -173,7 +173,7 @@ export function Hero() {
           </a>
         </motion.div>
 
-        <div className="mt-auto pt-16">
+        <div className="mt-auto pt-6 md:pt-16">
           <div className="dot-rule flex flex-wrap items-center justify-between gap-4 pb-5 text-[11px] uppercase tracking-[0.18em] text-white/55">
             <span className="flex items-center gap-3">
               Scroll

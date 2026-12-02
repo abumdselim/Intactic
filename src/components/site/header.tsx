@@ -54,9 +54,14 @@ export function Header() {
   }, []);
 
   useEffect(() => {
-    document.body.style.overflow = open ? "hidden" : "";
+    if (!open) return;
+    // lock scroll WITHOUT layout shift: compensate the scrollbar width
+    const scrollbar = window.innerWidth - document.documentElement.clientWidth;
+    document.body.style.overflow = "hidden";
+    if (scrollbar > 0) document.body.style.paddingRight = `${scrollbar}px`;
     return () => {
       document.body.style.overflow = "";
+      document.body.style.paddingRight = "";
     };
   }, [open]);
 
@@ -103,10 +108,14 @@ export function Header() {
         {open && (
           <motion.div
             key="menu"
-            initial={{ opacity: 0, y: -24 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -24 }}
-            transition={{ duration: 0.35, ease: [0.32, 0.72, 0, 1] }}
+            initial={{ opacity: 0, y: -8, scale: 0.99 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            exit={{ opacity: 0, y: -6, scale: 0.995 }}
+            transition={{
+              duration: 0.45,
+              ease: [0.32, 0.72, 0, 1],
+            }}
+            style={{ transformOrigin: "50% 0%", willChange: "transform, opacity" }}
             className="fixed inset-0 z-[60] flex flex-col bg-navy-deep"
             role="dialog"
             aria-modal="true"
@@ -144,7 +153,7 @@ export function Header() {
               </div>
             </div>
 
-            <div className="relative w-full flex-1 overflow-y-auto">
+            <div className="relative w-full flex-1 overflow-y-auto overscroll-contain">
             <div className="mx-auto flex min-h-full w-full max-w-[1400px] flex-col px-5 pb-8 pt-4 md:grid md:grid-cols-[1.2fr_1fr] md:gap-10 md:px-10 md:py-10">
               <div className="my-auto flex w-full flex-col md:contents">
               <nav aria-label="Primary">
@@ -152,9 +161,13 @@ export function Header() {
                   {NAV_LINKS.map((link, i) => (
                     <motion.li
                       key={link.label}
-                      initial={{ opacity: 0, y: 16 }}
+                      initial={{ opacity: 0, y: 12 }}
                       animate={{ opacity: 1, y: 0 }}
-                      transition={{ delay: 0.08 + i * 0.05, duration: 0.4 }}
+                      transition={{
+                        delay: 0.1 + i * 0.04,
+                        duration: 0.45,
+                        ease: [0.22, 1, 0.36, 1],
+                      }}
                       className="dot-rule last:border-0"
                     >
                       <a
@@ -183,10 +196,22 @@ export function Header() {
                     New business
                   </p>
                   <a
-                    href="mailto:hello@intactic.com"
+                    href="mailto:hello@intactic.net"
                     className="font-heading mt-2 block text-xl text-white hover:text-amber-brand"
                   >
-                    hello@intactic.com
+                    hello@intactic.net
+                  </a>
+                  <a
+                    href="tel:+8809678791213"
+                    className="tabular-clock mt-1.5 block text-sm text-white/70 transition-colors hover:text-amber-brand"
+                  >
+                    +880 9678 791213
+                  </a>
+                  <a
+                    href="tel:+8801410177888"
+                    className="tabular-clock mt-1 block text-sm text-white/70 transition-colors hover:text-amber-brand"
+                  >
+                    +880 1410 177888
                   </a>
                 </div>
                 <div>

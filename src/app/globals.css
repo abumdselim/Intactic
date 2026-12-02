@@ -147,6 +147,9 @@
   * {
     @apply border-border outline-ring/50;
   }
+  html {
+    background-color: #070f20;
+  }
   body {
     @apply bg-background text-foreground;
     font-family: var(--font-body), ui-sans-serif, system-ui, sans-serif;
@@ -291,6 +294,24 @@
 /* Dotted rule between list rows */
 .dot-rule {
   border-bottom: 1px dotted rgba(255, 255, 255, 0.22);
+}
+
+/* Dotted rule for light sections */
+.dot-rule-dark {
+  border-bottom: 1px dotted rgba(12, 22, 44, 0.22);
+}
+
+/* Hero fills exactly the first viewport on every device */
+.hero-vh {
+  height: 100vh;
+  min-height: 540px;
+}
+
+@supports (height: 100svh) {
+  .hero-vh {
+    height: 100svh;
+    min-height: unset;
+  }
 }
 
 /* Live-clock tabular figures */
