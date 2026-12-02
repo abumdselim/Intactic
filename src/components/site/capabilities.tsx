@@ -6,7 +6,11 @@ import {
   IconDesign,
   IconDiscover,
   IconEngineer,
+  IconIndustries,
+  IconLiveProduct,
+  IconRetention,
   IconScale,
+  IconTeam,
   TrailArrow,
 } from "./icons";
 
@@ -42,25 +46,25 @@ const STATS = [
     value: "04",
     label: "Live products in production",
     note: "Fully functional and serving real users",
-    icon: IconEngineer,
+    icon: IconLiveProduct,
   },
   {
     value: "98%",
     label: "Clients who return",
     note: "Retention across every completed engagement",
-    icon: IconDiscover,
+    icon: IconRetention,
   },
   {
     value: "05",
     label: "Industries in focus",
     note: "High-demand sectors with proven ROI",
-    icon: IconScale,
+    icon: IconIndustries,
   },
   {
     value: "100%",
     label: "In-house team",
     note: "Dedicated design & engineering, no outsourcing",
-    icon: IconDesign,
+    icon: IconTeam,
   },
 ];
 
@@ -333,17 +337,22 @@ export function Capabilities() {
                 aria-hidden="true"
                 className="bg-gradient-brand absolute inset-x-0 top-0 h-[3px] opacity-0 transition-opacity duration-300 group-hover:opacity-100"
               />
-              <span className="flex h-10 w-10 items-center justify-center rounded-xl border border-navy/10 bg-navy/[0.04] text-navy transition-colors duration-300 group-hover:text-orange-brand">
-                <stat.icon className="h-[19px] w-[19px]" />
+              <span
+                className="block transition-colors duration-300"
+                aria-hidden="true"
+              >
+                <stat.icon className="h-7 w-7 text-navy transition-colors duration-300 group-hover:text-orange-brand" />
               </span>
-              <p className="font-serif-display mt-6 text-5xl italic leading-none text-navy md:text-[3.4rem]">
+              <p className="font-heading mt-5 text-[2.6rem] font-semibold leading-none tracking-tight text-navy tabular-nums md:text-[3.1rem]">
                 {stat.value}
               </p>
               <span
                 aria-hidden="true"
                 className="bg-gradient-brand mt-4 block h-px w-10 opacity-60"
               />
-              <p className="mt-3 text-sm font-medium text-ink">{stat.label}</p>
+              <p className="mt-3 text-sm font-semibold tracking-tight text-ink">
+                {stat.label}
+              </p>
               <p className="mt-1 text-xs leading-relaxed text-ink/55">
                 {stat.note}
               </p>

@@ -172,6 +172,116 @@ export function IconScale({ className }: IconProps) {
   );
 }
 
+/** Stat: live products — vertical rocket with window and exhaust trail. */
+export function IconLiveProduct({ className }: IconProps) {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true" className={cn("h-5 w-5", className)}>
+      <path
+        d="M12 2.6c2.6 2 3.9 4.7 3.9 8v2.5c0 1-.4 1.9-1.2 2.5l-1.4 1.2h-2.6l-1.4-1.2a3.3 3.3 0 0 1-1.2-2.5v-2.5c0-3.3 1.3-6 3.9-8Z"
+        stroke="currentColor"
+        strokeWidth="1.6"
+        strokeLinejoin="round"
+      />
+      <path
+        d="M9.1 15.4 6.9 18c-.4.5-.1 1.3.6 1.3h1.9"
+        stroke="currentColor"
+        strokeWidth="1.6"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+      <path
+        d="M14.9 15.4 17.1 18c.4.5.1 1.3-.6 1.3h-1.9"
+        stroke="currentColor"
+        strokeWidth="1.6"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+      <rect x="10.6" y="7.5" width="2.8" height="2.8" rx="1.5" fill="currentColor" />
+      <path
+        d="M12 18.6v2.8"
+        stroke="currentColor"
+        strokeWidth="1.6"
+        strokeLinecap="round"
+      />
+    </svg>
+  );
+}
+
+/** Stat: client retention — repeat cycle arrows around a pixel core. */
+export function IconRetention({ className }: IconProps) {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true" className={cn("h-5 w-5", className)}>
+      <path
+        d="M5.6 8.3a7.5 7.5 0 0 1 12.9 0"
+        stroke="currentColor"
+        strokeWidth="1.6"
+        strokeLinecap="round"
+      />
+      <path
+        d="M15.9 5.7l2.6 2.6-2.6 2.6"
+        stroke="currentColor"
+        strokeWidth="1.6"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+      <path
+        d="M18.4 15.7a7.5 7.5 0 0 1-12.9 0"
+        stroke="currentColor"
+        strokeWidth="1.6"
+        strokeLinecap="round"
+      />
+      <path
+        d="M8.1 18.3l-2.6-2.6 2.6-2.6"
+        stroke="currentColor"
+        strokeWidth="1.6"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+      <rect x="10.8" y="10.8" width="2.4" height="2.4" rx="0.7" fill="currentColor" />
+    </svg>
+  );
+}
+
+/** Stat: industries — corporate briefcase with pixel clasp. */
+export function IconIndustries({ className }: IconProps) {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true" className={cn("h-5 w-5", className)}>
+      <rect x="3.8" y="7.8" width="16.4" height="12" rx="2.6" stroke="currentColor" strokeWidth="1.6" />
+      <path
+        d="M9.2 7.8V6.4c0-1.1.9-2 2-2h1.6c1.1 0 2 .9 2 2v1.4"
+        stroke="currentColor"
+        strokeWidth="1.6"
+        strokeLinecap="round"
+      />
+      <path d="M3.8 12.6h6" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
+      <path d="M14.2 12.6h6" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
+      <rect x="10.9" y="11.3" width="2.2" height="2.6" rx="0.7" fill="currentColor" />
+    </svg>
+  );
+}
+
+/** Stat: in-house team — two-person group, partner head is the pixel accent. */
+export function IconTeam({ className }: IconProps) {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true" className={cn("h-5 w-5", className)}>
+      <circle cx="9" cy="7.8" r="3.3" stroke="currentColor" strokeWidth="1.6" />
+      <path
+        d="M3.7 19.6a5.6 5.6 0 0 1 11.2 0"
+        stroke="currentColor"
+        strokeWidth="1.6"
+        strokeLinecap="round"
+      />
+      <circle cx="16.9" cy="8.9" r="2.3" fill="currentColor" />
+      <path
+        d="M16 19.6c.3-2.6 2.3-4.6 4.9-4.9"
+        stroke="currentColor"
+        strokeWidth="1.6"
+        strokeLinecap="round"
+      />
+    </svg>
+  );
+}
+
 /** Facebook — circled "f" glyph, stroke-and-fill house style. */
 export function IconFacebook({ className }: IconProps) {
   return (
