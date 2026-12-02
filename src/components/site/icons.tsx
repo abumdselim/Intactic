@@ -202,6 +202,39 @@ export function IconLinkedIn({ className }: IconProps) {
   );
 }
 
+/** Phone — handset device with a pixel home key. */
+export function IconPhone({ className }: IconProps) {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true" className={cn("h-4 w-4", className)}>
+      <rect x="7" y="3" width="10" height="18" rx="2.6" stroke="currentColor" strokeWidth="1.5" />
+      <path
+        d="M10.6 5.6h2.8"
+        stroke="currentColor"
+        strokeWidth="1.5"
+        strokeLinecap="round"
+      />
+      <rect x="10.8" y="16.4" width="2.4" height="2.4" rx="0.7" fill="currentColor" />
+    </svg>
+  );
+}
+
+/** Globe — meridian sphere with a pixel ping on the rim. */
+export function IconGlobe({ className }: IconProps) {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true" className={cn("h-4 w-4", className)}>
+      <circle cx="12" cy="12" r="8.5" stroke="currentColor" strokeWidth="1.5" />
+      <path d="M3.5 12h17" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
+      <path
+        d="M12 3.5c2.5 2.3 3.9 5.3 3.9 8.5s-1.4 6.2-3.9 8.5c-2.5-2.3-3.9-5.3-3.9-8.5s1.4-6.2 3.9-8.5Z"
+        stroke="currentColor"
+        strokeWidth="1.5"
+        strokeLinejoin="round"
+      />
+      <rect x="16.7" y="3.7" width="2.3" height="2.3" rx="0.7" fill="currentColor" />
+    </svg>
+  );
+}
+
 /** Email — envelope with soft flap. */
 export function IconMail({ className }: IconProps) {
   return (

@@ -38,10 +38,30 @@ const CAPABILITIES: {
 ];
 
 const STATS = [
-  { value: "120+", label: "Products & platforms shipped" },
-  { value: "98%", label: "Clients who return for more" },
-  { value: "14", label: "Industries served worldwide" },
-  { value: "10+", label: "Years of engineering craft" },
+  {
+    value: "04",
+    label: "Live products in production",
+    note: "Fully functional and serving real users",
+    icon: IconEngineer,
+  },
+  {
+    value: "98%",
+    label: "Clients who return",
+    note: "Retention across every completed engagement",
+    icon: IconDiscover,
+  },
+  {
+    value: "05",
+    label: "Industries in focus",
+    note: "High-demand sectors with proven ROI",
+    icon: IconScale,
+  },
+  {
+    value: "100%",
+    label: "In-house team",
+    note: "Dedicated design & engineering, no outsourcing",
+    icon: IconDesign,
+  },
 ];
 
 const reveal = {
@@ -221,24 +241,13 @@ export function Capabilities() {
       <div className="relative mx-auto max-w-[1400px] px-5 py-24 md:px-10 md:py-32">
         <div className="grid items-center gap-16 lg:grid-cols-2">
           <div>
-            <motion.p
-              variants={reveal}
-              initial="hidden"
-              whileInView="show"
-              viewport={{ once: true, margin: "-80px" }}
-              custom={0}
-              className="text-xs uppercase tracking-[0.22em] text-orange-brand"
-            >
-              Capabilities
-            </motion.p>
-
             <motion.h2
               variants={reveal}
               initial="hidden"
               whileInView="show"
               viewport={{ once: true, margin: "-80px" }}
-              custom={1}
-              className="font-heading mt-5 text-4xl font-medium leading-[1.08] tracking-tight text-ink md:text-6xl"
+              custom={0}
+              className="font-heading text-4xl font-medium leading-[1.08] tracking-tight text-ink md:text-6xl"
             >
               Everything your product needs,{" "}
               <span className="text-ink/45">under one roof.</span>
@@ -249,7 +258,7 @@ export function Capabilities() {
               initial="hidden"
               whileInView="show"
               viewport={{ once: true, margin: "-80px" }}
-              custom={2}
+              custom={1}
               className="mt-6 max-w-[52ch] leading-relaxed text-ink/65"
             >
               Design is in our DNA — but Intactic is a full-service software
@@ -266,7 +275,7 @@ export function Capabilities() {
                   initial="hidden"
                   whileInView="show"
                   viewport={{ once: true, margin: "-40px" }}
-                  custom={3 + i}
+                  custom={2 + i}
                   className="dot-rule-dark group py-5 last:border-0"
                 >
                   <div className="flex items-start gap-4">
@@ -308,7 +317,7 @@ export function Capabilities() {
         </div>
 
         {/* stats */}
-        <div className="mt-24 grid grid-cols-2 gap-4 md:mt-32 lg:grid-cols-4">
+        <div className="mt-24 grid grid-cols-2 gap-4 md:mt-32 md:gap-5 lg:grid-cols-4">
           {STATS.map((stat, i) => (
             <motion.div
               key={stat.label}
@@ -317,13 +326,26 @@ export function Capabilities() {
               whileInView="show"
               viewport={{ once: true, margin: "-60px" }}
               custom={i}
-              className="rounded-2xl border border-navy/10 bg-white/60 p-6 md:p-8"
+              className="group relative overflow-hidden rounded-2xl border border-navy/10 bg-white/70 p-5 transition-all duration-300 hover:-translate-y-1 hover:border-navy/20 hover:shadow-[0_24px_60px_-24px_rgba(12,22,44,0.28)] md:p-7"
             >
-              <p className="font-serif-display text-5xl italic text-navy md:text-6xl">
+              {/* gradient accent hairline, revealed on hover */}
+              <span
+                aria-hidden="true"
+                className="bg-gradient-brand absolute inset-x-0 top-0 h-[3px] opacity-0 transition-opacity duration-300 group-hover:opacity-100"
+              />
+              <span className="flex h-10 w-10 items-center justify-center rounded-xl border border-navy/10 bg-navy/[0.04] text-navy transition-colors duration-300 group-hover:text-orange-brand">
+                <stat.icon className="h-[19px] w-[19px]" />
+              </span>
+              <p className="font-serif-display mt-6 text-5xl italic leading-none text-navy md:text-[3.4rem]">
                 {stat.value}
               </p>
-              <p className="mt-3 text-sm leading-snug text-ink/60">
-                {stat.label}
+              <span
+                aria-hidden="true"
+                className="bg-gradient-brand mt-4 block h-px w-10 opacity-60"
+              />
+              <p className="mt-3 text-sm font-medium text-ink">{stat.label}</p>
+              <p className="mt-1 text-xs leading-relaxed text-ink/55">
+                {stat.note}
               </p>
             </motion.div>
           ))}
