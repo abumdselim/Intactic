@@ -151,8 +151,8 @@ export function Hero() {
           </motion.div>
         </div>
 
-        {/* bottom meta bar — pinned to the fold */}
-        <div className="dot-rule flex items-center justify-between gap-4 pb-5 pt-6 md:pt-10">
+        {/* bottom meta bar — pinned to the fold; centered on mobile, spread on larger screens */}
+        <div className="flex items-center justify-center gap-2.5 pb-5 pt-6 sm:justify-between md:pt-10">
           <a
             href="#capabilities"
             className="group flex items-center gap-2.5 font-heading text-sm text-white/70 transition-colors hover:text-white md:text-[15px]"

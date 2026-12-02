@@ -1,8 +1,10 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  output: "standalone",
+  // Static export — the site has no server features; Cloudflare Pages serves out/
+  output: "export",
   devIndicators: false,
+  images: { unoptimized: true },
   typescript: {
     ignoreBuildErrors: true,
   },

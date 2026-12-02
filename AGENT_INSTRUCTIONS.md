@@ -1,0 +1,241 @@
+# INTACTIC — Design Philosophy & Agent Instructions
+
+> **Read this file first, completely, before touching any code.**
+> This is the single source of truth for the Intactic brand, its design
+> philosophy, every decision made so far, and the rules any future AI agent
+> (or human developer) must follow when continuing this project.
+
+---
+
+## 1. What this project is
+
+**Intactic** (Intactic Group) is a design-led software design & development
+company. This repository contains its marketing website.
+
+| | |
+|---|---|
+| Brand | Intactic / Intactic Group |
+| Domain | **intactic.tech** (live target) |
+| Stack | Next.js 16 + TypeScript + Tailwind CSS 4 + framer-motion + shadcn scaffolding |
+| Language of the site | English (demo content) |
+| Deployment | Cloudflare Pages, CI/CD via GitHub Actions |
+| Inspiration | musemind.com — for *quality bar only*. **Never copy** their layout, icons or content. |
+
+Contact facts (real, never invent alternatives):
+
+- Email — `hello@intactic.net`
+- Facebook — `facebook.com/getintactic` (@getintactic)
+- LinkedIn — `linkedin.com/company/intacticgroup` (Intactic Group)
+- Phone — `+880 9678 791213` and `+880 1410 177888`
+- Based in — Dhaka · Singapore, remote-first
+- Legal credit line — `© Intactic Group 2026. All rights reserved.`
+
+---
+
+## 2. Design philosophy — "Simplicity with innovative unique design is modernism"
+
+The client's own words define the aesthetic. Every decision below derives
+from it. When you face a choice, pick the option that is **simpler, calmer,
+and more intentional** — not the one with more features.
+
+### 2.1 Core principles
+
+1. **One signature element per section.** Each section may have exactly one
+   distinctive/innovative element (e.g. the bouncing chevron, the accordion
+   mega-menu, the gradient hairline). Everything else stays quiet. Never two
+   competing heroics.
+2. **Depth beats noise.** Dark sections are deep navy with soft aurora
+   gradients and a subtle noise overlay — never flat black, never loud.
+3. **Honest data only.** The company is new. NEVER fake numbers. Real facts:
+   4 live functional products, 98% client return rate, ~5 focused
+   high-ROI industries (Bangladesh context), 100% in-house team. No invented
+   years-of-experience, no invented client counts. If a number is unknown,
+   use a qualitative claim or omit it.
+4. **Butter-smooth motion.** All animation is transform/opacity only
+   (60fps, GPU-safe). Standard ease: `[0.32, 0.72, 0, 1]` for menus,
+   `[0.22, 1, 0.36, 1]` for reveals. Micro-displacements (≤16px), no big
+   jumps. Scroll-lock must compensate scrollbar width (`paddingRight`).
+5. **Viewport-exact hero.** The hero always fills exactly the first screen
+   on ANY phone (`100svh` via the `.hero-vh` utility + `@supports` fallback,
+   min-height 540px on `100vh`). The next section must never peek.
+6. **Original iconography.** Icons are hand-drawn SVGs in
+   `src/components/site/icons.tsx` — 24px grid, 1.6 stroke, round caps, one
+   filled "pixel" accent each (echoing the logo's pixel motif). Never import
+   lucide icons into brand UI (the star rating uses lucide's `Star` only,
+   that is accepted). Never copy Musemind or any icon library verbatim.
+7. **Responsive-first, not desktop-shrunk.** Every element has explicit
+   mobile sizing (`h-16 sm:h-[68px] md:h-[72px]` pattern). The mega menu
+   must never overflow or clip on any phone (scrollable content area +
+   `overscroll-contain` as a safety net).
+8. **Centered simplicity on mobile.** Single focus elements (like the
+   scroll indicator) sit exactly centered on mobile; bars spread only from
+   `sm:` up. No decorative rules/lines where whitespace can do the job —
+   "নিচের লাইন দরকার নাই" (the client removed a hairline for this reason).
+9. **Type hierarchy is fixed.** Space Grotesk (`font-heading`) for
+   headings/UI labels, Inter for body, Instrument Serif italic
+   (`font-serif-display`) ONLY for large stat numerals. Uppercase micro
+   labels use `tracking-[0.18em–0.22em]` at 10–12px.
+10. **Approval flow.** The client approves section by section, with mobile
+    and desktop screenshots. Build → screenshot → show → wait. Never batch
+    unapproved sections into the live site.
+
+### 2.2 Brand tokens (globals.css)
+
+| Token | Value | Use |
+|---|---|---|
+| `--navy` / `bg-navy` | `#0c162c` | Primary brand navy |
+| `--navy-deep` / `bg-navy-deep` | `#070f20` | Hero/footer background, also `html` background (prevents white flash at page bottom) |
+| `--navy-soft` / `bg-navy-soft` | lighter navy | Mockup panels |
+| `--amber-brand` | `#f5a524` | Accent 1 (hover, highlights) |
+| `--orange-brand` | `#ff7a29` | Accent 2 (labels, icons hover) |
+| `--grad-brand` | navy → amber → orange | `.bg-gradient-brand`, `.text-gradient-brand`, `.ring-gradient-brand-light`, `.bg-gradient-brand-soft` |
+| Light section surface | `#d9eaf3` | Capabilities background (`text-ink`) |
+| Utilities | `.noise-overlay`, `.dot-rule` (light) / `.dot-rule-dark` (dark), `.tabular-clock`, `.hero-vh`, aurora keyframes `aurora-1..4` | |
+
+Dark → light rhythm: Hero (deep navy) → Capabilities (light `#d9eaf3`) →
+future sections alternate deliberately → Footer (deep navy with blurred
+gradient watermark + gradient hairline on top).
+
+---
+
+## 3. File map
+
+```
+src/
+  app/
+    page.tsx            — section composition (Hero → Capabilities → Footer, more coming)
+    layout.tsx          — fonts, metadata
+    globals.css         — design tokens & utilities (see §2.2)
+    icon.png / apple-icon.png — generated from brand logo
+  components/site/
+    header.tsx          — fixed header + full-screen mega menu (accordion dropdowns)
+    hero.tsx            — aurora hero, .hero-vh, centered "Scroll down" + bouncing chevron
+    capabilities.tsx    — light section: heading, 4 capability rows, CSS dashboard mockup, 4 real stat cards
+    footer.tsx          — brand + socials, Sitemap & Company columns (side-by-side on mobile),
+                          icon-chip "Get in touch", credit line
+    logo.tsx            — Logo (white/dark PNG) + LogoMark
+    icons.tsx           — ORIGINAL brand icon set (add new icons here, follow §2.1.6)
+public/brand/           — intactic-logo-white.png, intactic-logo-dark.png, intactic-mark.png
+scripts/                — logo processing + Playwright screenshot verification scripts
+```
+
+The official logo PNG is white artwork on black, processed via
+luminance→alpha (`scripts/process_logo.py`). Never redraw the logo.
+
+---
+
+## 4. Work log — every update in order
+
+1. **Brand & base design.** Chose Intactic, dark/light hybrid theme,
+   navy `#0c162c` + navy→amber→orange gradient, English demo content,
+   animated aurora hero, Next.js + TS.
+2. **Logo integration.** Uploaded official logo processed into transparent
+   white/dark PNGs + pixel "I" mark; favicon and apple-icon generated.
+3. **Header & menu.** Logo/MENU sizes made responsive and visually balanced
+   (`h-16 sm:h-[68px] md:h-[72px]`, pill button scales). Full-screen mega
+   menu: scroll-lock with scrollbar compensation, staggered link reveal,
+   `transformOrigin: 50% 0%`.
+4. **Hero badge saga.** "Software Design & Development Company" badge was
+   redesigned twice, then **removed entirely** at client request.
+5. **Original icons.** Full custom icon set created (pixel motif), replacing
+   anything derivative.
+6. **Mobile menu overflow fixed.** Font sizes stepped down per breakpoint,
+   scrollable content area, centering wrapper `my-auto … md:contents` so
+   mobile centers as a column while desktop uses the 2-col grid.
+7. **Menu open/close made super smooth.** Pure transform/opacity, micro
+   offsets, scrollbar-width compensation on scroll lock.
+8. **Page-bottom white strip** fixed via `html { background-color:#070f20 }`.
+9. **Hero = exact first screen.** `.hero-vh` with `100svh`; verified
+   programmatically at 844/640/568 px heights.
+10. **Capabilities light redesign.** `#d9eaf3` background, icons freed from
+    boxes (bare, hover to orange), stat cards, CSS-only dashboard mockup.
+11. **Footer v1.** Gradient hairline + blurred watermark, 3 columns, social
+    circles (FB/LinkedIn/Email), sitemap, Get in touch, © line.
+12. **Footer v2 (corporate polish).** "Get in touch" rebuilt with icon chips
+    + micro labels (EMAIL US / CALL US / BASED IN); added **Company** column
+    (About, Careers, FAQ, Contact) that sits **side-by-side with Sitemap on
+    mobile** (`grid-cols-2 … md:contents`); credit line fixed to
+    `© Intactic Group 2026. All rights reserved.`
+13. **Stats made honest + corporate.** 04 live products · 98% clients
+    return · 05 industries in focus · 100% in-house team. Icon chips,
+    serif numerals, gradient hairlines, hover lift. All fake numbers
+    (120+, 14 industries, 10+/4+ years) removed — client: company is new,
+    present the real, limited work beautifully instead.
+14. **Hero meta bar.** Clock removed. "CAPABILITIES" eyebrow label above the
+    Capabilities heading removed (a separate Capabilities section comes
+    later). Rotating circular "SCROLL TO EXPLORE" badge was built, then
+    **removed** at client request (annotations N/M) — replaced by clean
+    "Scroll down" text + amber chevron with gentle up-down bounce
+    (annotation A).
+15. **Mega menu v2.** Every nav link got a circular chevron toggle + smooth
+    height-animated dropdown with sub-links (one open at a time, active
+    chevron amber); close animation smoothed further (opacity + soft −16px
+    drift, no scale). Sub-links currently point to their parent section
+    anchors until dedicated pages exist.
+16. **Mobile meta bar.** Scroll down + chevron centered exactly on mobile,
+    bottom hairline removed. ("Simplicity with innovative unique design is
+    modernism.")
+17. **Dev indicator disabled** (`devIndicators: false`) — the floating "N"
+    circle was Next.js dev tooling, not site UI.
+18. **Deployment.** Static export configured; repo pushed to GitHub
+    (`1drr/i`); GitHub Actions CI/CD deploys `out/` to Cloudflare Pages on
+    every push to `main`; custom domain **intactic.tech** attached.
+
+---
+
+## 5. Roadmap — what the next agent must build (in order)
+
+Client-approved order. Build one section, screenshot, get approval, then
+continue:
+
+1. **Services** (`#services`) — design/engineering service blocks.
+2. **Products** (`#products`) — the 4 live products; no invented metrics.
+3. **Tech Stack** (`#stack`) — frontend/backend/cloud/AI capabilities.
+4. **Testimonials** — real quotes only; none exist yet → if none are
+   provided, use the 4.9 rating context or omit section until data arrives.
+5. **Case Studies** (`#work`).
+6. **Blog / Insights** (`#blog`).
+7. **FAQ** (`#faq`).
+8. **Contact** (`#contact`) — CTA + the real contact facts from §1.
+9. **Multi-page structure** — dedicated pages for menu items (then update
+   menu sub-link hrefs from parent anchors to real routes).
+
+Content rules: English only, no lorem ipsum left in production, no fake
+numbers (§2.1.3), no copied Musemind content.
+
+## 6. Verification protocol (never skip)
+
+- `npx tsc --noEmit` — site code must be clean.
+- Playwright multi-viewport screenshots (scripts/shot_verify*.py):
+  1600×900, 390×844, 360×640, 320×568.
+- Assert `#top` `offsetHeight === innerHeight` (hero fits exactly).
+- Collect console errors — must be none.
+- Visually inspect: no overflow/clipping, no leftover placeholders, no
+  duplicated sections, no Markdown symbols in rendered text.
+
+## 7. Deployment & CI/CD
+
+- **Build:** `npm run build` produces a static export in `out/`
+  (`output: "export"`, `images.unoptimized: true` in next.config.ts — the
+  site has no server features; keep it that way unless truly needed).
+- **Hosting:** Cloudflare Pages project **`intactic`** (production branch
+  `main`, custom domain **intactic.tech**).
+- **CI/CD:** `.github/workflows/deploy.yml` — on push to `main`: install →
+  build → `wrangler pages deploy out --project-name=intactic`. Requires repo
+  secrets `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID`.
+- **Never commit secrets.** No tokens/keys in any repo file — CI reads them
+  from GitHub Actions secrets.
+- After deploy, verify: https://intactic.tech loads, hero fits, menu opens,
+  all anchors resolve.
+
+## 8. House rules for future agents
+
+1. Read this file fully; follow §2 without exception.
+2. Match existing code style (Tailwind utility chains, `cn()` helper,
+   `"use client"` where framer-motion is used).
+3. Add new brand icons to `icons.tsx` only, in the established style.
+4. Work in small approved increments; show mobile + desktop screenshots.
+5. Communicate with the client in Bengali; site content stays English.
+6. Ask the client before inventing ANY factual claim.
+7. Keep this file updated (append to §4) after every accepted change —
+   it is the living memory of the project.
