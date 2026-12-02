@@ -2,7 +2,7 @@
 
 import { motion } from "framer-motion";
 import { Star } from "lucide-react";
-import { PixelGrid, TrailArrow } from "./icons";
+import { ChevronDown, PixelGrid, TrailArrow } from "./icons";
 
 function Aurora() {
   return (
@@ -79,49 +79,6 @@ const fadeUp = {
   }),
 };
 
-/**
- * Signature scroll indicator — brand TrailArrow set vertically inside a
- * slowly rotating ring of text. Clicking glides to the next section.
- */
-function ScrollBadge({ href }: { href: string }) {
-  return (
-    <a
-      href={href}
-      aria-label="Scroll down to explore"
-      className="group relative block h-14 w-14 md:h-[68px] md:w-[68px]"
-    >
-      <svg
-        viewBox="0 0 64 64"
-        className="h-full w-full animate-spin text-white/60 [animation-duration:16s]"
-        aria-hidden="true"
-      >
-        <defs>
-          <path
-            id="scroll-ring"
-            d="M32,32 m-24,0 a24,24 0 1,1 48,0 a24,24 0 1,1 -48,0"
-          />
-        </defs>
-        <text
-          fill="currentColor"
-          fontSize="6.1"
-          letterSpacing="1.1"
-          fontFamily="var(--font-heading), sans-serif"
-          textLength="150.5"
-          lengthAdjust="spacingAndGlyphs"
-        >
-          <textPath href="#scroll-ring">
-            SCROLL TO EXPLORE · SCROLL TO EXPLORE ·
-          </textPath>
-        </text>
-      </svg>
-      {/* vertical TrailArrow — the trail flows downward */}
-      <span className="absolute inset-0 flex items-center justify-center">
-        <TrailArrow className="h-3 w-[26px] rotate-90 text-amber-brand transition-transform duration-300 group-hover:translate-y-1" />
-      </span>
-    </a>
-  );
-}
-
 export function Hero() {
   return (
     <section
@@ -196,7 +153,21 @@ export function Hero() {
 
         {/* bottom meta bar — pinned to the fold */}
         <div className="dot-rule flex items-center justify-between gap-4 pb-5 pt-6 md:pt-10">
-          <ScrollBadge href="#capabilities" />
+          <a
+            href="#capabilities"
+            className="group flex items-center gap-2.5 font-heading text-sm text-white/70 transition-colors hover:text-white md:text-[15px]"
+          >
+            Scroll down
+            {/* gentle up-down bounce on the dropdown glyph */}
+            <motion.span
+              aria-hidden="true"
+              animate={{ y: [0, 5, 0] }}
+              transition={{ repeat: Infinity, duration: 1.5, ease: "easeInOut" }}
+              className="text-amber-brand"
+            >
+              <ChevronDown className="h-4 w-4 md:h-[18px] md:w-[18px]" />
+            </motion.span>
+          </a>
           <span className="hidden text-[11px] uppercase tracking-[0.18em] text-white/55 sm:inline">
             Globally based — Dhaka · Singapore
           </span>

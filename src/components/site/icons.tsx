@@ -202,6 +202,21 @@ export function IconLinkedIn({ className }: IconProps) {
   );
 }
 
+/** Chevron down — thin, modern dropdown glyph. */
+export function ChevronDown({ className }: IconProps) {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true" className={cn("h-4 w-4", className)}>
+      <path
+        d="m6 9.5 6 5.5 6-5.5"
+        stroke="currentColor"
+        strokeWidth="1.6"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </svg>
+  );
+}
+
 /** Phone — handset device with a pixel home key. */
 export function IconPhone({ className }: IconProps) {
   return (

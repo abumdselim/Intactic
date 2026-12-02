@@ -3,16 +3,51 @@
 import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { Logo } from "./logo";
-import { ArrowDiag, TrailArrow } from "./icons";
+import { ChevronDown, TrailArrow } from "./icons";
 import { cn } from "@/lib/utils";
 
-const NAV_LINKS = [
-  { label: "Capabilities", href: "#capabilities", note: "What we do" },
-  { label: "Services", href: "#services", note: "Design & engineering" },
-  { label: "Products", href: "#products", note: "Our own software" },
-  { label: "Tech Stack", href: "#stack", note: "How we build" },
-  { label: "Case Studies", href: "#work", note: "Client outcomes" },
-  { label: "Insights", href: "#blog", note: "Notes from the team" },
+const NAV_LINKS: {
+  label: string;
+  href: string;
+  note: string;
+  children: string[];
+}[] = [
+  {
+    label: "Capabilities",
+    href: "#capabilities",
+    note: "What we do",
+    children: ["Discover & strategy", "Experience design", "Engineering", "Scale & support"],
+  },
+  {
+    label: "Services",
+    href: "#services",
+    note: "Design & engineering",
+    children: ["Web & SaaS development", "Mobile apps", "UI/UX design systems", "AI product development"],
+  },
+  {
+    label: "Products",
+    href: "#products",
+    note: "Our own software",
+    children: ["Overview", "Live products", "Product engineering"],
+  },
+  {
+    label: "Tech Stack",
+    href: "#stack",
+    note: "How we build",
+    children: ["Frontend", "Backend & APIs", "Cloud & DevOps", "AI & data"],
+  },
+  {
+    label: "Case Studies",
+    href: "#work",
+    note: "Client outcomes",
+    children: ["Featured work", "Client outcomes", "Industries"],
+  },
+  {
+    label: "Insights",
+    href: "#blog",
+    note: "Notes from the team",
+    children: ["Blog", "Guides", "Company notes"],
+  },
 ];
 
 function Clock() {
@@ -45,6 +80,11 @@ function Clock() {
 export function Header() {
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const [openSection, setOpenSection] = useState<string | null>(null);
+
+  useEffect(() => {
+    if (!open) setOpenSection(null);
+  }, [open]);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 24);
@@ -110,7 +150,7 @@ export function Header() {
             key="menu"
             initial={{ opacity: 0, y: -8, scale: 0.99 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={{ opacity: 0, y: -6, scale: 0.995 }}
+            exit={{ opacity: 0, y: -16, transition: { duration: 0.42, ease: [0.4, 0, 0.2, 1] } }}
             transition={{
               duration: 0.45,
               ease: [0.32, 0.72, 0, 1],
@@ -158,7 +198,9 @@ export function Header() {
               <div className="my-auto flex w-full flex-col md:contents">
               <nav aria-label="Primary">
                 <ul className="flex flex-col">
-                  {NAV_LINKS.map((link, i) => (
+                  {NAV_LINKS.map((link, i) => {
+                    const isOpen = openSection === link.label;
+                    return (
                     <motion.li
                       key={link.label}
                       initial={{ opacity: 0, y: 12 }}
@@ -170,23 +212,71 @@ export function Header() {
                       }}
                       className="dot-rule last:border-0"
                     >
-                      <a
-                        href={link.href}
-                        onClick={() => setOpen(false)}
-                        className="group flex items-center justify-between py-3 md:py-4"
-                      >
-                        <span className="font-heading text-[1.45rem] font-medium text-white transition-colors group-hover:text-amber-brand sm:text-3xl md:text-5xl">
+                      <div className="flex items-center justify-between gap-4 py-3 md:py-4">
+                        <a
+                          href={link.href}
+                          onClick={() => setOpen(false)}
+                          className="font-heading flex-1 text-[1.45rem] font-medium text-white transition-colors hover:text-amber-brand sm:text-3xl md:text-5xl"
+                        >
                           {link.label}
-                        </span>
+                        </a>
                         <span className="hidden items-center gap-4 md:flex">
                           <span className="text-xs uppercase tracking-[0.18em] text-white/40">
                             {link.note}
                           </span>
-                          <ArrowDiag className="h-6 w-6 text-white/30 transition-all group-hover:translate-x-1 group-hover:translate-y-[-2px] group-hover:text-amber-brand" />
                         </span>
-                      </a>
+                        <button
+                          onClick={() =>
+                            setOpenSection(isOpen ? null : link.label)
+                          }
+                          aria-expanded={isOpen}
+                          aria-label={`Toggle ${link.label} submenu`}
+                          className={cn(
+                            "flex h-9 w-9 shrink-0 items-center justify-center rounded-full border transition-colors duration-200 md:h-10 md:w-10",
+                            isOpen
+                              ? "border-amber-brand/60 text-amber-brand"
+                              : "border-white/15 text-white/60 hover:border-amber-brand hover:text-amber-brand"
+                          )}
+                        >
+                          <motion.span
+                            animate={{ rotate: isOpen ? 180 : 0 }}
+                            transition={{ duration: 0.35, ease: [0.32, 0.72, 0, 1] }}
+                            className="flex"
+                          >
+                            <ChevronDown className="h-[17px] w-[17px]" />
+                          </motion.span>
+                        </button>
+                      </div>
+
+                      {/* dropdown — smooth height reveal, one open at a time */}
+                      <AnimatePresence initial={false}>
+                        {isOpen && (
+                          <motion.ul
+                            initial={{ height: 0, opacity: 0 }}
+                            animate={{ height: "auto", opacity: 1 }}
+                            exit={{ height: 0, opacity: 0 }}
+                            transition={{ duration: 0.38, ease: [0.32, 0.72, 0, 1] }}
+                            className="overflow-hidden"
+                          >
+                            <li className="flex flex-col pb-4 pl-1">
+                              {link.children.map((child) => (
+                                <a
+                                  key={child}
+                                  href={link.href}
+                                  onClick={() => setOpen(false)}
+                                  className="group flex items-center gap-3 py-2 text-[15px] text-white/60 transition-colors hover:text-amber-brand sm:text-base"
+                                >
+                                  <span className="h-1 w-1 rounded-[2px] bg-white/30 transition-colors group-hover:bg-amber-brand" />
+                                  {child}
+                                </a>
+                              ))}
+                            </li>
+                          </motion.ul>
+                        )}
+                      </AnimatePresence>
                     </motion.li>
-                  ))}
+                    );
+                  })}
                 </ul>
               </nav>
 
