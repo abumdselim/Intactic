@@ -151,8 +151,10 @@ and more intentional** — not the one with more features.
 | Utilities | `.noise-overlay`, `.dot-rule` (light) / `.dot-rule-dark` (dark), `.tabular-clock`, `.hero-vh`, aurora keyframes `aurora-1..4` | |
 
 Dark → light rhythm: Hero (deep navy) → Capabilities (light `#d9eaf3`) →
-future sections alternate deliberately → Footer (deep navy with blurred
-gradient watermark + gradient hairline on top).
+future sections alternate deliberately → Footer (FLAT deep navy — the blurred
+gradient watermark AND the gradient hairline were removed at client request
+2026-12-03; the only top edge is a solid `border-white/10` hairline, and the
+footer carries ZERO gradient decoration of any kind).
 
 ### 2.3 Device-view pattern (site-wide)
 
@@ -203,7 +205,9 @@ bottom. No other header functionality may be added to these pages (no
 free/hero state). The pages themselves are the light #d9eaf3 canvas (the
 Capabilities surface), so the ink pill is the natural scrolled look —
 amber TEXT is never used on that canvas (1.66:1); eyebrows are navy + the
-gradient hairline dash (the footer ColumnHeading pattern).
+gradient hairline dash (the official-page `Eyebrow` pattern — NOTE: the
+footer's own heading dash was REMOVED at client request 2026-12-03; footer
+headings are now bare 13px semibold caps, no decoration).
 
 **Shared runtime (never duplicate listeners):**
 - `state.ts` — ONE window scroll listener → `useSyncExternalStore`:
@@ -367,7 +371,9 @@ src/
                           Talk-to-us + 4.9 rating, meta bar
     capabilities.tsx    — light section: heading, 4 capability rows, CSS dashboard mockup, 4 real stat cards
     footer.tsx          — brand + socials, Sitemap & Company columns (side-by-side on mobile),
-                          icon-chip "Get in touch", credit line
+                          corporate hairline-row "Get in touch" (bare icons,
+                          tracked micro-labels, Start-a-conversation CTA), credit
+                          line; FLAT navy, zero gradient decoration (log 39)
     logo.tsx            — Logo + LogoMark (inline SVG, traced 1:1 geometry)
     icons.tsx           — ORIGINAL brand icon set (add new icons here, follow §2.1.6)
     smooth-scroll.tsx   — Lenis butter-smooth scrolling + anchor glide (reduced-motion safe)
@@ -1084,6 +1090,40 @@ wordmark via potrace, IoU 0.997). Never redraw the logo.
       weights; `tsc` + `eslint` clean; clean `next build` (11 routes);
       zero console errors; 10 fresh screenshots (both devices) in
       download/screenshots/light-*.png.
+
+---
+
+39. **Footer corporate restyle (client request, 2026-12-03: "ফুটার আরো
+    প্রফেশনাল করতে হবে; মার্ক করা [dash] এগুলা রিমুভ হবে এবং শিরোনাম গুলো
+    আরো একটু বড় হবে; এখানে একটা গ্রেডিয়েন্ট কালার দেখতে পাচ্ছি; Get in
+    touch সেকশনটাকে আর বেশি কর্পোরেট গ্রেড করতে হবে").**
+    - **Gradient decoration → ZERO (measured):** the top gradient hairline
+      and the blurred amber watermark are both REMOVED — the only top edge
+      is now a solid `border-t border-white/10` on the footer element.
+      DOM probe (1280 + 390): gradient-bearing elements 5 → **0**; footer
+      background stays flat `#070f20` on every page (home + official).
+    - **Column headings (the red-boxed dashes):** the gradient dash spans
+      are deleted; headings 11px → **13px** (top of the micro-label range,
+      FONT_SYSTEM §6 amended in the same commit), tracking 0.22em → 0.18em
+      (same 2.34px optical), weight 600 + bright white unchanged (locked
+      exception, log 34). Link-list gap mt-5 → mt-6 under the bigger heads.
+    - **Get in touch rebuilt corporate-grade:** rounded icon chips GONE —
+      icons sit BARE beside 11px tracked micro-labels (the house
+      "icons freed from boxes" doctrine, log 19), values bright 15px/500,
+      rows separated by hairlines `border-white/10` with a 20/20px rhythm
+      (DOM-verified: 0/20 · 20/20 · 20/20 · 20/0), and the block closes
+      with a **"Start a conversation →"** 600-weight link to /contact
+      (TrailArrow = currentColor, nudges +1px on hover — reuses the
+      existing route, no new page).
+    - Bottom-bar hairline unified to white/10. Brand column, socials,
+      neon #fffc00 deck button, © line: unchanged.
+    - **Verified (home + /about, both devices):** headings 13px/600/white
+      at 1280 AND 390; dash count 0; gradient count 0; zero horizontal
+      overflow; zero console errors; bottom-bar baselines EXACTLY equal
+      (© vs Back-to-top centerDiff = 0 — the vision model's "misaligned
+      Back to top" claim was a hallucination, DOM-refuted); vision review
+      of the flat navy + hairline rows positive on both devices; clean
+      `tsc` (site code) + `next build` (11 routes).
 
 ---
 

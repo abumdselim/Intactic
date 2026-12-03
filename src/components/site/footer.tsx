@@ -5,10 +5,11 @@ import { Logo } from "./logo";
 import {
   IconDownload,
   IconFacebook,
+  IconGlobe,
   IconLinkedIn,
   IconMail,
   IconPhone,
-  IconGlobe,
+  TrailArrow,
 } from "./icons";
 
 const SITEMAP = [
@@ -45,13 +46,47 @@ const SOCIALS = [
   },
 ];
 
+/**
+ * Column heading (client request, 2026-12-03): the gradient dash is GONE,
+ * the titles are a step bigger (13px, top of the FONT_SYSTEM micro-label
+ * range). Weight stays 600 + bright white (locked exception, work log 34).
+ */
 function ColumnHeading({ children }: { children: string }) {
-  // Client request (2026-12-03): link headings lightly bold, bright white.
   return (
-    <p className="flex items-center gap-2.5 text-[11px] font-semibold uppercase tracking-[0.22em] text-white">
-      <span className="bg-gradient-brand h-px w-4 shrink-0" aria-hidden="true" />
+    <p className="text-[13px] font-semibold uppercase tracking-[0.18em] text-white">
       {children}
     </p>
+  );
+}
+
+/**
+ * One structured contact row of the corporate-grade "Get in touch" block
+ * (client request, 2026-12-03): bare icon freed from its chip, quiet
+ * tracked micro-label, bright value, hairline separators between rows.
+ */
+function ContactRow({
+  label,
+  Icon,
+  children,
+  first = false,
+}: {
+  label: string;
+  Icon: (props: { className?: string }) => React.ReactNode;
+  children: React.ReactNode;
+  first?: boolean;
+}) {
+  return (
+    <div
+      className={
+        first ? "pb-5" : "border-t border-white/10 py-5"
+      }
+    >
+      <p className="flex items-center gap-2 text-[11px] font-medium uppercase tracking-[0.2em] text-white/85">
+        <Icon className="h-3.5 w-3.5" />
+        {label}
+      </p>
+      <div className="mt-1.5">{children}</div>
+    </div>
   );
 }
 
@@ -65,19 +100,11 @@ export function Footer() {
   return (
     <footer
       data-header-theme="dark"
-      className="relative overflow-hidden bg-navy-deep text-white"
+      className="relative overflow-hidden border-t border-white/10 bg-navy-deep text-white"
     >
-      {/* gradient hairline */}
-      <div aria-hidden="true" className="bg-gradient-brand h-px w-full opacity-70" />
-      {/* blurred gradient watermark */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute -bottom-28 left-1/2 h-72 w-[72vw] -translate-x-1/2 opacity-40 blur-3xl"
-        style={{
-          background:
-            "radial-gradient(closest-side, rgba(245,165,36,0.45), rgba(255,122,41,0.2), rgba(7,15,32,0))",
-        }}
-      />
+      {/* Client request (2026-12-03): flat corporate navy — the gradient
+          hairline and the blurred gradient watermark are both REMOVED.
+          The only top edge now is the solid white/10 hairline above. */}
 
       <div className="relative mx-auto max-w-[1400px] px-5 pb-6 pt-16 md:px-10 md:pt-20">
         <div className="grid gap-12 md:grid-cols-[1.4fr_0.85fr_0.85fr_1.3fr] md:gap-8 lg:gap-10">
@@ -129,7 +156,7 @@ export function Footer() {
           <div className="grid grid-cols-2 gap-8 sm:gap-12 md:contents">
             <div>
               <ColumnHeading>Sitemap</ColumnHeading>
-              <ul className="mt-5 flex flex-col gap-3">
+              <ul className="mt-6 flex flex-col gap-3">
                 {SITEMAP.map((link) => (
                   <li key={link.label}>
                     <a
@@ -145,7 +172,7 @@ export function Footer() {
 
             <div>
               <ColumnHeading>Company</ColumnHeading>
-              <ul className="mt-5 flex flex-col gap-3">
+              <ul className="mt-6 flex flex-col gap-3">
                 {COMPANY.map((link) => (
                   <li key={link.label}>
                     <a
@@ -160,76 +187,62 @@ export function Footer() {
             </div>
           </div>
 
-          {/* contact */}
+          {/* contact — corporate grade (client request, 2026-12-03):
+              chip boxes removed, icons bare next to tracked micro-labels,
+              hairline-separated rows, closing with the /contact CTA. */}
           <div>
             <ColumnHeading>Get in touch</ColumnHeading>
-            <div className="mt-6 flex flex-col gap-6">
-              {/* email */}
-              <div className="group flex items-start gap-4">
-                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-white/20 bg-white/[0.05] text-white transition-colors duration-200 group-hover:border-amber-brand/60 group-hover:text-amber-brand">
-                  <IconMail className="h-[17px] w-[17px]" />
-                </span>
-                <div>
-                  <p className="text-[10px] font-medium uppercase tracking-[0.2em] text-white/85">
-                    Email us
-                  </p>
+            <div className="mt-6 flex flex-col">
+              <ContactRow label="Email us" Icon={IconMail} first>
+                <a
+                  href="mailto:hello@intactic.net"
+                  className="font-heading block text-[15px] font-medium text-white transition-colors hover:text-amber-brand"
+                >
+                  hello@intactic.net
+                </a>
+              </ContactRow>
+
+              <ContactRow label="Call us" Icon={IconPhone}>
+                <div className="flex flex-col gap-1">
                   <a
-                    href="mailto:hello@intactic.net"
-                    className="font-heading mt-1 block text-[15px] font-medium text-white transition-colors hover:text-amber-brand"
+                    href="tel:+8809678791213"
+                    className="tabular-clock text-[15px] font-medium text-white transition-colors hover:text-amber-brand"
                   >
-                    hello@intactic.net
+                    +880 9678 791213
+                  </a>
+                  <a
+                    href="tel:+8801410177888"
+                    className="tabular-clock text-[15px] font-medium text-white transition-colors hover:text-amber-brand"
+                  >
+                    +880 1410 177888
                   </a>
                 </div>
-              </div>
+              </ContactRow>
 
-              {/* phone */}
-              <div className="group flex items-start gap-4">
-                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-white/20 bg-white/[0.05] text-white transition-colors duration-200 group-hover:border-amber-brand/60 group-hover:text-amber-brand">
-                  <IconPhone className="h-[17px] w-[17px]" />
-                </span>
-                <div>
-                  <p className="text-[10px] font-medium uppercase tracking-[0.2em] text-white/85">
-                    Call us
-                  </p>
-                  <div className="mt-1 flex flex-col gap-0.5">
-                    <a
-                      href="tel:+8809678791213"
-                      className="tabular-clock text-[15px] font-medium text-white transition-colors hover:text-amber-brand"
-                    >
-                      +880 9678 791213
-                    </a>
-                    <a
-                      href="tel:+8801410177888"
-                      className="tabular-clock text-[15px] font-medium text-white transition-colors hover:text-amber-brand"
-                    >
-                      +880 1410 177888
-                    </a>
-                  </div>
-                </div>
-              </div>
+              <ContactRow label="Based in" Icon={IconGlobe}>
+                <p className="font-heading text-[15px] font-medium text-white">
+                  Dhaka <span className="text-white/70">·</span> Singapore
+                </p>
+                <p className="mt-1 text-xs text-white/85">
+                  Serving clients globally, across time zones.
+                </p>
+              </ContactRow>
 
-              {/* base */}
-              <div className="group flex items-start gap-4">
-                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-white/20 bg-white/[0.05] text-white transition-colors duration-200 group-hover:border-amber-brand/60 group-hover:text-amber-brand">
-                  <IconGlobe className="h-[17px] w-[17px]" />
-                </span>
-                <div>
-                  <p className="text-[10px] font-medium uppercase tracking-[0.2em] text-white/85">
-                    Based in
-                  </p>
-                  <p className="font-heading mt-1 text-[15px] font-medium text-white">
-                    Dhaka <span className="text-white/70">·</span> Singapore
-                  </p>
-                  <p className="mt-0.5 text-xs text-white/85">
-                    Serving clients globally, across time zones.
-                  </p>
-                </div>
+              {/* corporate conversion path — the one action of the block */}
+              <div className="border-t border-white/10 pt-5">
+                <a
+                  href="/contact"
+                  className="group font-heading inline-flex items-center gap-2.5 text-[15px] font-semibold text-white transition-colors hover:text-amber-brand"
+                >
+                  Start a conversation
+                  <TrailArrow className="h-2.5 w-[20px] transition-transform duration-200 group-hover:translate-x-1" />
+                </a>
               </div>
             </div>
           </div>
         </div>
 
-        <div className="mt-14 flex flex-wrap items-center justify-between gap-4 border-t border-white/15 pb-2 pt-6 text-xs text-white/85">
+        <div className="mt-14 flex flex-wrap items-center justify-between gap-4 border-t border-white/10 pb-2 pt-6 text-xs text-white/85">
           <p>© Intactic Group 2026. All rights reserved.</p>
           <a href={at("#top")} className="transition-colors hover:text-amber-brand">
             Back to top ↑

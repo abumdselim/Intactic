@@ -174,6 +174,11 @@ exactly one step:
   `leading-[1.05–1.1]` (big h1/h2), `leading-relaxed`/`leading-snug`
   (body). The hero reserves (`min-h`) are em-based on the SET leading —
   they hold as long as the line count holds (§7).
+- **Footer column headings are 13px** (the top of the micro-label range —
+  client request 2026-12-03, work log 39): bare uppercase 600, tracking
+  0.18em, NO decorative dash (the gradient dash was removed at client
+  request). The official-page `Eyebrow` keeps its gradient hairline dash —
+  that is a separate light-canvas device, not the footer pattern.
 
 ---
 
