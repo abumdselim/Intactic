@@ -2012,6 +2012,32 @@ wordmark via potrace, IoU 0.997). Never redraw the logo.
     in download/screenshots/industries-final/ (home 1440/1024/768/390 +
     hover, edtech detail 1440+390, telecom detail 1440).
 
+56. **Industry cards — client refinement (2026-12-03: "প্রত্যেকটা কার্ড
+    থেকে এই মার্ক করে দেয়া আইকন বাদ দেয়া হোক এবং শ্যাডো না দেখাক।
+    বরং প্রত্যেকটা কার্ড এর বর্ডার করা হোক সাদা। শ্যাডোবিহীন"):
+    on branch `industries-final` — the glass icon chip (top-left
+    pictogram) is removed from every card (the artwork alone carries
+    the subject; industries.tsx drops the INDUSTRY_ICONS/PixelGrid
+    import and the Icon lookup), and the card surface follows the same
+    SHADOW-FREE rule as the detail-page panels: solid WHITE 1px border
+    (was the white/8 hairline), ZERO box-shadow anywhere (the base
+    inset top light and the hover accent glow are both gone — the
+    card separates by its border alone), hover = lift + image zoom +
+    pill gradient fill only, white border stays on hover; the
+    keyboard focus ring keeps the card's own accent (an outline, not
+    a shadow). Checkerboard rhythm unchanged (pill fill + focus ring +
+    the artwork itself). VERIFIED — tsc clean, eslint clean,
+    production build clean; DOM-probed at 1440/1024/768/390: 4/2/2/1
+    columns, ratio 0.800, checkerboard EXACTLY v1, borderWhite true on
+    all 8 cards (rgb(255,255,255)), shadowNone true at every width,
+    0px overflow; iconChipsGone true + oneSvgPerCard true (only the
+    pill's TrailArrow remains); 8/8 v1 WebPs loaded (1200×1500, lazy,
+    v1 alts); hover: translateY(-5px), border stays white, boxShadow
+    none, image scale 1.04, pill fill 100%×100%, text rgb(5,10,24),
+    arrow translateX(4px); detail pages untouched and re-probed green;
+    zero console/page errors; screenshots refreshed in
+    download/screenshots/industries-final/.
+
 ---
 
 53. **Production migration to Cloudflare Workers + the deploy-pipeline

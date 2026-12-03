@@ -3,9 +3,8 @@
 import type { CSSProperties } from "react";
 import Link from "next/link";
 import { motion, useReducedMotion } from "framer-motion";
-import { PixelGrid, TrailArrow } from "./icons";
+import { TrailArrow } from "./icons";
 import { INDUSTRIES, type Industry } from "./industries/data";
-import { INDUSTRY_ICONS } from "./industries/icons";
 
 /**
  * "Personalized for every industry" — the premium enterprise card
@@ -19,14 +18,19 @@ import { INDUSTRY_ICONS } from "./industries/icons";
  *     and its round buttons are retired (superseded by this layout)
  *   • per-card accent pair --card-accent-from/--card-accent-to (warm
  *     #ff7a18→#ffc857 or cool #22d3ee→#3b82f6) keyed by slug — the
- *     illustration set's own checkerboard rhythm; hover lift, accent
- *     border, soft glow, focus ring and the Explore-more pill's
- *     gradient fill all derive from the card's own accent (that
- *     interaction system lives in globals.css: .industry-card)
+ *     illustration set's own checkerboard rhythm; the Explore-more
+ *     pill's gradient fill and the keyboard focus ring derive from
+ *     the card's own accent (that interaction system lives in
+ *     globals.css: .industry-card)
  *   • artwork discipline: every illustration carries its subject in the
  *     top ~60% with a navy fade reserved below — object-cover with
  *     object-position top center, never cropped; lazy WebP with
  *     intrinsic size + the aspect-ratio box = zero layout shift
+ *   • 2026-12-03 refinement (client): the glass icon chip is removed
+ *     from every card (the artwork alone carries the subject), every
+ *     card wears a solid white 1px border, and NOTHING casts a
+ *     shadow — hover = lift + image zoom + pill fill only (the same
+ *     shadow-free rule the detail-page panels already follow)
  *   • entrance: fade + 16px rise per card, 70ms stagger, once on
  *     scroll into view — fully disabled under prefers-reduced-motion
  */
@@ -98,7 +102,6 @@ function IndustryCard({ ind, index }: { ind: Industry; index: number }) {
   const accent =
     CARD_ACCENTS[ind.slug] ?? (index % 2 === 0 ? ACCENT_WARM : ACCENT_COOL);
   const artwork = CARD_ALTS[ind.slug];
-  const Icon = INDUSTRY_ICONS[ind.icon] ?? PixelGrid;
 
   return (
     <motion.div
@@ -143,16 +146,6 @@ function IndustryCard({ ind, index }: { ind: Industry; index: number }) {
           aria-hidden="true"
           className="absolute inset-x-0 bottom-0 h-[44%] bg-gradient-to-t from-[#050A18]/80 to-transparent"
         />
-
-        {/* icon chip — glass square, top-left; the house pictogram's
-            stroke carries the card's own accent (§2.1.6: the original
-            icon family, never a lucide import) */}
-        <span
-          aria-hidden="true"
-          className="absolute left-4 top-4 z-10 flex h-10 w-10 items-center justify-center rounded-xl border border-white/[0.14] bg-white/[0.08] text-(--card-accent-from) backdrop-blur-md"
-        >
-          <Icon className="h-6 w-6" />
-        </span>
 
         {/* copy — pinned to the card's navy fade zone */}
         <div className="absolute inset-x-0 bottom-0 z-10 p-5 lg:p-6">

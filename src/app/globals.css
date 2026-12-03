@@ -339,35 +339,29 @@
   }
 }
 
-/* ── Industry cards — per-card accent system (2026-12-03) ── */
+/* ── Industry cards — accent-driven interaction system (2026-12-03) ── */
 /* Each card exposes its own accent pair inline (--card-accent-from /
    --card-accent-to: warm #ff7a18→#ffc857 or cool #22d3ee→#3b82f6 — the
-   illustration set's checkerboard rhythm). The hover lift, accent
-   border, soft glow, focus ring and the Explore-more pill's gradient
-   fill all derive from the card's own accent. Geometry and typography
-   stay in Tailwind (industries.tsx); this block is the accent-driven
-   interaction system only. */
+   illustration set's checkerboard rhythm). The Explore-more pill's
+   gradient fill and the keyboard focus ring derive from the card's own
+   accent. Client refinement (2026-12-03): every card wears a solid
+   WHITE 1px border and casts NO shadow at all — the card separates
+   from the background by its border alone, the same shadow-free rule
+   the detail-page panels follow; hover = lift + image zoom + pill
+   fill. Geometry and typography stay in Tailwind (industries.tsx);
+   this block is the interaction system only. */
 .industry-card {
   /* #050a18 behind the artwork (the illustrations' own fade color) +
-     a 1px hairline and a subtle inner top light so the edges feel
-     crisp against the navy-deep section */
+     the client's solid white border — shadow-free, no glow, no inset */
   background-color: #050a18;
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
-  transition:
-    transform 0.55s cubic-bezier(0.22, 1, 0.36, 1),
-    border-color 0.3s ease,
-    box-shadow 0.55s ease;
+  border: 1px solid #ffffff;
+  transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
 }
 .industry-card:hover,
 .industry-card:focus-visible {
-  /* the premium lift — 5px, butter ease-out */
+  /* the premium lift — 5px, butter ease-out; the white border stays,
+     nothing casts a shadow */
   transform: translateY(-5px);
-  border-color: color-mix(in srgb, var(--card-accent-from) 45%, transparent);
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.06),
-    0 20px 60px -20px
-      color-mix(in srgb, var(--card-accent-from) 35%, transparent);
 }
 .industry-card:focus-visible {
   /* clear keyboard ring in the card's own accent */
