@@ -29,25 +29,148 @@ const plusJakartaSans = Plus_Jakarta_Sans({
   subsets: ["latin"],
 });
 
+/**
+ * ────────────────────────────────────────────────────────────────────────
+ * SEO (client request, 2026-12-03: "title, description — everything SEO
+ * optimized") — one complete, self-consistent metadata system:
+ *   • metadataBase — every relative URL (OG images, canonical, sitemap)
+ *     resolves against the production origin (the Cloudflare Pages domain
+ *     of the deploy workflow)
+ *   • title template — every page renders "<Page> — Intactic"; the home
+ *     page carries the full keyword-bearing default
+ *   • openGraph + twitter — one shared 1200x630 branded banner
+ *     (public/og-image.png, rendered with the real traced mark + the
+ *     brand gradient pill)
+ *   • icons — favicon.ico + 192/512 PNGs here; app/icon.png and
+ *     app/apple-icon.png are auto-injected by Next file conventions
+ *     (regenerated from the client's uploaded mark, 2026-12-03)
+ *   • JSON-LD Organization below in <head> — sameAs wired to the real
+ *     social profiles, contactPoint with the public hotline
+ * ────────────────────────────────────────────────────────────────────────
+ */
+export const SITE_URL = "https://intactic.tech";
+
 export const metadata: Metadata = {
-  title: "Intactic — Software Design & Development Company",
+  metadataBase: new URL(SITE_URL),
+  title: {
+    default: "Intactic — Software Design & Development Company in Bangladesh",
+    template: "%s — Intactic",
+  },
   description:
-    "Intactic is a design-led software company. We design, engineer and scale digital products, SaaS platforms and custom software for ambitious teams.",
+    "Intactic is a design-led software company in Dhaka, Bangladesh. We design, engineer and scale digital products, SaaS platforms, mobile apps and custom software for ambitious teams worldwide.",
   keywords: [
     "Intactic",
-    "software company",
-    "product design",
-    "web development",
-    "SaaS",
-    "custom software",
+    "software company Bangladesh",
+    "software company Dhaka",
+    "product design agency",
+    "custom software development",
+    "web application development",
+    "SaaS development company",
+    "mobile app development",
+    "UI UX design agency",
+    "AI product development",
   ],
+  applicationName: "Intactic",
+  authors: [{ name: "Intactic Group", url: SITE_URL }],
+  creator: "Intactic Group",
+  publisher: "Intactic Group",
+  formatDetection: { telephone: true, email: true, address: false },
+  alternates: { canonical: "/" },
   openGraph: {
+    type: "website",
+    url: SITE_URL,
+    siteName: "Intactic",
+    locale: "en_US",
     title: "Intactic — Software Design & Development Company",
     description:
-      "Design-led software company. We craft, engineer and scale digital products end to end.",
-    siteName: "Intactic",
-    type: "website",
+      "A design-led software company crafting end-to-end digital products — strategy, experience design, engineering and AI, from first sketch to production and beyond.",
+    images: [
+      {
+        url: "/og-image.png",
+        width: 1200,
+        height: 630,
+        alt: "Intactic — Software, crafted with precision.",
+        type: "image/png",
+      },
+    ],
   },
+  twitter: {
+    card: "summary_large_image",
+    site: SITE_URL,
+    creator: "@getintactic",
+    title: "Intactic — Software Design & Development Company",
+    description:
+      "A design-led software company crafting end-to-end digital products — from first sketch to production and beyond.",
+    images: ["/og-image.png"],
+  },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+      "max-video-preview": -1,
+    },
+  },
+  icons: {
+    icon: [
+      { url: "/favicon.ico", sizes: "48x48" },
+      { url: "/icon-192.png", sizes: "192x192", type: "image/png" },
+      { url: "/icon-512.png", sizes: "512x512", type: "image/png" },
+    ],
+    apple: [{ url: "/apple-icon.png", sizes: "180x180", type: "image/png" }],
+  },
+  manifest: "/manifest.webmanifest",
+  category: "technology",
+};
+
+/** JSON-LD — Organization + WebSite, the two entities every corporate
+ *  site should declare to search engines. */
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": `${SITE_URL}/#organization`,
+      name: "Intactic Group",
+      url: SITE_URL,
+      logo: {
+        "@type": "ImageObject",
+        url: `${SITE_URL}/icon-512.png`,
+        width: 512,
+        height: 512,
+      },
+      description:
+        "Intactic is a design-led software company crafting end-to-end digital products — from first sketch to production and beyond.",
+      email: "hello@intactic.net",
+      contactPoint: {
+        "@type": "ContactPoint",
+        telephone: "+880-1410-788786",
+        contactType: "sales",
+        areaServed: "Worldwide",
+        availableLanguage: ["English", "Bengali"],
+      },
+      address: {
+        "@type": "PostalAddress",
+        addressLocality: "Dhaka",
+        addressCountry: "BD",
+      },
+      sameAs: [
+        "https://www.facebook.com/getintactic",
+        "https://www.linkedin.com/company/intacticgroup",
+      ],
+    },
+    {
+      "@type": "WebSite",
+      "@id": `${SITE_URL}/#website`,
+      url: SITE_URL,
+      name: "Intactic",
+      publisher: { "@id": `${SITE_URL}/#organization` },
+      inLanguage: "en",
+    },
+  ],
 };
 
 export default function RootLayout({
@@ -58,6 +181,11 @@ export default function RootLayout({
   return (
     <html lang="en" className="scroll-smooth">
       <body className={`${plusJakartaSans.variable} font-body antialiased`}>
+        <script
+          type="application/ld+json"
+          // structured data for search engines — Organization + WebSite
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        />
         {children}
         <SmoothScroll />
         <Toaster />

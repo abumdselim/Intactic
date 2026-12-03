@@ -3,7 +3,8 @@ import { OfficialPage, OfficialSection } from "@/components/site/official/page-s
 import { CONTACT } from "@/components/site/header/nav-data";
 
 export const metadata: Metadata = {
-  title: "Cookies Policy — Intactic",
+  title: "Cookies Policy",
+  alternates: { canonical: "/cookies" },
   description:
     "Exactly what this website stores on your device: one cookie-consent preference in local storage. No analytics, no advertising cookies, no third-party trackers — in plain language.",
 };

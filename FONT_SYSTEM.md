@@ -194,6 +194,17 @@ exactly one step:
   panel title is 15px/600 (chip-step 3) with 15px/400 body and 15px
   inline links; the privacy caption under the submit row is 12px/400.
   All map to existing ladder steps — no new weights introduced.
+- **Industries + FAQ sections (2026-12-03, work log 44 — musemind-
+  inspired home sections):** both section h2s reuse the standard ramp
+  (600, 4xl/6xl, tracking-tight) with the site's two-tone second line
+  (text-ink/45 · text-white/50). Industry card names are 500
+  (card-title step 2, 1.45–1.55rem); card blurbs 13px/400; "Explore
+  more" chips 600 (chip step 3). FAQ questions are 500 (17–18px —
+  data-value step 2); answers 15px/400; the FAQ intro line 400. The
+  promo card headline is 700 (display step 4) with the ONE accent
+  word "Bring it on." via `.font-accent` (800); its CTA is the
+  standard 600 chip step. No new weights, no sizes outside the
+  approved ramp language.
 
 ---
 

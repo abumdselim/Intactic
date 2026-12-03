@@ -12,9 +12,8 @@ import {
 import { Logo } from "../logo";
 import { ChevronDown, PixelGrid, TrailArrow } from "../icons";
 import { cn } from "@/lib/utils";
-import { CONTACT, NAV_LINKS } from "./nav-data";
+import { NAV_LINKS } from "./nav-data";
 import { MENU_ICONS } from "./menu-icons";
-import { Clock } from "./clock";
 import { useHeaderState } from "./state";
 import { useHeaderTheme } from "./theme";
 
@@ -207,14 +206,19 @@ export function HeaderMobile({ pinned = false }: { pinned?: boolean }) {
       >
         <div className="px-4 pt-2.5">
           <div className="relative flex h-16 items-center justify-between px-4">
-            {/* pill shell — materializes the moment scrolling starts (12px),
-              behind the cluster, then inverts against the section beneath.
-              Birth: crisp expo-out (approved no-latency snap). Death: the
+            {/* pill shell — materializes once the page has truly left the
+              hero's free zone (past 88px — client request, 2026-12-03: zero
+              pill design over the free hero), behind the cluster, then
+              inverts against the section beneath. Hairline ring on both
+              opaque fills (mirrored from desktop.tsx — one design system,
+              both devices; the ring replaces the old flat edge for a more
+              finished, corporate look). Birth: crisp expo-out. Death: the
               contents colors LEAD (0.14s) while this fill dissolves with a
-              slow start (0.22s ease-in-out) — the luminance crossing is
-              one frame, no flash, no blink. ONE alpha path: the opaque
-              layer set inside is selected by fillSel, which holds through
-              the death. */}
+              slow start (0.22s ease-in-out) — and because the death fires
+              at the 64px free-form line, the shell is guaranteed gone
+              before the enlarged free state settles. ONE alpha path: the
+              opaque layer set inside is selected by fillSel, which holds
+              through the death. */}
             <motion.div
               aria-hidden="true"
               initial={false}
@@ -234,11 +238,11 @@ export function HeaderMobile({ pinned = false }: { pinned?: boolean }) {
             >
               <motion.div
                 style={{ opacity: inkLayerOpacity }}
-                className="absolute inset-0 rounded-full bg-[#12131a]"
+                className="absolute inset-0 rounded-full border border-white/[0.12] bg-[#12131a]"
               />
               <motion.div
                 style={{ opacity: whiteLayerOpacity }}
-                className="absolute inset-0 rounded-full bg-white"
+                className="absolute inset-0 rounded-full border border-[rgba(12,22,44,0.10)] bg-white"
               />
             </motion.div>
 
@@ -407,11 +411,11 @@ export function HeaderMobile({ pinned = false }: { pinned?: boolean }) {
                             }}
                             className="dot-rule-dark last:border-0"
                           >
-                            <div className="flex items-center justify-between gap-4 py-4">
+                            <div className="flex items-center justify-between gap-4 py-[1.1rem]">
                               <a
                                 href={link.href}
                                 onClick={close}
-                                className="font-heading flex-1 text-[1.55rem] font-medium text-ink transition-colors hover:text-amber-brand sm:text-3xl"
+                                className="font-heading flex-1 text-[1.5rem] font-medium leading-tight text-ink transition-all duration-200 hover:text-amber-brand active:opacity-70 sm:text-3xl"
                               >
                                 {link.label}
                               </a>
@@ -422,7 +426,7 @@ export function HeaderMobile({ pinned = false }: { pinned?: boolean }) {
                                 aria-expanded={isOpen}
                                 aria-label={`Toggle ${link.label} submenu`}
                                 className={cn(
-                                  "flex h-10 w-10 shrink-0 items-center justify-center rounded-full border transition-colors duration-200",
+                                  "flex h-10 w-10 shrink-0 items-center justify-center rounded-full border transition-all duration-200 active:scale-95",
                                   isOpen
                                     ? "border-ink/70 text-ink"
                                     : "border-ink/25 text-ink/60 hover:border-ink hover:text-ink"
@@ -491,50 +495,20 @@ export function HeaderMobile({ pinned = false }: { pinned?: boolean }) {
                     </ul>
                   </nav>
 
-                  {/* contact block */}
-                  <div className="mt-8 flex flex-col gap-5 border-t border-ink/10 pt-6">
-                    <div>
-                      <p className="text-xs font-medium uppercase tracking-[0.2em] text-ink/45">
-                        New business
-                      </p>
-                      <a
-                        href={`mailto:${CONTACT.email}`}
-                        className="font-heading mt-2 block text-xl font-medium text-ink hover:text-amber-brand"
-                      >
-                        {CONTACT.email}
-                      </a>
-                      <a
-                        href={CONTACT.phonePrimaryHref}
-                        className="tabular-clock mt-1.5 block text-sm font-medium text-ink/65 transition-colors hover:text-amber-brand"
-                      >
-                        {CONTACT.phonePrimary}
-                      </a>
-                      <a
-                        href={CONTACT.phoneSecondaryHref}
-                        className="tabular-clock mt-1 block text-sm font-medium text-ink/65 transition-colors hover:text-amber-brand"
-                      >
-                        {CONTACT.phoneSecondary}
-                      </a>
-                    </div>
-                    <div>
-                      <p className="text-xs font-medium uppercase tracking-[0.2em] text-ink/45">
-                        Globally based
-                      </p>
-                      <p className="mt-2 text-sm leading-relaxed text-ink/65">
-                        {CONTACT.locations} · Remote-first,
-                        <br />
-                        working across time zones.
-                      </p>
-                    </div>
+                  {/* menu footer (client request, 2026-12-03 — screenshot
+                      marked): the New-business / Globally-based contact
+                      block AND the clock are REMOVED. One corporate action
+                      remains: the full-width gradient CTA, anchored with a
+                      hairline so the nav reads as its own quiet group. */}
+                  <div className="mt-10 border-t border-ink/10 pt-8">
                     <a
                       href="/contact"
                       onClick={close}
-                      className="bg-gradient-brand inline-flex items-center justify-center gap-2.5 rounded-full px-5 py-3.5 text-sm font-semibold text-white transition-transform duration-200 hover:scale-[1.02]"
+                      className="bg-gradient-brand inline-flex w-full items-center justify-center gap-2.5 rounded-full px-5 py-4 text-[15px] font-semibold text-white transition-transform duration-200 hover:scale-[1.02] active:scale-[0.99]"
                     >
                       <TrailArrow className="h-3 w-[24px]" />
                       Contact us
                     </a>
-                    <Clock className="text-ink/45" />
                   </div>
                 </div>
               </div>

@@ -3,7 +3,8 @@ import { OfficialPage, OfficialSection } from "@/components/site/official/page-s
 import { CONTACT } from "@/components/site/header/nav-data";
 
 export const metadata: Metadata = {
-  title: "Terms & Conditions — Intactic",
+  title: "Terms & Conditions",
+  alternates: { canonical: "/terms" },
   description:
     "The terms that govern the use of intactic.tech and the basis on which Intactic Group takes on client work.",
 };

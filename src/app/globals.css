@@ -319,6 +319,32 @@
   border-bottom: 1px dotted rgba(12, 22, 44, 0.22);
 }
 
+/* Frosted lower panel for the industry cards (client request, 2026-12-03:
+   the musemind frost — real backdrop blur under the brand navy, with the
+   panel's top edge dissolved by a soft mask instead of a hard line). */
+.frost-panel {
+  backdrop-filter: blur(16px) saturate(1.15);
+  -webkit-backdrop-filter: blur(16px) saturate(1.15);
+  background: linear-gradient(
+    to top,
+    rgba(9, 18, 38, 0.66),
+    rgba(9, 18, 38, 0.34) 55%,
+    rgba(9, 18, 38, 0.12)
+  );
+  mask-image: linear-gradient(to bottom, transparent, black 32%);
+  -webkit-mask-image: linear-gradient(to bottom, transparent, black 32%);
+}
+
+/* Hidden scrollbar for the native industry carousel track (swipe stays,
+   chrome doesn't) */
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
 /* Hero fills exactly the first viewport on every device */
 .hero-vh {
   height: 100vh;

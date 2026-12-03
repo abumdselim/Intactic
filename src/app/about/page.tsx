@@ -3,7 +3,8 @@ import { OfficialPage, OfficialSection } from "@/components/site/official/page-s
 import { NAV_LINKS } from "@/components/site/header/nav-data";
 
 export const metadata: Metadata = {
-  title: "About us — Intactic | A design-led software company",
+  title: "About us",
+  alternates: { canonical: "/about" },
   description:
     "Intactic is a design-led software company working from Dhaka and Singapore — design, engineering and scale under one roof, for businesses worldwide.",
 };

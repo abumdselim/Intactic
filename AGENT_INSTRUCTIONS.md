@@ -1306,6 +1306,72 @@ wordmark via potrace, IoU 0.997). Never redraw the logo.
       (11 routes). Screenshots: download/screenshots/contact-form-{desktop,
       mobile,success-mobile}.png; probe: scripts/verify_contact_form.py.
 
+44. **Corporate polish pass + SEO suite + musemind sections (client
+    request, 2026-12-03 — six asks in one message).**
+    - **Footer:** logo enlarged to `h-9 md:h-10` (was h-7-ish default);
+      the hotline moved BACK under the "Get in touch" heading as the
+      first structured `ContactRow` ("Call us" — bare IconPhone, tracked
+      micro-label, bright value, hairline separators — mirrors the
+      approved "Email us" row spec exactly); social chips are now
+      platform brand colors with WHITE glyphs (Facebook #1877F2,
+      LinkedIn #0A66C2, email = `bg-gradient-brand-soft`) with lift +
+      brightness hover.
+    - **Mobile menu (screenshot-marked removals):** the New-business /
+      Globally-based contact block AND the Clock are REMOVED; the
+      menu footer is now one full-width gradient "Contact us" CTA
+      under a hairline; nav rows restyled (py-[1.1rem], tighter 1.5rem
+      item type, active/pressed feedback on chevrons + labels).
+    - **Header pill ↔ free-form boundary (state.ts):** pill birth
+      12px → **88px**, death 6px → **64px**, and `atTop` 40px → **64px**
+      — the death line now COINCIDES with the free-form line, so the
+      pill is guaranteed fully dissolved before the enlarged free
+      state settles (never a ghost pill over the hero; the old 7–40px
+      mixed state — enlarged logo AND pill shell — is structurally
+      impossible now). Hide-guard raised 96 → 104px to match. Mobile
+      pill shell gains the desktop's hairline rings on both opaque
+      fills (one design system, both devices).
+    - **SEO suite:** `metadataBase` = https://intactic.tech; title
+      default + `%s — Intactic` template (all five subpage titles
+      refactored to the template + per-page canonical); full
+      description/keywords/OG/Twitter/robots block; **all icons
+      regenerated from the client's uploaded mark** — app/icon.png
+      (48), app/apple-icon.png (180), public/icon-{192,512}.png,
+      public/favicon.ico (16/32/48 multi-size) + `manifest.webmanifest`;
+      branded 1200×630 `og-image.png` (rendered from the traced mark +
+      PJS via headless browser); `app/sitemap.ts` (all 6 routes,
+      force-static for `output: export`); robots.txt gains the
+      Sitemap line; JSON-LD Organization + WebSite graph in <body>.
+    - **New home sections (musemind-inspired, "এর চেয়েও প্রফেশনাল"):
+      `industries.tsx`** — "Personalized for every industry": split
+      header (display heading left, editorial copy + paired white
+      circular controls right), 8 real-photo cards
+      (public/industries/*.jpg — image-searched, 800×1000 4:5 crops)
+      on a native snap-scroll track (touch swipe, no JS carousel),
+      each with the musemind **frosted-glass lower panel**
+      (`.frost-panel` in globals.css: backdrop-blur 16px + brand navy
+      vignette, top edge dissolved by a mask), AA-safe text contrast
+      (deepened vignette after vision review), right-edge brand fade
+      (deliberate continuation, never a hard clip), spring-smoothed
+      gradient progress hairline, aria-disabled edge buttons.
+      **`faq.tsx`** — "Frequently asked Questions": dotted-rule
+      accordion (the site's own motif — 8 honest FAQs, one open at a
+      time, rotating plus→× glyph chip, butter height reveal) +
+      the navy promo card (brand glow, white mark, font-accent
+      headline "Big challenge? **Bring it on.**", white pill CTA,
+      "Prefer to email?" fallback; sticky on lg). Page order: Hero →
+      Capabilities → Industries → FAQ → Footer.
+    - **CI fix:** `.github/workflows/deploy.yml` had a corrupted
+      trigger (`branches: ain]` — deploys could never fire on push);
+      restored to `branches: [main]`.
+    - **Verified (agent-browser, 1440/1280/390/360/320):** pill
+      free↔pill↔free cycle frame-checked at 0/70/220/560px — zero
+      ghost pill at rest, pill returns on scroll-up only; mobile
+      menu shows NO contact block/clock; footer Call us/Email us rows
+      exact; brand social chips exact; industries + FAQ zero
+      horizontal overflow at every width, zero console errors;
+      `dot-rule-dark` restore-checked after an edit slip; clean
+      `tsc` (site code) + `next build` (12 routes incl. /sitemap.xml).
+
 ---
 
 ## 5. Roadmap — what the next agent must build (in order)

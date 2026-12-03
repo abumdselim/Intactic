@@ -10,10 +10,17 @@ import { useSyncExternalStore } from "react";
  *             spring); the lightest up-flick brings them home. Very
  *             sensitive on purpose (client request, 2026-12): a 2px/frame
  *             drift is already an intent.
- *  scrolled — past 12px → the mobile pill materializes (dies again only
- *             at/below 6px — hysteresis, see onScroll). The first screen
- *             (fresh visit) shows NO shell at all.
- *  atTop    — first screen (scrollY <= 40) → mobile logo/cluster enlarged.
+ *  scrolled — past 88px → the mobile pill materializes (dies again only
+ *             at/below 64px — hysteresis, see onScroll). Client request
+ *             (2026-12-03): the pill may NOT live inside the hero's free
+ *             zone — while the header sits in its free (unboxed, enlarged)
+ *             form over the hero there must be ZERO pill design left; the
+ *             death threshold now coincides with the free-form threshold
+ *             (64px), so the pill fully dissolves BEFORE the free state
+ *             settles and can never linger as a ghost over the hero.
+ *  atTop    — free form (scrollY <= 64 — SAME line the pill dies on, so
+ *             enlarged-logo state and pill state are mutually exclusive:
+ *             never both, never neither) → mobile logo/cluster enlarged.
  *  gliding  — a programmatic anchor jump (Scroll down click) is in
  *             flight: the header RIDES the whole glide — visible from
  *             click to landing, its mood crossfading moment-by-moment —
@@ -36,20 +43,19 @@ function onScroll() {
   lastY = y;
 
   // Hysteresis (client request, 2026-12-03: "no flash at all"): the pill is
-  // BORN past 12px but only DIES at/below 6px. A single 12px threshold can
-  // flap true/false around the boundary (iOS momentum settle, sub-pixel
-  // jitters) and each flap replays the shell's birth/death — the visible
-  // flicker at the moment the pill merges back into the hero. The 6px gap
-  // is imperceptible (both are "first screen") and makes the death
-  // decision one-way.
-  const nextScrolled = stateScrolled ? y > 6 : y > 12;
-  const nextAtTop = y <= 40;
+  // BORN past 88px but only DIES at/below 64px. The 24px gap keeps the
+  // decision one-way around the boundary (iOS momentum settle, sub-pixel
+  // jitters). The 64px death line IS the free-form line (atTop): the pill
+  // is guaranteed fully dissolved while the header is still gliding into
+  // its enlarged free state — never a ghost pill over the hero.
+  const nextScrolled = stateScrolled ? y > 64 : y > 88;
+  const nextAtTop = y <= 64;
   let nextHidden = stateHidden;
   if (stateGliding) {
     // anchor glide in flight — the header rides it (visible throughout,
     // mood crossfade per scroll position); real input ends the ride
     nextHidden = false;
-  } else if (y <= 96) {
+  } else if (y <= 104) {
     // never hide while the pill is still being born / near the fold
     nextHidden = false;
   } else if (dy > 2) {

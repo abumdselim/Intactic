@@ -7,7 +7,8 @@ import { Eyebrow } from "@/components/site/official/page-shell";
 import { CONTACT } from "@/components/site/header/nav-data";
 
 export const metadata: Metadata = {
-  title: "Contact — Intactic | Start a project",
+  title: "Contact — Start a project",
+  alternates: { canonical: "/contact" },
   description:
     "Talk to Intactic about design, engineering and scaling your product. One team across time zones — reachable 10:00 AM to 12:00 AM GMT+6, every day.",
 };

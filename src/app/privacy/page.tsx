@@ -3,7 +3,8 @@ import { OfficialPage, OfficialSection } from "@/components/site/official/page-s
 import { CONTACT } from "@/components/site/header/nav-data";
 
 export const metadata: Metadata = {
-  title: "Privacy Policy — Intactic",
+  title: "Privacy Policy",
+  alternates: { canonical: "/privacy" },
   description:
     "How Intactic handles the data you share through this website: the contact form, the cookie preference, and the principles we hold ourselves to.",
 };

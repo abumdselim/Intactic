@@ -1,6 +1,7 @@
 "use client";
 
 import { usePathname } from "next/navigation";
+import { cn } from "@/lib/utils";
 import { Logo } from "./logo";
 import {
   IconDownload,
@@ -27,21 +28,29 @@ const COMPANY = [
   { label: "Terms & Conditions", href: "/terms" },
 ];
 
+/**
+ * Brand-color social chip (client request, 2026-12-03): every platform
+ * renders on its OWN saturated brand color with a WHITE glyph — the
+ * professional corporate-footer treatment. Amber lift on hover is kept.
+ */
 const SOCIALS = [
   {
     label: "Facebook — @getintactic",
     href: "https://www.facebook.com/getintactic",
     Icon: IconFacebook,
+    chip: "bg-[#1877F2]",
   },
   {
     label: "LinkedIn — Intactic Group",
     href: "https://www.linkedin.com/company/intacticgroup",
     Icon: IconLinkedIn,
+    chip: "bg-[#0A66C2]",
   },
   {
     label: "Email — hello@intactic.net",
     href: "mailto:hello@intactic.net",
     Icon: IconMail,
+    chip: "bg-gradient-brand-soft",
   },
 ];
 
@@ -109,20 +118,26 @@ export function Footer() {
         <div className="grid gap-12 md:grid-cols-[1.4fr_0.85fr_0.85fr_1.3fr] md:gap-8 lg:gap-10">
           {/* brand */}
           <div>
-            <Logo />
-            <p className="mt-5 max-w-[38ch] text-sm leading-relaxed text-white/90">
+            {/* brand lockup — client request (2026-12-03): the footer logo
+                is a step BIGGER (h-9 ≈ 36px vs the old h-7 ≈ 28px) so the
+                lockup anchors the column like a proper corporate masthead. */}
+            <Logo className="h-9 w-auto md:h-10" />
+            <p className="mt-6 max-w-[38ch] text-sm leading-relaxed text-white/90">
               A design-led software company crafting end-to-end digital
               products — from first sketch to production and beyond.
             </p>
             <div className="mt-7 flex gap-3">
-              {SOCIALS.map(({ label, href, Icon }) => (
+              {SOCIALS.map(({ label, href, Icon, chip }) => (
                 <a
                   key={label}
                   href={href}
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label={label}
-                  className="flex h-11 w-11 items-center justify-center rounded-full border border-white/15 text-white transition-all duration-200 hover:-translate-y-0.5 hover:border-amber-brand hover:text-amber-brand"
+                  className={cn(
+                    "flex h-11 w-11 items-center justify-center rounded-full text-white transition-all duration-200 hover:-translate-y-1 hover:brightness-110",
+                    chip
+                  )}
                 >
                   <Icon className="h-[18px] w-[18px]" />
                 </a>
@@ -189,23 +204,23 @@ export function Footer() {
           {/* contact — corporate grade (client request, 2026-12-03):
               chip boxes removed, icons bare next to tracked micro-labels,
               hairline-separated rows, closing with the /contact CTA.
-              Update (client request, 2026-12-03, log 41): the single
-              hotline sits NEXT TO the heading — phone icon first, one
-              number only, side by side on mobile too; the old two-number
-              "Call us" row and the "Based in" row are removed. */}
+              Update (client request, 2026-12-03, log 41→44): the hotline
+              moves BACK UNDER the "Get in touch" heading — as the FIRST
+              structured row of the block ("Call us", mirroring the
+              approved "Email us" row spec: bare icon, tracked micro-label,
+              bright value, hairline separators). */}
           <div>
-            <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-2">
-              <ColumnHeading>Get in touch</ColumnHeading>
-              <a
-                href="tel:+8801410788786"
-                className="tabular-clock inline-flex items-center gap-2 text-[15px] font-medium text-white transition-colors hover:text-amber-brand"
-              >
-                <IconPhone className="h-3.5 w-3.5" />
-                +880 1410 788786
-              </a>
-            </div>
+            <ColumnHeading>Get in touch</ColumnHeading>
             <div className="mt-6 flex flex-col">
-              <ContactRow label="Email us" Icon={IconMail} first>
+              <ContactRow label="Call us" Icon={IconPhone} first>
+                <a
+                  href="tel:+8801410788786"
+                  className="tabular-clock font-heading block text-[15px] font-medium text-white transition-colors hover:text-amber-brand"
+                >
+                  +880 1410 788786
+                </a>
+              </ContactRow>
+              <ContactRow label="Email us" Icon={IconMail}>
                 <a
                   href="mailto:hello@intactic.net"
                   className="font-heading block text-[15px] font-medium text-white transition-colors hover:text-amber-brand"
