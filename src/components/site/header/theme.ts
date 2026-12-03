@@ -3,16 +3,17 @@
 import { useSyncExternalStore } from "react";
 
 /**
- * Section-aware header theming for the mobile pill (client request):
- * the pill inverts against whatever section floats beneath it —
+ * Section-aware header theming, SHARED by both device trees (client
+ * request): the pill inverts against whatever section floats beneath it —
  * over a DARK section the pill turns white with navy contents,
  * over a LIGHT section it turns ink with white contents.
  *
  * Sections opt in via `data-header-theme="dark|light"` (hero dark,
  * capabilities light, footer dark). ONE shared scroll listener resolves
- * whether the pill's viewport band (roughly y 8..80 — pt-2.5 + h-16)
- * is majority-covered by a light section. The store reports a binary
- * value; the component smooths it into the color crossfade with a
+ * whether the pill's viewport band (roughly y 8..80 — covers the mobile
+ * pt-2.5+h-16 band and the desktop pt-3/3.5+h-16 band) is
+ * majority-covered by a light section. The store reports a binary
+ * value; each component smooths it into the color crossfade with a
  * spring (frame-rate independent — physics-based, safe on any Hz).
  */
 

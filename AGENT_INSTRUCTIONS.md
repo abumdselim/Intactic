@@ -363,6 +363,32 @@ wordmark via potrace, IoU 0.997). Never redraw the logo.
       (header top −110), restore on −3px, top reset, menu overlay, PC
       header unaffected, clean `next build`.
 
+26. **Desktop adaptive pill — same inversion system as mobile (client
+    request: "on PC too, the header white-on-black / black-on-white").**
+    - desktop.tsx now consumes `useHeaderTheme()` (shared store, one
+      listener for both trees, §2.3) and crossfades EVERY pill color
+      from ONE "mood" spring (0 dark · 1 light, stiffness 190 / damping
+      26 — identical feel to mobile): DARK section → WHITE pill
+      (#ffffff) + NAVY (#0c162c) contents; LIGHT section → INK pill
+      (#12131a) + WHITE contents. Border crossfades too
+      (rgba(12,22,44,.10) ↔ rgba(255,255,255,.12)); shadow constant.
+    - Nav links: `motion.a style={{ color: fg }}` with muted state via
+      span `opacity-60 group-hover:opacity-100` (motion-value color +
+      CSS opacity — no hover/style conflict); logo wrapped in
+      `motion.span` color fg + `Logo className="text-current"` (same
+      pattern as mobile). The `scrolled` opacity split (55%→95%) is
+      GONE — solid colors, exactly like the mobile pill.
+    - Mega dropdown stays a navy popover surface (mirrors the mobile
+      menu overlay); Contact CTA keeps the amber gradient (reads on
+      both pills). Hide/show now also honors prefers-reduced-motion.
+    - theme.ts: comment updated — band y 8..80 covers BOTH bands
+      (mobile pt-2.5+h-16, desktop pt-3/3.5+h-16).
+    - Verified DOM + vision @1280px: hero → white pill rgb(255,255,255)
+      + navy nav rgb(12,22,44); light section → ink pill rgb(18,19,26)
+      + white logo/nav; page bottom (band still over light) → ink,
+      correct; dropdown open → navy card, "WHAT WE DO" + 4 items
+      readable, cohesive with the white pill; clean `next build`.
+
 ---
 
 ## 5. Roadmap — what the next agent must build (in order)
