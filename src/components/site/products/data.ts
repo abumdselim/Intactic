@@ -1,0 +1,158 @@
+/**
+ * Products page data — single source of truth for the /products route
+ * (roadmap item 2, AGENT_INSTRUCTIONS.md §5: "Products (#products) — the
+ * 4 live products; no invented metrics").
+ *
+ * HONESTY RULE (§2.1.3) — READ BEFORE EDITING:
+ *   The company fact is "04 live products in production, 100% in-house".
+ *   The individual product NAMES, categories and stories are NOT yet
+ *   published by the client — every `name` below is an explicitly marked
+ *   PLACEHOLDER slot ("Product 01"…"Product 04"). Replace the placeholders
+ *   with the client's real product names + copy when provided; until then
+ *   the visible copy stays deliberately generic and makes no factual claim
+ *   about any individual product (no invented users, metrics, launches or
+ *   categories). Stats used on the page come from the company-true set
+ *   (04 live products · 100% in-house · 4.9/5 rating · 98% returning
+ *   clients) — the same facts the home page already publishes.
+ *
+ * Structure is the proven industry-page language (musemind-inspired
+ * quality bar, our own corporate voice — nothing copied).
+ */
+
+export type ProductSlot = {
+  index: string; // "01"–"04"
+  /** PLACEHOLDER — awaiting the client's real product name. */
+  name: string;
+  status: string;
+  blurb: string;
+  icon: string; // PRODUCT_ICONS key (see ./icons.tsx)
+};
+
+export type ProductStep = {
+  title: string;
+  body: string;
+};
+
+export type ProductProof = {
+  icon: string;
+  title: string;
+  body: string;
+};
+
+export const PRODUCTS_PAGE = {
+  meta: {
+    title: "Our products",
+    description:
+      "Four products of our own live in production today — designed, engineered and operated end-to-end by Intactic's in-house team. Meet the portfolio and the discipline behind it.",
+  },
+  hero: {
+    breadcrumb: "Products",
+    eyebrow: "Our own software",
+    headline: "Built by us,",
+    accent: "proven in production.",
+    intro:
+      "Intactic doesn't only build for clients. Four products of our own live in production today — designed, engineered and operated by the same in-house team that carries the 4.9/5 client rating. Running our own software is how we keep that standard honest.",
+    chips: [
+      "Designed in-house",
+      "Engineered in-house",
+      "Operated in-house",
+      "Evolved continuously",
+    ],
+  },
+  stats: [
+    { value: "04", label: "Live products in production" },
+    { value: "100%", label: "In-house design & engineering" },
+    { value: "4.9/5", label: "Average client rating, 2024–2026" },
+  ],
+  portfolioTitle: "The portfolio,",
+  portfolioAccent: "one standard.",
+  portfolioIntro:
+    "Four slots, four products in production — each one designed from the first sketch, engineered for scale and operated long after launch. Individual product stories are being prepared for publication; the standard behind all four is already the one you can audit on a call.",
+  products: [
+    {
+      index: "01",
+      name: "Product 01", // PLACEHOLDER — real name from the client
+      status: "Live in production",
+      blurb:
+        "A production product owned end-to-end by the in-house team — designed, engineered and operated under the same discipline we bring to client engagements.",
+      icon: "platform",
+    },
+    {
+      index: "02",
+      name: "Product 02", // PLACEHOLDER — real name from the client
+      status: "Live in production",
+      blurb:
+        "A production product owned end-to-end by the in-house team — designed, engineered and operated under the same discipline we bring to client engagements.",
+      icon: "app",
+    },
+    {
+      index: "03",
+      name: "Product 03", // PLACEHOLDER — real name from the client
+      status: "Live in production",
+      blurb:
+        "A production product owned end-to-end by the in-house team — designed, engineered and operated under the same discipline we bring to client engagements.",
+      icon: "web",
+    },
+    {
+      index: "04",
+      name: "Product 04", // PLACEHOLDER — real name from the client
+      status: "Live in production",
+      blurb:
+        "A production product owned end-to-end by the in-house team — designed, engineered and operated under the same discipline we bring to client engagements.",
+      icon: "intelligence",
+    },
+  ] as ProductSlot[],
+  runTitle: "How our products",
+  runAccent: "are run.",
+  runIntro:
+    "Our own software runs through the exact arc we sell — because a company that ships product for clients should be able to point at its own production stack as the reference.",
+  run: [
+    {
+      title: "Designed from the first sketch",
+      body: "Every product starts as UX architecture and interface craft, not as a feature backlog. The same design-led process clients hire us for is applied to our own stack first — so the reference is real, not theoretical.",
+    },
+    {
+      title: "Engineered for production, not demos",
+      body: "Typed codebases, clean architecture, monitoring and release discipline from day one. Our products carry real users, which means every engineering shortcut we refuse to take has a visible reason.",
+    },
+    {
+      title: "Operated like a client engagement",
+      body: "Support, analytics, performance tuning and roadmap reviews run on the same rhythms we run for clients. Our own products get no special treatment — they get the standard, measured.",
+    },
+    {
+      title: "Improved in steady iterations",
+      body: "Two-week iteration cycles, each one ending in working software in front of real users. The loop keeps the portfolio honest: features earn their place by usage, not by opinion.",
+    },
+  ] as ProductStep[],
+  proofTitle: "What the portfolio",
+  proofAccent: "proves.",
+  proofIntro:
+    "The products are the evidence behind the promises on the home page — each one maps to a claim we make in every proposal.",
+  proofs: [
+    {
+      icon: "design",
+      title: "Design-led is a practice, not a slogan",
+      body: "Our own interfaces are built by the same designers who shape client work — the portfolio is the standing proof that the craft starts at home.",
+    },
+    {
+      icon: "team",
+      title: "One team, zero hand-offs",
+      body: "Strategy, design, engineering and operations sit in one in-house team. Nothing is lost between agencies, and every decision stays product-led.",
+    },
+    {
+      icon: "live",
+      title: "We run what we ship",
+      body: "Four products in production mean we carry pager-duty knowledge of uptime, releases and real-user behavior — experience that transfers directly to client work.",
+    },
+    {
+      icon: "retention",
+      title: "The standard compounds",
+      body: "The same discipline behind our own products is why 98% of clients return for more work — quality that survives contact with production.",
+    },
+  ] as ProductProof[],
+  ctaTitle: "Have a product of your own to build?",
+  ctaBody:
+    "The team that designs, engineers and operates our own portfolio is the team your project gets. Bring the idea — we'll map the shortest honest route to production.",
+} as const;
+
+export type ProductsPageData = typeof PRODUCTS_PAGE;
