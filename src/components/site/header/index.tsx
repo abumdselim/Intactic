@@ -16,13 +16,19 @@ import { HeaderMobile } from "./mobile";
  * Shared content lives in nav-data.ts; shared pieces (Clock) sit beside
  * the views that use them.
  *
- * Official pages (2026-12-03, client request): on every route except the
- * home page — /contact, /about, /privacy, /terms — the pill is PINNED:
- * born at the first paint and never hidden by the scroll rhythm.
+ * Official pages (2026-12-03, client request): on routes without their
+ * own hero — /contact, /about, /privacy, /terms — the pill is PINNED:
+ * born at first paint and never hidden by the scroll rhythm.
+ *
+ * Industry pages (2026-12-03, client request: "হেডার পিল স্ক্রলে হাইড
+ * আনহাইড... মূল হোমপেজের মতই"): `live` mounts the header in HOME mode —
+ * free cluster over a dark hero at first paint, pill born on scroll,
+ * hide/show rhythm — because every industry page opens with a full dark
+ * hero designed for exactly that behavior.
  */
-export function Header() {
+export function Header({ live = false }: { live?: boolean }) {
   const pathname = usePathname();
-  const pinned = pathname !== "/";
+  const pinned = !live && pathname !== "/";
   return (
     <>
       <HeaderDesktop pinned={pinned} />

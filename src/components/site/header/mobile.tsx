@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { usePathname } from "next/navigation";
 import {
   AnimatePresence,
   animate,
@@ -92,6 +93,12 @@ export function HeaderMobile({ pinned = false }: { pinned?: boolean }) {
   const overLight = useHeaderTheme();
   const reduced = useReducedMotion();
   const pillAlive = scrolled || pinned;
+  // Anchor links (#capabilities…) only resolve on the home page; from the
+  // industry detail pages they navigate home first ("/#capabilities" —
+  // the footer's proven at() mapping).
+  const pathname = usePathname();
+  const at = (href: string) =>
+    href.startsWith("#") && pathname !== "/" ? `/${href}` : href;
 
   // header "mood" — drives the CONTENTS colors (logo, MENU text, dots):
   //   0 = FIRST SCREEN: no shell, plain white cluster over the dark hero
@@ -413,7 +420,7 @@ export function HeaderMobile({ pinned = false }: { pinned?: boolean }) {
                           >
                             <div className="flex items-center justify-between gap-4 py-[1.1rem]">
                               <a
-                                href={link.href}
+                                href={at(link.href)}
                                 onClick={close}
                                 className="font-heading flex-1 text-[1.5rem] font-medium leading-tight text-ink transition-all duration-200 hover:text-amber-brand active:opacity-70 sm:text-3xl"
                               >
@@ -465,7 +472,7 @@ export function HeaderMobile({ pinned = false }: { pinned?: boolean }) {
                                         return (
                                           <a
                                             key={child.label}
-                                            href={link.href}
+                                            href={at(link.href)}
                                             onClick={close}
                                             className="group/item flex items-start gap-4 rounded-xl border-b border-ink/[0.07] px-3 py-3 transition-colors last:border-0 hover:bg-ink/[0.04]"
                                           >

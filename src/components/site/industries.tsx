@@ -1,8 +1,11 @@
 "use client";
 
 import { useRef, useState } from "react";
+import Link from "next/link";
 import { motion, useSpring } from "framer-motion";
 import { TrailArrow } from "./icons";
+import { INDUSTRIES } from "./industries/data";
+import { INDUSTRY_ICONS } from "./industries/icons";
 
 /**
  * "Personalized for every industry" — musemind-inspired carousel (client
@@ -21,56 +24,17 @@ import { TrailArrow } from "./icons";
  *   • a scroll progress hairline under the track (brand gradient, spring
  *     smoothed) gives positional feedback at a glance
  *   • staggered whileInView reveals, snap stop points per card
+ *   • each card carries the industry's house-style pictogram (client
+ *     request, 2026-12-03: "high quality icons" on every industry
+ *     surface) and deep-links to its /industries/<slug> detail page —
+ *     the copy lives in industries/data.ts (single source of truth).
  * Fully responsive: 74vw cards on the smallest phones, 46vw at sm,
  * fixed comfortable measure from md up — one rhythm at every width.
+ * Snap alignment (client report, 2026-12-03: cards "glued to the very
+ * left edge" on mobile): the track carries scroll-px matching its px
+ * padding, so every snap stop lands the card flush with the section's
+ * content grid, exactly like the headings above it.
  */
-
-const INDUSTRIES: {
-  name: string;
-  blurb: string;
-  img: string;
-}[] = [
-  {
-    name: "Healthcare",
-    blurb: "Patient and provider experiences built around clarity, trust and compliance.",
-    img: "/industries/healthcare.jpg",
-  },
-  {
-    name: "FinTech",
-    blurb: "Secure platforms that connect people, money, data and operations.",
-    img: "/industries/fintech.jpg",
-  },
-  {
-    name: "Real Estate",
-    blurb: "Digital products that simplify discovery, transactions and operations.",
-    img: "/industries/real-estate.jpg",
-  },
-  {
-    name: "Travel & Hospitality",
-    blurb: "Booking and guest experiences built around convenience, trust and service.",
-    img: "/industries/travel.jpg",
-  },
-  {
-    name: "Logistics",
-    blurb: "Shipment, fleet and warehouse tools that keep goods moving on time.",
-    img: "/industries/logistics.jpg",
-  },
-  {
-    name: "E-commerce & Retail",
-    blurb: "Storefronts and operations engineered for conversion and scale.",
-    img: "/industries/ecommerce.jpg",
-  },
-  {
-    name: "Education",
-    blurb: "Learning platforms that engage students and empower institutions.",
-    img: "/industries/education.jpg",
-  },
-  {
-    name: "Telecom",
-    blurb: "Self-service experiences that simplify plans, accounts and support.",
-    img: "/industries/telecom.jpg",
-  },
-];
 
 const reveal = {
   hidden: { opacity: 0, y: 28 },
@@ -181,8 +145,12 @@ export function Industries() {
         </div>
 
         {/* card track — native horizontal scroll (touch swipe on phones),
-            snap points per card. The right edge fades into the section
-            background so the bleed reads as continuation. */}
+            snap points per card. scroll-px matches the px padding exactly,
+            so every snap position lands the card flush with the section's
+            content grid (client report, 2026-12-03: without it, mandatory
+            snap parks cards at the raw container edge — x=0, glued to the
+            screen's left side on phones). The right edge fades into the
+            section background so the bleed reads as continuation. */}
         <motion.div
           variants={reveal}
           initial="hidden"
@@ -194,53 +162,62 @@ export function Industries() {
           <div
             ref={track}
             onScroll={sync}
-            className="no-scrollbar -mx-5 flex snap-x snap-mandatory gap-5 overflow-x-auto overscroll-x-contain px-5 pb-2 md:-mx-10 md:gap-6 md:px-10"
+            className="no-scrollbar -mx-5 flex snap-x snap-mandatory gap-5 overflow-x-auto overscroll-x-contain px-5 pb-2 scroll-px-5 md:-mx-10 md:gap-6 md:px-10 md:scroll-px-10"
           >
-            {INDUSTRIES.map((ind) => (
-              <a
-                key={ind.name}
-                href="/contact"
-                data-card
-                className="group relative aspect-[4/5] w-[74vw] max-w-[340px] shrink-0 snap-start overflow-hidden rounded-2xl sm:w-[46vw] md:w-[300px] lg:w-[316px]"
-              >
-                {/* photograph — fills the card; gentle zoom on hover */}
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img
-                  src={ind.img}
-                  alt={ind.name}
-                  loading="lazy"
-                  draggable={false}
-                  className="absolute inset-0 h-full w-full select-none object-cover transition-transform duration-[900ms] ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.06]"
-                />
+            {INDUSTRIES.map((ind) => {
+              const Icon = INDUSTRY_ICONS[ind.icon] ?? INDUSTRY_ICONS.PixelGrid;
+              return (
+                <Link
+                  key={ind.slug}
+                  href={`/industries/${ind.slug}`}
+                  data-card
+                  className="group relative aspect-[4/5] w-[74vw] max-w-[340px] shrink-0 snap-start overflow-hidden rounded-2xl sm:w-[46vw] md:w-[300px] lg:w-[316px]"
+                >
+                  {/* photograph — fills the card; gentle zoom on hover */}
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    src={`/industries/${ind.slug}.jpg`}
+                    alt={ind.name}
+                    loading="lazy"
+                    draggable={false}
+                    className="absolute inset-0 h-full w-full select-none object-cover transition-transform duration-[900ms] ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.06]"
+                  />
 
-                {/* frosted lower panel — real backdrop blur under a deep
+                  {/* frosted lower panel — real backdrop blur under a deep
                     brand-navy vignette, the top edge dissolved by a mask
                     (the musemind frost; the vignette holds AA contrast on
                     even the brightest photography) */}
-                <div
-                  aria-hidden="true"
-                  className="frost-panel absolute inset-x-0 bottom-0 h-[68%]"
-                />
-                <div
-                  aria-hidden="true"
-                  className="absolute inset-x-0 bottom-0 h-[68%] bg-gradient-to-t from-[#060d1c]/95 via-[#0a1428]/78 to-[#0a1428]/10"
-                />
+                  <div
+                    aria-hidden="true"
+                    className="frost-panel absolute inset-x-0 bottom-0 h-[68%]"
+                  />
+                  <div
+                    aria-hidden="true"
+                    className="absolute inset-x-0 bottom-0 h-[68%] bg-gradient-to-t from-[#060d1c]/95 via-[#0a1428]/78 to-[#0a1428]/10"
+                  />
 
-                {/* card copy — industry name + one-liner + explore link */}
-                <div className="absolute inset-x-0 bottom-0 flex min-h-[58%] flex-col justify-end p-5 md:p-6">
-                  <h3 className="font-heading text-[1.45rem] font-medium leading-tight text-white md:text-[1.55rem]">
-                    {ind.name}
-                  </h3>
-                  <p className="mt-2 max-w-[30ch] text-[13px] leading-snug text-white/80">
-                    {ind.blurb}
-                  </p>
-                  <span className="mt-4 inline-flex w-fit items-center gap-2 rounded-full border border-white/55 px-4 py-1.5 text-xs font-semibold tracking-wide text-white transition-all duration-200 group-hover:border-white group-hover:bg-white group-hover:text-navy-deep">
-                    Explore more
-                    <TrailArrow className="h-2.5 w-[18px]" />
+                  {/* industry pictogram — top-right medallion, the house
+                      icon style (client request: high-quality icons) */}
+                  <span className="absolute right-4 top-4 z-10 flex h-10 w-10 items-center justify-center rounded-xl border border-white/15 bg-white/10 text-white backdrop-blur-md transition-colors duration-300 group-hover:bg-white group-hover:text-navy-deep">
+                    <Icon className="h-5 w-5" />
                   </span>
-                </div>
-              </a>
-            ))}
+
+                  {/* card copy — industry name + one-liner + explore link */}
+                  <div className="absolute inset-x-0 bottom-0 z-10 flex min-h-[58%] flex-col justify-end p-5 md:p-6">
+                    <h3 className="font-heading text-[1.45rem] font-medium leading-tight text-white md:text-[1.55rem]">
+                      {ind.name}
+                    </h3>
+                    <p className="mt-2 max-w-[30ch] text-[13px] leading-snug text-white/80">
+                      {ind.cardBlurb}
+                    </p>
+                    <span className="mt-4 inline-flex w-fit items-center gap-2 rounded-full border border-white/55 px-4 py-1.5 text-xs font-semibold tracking-wide text-white transition-all duration-200 group-hover:border-white group-hover:bg-white group-hover:text-navy-deep">
+                      Explore more
+                      <TrailArrow className="h-2.5 w-[18px]" />
+                    </span>
+                  </div>
+                </Link>
+              );
+            })}
 
             {/* trailing spacer so the last card snaps clear of the edge */}
             <div aria-hidden="true" className="w-1 shrink-0 md:w-2" />

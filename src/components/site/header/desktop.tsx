@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { usePathname } from "next/navigation";
 import {
   AnimatePresence,
   animate,
@@ -78,6 +79,12 @@ export function HeaderDesktop({ pinned = false }: { pinned?: boolean }) {
   const overLight = useHeaderTheme();
   const reduced = useReducedMotion();
   const [active, setActive] = useState<string | null>(null);
+  // Anchor links (#capabilities…) only resolve on the home page; from the
+  // industry detail pages they navigate home first ("/#capabilities" —
+  // the footer's proven at() mapping).
+  const pathname = usePathname();
+  const at = (href: string) =>
+    href.startsWith("#") && pathname !== "/" ? `/${href}` : href;
 
   const activeLink = NAV_LINKS.find((l) => l.label === active) ?? null;
   const pillAlive = scrolled || pinned;
@@ -204,7 +211,7 @@ export function HeaderDesktop({ pinned = false }: { pinned?: boolean }) {
               {NAV_LINKS.map((link) => (
                 <li key={link.label} onMouseEnter={() => setActive(link.label)}>
                   <motion.a
-                    href={link.href}
+                    href={at(link.href)}
                     onFocus={() => setActive(link.label)}
                     style={{ color: fg }}
                     className="group relative inline-flex items-center px-4 py-2.5 text-sm font-normal"
@@ -257,7 +264,7 @@ export function HeaderDesktop({ pinned = false }: { pinned?: boolean }) {
                       return (
                         <li key={child.label}>
                           <a
-                            href={activeLink.href}
+                            href={at(activeLink.href)}
                             onClick={() => setActive(null)}
                             className="group/item flex items-start gap-4 rounded-xl border-b border-ink/[0.07] px-3 py-3 transition-colors duration-200 last:border-0 hover:bg-ink/[0.04]"
                           >

@@ -1,4 +1,5 @@
 import type { MetadataRoute } from "next";
+import { INDUSTRIES } from "@/components/site/industries/data";
 
 /** Required for output:"export" — the sitemap is generated at build time. */
 export const dynamic = "force-static";
@@ -6,7 +7,9 @@ export const dynamic = "force-static";
 /**
  * Sitemap (SEO suite, client request 2026-12-03) — every indexable route
  * of the static export. Anchored to the same origin as metadataBase in
- * layout.tsx (the production domain intactic.tech).
+ * layout.tsx (the production domain intactic.tech). The eight industry
+ * detail pages (/industries/<slug>, client request 2026-12-03) are
+ * included at 0.8 — content-rich, cross-linked from the home carousel.
  */
 const SITE_URL = "https://intactic.tech";
 
@@ -15,6 +18,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { path: "", priority: 1, changeFrequency: "monthly" },
     { path: "/about", priority: 0.8, changeFrequency: "monthly" },
     { path: "/contact", priority: 0.9, changeFrequency: "monthly" },
+    ...INDUSTRIES.map((i) => ({
+      path: `/industries/${i.slug}`,
+      priority: 0.8,
+      changeFrequency: "monthly" as const,
+    })),
     { path: "/privacy", priority: 0.3, changeFrequency: "yearly" },
     { path: "/terms", priority: 0.3, changeFrequency: "yearly" },
     { path: "/cookies", priority: 0.3, changeFrequency: "yearly" },

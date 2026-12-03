@@ -1372,6 +1372,72 @@ wordmark via potrace, IoU 0.997). Never redraw the logo.
       `dot-rule-dark` restore-checked after an edit slip; clean
       `tsc` (site code) + `next build` (12 routes incl. /sitemap.xml).
 
+45. **Industry detail pages + carousel imagery upgrade (client
+    request, 2026-12-03 — Bengali brief, four asks).**
+    - **Mobile snap alignment fix (client report: cards "একদম বামপাশে
+      লেগে আছে"):** root cause measured — the carousel track's
+      `snap-x snap-mandatory` parked every card at the raw container
+      edge (x=0) while the section headings sit on the 20px content
+      grid; the `-mx-5 px-5` pair cancels itself for scroll snapping.
+      Fix: `scroll-px-5 md:scroll-px-10` on the track (scroll-padding
+      matching the padding) — snap stops now land cards flush with
+      the content grid (verified: card left = 20 = h2 left at 390px).
+    - **Imagery upgrade ("আরো রিলেভেন্ট, আরো কন্ট্রাস্টি, আরো
+      প্রফেশনাল"):** all 8 industries re-sourced via machine-ranked
+      pipeline (scripts/upgrade_industry_images.py): per industry two
+      professional query sets → candidates filtered by resolution
+      (≥900×600), center-cropped, scored on luminance contrast /
+      brightness balance; TWO winners kept per industry — 4:5 800×1000
+      card image + 16:9 1600×900 hero image (16 files, verdicts in
+      scripts/industry_image_verdicts.json).
+    - **Industry detail pages (8 routes, /industries/[slug],
+      SSG):** musemind-inspired STRUCTURE, our own corporate copy
+      (client directive: "হুবুহু কপি করা যাবে না" — nothing copied).
+      One shared template (components/site/industries/page-shell.tsx)
+      + single-source data (industries/data.ts): per industry — dark
+      hero w/ breadcrumb, eyebrow, 2-line H1 w/ gradient accent,
+      intro, 4 focus chips, hero photo card w/ floating icon
+      medallion + 3-stat strip (company-true stats only: 4.9/5,
+      98%, 6 wks, 100%); light challenges section (4 white cards w/
+      house-style icons — the honest problem space); dark approach
+      section (4 numbered steps down a hairline spine); light
+      deliverables section (6 compact cards, gradient hover edge);
+      navy CTA promo card + 4 related-industry chip cross-links.
+      Honest-claims rule held: compliance phrased as practices
+      ("aligned to HIPAA/GDPR principles"), no invented clients or
+      awards.
+    - **Header behavior on industry pages (client directive: "হেডার
+      পিল... মূল হোমপেজের মতই"):** Header gains a `live` prop —
+      industry pages mount it in HOME mode (free cluster over the
+      dark hero at first paint → pill born on scroll → hair-trigger
+      hide/show rhythm + section inversion), because every industry
+      page opens with a full dark hero. Official pages (/about,
+      /contact, /privacy, /terms, /cookies) keep the pinned pill.
+      Verified cycle on /industries/travel @390: rest pill=0 →
+      scroll pill=1 → down-float headerTop=-110 → tiny up-flick
+      returns home → back to top pill dissolves (free state).
+    - **Anchor mapping off-home:** header nav + mega-menu + mobile
+      menu anchor links (#capabilities…) now map to /#capabilities
+      etc. from non-home routes (the footer's proven at() pattern);
+      industry hero carries id="top" so the live-mode logo link
+      resolves.
+    - **Carousel cards:** deep-link to their /industries/<slug> page
+      (was /contact), each card gains its industry pictogram in a
+      frosted top-right medallion (white on photo, navy on hover);
+      copy single-sourced from data.ts.
+    - **Icon family (industries/icons.tsx):** 8 industry pictograms
+      + 7 challenge pictograms (shield, gauge, users, plug, alert,
+      clock, contract) in the house style (24px grid, 1.6 stroke,
+      round caps, one filled pixel accent), registry w/ PixelGrid
+      fallback.
+    - **SEO:** per-page metadata (title/description/canonical/OG w/
+      hero image as OG picture), sitemap +8 industry URLs at 0.8.
+    - **Verified (agent-browser):** all 8 pages probed — hero images
+      load, H1s present, overflow 0 at 320/390/768/1024/1280/1440;
+      carousel: 8 cards link correctly, all images load after lazy
+      trigger, icons present; pill rhythm + anchor mapping verified;
+      clean tsc + build (20 static pages incl. 8 industry routes).
+
 ---
 
 ## 5. Roadmap — what the next agent must build (in order)
