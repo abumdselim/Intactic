@@ -312,11 +312,12 @@ function TalkToUs() {
  *  2026-12-03): the home "Explore" gradient-pill language (same ramp and
  *  interaction as "Explore our services"), sized EXACTLY like Talk to us
  *  so the two pills sit as equal-height siblings — BESIDE it on PC,
- *  directly UNDER it on mobile. Links to the #products section. */
+ *  directly UNDER it on mobile. Links to the /products page (log 46 —
+ *  the portfolio is a real route, not a home anchor). */
 function ExploreProducts() {
   return (
     <a
-      href="#products"
+      href="/products"
       className="bg-gradient-brand inline-flex items-center gap-3 rounded-full px-6 py-3 text-sm font-semibold text-white transition-transform duration-200 hover:scale-[1.04] sm:px-8 sm:py-4 sm:text-[15px]"
     >
       <TrailArrow />

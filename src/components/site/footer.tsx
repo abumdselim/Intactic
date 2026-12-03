@@ -15,7 +15,8 @@ import {
 const SITEMAP = [
   { label: "Capabilities", href: "#capabilities" },
   { label: "Services", href: "#services" },
-  { label: "Products", href: "#products" },
+  // Real route (log 46) — the portfolio is a page, not a home anchor.
+  { label: "Products", href: "/products" },
   { label: "Case Studies", href: "#work" },
   { label: "Insights", href: "#blog" },
 ];

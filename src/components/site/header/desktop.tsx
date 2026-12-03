@@ -264,7 +264,7 @@ export function HeaderDesktop({ pinned = false }: { pinned?: boolean }) {
                       return (
                         <li key={child.label}>
                           <a
-                            href={at(activeLink.href)}
+                            href={child.href ?? at(activeLink.href)}
                             onClick={() => setActive(null)}
                             className="group/item flex items-start gap-4 rounded-xl border-b border-ink/[0.07] px-3 py-3 transition-colors duration-200 last:border-0 hover:bg-ink/[0.04]"
                           >

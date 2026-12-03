@@ -472,7 +472,7 @@ export function HeaderMobile({ pinned = false }: { pinned?: boolean }) {
                                         return (
                                           <a
                                             key={child.label}
-                                            href={at(link.href)}
+                                            href={child.href ?? at(link.href)}
                                             onClick={close}
                                             className="group/item flex items-start gap-4 rounded-xl border-b border-ink/[0.07] px-3 py-3 transition-colors last:border-0 hover:bg-ink/[0.04]"
                                           >

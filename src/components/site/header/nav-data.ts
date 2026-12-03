@@ -11,6 +11,8 @@ export type NavChild = {
   label: string;
   tagline: string;
   icon: string;
+  /** Optional real route — falls back to the parent link's href. */
+  href?: string;
 };
 
 export const NAV_LINKS: {
@@ -43,11 +45,18 @@ export const NAV_LINKS: {
   },
   {
     label: "Products",
-    href: "#products",
+    // Real route (log 46) — the portfolio lives at /products; the home page
+    // has no #products section, so an anchor here could never be followed.
+    href: "/products",
     note: "Our own software",
     children: [
       { label: "Overview", tagline: "The Intactic portfolio", icon: "grid" },
-      { label: "Live products", tagline: "Shipping in production", icon: "live" },
+      {
+        label: "Shamlai — flagship",
+        tagline: "AI shop management, live",
+        icon: "live",
+        href: "/products/shamlai",
+      },
       { label: "Product engineering", tagline: "Built and run in-house", icon: "gear" },
     ],
   },
