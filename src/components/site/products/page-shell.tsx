@@ -150,11 +150,8 @@ function HeroSection() {
             <ul className="flex flex-col gap-2 p-4 md:p-5">
               {page.products.map((p) => {
                 const Icon = PRODUCT_ICONS[p.icon] ?? PixelGrid;
-                return (
-                  <li
-                    key={p.index}
-                    className="flex items-center gap-3.5 rounded-xl border border-white/8 bg-white/[0.04] px-3.5 py-3 md:px-4"
-                  >
+                const row = (
+                  <>
                     <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-white/8 text-white/85">
                       <Icon className="h-5 w-5" />
                     </span>
@@ -162,8 +159,8 @@ function HeroSection() {
                       <span className="font-heading block truncate text-[15px] font-medium text-white">
                         {p.name}
                       </span>
-                      <span className="text-[11px] text-white/45">
-                        Slot {p.index} — details coming soon
+                      <span className="truncate text-[11px] text-white/45">
+                        {p.line ?? `Slot ${p.index} — details coming soon`}
                       </span>
                     </span>
                     <span className="inline-flex shrink-0 items-center gap-1.5 rounded-full border border-white/15 bg-white/[0.05] px-2.5 py-1 text-[10px] font-medium tracking-wide text-white/80">
@@ -173,6 +170,22 @@ function HeroSection() {
                       />
                       Live
                     </span>
+                  </>
+                );
+                return (
+                  <li key={p.index}>
+                    {p.href ? (
+                      <Link
+                        href={p.href}
+                        className="group flex items-center gap-3.5 rounded-xl border border-white/12 bg-white/[0.05] px-3.5 py-3 transition-colors duration-200 hover:border-white/25 hover:bg-white/[0.08] md:px-4"
+                      >
+                        {row}
+                      </Link>
+                    ) : (
+                      <div className="flex items-center gap-3.5 rounded-xl border border-white/8 bg-white/[0.04] px-3.5 py-3 md:px-4">
+                        {row}
+                      </div>
+                    )}
                   </li>
                 );
               })}
@@ -269,11 +282,9 @@ function PortfolioSection() {
         <div className="mt-12 grid gap-5 sm:grid-cols-2 md:mt-16 lg:gap-6">
           {page.products.map((p) => {
             const Icon = PRODUCT_ICONS[p.icon] ?? PixelGrid;
-            return (
-              <article
-                key={p.index}
-                className="group relative flex flex-col overflow-hidden rounded-2xl border border-navy/10 bg-white/80 p-6 shadow-[0_18px_50px_-30px_rgba(12,22,44,0.18)] transition-transform duration-300 hover:-translate-y-1 md:p-7"
-              >
+            const hasStory = Boolean(p.href);
+            const card = (
+              <>
                 {/* ghost index numeral — the card's quiet signature */}
                 <span
                   aria-hidden="true"
@@ -308,11 +319,34 @@ function PortfolioSection() {
                     <span className="text-xs font-medium text-ink/55">
                       Own product — 100% in-house
                     </span>
-                    <span className="text-xs text-ink/45">
-                      Case story coming soon
-                    </span>
+                    {hasStory ? (
+                      <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-navy transition-colors duration-200 group-hover:text-amber-brand">
+                        Explore the story
+                        <TrailArrow className="h-2.5 w-[14px]" />
+                      </span>
+                    ) : (
+                      <span className="text-xs text-ink/45">
+                        Case story coming soon
+                      </span>
+                    )}
                   </div>
                 </div>
+              </>
+            );
+            return hasStory ? (
+              <Link
+                key={p.index}
+                href={p.href!}
+                className="group relative flex flex-col overflow-hidden rounded-2xl border border-navy/10 bg-white/80 p-6 shadow-[0_18px_50px_-30px_rgba(12,22,44,0.18)] transition-transform duration-300 hover:-translate-y-1 md:p-7"
+              >
+                {card}
+              </Link>
+            ) : (
+              <article
+                key={p.index}
+                className="group relative flex flex-col overflow-hidden rounded-2xl border border-navy/10 bg-white/80 p-6 shadow-[0_18px_50px_-30px_rgba(12,22,44,0.18)] transition-transform duration-300 hover:-translate-y-1 md:p-7"
+              >
+                {card}
               </article>
             );
           })}

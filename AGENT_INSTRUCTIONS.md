@@ -1488,6 +1488,61 @@ wordmark via potrace, IoU 0.997). Never redraw the logo.
 
 ---
 
+46. **Flagship product story #1 — Shamlai (client request, 2026-12-03:
+    "প্রতিটা প্রজেক্টের একদম গভীর থেকে গভীরে ঢুকে … ভিজ্যুয়ালি, স্ক্রিনশট এড
+    করে বা ডেমো আইফ্রেম বানিয়ে খুব হাই কোয়ালিটিতে … প্রোডাক্ট পেজে একে একে
+    এভাবেই সব প্রোডাক্ট এর ব্যাপারে ধাপে ধাপে লেখা হবে").** The products
+    portfolio graduated from placeholder slots: slot 01 is now the client's
+    real flagship product, with a dedicated detail page.
+    - **Deep source work (not README-only):** the Shamlai codebase was read
+      end to end first — AI_SYSTEM.md (local reasoning engine, autonomous
+      manager, 28-tool registry, T0–T3 tiers, zero-hallucination money math),
+      OFFLINE_SYNC.md (mirror+outbox+replay, idempotent, Web Locks),
+      MOBILE_POS_AND_SMS_ENGINE.md (80mm receipts, BD SMS gateways), roles.ts
+      (RBAC matrix), bnNormalize.ts (phonetic Bengali indexing), planLimits,
+      businessPresets, DESIGN_SYSTEM; market research (TallyKhata, AKIJ iBOS,
+      QuantaSME et al.) to position honestly — no "first in Bangladesh"
+      claims, no user counts (§2.1.3).
+    - **Real visuals, not mockups:** a demo shop was registered on a local
+      Shamlai instance (D1 migrations applied, seeded with 8 Bengali
+      products, 3 customers, dues entries, expenses, POS sales), and the
+      dashboard / POS / বাকির খাতা / AI assistant / inventory screens were
+      screenshotted (the live AI answered from the real seeded ledger). Nine
+      optimized JPEGs (39–130 KB) live in `public/products/shamlai/`.
+    - **NEW ROUTE /products/shamlai** (static, Header live): dark hero —
+      breadcrumb, "Flagship product · 01" eyebrow, gradient-accent H1 "The
+      shop manager that **speaks Bengali.**", chips, browser-chrome panel
+      with the real dashboard screenshot + company-true stat strip (1,000+
+      automated tests · 28 permission-gated AI tools · 3 staff roles) +
+      floating medallion + "Live — shamlai.app" pill; light "Everything a
+      shop touches daily" — 3-screenshot gallery (window cards w/ ghost
+      numerals) + 6-feature grid; dark "The AI manager, not a chatbot" —
+      4 numbered steps on the hairline spine + the REAL AI-chat screenshot
+      sticky beside; light "Built for Bangladesh's ground realities" — 4
+      cards (offline-first PWA, baki culture, Bengali-first, honest
+      engineering) + quiet stack-chip strip + inventory shot; navy CTA promo
+      + related chips. Copy lives in `products/shamlai-data.ts` (single
+      source, honesty header documents every factual claim's ground).
+    - **/products updated:** portfolio card 01 is now real (Shamlai, live
+      pill, blurb, whole card links to the detail page w/ "Explore the
+      story →"); hero portfolio-board row 01 gained its real line
+      ("AI shop management · POS · বাকির খাতা") and is clickable; slots
+      02–04 stay honest placeholders. `data.ts` ProductSlot gained optional
+      `href`/`line`.
+    - **SEO:** per-page metadata + OG image, sitemap adds /products/shamlai
+      at 0.9; roadmap §5 item 2 notes the one-product-at-a-time pattern.
+    - **Verified:** `tsc --noEmit` clean, eslint clean, `next build` clean
+      (24 static pages incl. the new route); zero horizontal overflow at
+      1280 and 390; all 6 screenshots load (lazy triggered); portfolio card
+      → detail deep-link verified; DOM probes recorded (h1 350px @390 fits,
+      sw==cw both devices). Live-iframe of shamlai.app is NOT used — the
+      app ships `X-Frame-Options: DENY` + `frame-ancestors 'none'`; the
+      screenshot-tour + "Open the live product" CTA is the honest path (a
+      small Shamlai-side CSP patch could enable embedding later, client
+      decision). Screenshots: download/screenshots/shamlai/.
+
+---
+
 ## 5. Roadmap — what the next agent must build (in order)
 
 Client-approved order. Build one section, screenshot, get approval, then
@@ -1495,6 +1550,8 @@ continue:
 
 1. **Services** (`#services`) — design/engineering service blocks.
 2. **Products** (`#products`) — the 4 live products; no invented metrics.
+   Product detail stories ship one at a time as the client provides each
+   product's real data (see log 46 — Shamlai, slot 01, first to ship).
 3. **Tech Stack** (`#stack`) — frontend/backend/cloud/AI capabilities.
 4. **Testimonials** — real quotes only; none exist yet → if none are
    provided, use the 4.9 rating context or omit section until data arrives.

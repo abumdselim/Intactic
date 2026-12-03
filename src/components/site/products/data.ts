@@ -21,11 +21,15 @@
 
 export type ProductSlot = {
   index: string; // "01"–"04"
-  /** PLACEHOLDER — awaiting the client's real product name. */
+  /** Real product name once the client data lands; slots stay marked. */
   name: string;
   status: string;
   blurb: string;
   icon: string; // PRODUCT_ICONS key (see ./icons.tsx)
+  /** Detail page route for slots that already have their story written. */
+  href?: string;
+  /** One-line subtitle for the hero board row. */
+  line?: string;
 };
 
 export type ProductStep = {
@@ -71,11 +75,15 @@ export const PRODUCTS_PAGE = {
   products: [
     {
       index: "01",
-      name: "Product 01", // PLACEHOLDER — real name from the client
-      status: "Live in production",
+      // REAL DATA — the client's first flagship product (2026-12-03).
+      // Claims grounded in the Shamlai codebase/docs; see ./shamlai-data.ts.
+      name: "Shamlai",
+      status: "Live — shamlai.app",
       blurb:
-        "A production product owned end-to-end by the in-house team — designed, engineered and operated under the same discipline we bring to client engagements.",
+        "An AI-native shop management platform for Bangladeshi retail — Bengali-first POS, the baki khata credit ledger, offline-first PWA, and an AI manager that runs the daily routine on real ledger data. Designed, engineered and operated end-to-end by Intactic.",
       icon: "platform",
+      href: "/products/shamlai",
+      line: "AI shop management · POS · বাকির খাতা",
     },
     {
       index: "02",

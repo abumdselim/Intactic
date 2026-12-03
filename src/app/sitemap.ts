@@ -19,6 +19,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { path: "/about", priority: 0.8, changeFrequency: "monthly" },
     { path: "/contact", priority: 0.9, changeFrequency: "monthly" },
     { path: "/products", priority: 0.8, changeFrequency: "monthly" },
+    { path: "/products/shamlai", priority: 0.9, changeFrequency: "monthly" },
     ...INDUSTRIES.map((i) => ({
       path: `/industries/${i.slug}`,
       priority: 0.8,
