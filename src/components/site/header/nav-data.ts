@@ -1,23 +1,33 @@
 /**
  * Shared header content — single source of truth for both device views.
  * (See AGENT_INSTRUCTIONS.md §2.3 — device-view pattern.)
+ *
+ * Children are structured (musemind-style dropdown language, client
+ * request 2026-12-03): each entry carries a one-line tagline and an
+ * `icon` key resolved through MENU_ICONS (header/menu-icons.tsx).
  */
+
+export type NavChild = {
+  label: string;
+  tagline: string;
+  icon: string;
+};
 
 export const NAV_LINKS: {
   label: string;
   href: string;
   note: string;
-  children: string[];
+  children: NavChild[];
 }[] = [
   {
     label: "Capabilities",
     href: "#capabilities",
     note: "What we do",
     children: [
-      "Discover & strategy",
-      "Experience design",
-      "Engineering",
-      "Scale & support",
+      { label: "Discover & strategy", tagline: "De-risk before you build", icon: "discover" },
+      { label: "Experience design", tagline: "Interfaces users trust", icon: "design" },
+      { label: "Engineering", tagline: "Production-grade software", icon: "engineer" },
+      { label: "Scale & support", tagline: "Grow without rewrites", icon: "scale" },
     ],
   },
   {
@@ -25,40 +35,52 @@ export const NAV_LINKS: {
     href: "#services",
     note: "Design & engineering",
     children: [
-      "Web & SaaS development",
-      "Mobile apps",
-      "UI/UX design systems",
-      "AI product development",
+      { label: "Web & SaaS development", tagline: "Streamlined digital solutions", icon: "web" },
+      { label: "Mobile apps", tagline: "Engaging user interaction", icon: "phone" },
+      { label: "UI/UX design systems", tagline: "Crafting intuitive experiences", icon: "layers" },
+      { label: "AI product development", tagline: "From idea to launch", icon: "spark" },
     ],
   },
   {
     label: "Products",
     href: "#products",
     note: "Our own software",
-    children: ["Overview", "Live products", "Product engineering"],
+    children: [
+      { label: "Overview", tagline: "The Intactic portfolio", icon: "grid" },
+      { label: "Live products", tagline: "Shipping in production", icon: "live" },
+      { label: "Product engineering", tagline: "Built and run in-house", icon: "gear" },
+    ],
   },
   {
     label: "Tech Stack",
     href: "#stack",
     note: "How we build",
     children: [
-      "Frontend",
-      "Backend & APIs",
-      "Cloud & DevOps",
-      "AI & data",
+      { label: "Frontend", tagline: "Modern TypeScript stacks", icon: "layout" },
+      { label: "Backend & APIs", tagline: "Clean, scalable architecture", icon: "server" },
+      { label: "Cloud & DevOps", tagline: "Ship with confidence", icon: "cloud" },
+      { label: "AI & data", tagline: "Models in production", icon: "database" },
     ],
   },
   {
     label: "Case Studies",
     href: "#work",
     note: "Client outcomes",
-    children: ["Featured work", "Client outcomes", "Industries"],
+    children: [
+      { label: "Featured work", tagline: "Selected engagements", icon: "star" },
+      { label: "Client outcomes", tagline: "Measured business impact", icon: "trend" },
+      { label: "Industries", tagline: "Where we ship most", icon: "industries" },
+    ],
   },
   {
     label: "Insights",
     href: "#blog",
     note: "Notes from the team",
-    children: ["Blog", "Guides", "Company notes"],
+    children: [
+      { label: "Blog", tagline: "Notes from the team", icon: "doc" },
+      { label: "Guides", tagline: "Playbooks we use", icon: "book" },
+      { label: "Company notes", tagline: "How we work", icon: "note" },
+    ],
   },
 ];
 

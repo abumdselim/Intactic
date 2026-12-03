@@ -10,9 +10,10 @@ import {
   useTransform,
 } from "framer-motion";
 import { Logo } from "../logo";
-import { TrailArrow } from "../icons";
+import { PixelGrid, TrailArrow } from "../icons";
 import { cn } from "@/lib/utils";
 import { NAV_LINKS } from "./nav-data";
+import { MENU_ICONS } from "./menu-icons";
 import { useHeaderState } from "./state";
 import { useHeaderTheme } from "./theme";
 
@@ -48,7 +49,9 @@ const SHELL_FADE = { duration: 0.26, ease: [0.22, 1, 0.36, 1] } as const;
  * - ONE spring value ("mood": 0 first screen · 1 ink pill · 2 white
  *   pill) drives every color crossfade. Hide/show: shared store
  *   (state.ts) + buttery hide spring with opacity/scale fade. The mega
- *   dropdown stays a navy popover (mirrors the mobile menu overlay).
+ *   dropdown is the musemind white icon-card (client request, 2026-12):
+ *   eyebrow + [pictogram] Title → + tagline rows — the same language as
+ *   the mobile menu, hovering over both header moods.
  */
 export function HeaderDesktop() {
   const { hidden, scrolled } = useHeaderState();
@@ -161,39 +164,50 @@ export function HeaderDesktop() {
         </div>
       </div>
 
-      {/* mega dropdown — navy popover card floating below the header */}
+      {/* mega dropdown — musemind white icon-card floating below the pill:
+          eyebrow + [pictogram] Title → + tagline rows, hairline separators */}
       <AnimatePresence>
         {activeLink && (
           <motion.div
             key={activeLink.label}
-            initial={{ opacity: 0, y: 10 }}
+            initial={{ opacity: 0, y: 8 }}
             animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: 6 }}
+            exit={{ opacity: 0, y: 5 }}
             transition={{ duration: 0.26, ease: EASE }}
             className="absolute inset-x-0 top-full mt-1.5"
           >
             <div className="mx-auto max-w-[1400px] px-4 lg:px-6">
               <div className="ml-auto mr-2 w-fit">
-                <div className="w-[300px] rounded-2xl border border-white/10 bg-navy-soft/95 p-2 shadow-[0_32px_80px_-24px_rgba(2,8,20,0.7)] backdrop-blur-xl">
-                  <p className="px-4 pb-1 pt-3 text-[10px] uppercase tracking-[0.2em] text-amber-brand">
+                <div className="w-[380px] rounded-2xl bg-white p-2 shadow-[0_40px_90px_-30px_rgba(2,8,20,0.35)] ring-1 ring-ink/5">
+                  <p className="px-4 pb-1 pt-3 text-[10px] uppercase tracking-[0.2em] text-ink/45">
                     {activeLink.note}
                   </p>
                   <ul>
-                    {activeLink.children.map((child) => (
-                      <li key={child}>
-                        <a
-                          href={activeLink.href}
-                          onClick={() => setActive(null)}
-                          className="group/item flex items-center gap-3 rounded-xl px-4 py-2.5 text-sm font-normal text-white/85 transition-colors duration-200 hover:bg-white/[0.06] hover:text-white"
-                        >
-                          <span
-                            aria-hidden
-                            className="h-1 w-1 rounded-[2px] bg-white/30 transition-colors duration-200 group-hover/item:bg-amber-brand"
-                          />
-                          {child}
-                        </a>
-                      </li>
-                    ))}
+                    {activeLink.children.map((child) => {
+                      const Icon = MENU_ICONS[child.icon] ?? PixelGrid;
+                      return (
+                        <li key={child.label}>
+                          <a
+                            href={activeLink.href}
+                            onClick={() => setActive(null)}
+                            className="group/item flex items-start gap-4 rounded-xl border-b border-ink/[0.07] px-3 py-3 transition-colors duration-200 last:border-0 hover:bg-ink/[0.04]"
+                          >
+                            <span className="mt-0.5 shrink-0 text-ink/40 transition-colors duration-200 group-hover/item:text-amber-brand">
+                              <Icon className="h-5 w-5" />
+                            </span>
+                            <span className="min-w-0 flex-1">
+                              <span className="flex items-center gap-2.5 text-sm font-medium text-ink">
+                                {child.label}
+                                <TrailArrow className="h-2.5 w-[20px] shrink-0 text-ink/35 transition-colors duration-200 group-hover/item:text-amber-brand" />
+                              </span>
+                              <span className="mt-1 block text-[13px] leading-snug text-ink/55">
+                                {child.tagline}
+                              </span>
+                            </span>
+                          </a>
+                        </li>
+                      );
+                    })}
                   </ul>
                 </div>
               </div>

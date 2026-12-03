@@ -774,6 +774,61 @@ wordmark via potrace, IoU 0.997). Never redraw the logo.
       the pill's look is unchanged (the two opaque layers render
       identically to the old fill).
 
+33. **Musemind design language — cookie notice + menu/dropdown rework
+    (client request, 2026-12-03: "cookie notification for new users +
+    menu like the musemind screenshots, links exactly like that, the
+    Services dropdown analyzed deeply with icons; PC header arranged in
+    the same design; mobile menu background #d9eaf3; verify the
+    pill/hero → menu flow is super smooth").**
+    - **nav-data.ts** — children are now structured `{label, tagline,
+      icon}` (NavChild): every dropdown row gains a one-line tagline and
+      an icon key; Services stays the flagship. Only the two header views
+      consume NAV_LINKS (grep-verified).
+    - **menu-icons.tsx (new)** — musemind-style grayscale pictogram
+      family extending the house icon style (24px grid, 1.6 stroke, one
+      pixel accent): 14 new pictograms (web, layers, spark, grid, gear,
+      layout, server, cloud, database, star, trend, doc, book, note) +
+      a `MENU_ICONS` registry (missing key falls back to PixelGrid — a
+      typo can never crash the header).
+    - **cookie-notice.tsx (new, mounted in layout.tsx)** — the musemind
+      pill: floating white pill bottom-center, "This website uses
+      **Cookies**." + black Accept button; only NEW visitors (no
+      `intactic-cookie-consent` in localStorage); slides up at ~0.9s
+      (expo-out, transform/opacity only), z-[70] above the mobile menu
+      exactly like musemind's. **Critical detail:** the pill card is
+      `pointer-events-none` with ONLY the Accept button interactive — on
+      mobile the pill otherwise covers the hero's bottom-center
+      "Scroll down" CTA and swallows its click (found by the ride
+      regression: elementFromPoint at the CTA returned the cookie span).
+      Visual identical to musemind; the CTA stays clickable beneath.
+    - **Mobile menu (mobile.tsx)** — background now #d9eaf3 (client
+      spec); musemind rows: ink links (font-heading ~1.55rem) with
+      dot-rule-dark separators + circular outlined chevron buttons;
+      expanded sections render the WHITE ICON CARD (rounded-2xl, soft
+      shadow): eyebrow (link.note), then [pictogram] Title + TrailArrow →
+      + tagline rows with hairlines, icons turning brand-amber on hover;
+      logo uses tone="dark" (was white-on-light); contact block + Clock
+      restyled to ink variants. Menu open/close motion unchanged
+      (0.28s expo-out + item stagger).
+    - **PC mega dropdown (desktop.tsx)** — same white icon-card language
+      (w-[380px], solid white, ring-ink/5, deep soft shadow) replacing
+      the navy popover; anchors right under the pill; works over both
+      header moods.
+    - **Smoothness measured (measure_menu.py):** menu fully visible from
+      the FREE HERO state 331ms, from the BORN PILL state 325ms (state
+      independent), max frame gap ≤33.4ms in the pill state (no dropped
+      frames); Services card responds instantly (expo-out reveal).
+    - **Regression gotcha (test-only):** Playwright's `pg.click()` first
+      scrolls the target to viewport CENTER — on mobile that native
+      instant scroll (anchor center 798 → 844/2 → scrollY 376) reads as
+      a down-scroll and hides the header before the ride, failing the
+      mid-glide check. verify_smooth_flow.py now taps anchors via JS
+      dispatch (`js_tap`) like a real user; ALL SMOOTH-FLOW + HERO TESTS
+      PASS (ride samples all (0,0), flush landing, rhythm, interrupt,
+      reduced-motion, hero geometry unchanged). `tsc` clean; clean
+      `next build`; screenshots verify the new light menu, the Services
+      icon card, the PC dropdown and the cookie pill on both devices.
+
 ---
 
 ## 5. Roadmap — what the next agent must build (in order)

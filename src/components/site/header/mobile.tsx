@@ -10,9 +10,10 @@ import {
   useTransform,
 } from "framer-motion";
 import { Logo } from "../logo";
-import { ChevronDown, TrailArrow } from "../icons";
+import { ChevronDown, PixelGrid, TrailArrow } from "../icons";
 import { cn } from "@/lib/utils";
 import { CONTACT, NAV_LINKS } from "./nav-data";
+import { MENU_ICONS } from "./menu-icons";
 import { Clock } from "./clock";
 import { useHeaderState } from "./state";
 import { useHeaderTheme } from "./theme";
@@ -222,17 +223,15 @@ export function HeaderMobile() {
             exit={{ opacity: 0, y: -12, transition: { duration: 0.28, ease: [0.4, 0, 0.2, 1] } }}
             transition={{ duration: 0.28, ease: EASE }}
             style={{ transformOrigin: "50% 0%", willChange: "transform, opacity" }}
-            className="fixed inset-0 z-[60] flex flex-col bg-navy-deep"
+            className="fixed inset-0 z-[60] flex flex-col bg-[#d9eaf3]"
             role="dialog"
             aria-modal="true"
             aria-label="Site menu"
           >
-            <div className="noise-overlay" />
-
             {/* overlay top bar — mirrors the floating pill's inset */}
             <div className="px-4 pt-2.5">
               <div className="flex h-16 items-center justify-between px-4">
-                <Logo />
+                <Logo tone="dark" />
                 <button
                   onClick={() => setOpen(false)}
                   aria-label="Close menu"
@@ -271,13 +270,13 @@ export function HeaderMobile() {
                               duration: 0.28,
                               ease: [0.22, 1, 0.36, 1],
                             }}
-                            className="dot-rule last:border-0"
+                            className="dot-rule-dark last:border-0"
                           >
-                            <div className="flex items-center justify-between gap-4 py-3.5">
+                            <div className="flex items-center justify-between gap-4 py-4">
                               <a
                                 href={link.href}
                                 onClick={close}
-                                className="font-heading flex-1 text-[1.4rem] font-medium text-white transition-colors hover:text-amber-brand sm:text-3xl"
+                                className="font-heading flex-1 text-[1.55rem] font-medium text-ink transition-colors hover:text-amber-brand sm:text-3xl"
                               >
                                 {link.label}
                               </a>
@@ -290,8 +289,8 @@ export function HeaderMobile() {
                                 className={cn(
                                   "flex h-10 w-10 shrink-0 items-center justify-center rounded-full border transition-colors duration-200",
                                   isOpen
-                                    ? "border-amber-brand/60 text-amber-brand"
-                                    : "border-white/15 text-white/60 hover:border-amber-brand hover:text-amber-brand"
+                                    ? "border-ink/70 text-ink"
+                                    : "border-ink/25 text-ink/60 hover:border-ink hover:text-ink"
                                 )}
                               >
                                 <motion.span
@@ -304,7 +303,9 @@ export function HeaderMobile() {
                               </button>
                             </div>
 
-                            {/* submenu — smooth height reveal, one open at a time */}
+                            {/* submenu — musemind white icon card: eyebrow,
+                                [pictogram] Title → + tagline rows, hairlines.
+                                Smooth height reveal, one open at a time. */}
                             <AnimatePresence initial={false}>
                               {isOpen && (
                                 <motion.ul
@@ -314,18 +315,37 @@ export function HeaderMobile() {
                                   transition={{ duration: 0.28, ease: EASE }}
                                   className="overflow-hidden"
                                 >
-                                  <li className="flex flex-col pb-4 pl-1">
-                                    {link.children.map((child) => (
-                                      <a
-                                        key={child}
-                                        href={link.href}
-                                        onClick={close}
-                                        className="group flex items-center gap-3 py-2 text-[15px] text-white/60 transition-colors hover:text-amber-brand"
-                                      >
-                                        <span className="h-1 w-1 rounded-[2px] bg-white/30 transition-colors group-hover:bg-amber-brand" />
-                                        {child}
-                                      </a>
-                                    ))}
+                                  <li className="mb-5">
+                                    <div className="rounded-2xl bg-white p-2 shadow-[0_28px_70px_-30px_rgba(12,22,44,0.28)]">
+                                      <p className="px-4 pb-1 pt-3 text-[10px] uppercase tracking-[0.2em] text-ink/45">
+                                        {link.note}
+                                      </p>
+                                      {link.children.map((child) => {
+                                        const Icon =
+                                          MENU_ICONS[child.icon] ?? PixelGrid;
+                                        return (
+                                          <a
+                                            key={child.label}
+                                            href={link.href}
+                                            onClick={close}
+                                            className="group/item flex items-start gap-4 rounded-xl border-b border-ink/[0.07] px-3 py-3 transition-colors last:border-0 hover:bg-ink/[0.04]"
+                                          >
+                                            <span className="mt-0.5 shrink-0 text-ink/40 transition-colors duration-200 group-hover/item:text-amber-brand">
+                                              <Icon className="h-5 w-5" />
+                                            </span>
+                                            <span className="min-w-0 flex-1">
+                                              <span className="flex items-center gap-2.5 text-[15px] font-medium text-ink">
+                                                {child.label}
+                                                <TrailArrow className="h-2.5 w-[20px] shrink-0 text-ink/35 transition-colors duration-200 group-hover/item:text-amber-brand" />
+                                              </span>
+                                              <span className="mt-1 block text-[13px] leading-snug text-ink/55">
+                                                {child.tagline}
+                                              </span>
+                                            </span>
+                                          </a>
+                                        );
+                                      })}
+                                    </div>
                                   </li>
                                 </motion.ul>
                               )}
@@ -337,35 +357,35 @@ export function HeaderMobile() {
                   </nav>
 
                   {/* contact block */}
-                  <div className="mt-8 flex flex-col gap-5 border-t border-white/10 pt-6">
+                  <div className="mt-8 flex flex-col gap-5 border-t border-ink/10 pt-6">
                     <div>
-                      <p className="text-xs uppercase tracking-[0.2em] text-white/40">
+                      <p className="text-xs uppercase tracking-[0.2em] text-ink/45">
                         New business
                       </p>
                       <a
                         href={`mailto:${CONTACT.email}`}
-                        className="font-heading mt-2 block text-xl text-white hover:text-amber-brand"
+                        className="font-heading mt-2 block text-xl text-ink hover:text-amber-brand"
                       >
                         {CONTACT.email}
                       </a>
                       <a
                         href={CONTACT.phonePrimaryHref}
-                        className="tabular-clock mt-1.5 block text-sm text-white/70 transition-colors hover:text-amber-brand"
+                        className="tabular-clock mt-1.5 block text-sm text-ink/65 transition-colors hover:text-amber-brand"
                       >
                         {CONTACT.phonePrimary}
                       </a>
                       <a
                         href={CONTACT.phoneSecondaryHref}
-                        className="tabular-clock mt-1 block text-sm text-white/70 transition-colors hover:text-amber-brand"
+                        className="tabular-clock mt-1 block text-sm text-ink/65 transition-colors hover:text-amber-brand"
                       >
                         {CONTACT.phoneSecondary}
                       </a>
                     </div>
                     <div>
-                      <p className="text-xs uppercase tracking-[0.2em] text-white/40">
+                      <p className="text-xs uppercase tracking-[0.2em] text-ink/45">
                         Globally based
                       </p>
-                      <p className="mt-2 text-sm leading-relaxed text-white/70">
+                      <p className="mt-2 text-sm leading-relaxed text-ink/65">
                         {CONTACT.locations} · Remote-first,
                         <br />
                         working across time zones.
@@ -379,7 +399,7 @@ export function HeaderMobile() {
                       <TrailArrow className="h-3 w-[24px]" />
                       Contact us
                     </a>
-                    <Clock />
+                    <Clock className="text-ink/45" />
                   </div>
                 </div>
               </div>

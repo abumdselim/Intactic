@@ -3,6 +3,7 @@ import { Inter_Tight, Inter, Instrument_Serif } from "next/font/google";
 import "./globals.css";
 import { Toaster } from "@/components/ui/toaster";
 import { SmoothScroll } from "@/components/site/smooth-scroll";
+import { CookieNotice } from "@/components/site/cookie-notice";
 
 // Inter Tight — corporate neo-grotesk display face (PP Neue Montreal class),
 // used site-wide for headings/UI via --font-heading.
@@ -58,6 +59,7 @@ export default function RootLayout({
         {children}
         <SmoothScroll />
         <Toaster />
+        <CookieNotice />
       </body>
     </html>
   );
