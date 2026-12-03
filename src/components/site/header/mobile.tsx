@@ -18,22 +18,27 @@ import { useHeaderState } from "./state";
 import { useHeaderTheme } from "./theme";
 
 const EASE = [0.32, 0.72, 0, 1] as const;
-/** butter: soft spring — slight settle, never a bounce */
-const HIDE_SPRING = { type: "spring", stiffness: 300, damping: 34, mass: 0.9 } as const;
+/** butter: quick to react (light mass), never a bounce — high damping */
+const HIDE_SPRING = { type: "spring", stiffness: 320, damping: 30, mass: 0.75 } as const;
+/** pill birth: soft, slightly softer than the hide — it *eases in* */
+const SHELL_SPRING = { type: "spring", stiffness: 260, damping: 26, mass: 0.9 } as const;
 
 /**
  * Mobile header — the adaptive pill (client request, 2026-12):
  *
- * - FIRST SCREEN: no shell at all — the enlarged logo + MENU cluster
- *   floats free over the hero (client-approved look).
- * - ON SCROLL: a pill materializes around them (spring pop-in) and
- *   INVERTS against whatever section floats beneath it:
+ * - FIRST SCREEN: absolutely NO pill — not even the MENU button. The
+ *   enlarged logo + plain white MENU cluster floats free over the hero.
+ * - The moment scrolling starts (12px): the pill materializes around
+ *   them (soft spring birth) and INVERTS against the section beneath:
  *     dark section  → WHITE pill, NAVY (#0c162c) contents
  *     light section → INK (#12131a) pill, WHITE contents
- *   The MENU button is itself a pill and inverts with the theme.
- * - The color crossfade is driven by ONE spring value (physics-based,
- *   frame-rate independent — identical feel on 60/90/120Hz displays).
- * - Scrolling down floats the pill away; scrolling up glides it back.
+ *   In pill mode the MENU button becomes a mini-pill contrasting with
+ *   the shell.
+ * - ONE spring value ("mood": 0 first screen · 1 ink pill · 2 white pill)
+ *   drives EVERY color crossfade — physics-based, frame-rate independent.
+ * - Hide/show is deliberately hair-trigger (client request): a 2px/frame
+ *   down-drift floats the pill away, the lightest up-flick glides it
+ *   home — soft spring, slight settle, never a bounce.
  * - prefers-reduced-motion: everything snaps, nothing springs.
  *
  * Root wrapper carries `md:hidden`; the PC view lives in desktop.tsx.
@@ -44,25 +49,43 @@ export function HeaderMobile() {
   const overLight = useHeaderTheme();
   const reduced = useReducedMotion();
 
-  // theme source: 1 = "light palette" (at first screen: white MENU pill +
-  // white logo — the approved transparent look), 0 = inverted white pill
-  // over a dark section. Smoothed by a gentle spring into every color.
-  const themeTarget = scrolled ? (overLight ? 1 : 0) : 1;
-  const themeSource = useMotionValue(themeTarget);
+  // header "mood" — one spring drives EVERY color:
+  //   0 = FIRST SCREEN: no shell, plain white cluster over the dark hero
+  //       (MENU is bare text + dots — zero pill, client request)
+  //   1 = pill over a LIGHT section → INK shell, white contents
+  //   2 = pill over a DARK section  → WHITE shell, navy contents
+  const moodTarget = !scrolled ? 0 : overLight ? 1 : 2;
+  const moodSource = useMotionValue(moodTarget);
   useEffect(() => {
-    themeSource.set(themeTarget);
-  }, [themeTarget, themeSource]);
-  const theme = useSpring(themeSource, {
-    stiffness: 170,
+    moodSource.set(moodTarget);
+  }, [moodTarget, moodSource]);
+  const mood = useSpring(moodSource, {
+    stiffness: 190,
     damping: 26,
     restDelta: 0.001,
   });
 
-  // pill shell + contents crossfade, all from the single spring
-  const pillBg = useTransform(theme, [0, 1], ["#ffffff", "#12131a"]);
-  const fg = useTransform(theme, [0, 1], ["#0c162c", "#ffffff"]);
-  const menuBg = useTransform(theme, [0, 1], ["#0c162c", "#ffffff"]);
-  const menuFg = useTransform(theme, [0, 1], ["#ffffff", "#12131a"]);
+  // pill shell + contents crossfade, all from the single mood spring
+  const pillBg = useTransform(mood, [0, 1, 2], [
+    "rgba(18,19,26,0)",
+    "#12131a",
+    "#ffffff",
+  ]);
+  const fg = useTransform(mood, [0, 1, 2], ["#ffffff", "#ffffff", "#0c162c"]);
+  const menuBg = useTransform(mood, [0, 1, 2], [
+    "rgba(255,255,255,0)",
+    "#ffffff",
+    "#0c162c",
+  ]);
+  const menuFg = useTransform(mood, [0, 1, 2], ["#ffffff", "#12131a", "#ffffff"]);
+  // mini-dots chip + dots: transparent chip / white dots on the first
+  // screen; inside the pill the chip contrasts with the button fill
+  const chipBg = useTransform(mood, [0, 1, 2], [
+    "rgba(255,255,255,0)",
+    "#12131a",
+    "#ffffff",
+  ]);
+  const dotBg = useTransform(mood, [0, 1, 2], ["#ffffff", "#ffffff", "#0c162c"]);
 
   const [open, setOpen] = useState(false);
   const [openSection, setOpenSection] = useState<string | null>(null);
@@ -84,28 +107,31 @@ export function HeaderMobile() {
     };
   }, [open]);
 
-  const shellAnim = reduced
-    ? { duration: 0 }
-    : ({ type: "spring", stiffness: 340, damping: 30 } as const);
-
   return (
     <div className="md:hidden">
       <motion.header
         initial={false}
-        animate={{ y: hidden ? "-150%" : "0%" }}
-        transition={HIDE_SPRING}
-        style={{ willChange: "transform" }}
+        animate={{
+          y: hidden ? "-150%" : "0%",
+          opacity: hidden ? 0 : 1,
+          scale: hidden ? 0.97 : 1,
+        }}
+        transition={reduced ? { duration: 0 } : HIDE_SPRING}
+        style={{ willChange: "transform, opacity" }}
         className="fixed inset-x-0 top-0 z-50"
       >
         <div className="px-4 pt-2.5">
           <div className="relative flex h-16 items-center justify-between px-4">
-            {/* pill shell — materializes on scroll behind the cluster,
-                then inverts against the section floating beneath it */}
+            {/* pill shell — materializes the moment scrolling starts (12px),
+                behind the cluster, then inverts against the section beneath */}
             <motion.div
               aria-hidden="true"
               initial={false}
-              animate={{ opacity: scrolled ? 1 : 0, scale: scrolled ? 1 : 0.9 }}
-              transition={shellAnim}
+              animate={{
+                opacity: scrolled ? 1 : 0,
+                scale: scrolled ? 1 : 0.94,
+              }}
+              transition={reduced ? { duration: 0 } : SHELL_SPRING}
               style={{ backgroundColor: pillBg, willChange: "transform, opacity" }}
               className="absolute inset-0 rounded-full shadow-[0_14px_40px_-14px_rgba(2,8,20,0.6)]"
             />
@@ -142,21 +168,24 @@ export function HeaderMobile() {
                 onClick={() => setOpen(true)}
                 aria-expanded={open}
                 aria-label="Open menu"
+                whileTap={{ scale: 0.94 }}
                 style={{ backgroundColor: menuBg, color: menuFg }}
                 className="inline-flex items-center gap-2.5 rounded-full py-1.5 pl-4 pr-1.5 text-xs font-semibold tracking-wide transition-transform duration-200 hover:scale-[1.03]"
               >
                 MENU
+                {/* mini-dots chip — solid only in pill mode; on the first
+                    screen its bg is fully transparent → bare white dots */}
                 <motion.span
                   className="flex h-6 w-9 items-center justify-center rounded-full"
-                  style={{ backgroundColor: menuFg }}
+                  style={{ backgroundColor: chipBg }}
                 >
                   <motion.span
                     className="h-1 w-1 rounded-full"
-                    style={{ backgroundColor: menuBg }}
+                    style={{ backgroundColor: dotBg }}
                   />
                   <motion.span
                     className="ml-1 h-1 w-1 rounded-full"
-                    style={{ backgroundColor: menuBg }}
+                    style={{ backgroundColor: dotBg }}
                   />
                 </motion.span>
               </motion.button>

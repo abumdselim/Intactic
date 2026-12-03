@@ -338,6 +338,31 @@ wordmark via potrace, IoU 0.997). Never redraw the logo.
       lock + Lenis pause, 320px fit, reduced-motion static headline, no
       console errors; PC view re-checked over dark + light sections.
 
+25. **Mobile: zero-pill first screen + hair-trigger hide/show (client
+    request: pill only AFTER scrolling starts; hide/unhide must feel
+    extremely sensitive and buttery smooth).**
+    - **state.ts sensitivity**: `scrolled` threshold 24→12px (pill born
+      the moment scrolling starts); hide now dy>2 at y>96 (was dy>3 at
+      y>160), show on dy<-2, never hidden at y≤96. A 2px/frame drift is
+      already intent — verified: a 3px down-drift hides, a 3px up-flick
+      restores.
+    - **Zero-pill first screen**: MENU button's own mini-pill is GONE at
+      the top — one "mood" spring (0 first screen · 1 ink pill · 2 white
+      pill, stiffness 190 / damping 26) now drives EVERY color through
+      useTransform 3-stop ranges: mood 0 = transparent button bg,
+      transparent dots-chip, white MENU text + white dots, white logo.
+      Inside the pill (mood 1/2) the chip/dots contrast with the button
+      fill as before.
+    - **Feel**: HIDE_SPRING 320/30/0.75 (lighter mass = hair-trigger
+      response, high damping = no bounce) + opacity fade + 0.97 scale on
+      hide; SHELL_SPRING 260/26/0.9 (softer birth, scale 0.94→1);
+      whileTap 0.94 on MENU. reduced-motion: all snaps.
+    - Verified at DOM + vision level: first screen has NO pill anywhere
+      (logo 1.4× confirmed via rect 162.7/offset 116), white pill on dark
+      at 30px, ink pill over the light section, hide at +3px drift
+      (header top −110), restore on −3px, top reset, menu overlay, PC
+      header unaffected, clean `next build`.
+
 ---
 
 ## 5. Roadmap — what the next agent must build (in order)
