@@ -1,32 +1,32 @@
 import Link from "next/link";
 import { Header } from "@/components/site/header";
 import { Footer } from "@/components/site/footer";
-import { SHAMLAI_PRODUCT } from "./shamlai-data";
-import { PRODUCT_ICONS } from "./icons";
-import { TrailArrow, PixelGrid } from "../icons";
+import { SHAMLAI_PRODUCT, type TourFeature } from "./shamlai-data";
+import { TrailArrow } from "../icons";
 
 /**
- * Shamlai flagship product detail page (roadmap item 2 continuation —
- * client brief 2026-12-03: flagship products are written onto the products
- * page one by one, with real visuals). Built in the proven industry-detail
- * design language:
+ * Shamlai flagship product detail page — v2 (client brief, 2026-12-03:
+ * everything in English, a SHORT hero carrying the real Shamlai logo,
+ * then a feature-by-feature tour of every substantive capability — each
+ * with its own real desktop AND mobile screenshots and a detailed
+ * explanation, because the mobile-first truth of the product is part of
+ * the story).
  *
- *   • HERO — DARK navy, <Header live /> behaves exactly like home (free
- *     cluster at paint → pill on scroll → hide/show). The hero panel is the
- *     ONE signature element: a browser-chrome board carrying the real
- *     product screenshot + floating medallion + company-true stat strip.
- *   • WHAT (light) — the daily-work feature grid + a 3-screenshot gallery
- *     in window-chrome cards (real product, real pixels).
- *   • AI (dark) — four numbered steps down a hairline spine (the industry
- *     approach language) + the live AI-chat screenshot.
- *   • REALITIES (light) — four white cards mapping features to Bangladesh's
- *     ground realities (offline, baki culture, Bengali, honest engineering).
- *   • STACK (dark, quiet) — a chip strip, no heroics.
- *   • CTA — navy promo card + related chips (cross-links to the portfolio).
+ *   • HERO (dark) — logo tile, one headline, one line, two CTAs. Nothing else.
+ *   • TOUR (light) — 11 feature blocks, alternating; every block pairs the
+ *     desktop capture (window chrome) with the mobile capture (phone chrome)
+ *     where both exist, plus "why this is expert work" bullets.
+ *   • AI (dark) — the 4-step spine beside the real assistant captures.
+ *   • MOBILE-FIRST (light) — six phone-framed captures + the phone-first case.
+ *   • TOOLKIT (paper) — quiet 4-shot strip for the supporting features.
+ *   • REALITIES (light) — Bangladesh ground-realities cards + stack strip.
+ *   • CTA (dark promo) — live-product CTA + related chips.
  *
- * Fully responsive single template (no device split — same as the industry
- * pages): single column under md, grids from sm/md/lg up.
+ * Single responsive template (no device split): single column under md,
+ * grids from sm/md/lg up. All tour imagery lazy-loaded.
  */
+
+const P = SHAMLAI_PRODUCT;
 
 /* ── Browser-chrome frame (window mockup around a real screenshot) ── */
 
@@ -34,193 +34,105 @@ function WindowShot({
   src,
   alt,
   caption,
-  className = "",
+  dark = false,
+  eager = false,
 }: {
   src: string;
   alt: string;
   caption: string;
-  className?: string;
+  dark?: boolean;
+  eager?: boolean;
 }) {
   return (
-    <figure className={className}>
-      <div className="overflow-hidden rounded-2xl border border-white/10 bg-navy-soft shadow-[0_40px_110px_-45px_rgba(2,8,20,0.85)]">
-        <div className="flex items-center gap-2 border-b border-white/10 px-4 py-2.5">
-          <span className="h-2 w-2 rounded-full bg-white/25" />
-          <span className="h-2 w-2 rounded-full bg-white/25" />
-          <span className="h-2 w-2 rounded-full bg-white/25" />
-          <span className="ml-3 truncate rounded-full bg-white/8 px-3 py-0.5 text-[10px] text-white/45">
+    <figure className="min-w-0 flex-1">
+      <div
+        className={`overflow-hidden rounded-2xl border shadow-[0_30px_80px_-40px_rgba(2,8,20,0.45)] ${
+          dark
+            ? "border-white/10 bg-navy-soft"
+            : "border-navy/10 bg-white"
+        }`}
+      >
+        <div
+          className={`flex items-center gap-2 border-b px-4 py-2.5 ${
+            dark ? "border-white/10" : "border-navy/10"
+          }`}
+        >
+          <span className={`h-2 w-2 rounded-full ${dark ? "bg-white/25" : "bg-navy/15"}`} />
+          <span className={`h-2 w-2 rounded-full ${dark ? "bg-white/25" : "bg-navy/15"}`} />
+          <span className={`h-2 w-2 rounded-full ${dark ? "bg-white/25" : "bg-navy/15"}`} />
+          <span
+            className={`ml-3 truncate rounded-full px-3 py-0.5 text-[10px] ${
+              dark ? "bg-white/8 text-white/45" : "bg-[#d9eaf3] text-navy/60"
+            }`}
+          >
             shamlai.app
           </span>
         </div>
-        {/* width/height reserve the intrinsic 1280x800 box before load —
-            lazy images can no longer shift layout as they pop in
-            (audit 2026-12-03: every asset in this page is 1280x800) */}
         <img
           src={src}
           alt={alt}
-          width={1280}
-          height={800}
-          loading="lazy"
+          loading={eager ? undefined : "lazy"}
           className="block h-auto w-full"
         />
       </div>
-      <figcaption className="mt-3 text-[12.5px] leading-relaxed text-white/55">
+      <figcaption
+        className={`mt-3 text-[12.5px] leading-relaxed ${
+          dark ? "text-white/55" : "text-ink/60"
+        }`}
+      >
         {caption}
       </figcaption>
     </figure>
   );
 }
 
-/* ── Hero ─────────────────────────────────────────────────── */
+/* ── Phone-chrome frame (mobile screenshot in a handset shell) ── */
 
-function HeroSection() {
-  const p = SHAMLAI_PRODUCT;
-  const Icon = PRODUCT_ICONS[p.icon] ?? PixelGrid;
+function PhoneShot({
+  src,
+  alt,
+  caption,
+  dark = false,
+  className = "",
+  eager = false,
+}: {
+  src: string;
+  alt: string;
+  caption: string;
+  dark?: boolean;
+  className?: string;
+  eager?: boolean;
+}) {
   return (
-    <section
-      id="top"
-      data-header-theme="dark"
-      className="relative overflow-hidden bg-navy-deep text-white"
-    >
-      {/* brand blooms — mirrored from home/industry heroes */}
+    <figure className={`shrink-0 ${className}`}>
       <div
-        aria-hidden="true"
-        className="pointer-events-none absolute -top-56 right-[-10%] h-[34rem] w-[70vw] rounded-full opacity-25 blur-3xl"
-        style={{
-          background:
-            "radial-gradient(closest-side, rgba(245,165,36,0.35), rgba(7,15,32,0))",
-        }}
-      />
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute bottom-[-20%] left-[-10%] h-[26rem] w-[50vw] rounded-full opacity-30 blur-3xl"
-        style={{
-          background:
-            "radial-gradient(closest-side, rgba(27,58,128,0.55), rgba(7,15,32,0))",
-        }}
-      />
-
-      <div className="relative mx-auto grid max-w-[1400px] items-center gap-10 px-5 pb-16 pt-28 md:grid-cols-[1.05fr_0.95fr] md:px-10 md:pb-24 md:pt-40 lg:gap-14">
-        <div>
-          {/* breadcrumb */}
-          <nav aria-label="Breadcrumb" className="mb-6">
-            <ol className="flex flex-wrap items-center gap-2 text-xs text-white/50">
-              <li>
-                <Link href="/" className="transition-colors hover:text-white">
-                  Home
-                </Link>
-              </li>
-              <li aria-hidden="true">/</li>
-              <li>
-                <Link
-                  href="/products"
-                  className="transition-colors hover:text-white"
-                >
-                  Products
-                </Link>
-              </li>
-              <li aria-hidden="true">/</li>
-              <li aria-current="page" className="text-white/80">
-                {p.hero.breadcrumb}
-              </li>
-            </ol>
-          </nav>
-
-          <p className="flex items-center gap-2.5 text-[11px] font-medium uppercase tracking-[0.22em] text-white/60">
-            <span
-              className="bg-gradient-brand h-px w-4 shrink-0"
-              aria-hidden="true"
-            />
-            {p.hero.eyebrow}
-          </p>
-
-          <h1 className="font-heading mt-4 max-w-[20ch] text-[2.7rem] font-bold leading-[1.05] tracking-tight text-white sm:text-6xl md:text-[4.2rem]">
-            {p.hero.headline}{" "}
-            <span className="text-gradient-brand">{p.hero.accent}</span>
-          </h1>
-
-          <p className="mt-6 max-w-[58ch] leading-relaxed text-white/70 md:text-lg">
-            {p.hero.intro}
-          </p>
-
-          <ul className="mt-8 flex flex-wrap gap-2.5">
-            {p.hero.chips.map((chip) => (
-              <li
-                key={chip}
-                className="rounded-full border border-white/15 bg-white/[0.04] px-4 py-1.5 text-xs font-medium tracking-wide text-white/80"
-              >
-                {chip}
-              </li>
-            ))}
-          </ul>
-
-          <div className="mt-9 flex flex-col gap-3 sm:flex-row sm:items-center">
-            <a
-              href={p.liveUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="bg-gradient-brand inline-flex w-fit items-center justify-center gap-3 rounded-full px-7 py-3.5 text-[15px] font-semibold text-white transition-transform duration-200 hover:scale-[1.03]"
-            >
-              <TrailArrow className="h-3 w-[24px]" />
-              {p.ctaLive}
-            </a>
-            <Link
-              href="/contact"
-              className="inline-flex w-fit items-center justify-center gap-2.5 rounded-full border border-white/20 px-7 py-3.5 text-[15px] font-semibold text-white transition-colors duration-200 hover:border-white/50 hover:bg-white/[0.04]"
-            >
-              {p.ctaContact}
-            </Link>
-          </div>
-        </div>
-
-        {/* hero panel — real product screenshot in window chrome + honest stats */}
-        <div className="relative mx-auto w-full max-w-[540px] md:mx-0 md:justify-self-end">
-          <div className="relative overflow-hidden rounded-3xl border border-white/10 bg-navy-soft shadow-[0_50px_120px_-40px_rgba(2,8,20,0.8)]">
-            <div className="flex items-center gap-2 border-b border-white/10 px-5 py-3.5">
-              <span className="h-2.5 w-2.5 rounded-full bg-white/20" />
-              <span className="h-2.5 w-2.5 rounded-full bg-white/20" />
-              <span className="h-2.5 w-2.5 rounded-full bg-white/20" />
-              <span className="ml-4 truncate rounded-full bg-white/8 px-4 py-1 text-[11px] text-white/45">
-                shamlai.app — owner dashboard
-              </span>
-            </div>
-            <img
-              src="/products/shamlai/dashboard.jpg"
-              alt={p.gallery[0].alt}
-              width={1280}
-              height={800}
-              loading="eager"
-              className="block h-auto w-full"
-            />
-            {/* stat strip — company-true numbers only (§2.1.3) */}
-            <div className="grid grid-cols-3 divide-x divide-white/10 border-t border-white/10">
-              {p.stats.map((s) => (
-                <div key={s.label} className="px-2.5 py-3.5 text-center md:px-4">
-                  <p className="font-heading text-lg font-bold text-white tabular-nums md:text-2xl">
-                    {s.value}
-                  </p>
-                  <p className="mt-0.5 text-[10px] leading-tight text-white/60 md:text-[11px]">
-                    {s.label}
-                  </p>
-                </div>
-              ))}
-            </div>
-          </div>
-
-          {/* floating medallion — mirrors the industry heroes */}
-          <div className="absolute -top-5 -left-3 flex h-14 w-14 items-center justify-center rounded-2xl border border-white/12 bg-white text-navy shadow-[0_20px_50px_-15px_rgba(2,8,20,0.7)] md:-left-6 md:h-16 md:w-16">
-            <Icon className="h-7 w-7 md:h-8 md:w-8" />
-          </div>
-          <span className="absolute -bottom-4 right-4 inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-navy px-4 py-1.5 text-[11px] font-medium tracking-wide text-white/85 shadow-[0_16px_40px_-18px_rgba(2,8,20,0.9)]">
-            <span
-              aria-hidden="true"
-              className="h-1.5 w-1.5 rounded-full bg-amber-brand"
-            />
-            {p.status}
-          </span>
+        className={`rounded-[1.9rem] border p-1.5 shadow-[0_24px_60px_-30px_rgba(2,8,20,0.55)] ${
+          dark ? "border-white/15 bg-navy-soft" : "border-navy/15 bg-white"
+        }`}
+      >
+        <div className="relative overflow-hidden rounded-[1.55rem]">
+          <img
+            src={src}
+            alt={alt}
+            loading={eager ? undefined : "lazy"}
+            className="block h-auto w-full"
+          />
+          <span
+            aria-hidden="true"
+            className={`absolute left-1/2 top-1.5 h-1.5 w-14 -translate-x-1/2 rounded-full ${
+              dark ? "bg-white/30" : "bg-navy/20"
+            }`}
+          />
         </div>
       </div>
-    </section>
+      <figcaption
+        className={`mt-2.5 text-center text-[11.5px] leading-relaxed ${
+          dark ? "text-white/55" : "text-ink/60"
+        }`}
+      >
+        {caption}
+      </figcaption>
+    </figure>
   );
 }
 
@@ -240,7 +152,7 @@ function SectionHeading({
   dark?: boolean;
 }) {
   return (
-    <div className="max-w-[720px]">
+    <div className="max-w-[760px]">
       <p
         className={`flex items-center gap-2.5 text-[11px] font-medium uppercase tracking-[0.22em] ${
           dark ? "text-white/55" : "text-navy"
@@ -268,10 +180,202 @@ function SectionHeading({
   );
 }
 
-/* ── What (light) ─────────────────────────────────────────── */
+/* ── HERO — minimal by design (client brief: "অল্প কথায় মূল কথা") ── */
 
-function WhatSection() {
-  const p = SHAMLAI_PRODUCT;
+function HeroSection() {
+  return (
+    <section
+      id="top"
+      data-header-theme="dark"
+      className="relative overflow-hidden bg-navy-deep text-white"
+    >
+      {/* brand blooms — mirrored from home/industry heroes */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -top-56 right-[-10%] h-[34rem] w-[70vw] rounded-full opacity-25 blur-3xl"
+        style={{
+          background:
+            "radial-gradient(closest-side, rgba(245,165,36,0.35), rgba(7,15,32,0))",
+        }}
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute bottom-[-20%] left-[-10%] h-[26rem] w-[50vw] rounded-full opacity-30 blur-3xl"
+        style={{
+          background:
+            "radial-gradient(closest-side, rgba(27,58,128,0.55), rgba(7,15,32,0))",
+        }}
+      />
+
+      <div className="relative mx-auto grid max-w-[1400px] items-center gap-10 px-5 pb-16 pt-28 md:grid-cols-[1.15fr_0.85fr] md:px-10 md:pb-20 md:pt-40 lg:gap-16">
+        <div>
+          {/* breadcrumb */}
+          <nav aria-label="Breadcrumb" className="mb-6">
+            <ol className="flex flex-wrap items-center gap-2 text-xs text-white/50">
+              <li>
+                <Link href="/" className="transition-colors hover:text-white">
+                  Home
+                </Link>
+              </li>
+              <li aria-hidden="true">/</li>
+              <li>
+                <Link
+                  href="/products"
+                  className="transition-colors hover:text-white"
+                >
+                  Products
+                </Link>
+              </li>
+              <li aria-hidden="true">/</li>
+              <li aria-current="page" className="text-white/80">
+                {P.hero.breadcrumb}
+              </li>
+            </ol>
+          </nav>
+
+          <p className="flex items-center gap-2.5 text-[11px] font-medium uppercase tracking-[0.22em] text-white/60">
+            <span
+              className="bg-gradient-brand h-px w-4 shrink-0"
+              aria-hidden="true"
+            />
+            {P.hero.eyebrow}
+          </p>
+
+          <h1 className="font-heading mt-4 max-w-[16ch] text-[2.7rem] font-bold leading-[1.05] tracking-tight text-white sm:text-6xl md:text-[4.2rem]">
+            {P.hero.headline}{" "}
+            <span className="text-gradient-brand">{P.hero.accent}</span>
+          </h1>
+
+          <p className="mt-6 max-w-[52ch] leading-relaxed text-white/70 md:text-lg">
+            {P.hero.line}
+          </p>
+
+          <div className="mt-9 flex flex-col gap-3 sm:flex-row sm:items-center">
+            <a
+              href={P.liveUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="bg-gradient-brand inline-flex w-fit items-center justify-center gap-3 rounded-full px-7 py-3.5 text-[15px] font-semibold text-white transition-transform duration-200 hover:scale-[1.03]"
+            >
+              <TrailArrow className="h-3 w-[24px]" />
+              {P.ctaLive}
+            </a>
+            <Link
+              href="/contact"
+              className="inline-flex w-fit items-center justify-center gap-2.5 rounded-full border border-white/20 px-7 py-3.5 text-[15px] font-semibold text-white transition-colors duration-200 hover:border-white/50 hover:bg-white/[0.04]"
+            >
+              {P.ctaContact}
+            </Link>
+          </div>
+        </div>
+
+        {/* the real Shamlai logo — the brief: hero carries THIS image, little else */}
+        <div className="relative mx-auto w-full max-w-[340px] md:mx-0 md:w-full md:max-w-[420px] md:justify-self-end">
+          <div className="relative overflow-hidden rounded-3xl border border-white/12 shadow-[0_50px_120px_-40px_rgba(2,8,20,0.8)]">
+            <img
+              src={P.hero.logo}
+              alt="Shamlai — শামলাই logo"
+              loading="eager"
+              className="block aspect-square h-auto w-full"
+            />
+          </div>
+          <span className="absolute -bottom-4 left-4 inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-navy px-4 py-1.5 text-[11px] font-medium tracking-wide text-white/85 shadow-[0_16px_40px_-18px_rgba(2,8,20,0.9)] md:left-6">
+            <span
+              aria-hidden="true"
+              className="h-1.5 w-1.5 rounded-full bg-amber-brand"
+            />
+            {P.status}
+          </span>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+/* ── TOUR (light) — feature by feature, real captures both devices ── */
+
+function FeaturePoints({ points, dark = false }: { points: readonly string[]; dark?: boolean }) {
+  return (
+    <ul className="mt-6 space-y-2.5">
+      {points.map((pt) => (
+        <li key={pt} className="flex items-start gap-3">
+          <span
+            aria-hidden="true"
+            className="bg-gradient-brand mt-[7px] h-1.5 w-1.5 shrink-0 rounded-full"
+          />
+          <span
+            className={`text-[13.5px] leading-relaxed ${
+              dark ? "text-white/70" : "text-ink/70"
+            }`}
+          >
+            {pt}
+          </span>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+function FeatureBlock({
+  f,
+  flip,
+}: {
+  f: TourFeature;
+  flip: boolean;
+}) {
+  return (
+    <article className="grid items-start gap-10 lg:grid-cols-[0.82fr_1.18fr] lg:gap-14">
+      {/* text column */}
+      <div className={flip ? "lg:order-2" : ""}>
+        <div className="flex items-baseline gap-4">
+          <span
+            aria-hidden="true"
+            className="font-heading text-[2.6rem] font-bold leading-none tracking-tight text-navy/15 md:text-[3.2rem]"
+          >
+            {f.no}
+          </span>
+          <div>
+            <h3 className="font-heading text-[1.5rem] font-semibold leading-tight tracking-tight text-ink md:text-[1.9rem]">
+              {f.title}
+            </h3>
+            <p className="mt-1.5 text-[13.5px] font-medium leading-relaxed text-navy/75">
+              {f.sub}
+            </p>
+          </div>
+        </div>
+
+        {f.body.map((para) => (
+          <p key={para.slice(0, 24)} className="mt-5 text-[14.5px] leading-relaxed text-ink/70">
+            {para}
+          </p>
+        ))}
+
+        <FeaturePoints points={f.points} />
+      </div>
+
+      {/* media column — desktop window + phone, or two windows */}
+      <div className={flip ? "lg:order-1" : ""}>
+        {f.desktop2 ? (
+          <div className="grid gap-6">
+            <WindowShot src={f.desktop.src} alt={f.desktop.alt} caption={f.desktop.caption} />
+            <WindowShot src={f.desktop2.src} alt={f.desktop2.alt} caption={f.desktop2.caption} />
+          </div>
+        ) : f.mobile ? (
+          <div className="flex flex-col items-center gap-6 sm:flex-row sm:items-start">
+            <WindowShot src={f.desktop.src} alt={f.desktop.alt} caption={f.desktop.caption} />
+            <div className="w-[170px] sm:w-[150px] lg:w-[168px]">
+              <PhoneShot src={f.mobile.src} alt={f.mobile.alt} caption={f.mobile.caption} />
+            </div>
+          </div>
+        ) : (
+          <WindowShot src={f.desktop.src} alt={f.desktop.alt} caption={f.desktop.caption} />
+        )}
+      </div>
+    </article>
+  );
+}
+
+function TourSection() {
   return (
     <section
       data-header-theme="light"
@@ -280,62 +384,15 @@ function WhatSection() {
       <div className="noise-overlay" />
       <div className="relative mx-auto max-w-[1400px] px-5 py-20 md:px-10 md:py-28">
         <SectionHeading
-          eyebrow="What it does"
-          title={p.whatTitle}
-          accent={p.whatAccent}
-          intro={p.whatIntro}
+          eyebrow="The feature tour"
+          title={P.tourTitle}
+          accent={P.tourAccent}
+          intro={P.tourIntro}
         />
 
-        {/* screenshot gallery — the real product, three windows */}
-        <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3 md:mt-16 lg:gap-6">
-          {p.gallery.map((shot, i) => (
-            <figure
-              key={shot.src}
-              className="group relative flex flex-col overflow-hidden rounded-2xl border border-navy/10 bg-white/80 p-3 shadow-[0_18px_50px_-30px_rgba(12,22,44,0.18)] transition-transform duration-300 hover:-translate-y-1 md:p-3.5"
-            >
-              <span
-                aria-hidden="true"
-                className="font-heading pointer-events-none absolute -right-1 -top-3 select-none text-[3.4rem] font-bold leading-none tracking-tight text-navy/[0.06] transition-colors duration-300 group-hover:text-navy/[0.1]"
-              >
-                {String(i + 1).padStart(2, "0")}
-              </span>
-              <div className="overflow-hidden rounded-xl border border-navy/10">
-                <img
-                  src={shot.src}
-                  alt={shot.alt}
-                  width={1280}
-                  height={800}
-                  loading="lazy"
-                  className="block h-auto w-full"
-                />
-              </div>
-              <figcaption className="mt-3 px-1 pb-1 text-[12.5px] leading-relaxed text-ink/65">
-                {shot.caption}
-              </figcaption>
-            </figure>
-          ))}
-        </div>
-
-        {/* feature grid */}
-        <div className="mt-12 grid gap-5 sm:grid-cols-2 md:mt-16 lg:grid-cols-3 lg:gap-6">
-          {p.features.map((f, i) => (
-            <article
-              key={f.title}
-              className="flex flex-col rounded-2xl border border-navy/10 bg-white/80 p-6 shadow-[0_18px_50px_-30px_rgba(12,22,44,0.18)] transition-transform duration-300 hover:-translate-y-1 md:p-7"
-            >
-              <span
-                aria-hidden="true"
-                className="font-heading text-[13px] font-semibold tabular-nums text-navy/40"
-              >
-                {String(i + 1).padStart(2, "0")}
-              </span>
-              <h3 className="font-heading mt-3 text-[1.15rem] font-semibold leading-snug text-ink">
-                {f.title}
-              </h3>
-              <p className="mt-3 text-[13.5px] leading-relaxed text-ink/65">
-                {f.body}
-              </p>
-            </article>
+        <div className="mt-16 flex flex-col gap-20 md:mt-20 md:gap-24">
+          {P.featureTour.map((f, i) => (
+            <FeatureBlock key={f.no} f={f} flip={i % 2 === 1} />
           ))}
         </div>
       </div>
@@ -343,10 +400,9 @@ function WhatSection() {
   );
 }
 
-/* ── AI (dark) ────────────────────────────────────────────── */
+/* ── AI (dark) — the flagship difference ──────────────────── */
 
 function AiSection() {
-  const p = SHAMLAI_PRODUCT;
   return (
     <section
       data-header-theme="dark"
@@ -354,10 +410,10 @@ function AiSection() {
     >
       <div className="relative mx-auto max-w-[1400px] px-5 py-20 md:px-10 md:py-28">
         <SectionHeading
-          eyebrow="The AI manager"
-          title={p.aiTitle}
-          accent={p.aiAccent}
-          intro={p.aiIntro}
+          eyebrow="Feature 12 — the reason it exists"
+          title={P.aiTitle}
+          accent={P.aiAccent}
+          intro={P.aiIntro}
           dark
         />
 
@@ -368,7 +424,7 @@ function AiSection() {
               aria-hidden="true"
               className="absolute bottom-4 left-[19px] top-4 w-px bg-gradient-to-b from-white/25 via-white/12 to-transparent md:left-[23px]"
             />
-            {p.aiSteps.map((step, i) => (
+            {P.aiSteps.map((step, i) => (
               <li key={step.title} className="relative flex gap-5 md:gap-7">
                 <span
                   aria-hidden="true"
@@ -388,13 +444,27 @@ function AiSection() {
             ))}
           </ol>
 
-          {/* the real AI chat, in window chrome */}
+          {/* the real assistant — desktop window + phone, sticky beside the steps */}
           <div className="lg:sticky lg:top-24">
-            <WindowShot
-              src={p.aiShot.src}
-              alt={p.aiShot.alt}
-              caption={p.aiShot.caption}
-            />
+            <div className="flex flex-col items-center gap-6 sm:flex-row sm:items-start">
+              <WindowShot
+                src={P.aiShot.src}
+                alt={P.aiShot.alt}
+                caption={P.aiShot.caption}
+                dark
+              />
+              <div className="w-[170px] sm:w-[150px] lg:w-[168px]">
+                <PhoneShot
+                  src={P.aiMobileShot.src}
+                  alt={P.aiMobileShot.alt}
+                  caption={P.aiMobileShot.caption}
+                  dark
+                />
+              </div>
+            </div>
+            <p className="mt-8 border-t border-white/10 pt-5 text-[12.5px] tracking-wide text-white/50">
+              {P.aiFootnote}
+            </p>
           </div>
         </div>
       </div>
@@ -402,10 +472,94 @@ function AiSection() {
   );
 }
 
-/* ── Realities (light) ────────────────────────────────────── */
+/* ── MOBILE-FIRST (light) — the phone-first proof ─────────── */
+
+function MobileFirstSection() {
+  return (
+    <section
+      data-header-theme="light"
+      className="relative overflow-hidden bg-white text-ink"
+    >
+      <div className="noise-overlay" />
+      <div className="relative mx-auto max-w-[1400px] px-5 py-20 md:px-10 md:py-28">
+        <SectionHeading
+          eyebrow="Mobile-first, by design"
+          title={P.mobileTitle}
+          accent={P.mobileAccent}
+          intro={P.mobileIntro}
+        />
+
+        <ul className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:gap-x-8">
+          {P.mobileBullets.map((b) => (
+            <li key={b} className="flex items-start gap-3 sm:items-center">
+              <span
+                aria-hidden="true"
+                className="bg-gradient-brand mt-[7px] h-1.5 w-1.5 shrink-0 rounded-full sm:mt-0"
+              />
+              <span className="text-[13.5px] font-medium leading-relaxed text-ink/75">
+                {b}
+              </span>
+            </li>
+          ))}
+        </ul>
+
+        {/* six real mobile screens in phone chrome */}
+        <div className="mt-14 grid grid-cols-2 gap-x-5 gap-y-10 sm:grid-cols-3 lg:grid-cols-6 lg:gap-x-4">
+          {P.mobileShots.map((s) => (
+            <div key={s.src} className="mx-auto w-full max-w-[210px]">
+              <PhoneShot src={s.src} alt={s.alt} caption={s.caption} />
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+/* ── TOOLKIT (paper) — the supporting features, quietly ───── */
+
+function ToolkitSection() {
+  return (
+    <section
+      data-header-theme="light"
+      className="relative overflow-hidden bg-[#eef4f8] text-ink"
+    >
+      <div className="noise-overlay" />
+      <div className="relative mx-auto max-w-[1400px] px-5 py-16 md:px-10 md:py-20">
+        <p className="text-[11px] font-medium uppercase tracking-[0.22em] text-navy">
+          {P.kitTitle} <span className="text-navy/45">{P.kitAccent}</span>
+        </p>
+        <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          {P.kitItems.map((k) => (
+            <figure
+              key={k.src}
+              className="group relative flex flex-col overflow-hidden rounded-2xl border border-navy/10 bg-white/85 p-3 shadow-[0_18px_50px_-30px_rgba(12,22,44,0.18)] transition-transform duration-300 hover:-translate-y-1"
+            >
+              <div className="overflow-hidden rounded-xl border border-navy/10">
+                <img
+                  src={k.src}
+                  alt={k.alt}
+                  loading="lazy"
+                  className="block h-auto w-full"
+                />
+              </div>
+              <figcaption className="mt-3 px-1 pb-1">
+                <p className="text-[14px] font-semibold text-ink">{k.title}</p>
+                <p className="mt-1 text-[12.5px] leading-relaxed text-ink/60">
+                  {k.caption}
+                </p>
+              </figcaption>
+            </figure>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+/* ── REALITIES (light) ────────────────────────────────────── */
 
 function RealitiesSection() {
-  const p = SHAMLAI_PRODUCT;
   return (
     <section
       data-header-theme="light"
@@ -415,13 +569,13 @@ function RealitiesSection() {
       <div className="relative mx-auto max-w-[1400px] px-5 py-20 md:px-10 md:py-28">
         <SectionHeading
           eyebrow="Why it fits"
-          title={p.bdTitle}
-          accent={p.bdAccent}
-          intro={p.bdIntro}
+          title={P.bdTitle}
+          accent={P.bdAccent}
+          intro={P.bdIntro}
         />
 
         <div className="mt-12 grid gap-5 sm:grid-cols-2 md:mt-16 lg:gap-6">
-          {p.realities.map((r) => (
+          {P.realities.map((r) => (
             <article
               key={r.title}
               className="flex flex-col rounded-2xl border border-navy/10 bg-white/80 p-6 shadow-[0_18px_50px_-30px_rgba(12,22,44,0.18)] transition-transform duration-300 hover:-translate-y-1 md:p-7"
@@ -439,14 +593,14 @@ function RealitiesSection() {
         {/* quiet stack strip — chips only, no heroics */}
         <div className="mt-14 rounded-2xl border border-navy/10 bg-white/80 p-6 shadow-[0_18px_50px_-30px_rgba(12,22,44,0.18)] md:p-8">
           <p className="text-[11px] font-medium uppercase tracking-[0.22em] text-navy">
-            {p.stackTitle}{" "}
-            <span className="text-navy/45">{p.stackAccent}</span>
+            {P.stackTitle}{" "}
+            <span className="text-navy/45">{P.stackAccent}</span>
           </p>
           <p className="mt-3 max-w-[74ch] text-[13.5px] leading-relaxed text-ink/65">
-            {p.stackIntro}
+            {P.stackIntro}
           </p>
           <ul className="mt-5 flex flex-wrap gap-2.5">
-            {p.stackChips.map((c) => (
+            {P.stackChips.map((c) => (
               <li
                 key={c}
                 className="rounded-full border border-navy/15 bg-[#d9eaf3] px-4 py-1.5 text-xs font-medium tracking-wide text-navy"
@@ -456,23 +610,6 @@ function RealitiesSection() {
             ))}
           </ul>
         </div>
-
-        {/* inventory shot under the stack strip — the operational proof */}
-        <figure className="mt-10">
-          <div className="mx-auto max-w-[900px] overflow-hidden rounded-2xl border border-navy/10 shadow-[0_24px_70px_-38px_rgba(12,22,44,0.35)]">
-            <img
-              src={p.inventoryShot.src}
-              alt={p.inventoryShot.alt}
-              width={1280}
-              height={800}
-              loading="lazy"
-              className="block h-auto w-full"
-            />
-          </div>
-          <figcaption className="mt-3 text-center text-[12.5px] leading-relaxed text-ink/55">
-            {p.inventoryShot.caption}
-          </figcaption>
-        </figure>
       </div>
     </section>
   );
@@ -488,7 +625,6 @@ const RELATED = [
 ];
 
 function CtaSection() {
-  const p = SHAMLAI_PRODUCT;
   return (
     <section
       data-header-theme="dark"
@@ -508,15 +644,15 @@ function CtaSection() {
           <div className="relative grid items-center gap-10 lg:grid-cols-[1.4fr_1fr]">
             <div>
               <h2 className="font-heading text-3xl font-semibold leading-[1.1] tracking-tight text-white md:text-[2.6rem]">
-                {p.ctaTitle}
+                {P.ctaTitle}
               </h2>
               <p className="mt-4 max-w-[52ch] leading-relaxed text-white/65">
-                {p.ctaBody}
+                {P.ctaBody}
               </p>
             </div>
             <div className="flex flex-col items-start gap-4 lg:items-end">
               <a
-                href={p.liveUrl}
+                href={P.liveUrl}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="bg-gradient-brand inline-flex w-full items-center justify-center gap-3 rounded-full px-8 py-4 text-[15px] font-semibold text-white transition-transform duration-200 hover:scale-[1.03] sm:w-fit"
@@ -568,8 +704,10 @@ export function ShamlaiProductPage() {
       <Header live />
       <main className="flex-1">
         <HeroSection />
-        <WhatSection />
+        <TourSection />
         <AiSection />
+        <MobileFirstSection />
+        <ToolkitSection />
         <RealitiesSection />
         <CtaSection />
       </main>

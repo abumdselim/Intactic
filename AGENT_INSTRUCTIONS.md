@@ -1727,6 +1727,58 @@ wordmark via potrace, IoU 0.997). Never redraw the logo.
 
 ---
 
+51. **Shamlai page v2 — full feature tour with real desktop+mobile captures
+    (client request, 2026-12-03: "প্রতিটা ফিচার ধরে ধরে … প্রতিটা ফিচার কে
+    আলাদা আলাদা ভাবে স্ক্রিনশট … মোবাইল ভিউতেও দারুণ কাজ করে স্ক্রিনশট দিয়ে
+    দেখাতে হবে … সব ইংরেজিতে … হিরোতে এর আইকনের এই ছবিটাই ইউজ করবে … হিরোতে
+    এত ব্যাপক ডিটেলস রাখার দরকার নাই").**
+    - **HERO now minimal:** breadcrumb + eyebrow + the same H1 + ONE line +
+      two CTAs on the left; the RIGHT panel is the client-uploaded real
+      Shamlai logo (blue square, শামলাই mark) as a rounded tile with the
+      "Live — shamlai.app" pill. Old screenshot-panel + stat-strip + chips
+      removed from the hero (stats now live as the AI-section footnote).
+      Asset: `public/products/shamlai/shamlai-logo.png` (640px, from the
+      client upload; the app repo's public/ logos match it).
+    - **Feature tour (new TourSection):** 11 alternating FeatureBlocks —
+      owner dashboard, counter POS, বাকির খাতা, inventory ERP, catalog &
+      categories (two desktop shots), sales book, expenses, finance/P&L,
+      scheduled reports, staff roles/RBAC, settings+branches+SMS gateways.
+      Each block: ghost numeral, title + one-line sub, TWO detailed English
+      paragraphs, 3 "why this is expert work" bullets, and real captures —
+      desktop in WindowShot chrome + mobile in a new PhoneShot handset
+      chrome (notch rail), stacked on mobile view, side-by-side from sm/lg.
+      AI manager kept as its own dark section (feature 12): 4-step spine +
+      assistant desktop+phone captures + stats footnote. Copy lives in
+      `shamlai-data.ts` (featureTour[], TourFeature type, aiSteps, new
+      mobileFirst + toolkit blocks).
+    - **Mobile-first section (new):** six phone-framed real captures (POS
+      cart, dues list, AI, dashboard, inventory, landing) + phone-first
+      case (৳12k Android, 44px targets, offline queue, same server rules).
+    - **Toolkit strip (new):** notifications / AI usage / gallery / help
+      cards on a paper background between the dark AI and light realities
+      sections; Realities + stack chips + CTA sections kept.
+    - **Screenshots are real:** re-ran the seeded local Shamlai instance
+      (demo password reset via scripts/set_shamlai_demo_password.py —
+      PBKDF2 same scheme as the app). 18 fresh captures (desktop 1440x900,
+      mobile 390x844@2x) via scripts/shamlai_tour_pw*.js — direct
+      playwright-core + agent-browser's Chrome with --single-process (the
+      sandbox's renderer crashes without it) and an init script that
+      neuters the PWA service worker (skipWaiting+clients.claim hijacks
+      navigations and wedges the automation daemon). 7 first-tour shots
+      reused; optimizer scripts/optimize_shamlai_shots_v2.py produced 25
+      JPEGs (1280w desktop / 480w mobile, q84, 2.0 MB total) in
+      public/products/shamlai/. POS mobile was shot with a live cart; the
+      assistant shots carry the AI's real ledger-grounded answers.
+    - **Verified:** tsc clean, eslint clean, `next build` clean (24 static
+      routes); /products/shamlai at 1440 AND 390: sw==cw (0px overflow),
+      all 29 product images loaded (lazy triggered via scripted scroll),
+      h1/section probes green; full-page renders reviewed visually on both
+      devices (scripts/verify_shamlai_page.js, download/screenshots/
+      shamlai/v2/verify-*.png). AI usage on other pages untouched; no
+      invented claims added ("among the first" carries the client's hedge).
+
+---
+
 ## 5. Roadmap — what the next agent must build (in order)
 
 Client-approved order. Build one section, screenshot, get approval, then
