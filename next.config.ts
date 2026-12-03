@@ -1,8 +1,13 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  // Static export — the site has no server features; Cloudflare Pages serves out/
-  output: "export",
+  // SERVER MODE (audit build 2026-12-03, client request: "এডমিন প্যানেল থেকে
+  // পরিবর্তন লাইভ সাইটে সাথে সাথে আপডেট — গিটহাবের উপরে নির্ভরতা ছাড়াই").
+  // The old `output: "export"` made the site a static folder — no server, no
+  // DB, so admin edits could only ship through a git commit + redeploy.
+  // The site now runs as a Next server: SQLite is the RUNTIME source of
+  // truth, admin saves write the DB and public pages (all force-dynamic)
+  // re-render from it on the very next request — instant, git-free.
   devIndicators: false,
   images: { unoptimized: true },
   typescript: {

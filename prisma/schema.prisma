@@ -1,8 +1,16 @@
-// This is your Prisma schema file,
-// learn more about it in the docs: https://pris.ly/d/prisma-schema
-
-// Looking for ways to speed up your queries, or scale easily with your serverless or edge functions?
-// Try Prisma Accelerate: https://pris.ly/cli/accelerate-init
+// SiteControl admin panel — the site's own runtime content database
+// (2026-12-03, client request: admin edits go LIVE instantly, no git in
+// the loop). SQLite via Prisma.
+//
+//  Lead        — contact-form submissions (admin triages them)
+//  ContentDoc  — one full page-data document per key, stored as JSON:
+//                  "industry:<slug>"   → the whole Industry object
+//                  "product:<slug>"    → the whole product data object
+//                  "products_index"    → PRODUCTS_PAGE (index page data)
+//                Public pages read DB-FIRST and fall back to the code
+//                data files — an empty/young database can never break
+//                the site, and "reset to code" is always possible.
+//  SiteSetting — scalar site-wide settings (contact info, socials).
 
 generator client {
   provider = "prisma-client-js"
@@ -13,20 +21,30 @@ datasource db {
   url      = env("DATABASE_URL")
 }
 
-model User {
+model Lead {
   id        String   @id @default(cuid())
-  email     String   @unique
-  name      String?
+  name      String
+  email     String
+  service   String
+  budget    String
+  details   String
+  status    String   @default("new") // new | read | replied | archived
   createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([status])
+}
+
+model ContentDoc {
+  key       String   @id
+  dataJson  String
+  published Boolean  @default(true)
+  order     Int      @default(0)
   updatedAt DateTime @updatedAt
 }
 
-model Post {
-  id        String   @id @default(cuid())
-  title     String
-  content   String?
-  published Boolean  @default(false)
-  authorId  String
-  createdAt DateTime @default(now())
+model SiteSetting {
+  key       String   @id
+  value     String
   updatedAt DateTime @updatedAt
 }

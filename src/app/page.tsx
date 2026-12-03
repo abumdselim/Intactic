@@ -4,15 +4,22 @@ import { Capabilities } from "@/components/site/capabilities";
 import { Industries } from "@/components/site/industries";
 import { FAQ } from "@/components/site/faq";
 import { Footer } from "@/components/site/footer";
+import { getIndustries } from "@/lib/content";
 
-export default function Home() {
+/** Server mode (SiteControl, 2026-12-03): every render reads the runtime
+    DB — admin saves are live here on the very next request, git-free. */
+export const dynamic = "force-dynamic";
+
+export default async function Home() {
+  const industries = await getIndustries();
+
   return (
     <div className="flex min-h-screen flex-col bg-navy-deep">
       <Header />
       <main className="flex-1">
         <Hero />
         <Capabilities />
-        <Industries />
+        <Industries items={industries} />
         <FAQ />
       </main>
       <Footer />

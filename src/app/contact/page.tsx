@@ -4,7 +4,12 @@ import { Footer } from "@/components/site/footer";
 import { ContactForm } from "@/components/site/contact/contact-form";
 import { AvailabilityWorldwide } from "@/components/site/contact/availability";
 import { Eyebrow } from "@/components/site/official/page-shell";
-import { CONTACT } from "@/components/site/header/nav-data";
+import { getSettings } from "@/lib/content";
+import { SETTINGS_DEFAULTS } from "@/lib/content";
+
+/** Server mode (SiteControl, 2026-12-03): renders per request so the
+    footer/contact settings follow the admin panel live. */
+export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
   title: "Contact — Start a project",
@@ -27,7 +32,10 @@ const lightLink =
  * #d9eaf3 and the header pill is the SCROLLED ink pill, pinned and frozen
  * from first paint (no header functionality on this page).
  */
-export default function ContactPage() {
+export default async function ContactPage() {
+  // SiteControl (2026-12-03): direct lines are admin-editable settings —
+  // they hit this page on the very next request after a save.
+  const settings = { ...SETTINGS_DEFAULTS, ...(await getSettings()) };
   return (
     <div className="flex min-h-screen flex-col bg-[#d9eaf3] text-ink">
       <Header />
@@ -68,7 +76,7 @@ export default function ContactPage() {
               <Eyebrow>Direct lines</Eyebrow>
 
               <a
-                href={`mailto:${CONTACT.email}`}
+                href={`mailto:${settings.email}`}
                 className="group rounded-2xl border border-navy/10 bg-white/70 p-5 shadow-[0_18px_50px_-30px_rgba(12,22,44,0.18)] transition-colors duration-200 hover:border-amber-brand/50"
               >
                 <p className="text-[10px] font-medium uppercase tracking-[0.2em] text-ink/60">
@@ -77,7 +85,7 @@ export default function ContactPage() {
                 {/* Client request (2026-12-03): links are REGULAR size (15px) —
                     mirrors the footer contact values exactly. */}
                 <p className="font-heading mt-2 break-all text-[15px] font-medium text-ink transition-colors group-hover:text-orange-brand">
-                  {CONTACT.email}
+                  {settings.email}
                 </p>
               </a>
 
@@ -87,16 +95,16 @@ export default function ContactPage() {
                 </p>
                 <div className="mt-2 flex flex-col gap-1">
                   <a
-                    href={CONTACT.phonePrimaryHref}
+                    href={settings.phonePrimaryHref}
                     className="tabular-clock text-[15px] font-medium text-ink transition-colors hover:text-orange-brand"
                   >
-                    {CONTACT.phonePrimary}
+                    {settings.phonePrimary}
                   </a>
                   <a
-                    href={CONTACT.phoneSecondaryHref}
+                    href={settings.phoneSecondaryHref}
                     className="tabular-clock text-[15px] font-medium text-ink transition-colors hover:text-orange-brand"
                   >
-                    {CONTACT.phoneSecondary}
+                    {settings.phoneSecondary}
                   </a>
                 </div>
               </div>
@@ -110,7 +118,7 @@ export default function ContactPage() {
                   <span className="text-sm text-ink/60">GMT+6, daily</span>
                 </p>
                 <p className="mt-1 text-xs leading-relaxed text-ink/60">
-                  {CONTACT.locations} · Remote-first, working across time
+                  {settings.locations} · Remote-first, working across time
                   zones.
                 </p>
               </div>
@@ -148,10 +156,10 @@ export default function ContactPage() {
             {/* Client request (2026-12-03): official-page buttons are
                 #fffc00 with DEEP NAVY inner elements (text + arrow). */}
             <a
-              href={`mailto:${CONTACT.email}?subject=${encodeURIComponent("Project inquiry")}`}
+              href={`mailto:${settings.email}?subject=${encodeURIComponent("Project inquiry")}`}
               className="relative mt-7 inline-flex items-center gap-2.5 rounded-full bg-[#fffc00] px-8 py-4 text-sm font-semibold text-navy-deep transition-transform duration-200 hover:scale-[1.03] active:scale-[0.98]"
             >
-              Write to {CONTACT.email}
+              Write to {settings.email}
             </a>
           </div>
         </section>

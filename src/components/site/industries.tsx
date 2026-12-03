@@ -4,7 +4,7 @@ import { useRef, useState } from "react";
 import Link from "next/link";
 import { motion } from "framer-motion";
 import { TrailArrow } from "./icons";
-import { INDUSTRIES } from "./industries/data";
+import { INDUSTRIES, type Industry } from "./industries/data";
 
 /**
  * "Personalized for every industry" (client refinements, 2026-12-03):
@@ -41,7 +41,9 @@ const reveal = {
   }),
 };
 
-export function Industries() {
+// SiteControl (2026-12-03): the home route passes DB-driven industry
+// data; the code data stays the default so the component is safe alone.
+export function Industries({ items = INDUSTRIES }: { items?: Industry[] }) {
   const track = useRef<HTMLDivElement>(null);
   const [atStart, setAtStart] = useState(true);
   const [atEnd, setAtEnd] = useState(false);
@@ -149,7 +151,7 @@ export function Industries() {
             onScroll={sync}
             className="no-scrollbar -mx-5 flex snap-x snap-mandatory gap-5 overflow-x-auto overscroll-x-contain px-5 pb-2 scroll-px-5"
           >
-            {INDUSTRIES.map((ind) => (
+            {items.map((ind) => (
               <Link
                 key={ind.slug}
                 href={`/industries/${ind.slug}`}
@@ -199,7 +201,7 @@ export function Industries() {
         {/* DESKTOP — the full 4×2 grid: all eight industries at once,
             one calm rhythm, no slider, no hairline, no shadows */}
         <div className="mt-12 hidden gap-5 md:mt-16 md:grid md:grid-cols-4 lg:gap-6">
-          {INDUSTRIES.map((ind, i) => (
+          {items.map((ind, i) => (
             <motion.div
               key={ind.slug}
               variants={reveal}

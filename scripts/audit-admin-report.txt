@@ -1,0 +1,25 @@
+[390] /admin => "{\"vw\":390,\"docW\":390,\"overflow\":false,\"offenders\":[],\"clipped\":[]}"
+[390] /admin/leads => "{\"vw\":390,\"docW\":390,\"overflow\":false,\"offenders\":[],\"clipped\":[]}"
+[390] /admin/industries => 
+[390] /admin/industries/edtech => 
+[390] /admin/products => "{\"vw\":390,\"docW\":390,\"overflow\":false,\"offenders\":[],\"clipped\":[]}"
+[390] /admin/products/shamlai => "{\"vw\":390,\"docW\":390,\"overflow\":false,\"offenders\":[],\"clipped\":[]}"
+[390] /admin/settings => "{\"vw\":390,\"docW\":390,\"overflow\":false,\"offenders\":[],\"clipped\":[]}"
+[390] /admin/login => "{\"vw\":390,\"docW\":390,\"overflow\":false,\"offenders\":[],\"clipped\":[]}"
+[768] /admin => "{\"vw\":768,\"docW\":768,\"overflow\":false,\"offenders\":[],\"clipped\":[]}"
+[768] /admin/leads => "{\"vw\":768,\"docW\":768,\"overflow\":false,\"offenders\":[],\"clipped\":[]}"
+[768] /admin/industries => "{\"vw\":768,\"docW\":768,\"overflow\":false,\"offenders\":[],\"clipped\":[]}"
+[768] /admin/industries/edtech => "{\"vw\":768,\"docW\":768,\"overflow\":false,\"offenders\":[],\"clipped\":[]}"
+[768] /admin/products => "{\"vw\":768,\"docW\":768,\"overflow\":false,\"offenders\":[],\"clipped\":[]}"
+[768] /admin/products/shamlai => "{\"vw\":768,\"docW\":768,\"overflow\":false,\"offenders\":[],\"clipped\":[]}"
+[768] /admin/settings => "{\"vw\":768,\"docW\":768,\"overflow\":false,\"offenders\":[],\"clipped\":[]}"
+[768] /admin/login => "{\"vw\":768,\"docW\":768,\"overflow\":false,\"offenders\":[],\"clipped\":[]}"
+[1440] /admin => "{\"vw\":1440,\"docW\":1440,\"overflow\":false,\"offenders\":[],\"clipped\":[]}"
+[1440] /admin/leads => "{\"vw\":1440,\"docW\":1440,\"overflow\":false,\"offenders\":[],\"clipped\":[]}"
+[1440] /admin/industries => "{\"vw\":1440,\"docW\":1440,\"overflow\":false,\"offenders\":[],\"clipped\":[]}"
+[1440] /admin/industries/edtech => 
+[1440] /admin/products => "{\"vw\":1440,\"docW\":1440,\"overflow\":false,\"offenders\":[],\"clipped\":[]}"
+[1440] /admin/products/shamlai => "{\"vw\":1440,\"docW\":1440,\"overflow\":false,\"offenders\":[],\"clipped\":[]}"
+[1440] /admin/settings => "{\"vw\":1440,\"docW\":1440,\"overflow\":false,\"offenders\":[],\"clipped\":[]}"
+[1440] /admin/login => "{\"vw\":1440,\"docW\":1440,\"overflow\":false,\"offenders\":[],\"clipped\":[]}"
+DONE

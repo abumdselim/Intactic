@@ -3,6 +3,7 @@
 import { usePathname } from "next/navigation";
 import { cn } from "@/lib/utils";
 import { Logo, LogoLink } from "./logo";
+import { useSettings } from "./settings-context";
 import {
   IconDownload,
   IconFacebookF,
@@ -106,6 +107,19 @@ function ContactRow({
 
 export function Footer() {
   const pathname = usePathname();
+  // SiteControl (2026-12-03): the footer's email/phones are admin-editable
+  // settings delivered from the root layout — fall back to the values that
+  // were live before the panel existed if the context is ever absent.
+  const ctx = useSettings();
+  const email = ctx?.email ?? "hello@intactic.net";
+  const phoneFooter = ctx?.phoneFooter ?? "+880 1410 788786";
+  const phoneFooterHref = ctx?.phoneFooterHref ?? "tel:+8801410788786";
+  // socials list: the email entry follows the admin setting
+  const socials = SOCIALS.map((s) =>
+    s.href.startsWith("mailto:")
+      ? { ...s, label: `Email — ${email}`, href: `mailto:${email}` }
+      : s
+  );
   // Home-section anchors only resolve on the home page; from the official
   // pages they navigate home first ("/#capabilities" lands flush).
   const at = (href: string) =>
@@ -137,7 +151,7 @@ export function Footer() {
               products — from first sketch to production and beyond.
             </p>
             <div className="mt-7 flex gap-3">
-              {SOCIALS.map(({ label, href, Icon, chip, glyph }) => (
+              {socials.map(({ label, href, Icon, chip, glyph }) => (
                 <a
                   key={label}
                   href={href}
@@ -225,18 +239,18 @@ export function Footer() {
             <div className="mt-6 flex flex-col">
               <ContactRow label="Call us" Icon={IconPhone} first>
                 <a
-                  href="tel:+8801410788786"
+                  href={phoneFooterHref}
                   className="tabular-clock font-heading block text-[15px] font-medium text-white transition-colors hover:text-amber-brand"
                 >
-                  +880 1410 788786
+                  {phoneFooter}
                 </a>
               </ContactRow>
               <ContactRow label="Email us" Icon={IconMail}>
                 <a
-                  href="mailto:hello@intactic.net"
+                  href={`mailto:${email}`}
                   className="font-heading block text-[15px] font-medium text-white transition-colors hover:text-amber-brand"
                 >
-                  hello@intactic.net
+                  {email}
                 </a>
               </ContactRow>
 

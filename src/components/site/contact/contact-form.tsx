@@ -97,7 +97,7 @@ export function ContactForm() {
     return `mailto:${CONTACT.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
   };
 
-  const submit = (e: React.FormEvent) => {
+  const submit = async (e: React.FormEvent) => {
     e.preventDefault();
     const next: Record<string, string> = {};
     if (!values.name.trim()) next.name = "Please tell us your name.";
@@ -121,6 +121,25 @@ export function ContactForm() {
     const url = compose();
     setMailto(url);
     setSent(true);
+    // SiteControl (2026-12-03): persist the lead for the admin panel's
+    // triage board. The approved mailto hand-off stays untouched and runs
+    // even if the API is unreachable (graceful degradation — the visitor's
+    // email draft always opens).
+    try {
+      await fetch("/api/leads", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          name: values.name.trim(),
+          email: values.email.trim(),
+          service: values.service,
+          budget: values.budget,
+          details: values.details.trim(),
+        }),
+      });
+    } catch {
+      // the mailto hand-off below still completes the visitor's task
+    }
     window.location.href = url;
   };
 

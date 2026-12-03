@@ -1,20 +1,18 @@
 import type { Metadata } from "next";
 import { ProductsPage } from "@/components/site/products/page-shell";
-import { PRODUCTS_PAGE } from "@/components/site/products/data";
+import { getProductsIndex } from "@/lib/content";
 
 /** Required for output:"export" — the products page is static. */
-export const dynamic = "force-static";
+export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
-  title: PRODUCTS_PAGE.meta.title,
-  description: PRODUCTS_PAGE.meta.description,
+  title: "Products — Built, run and scaled by Intactic",
+  description:
+    "Intactic builds and operates its own products — AI-native platforms designed, engineered and scaled end-to-end.",
   alternates: { canonical: "/products" },
-  openGraph: {
-    title: `${PRODUCTS_PAGE.meta.title} — Intactic`,
-    description: PRODUCTS_PAGE.meta.description,
-  },
 };
 
-export default function ProductsRoute() {
-  return <ProductsPage />;
+export default async function ProductsRoute() {
+  const data = await getProductsIndex();
+  return <ProductsPage data={data} />;
 }

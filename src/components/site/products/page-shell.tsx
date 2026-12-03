@@ -3,7 +3,7 @@ import type { ReactNode } from "react";
 import { Header } from "@/components/site/header";
 import { Footer } from "@/components/site/footer";
 import { PRODUCT_ICONS } from "./icons";
-import { PRODUCTS_PAGE } from "./data";
+import { PRODUCTS_PAGE, type ProductsPageData } from "./data";
 import {
   IconDesign,
   IconLiveProduct,
@@ -45,8 +45,7 @@ import {
 
 /* ── Hero ─────────────────────────────────────────────────── */
 
-function HeroSection() {
-  const page = PRODUCTS_PAGE;
+function HeroSection({ page }: { page: ProductsPageData }) {
   return (
     <section
       id="top"
@@ -262,8 +261,7 @@ function SectionHeading({
 
 /* ── Portfolio (light) ────────────────────────────────────── */
 
-function PortfolioSection() {
-  const page = PRODUCTS_PAGE;
+function PortfolioSection({ page }: { page: ProductsPageData }) {
   return (
     <section
       id="portfolio"
@@ -358,8 +356,7 @@ function PortfolioSection() {
 
 /* ── Run (dark) ───────────────────────────────────────────── */
 
-function RunSection() {
-  const page = PRODUCTS_PAGE;
+function RunSection({ page }: { page: ProductsPageData }) {
   return (
     <section
       data-header-theme="dark"
@@ -413,8 +410,7 @@ const PROOF_ICONS: Record<string, (props: { className?: string }) => React.React
   retention: IconRetention,
 };
 
-function ProofSection() {
-  const page = PRODUCTS_PAGE;
+function ProofSection({ page }: { page: ProductsPageData }) {
   return (
     <section
       data-header-theme="light"
@@ -464,8 +460,7 @@ const RELATED = [
   { label: "Contact", href: "/contact" },
 ];
 
-function CtaSection() {
-  const page = PRODUCTS_PAGE;
+function CtaSection({ page }: { page: ProductsPageData }) {
   return (
     <section
       data-header-theme="dark"
@@ -537,16 +532,20 @@ function CtaSection() {
 
 /* ── Page shell ───────────────────────────────────────────── */
 
-export function ProductsPage() {
+// SiteControl (2026-12-03): the route may pass DB-driven page data —
+// the main component threads `page` down to each section; the code data
+// stays the default so the page is safe without props.
+export function ProductsPage({ data }: { data?: ProductsPageData }) {
+  const page = data ?? PRODUCTS_PAGE;
   return (
     <div className="flex min-h-screen flex-col bg-navy-deep">
       <Header live />
       <main className="flex-1">
-        <HeroSection />
-        <PortfolioSection />
-        <RunSection />
-        <ProofSection />
-        <CtaSection />
+        <HeroSection page={page} />
+        <PortfolioSection page={page} />
+        <RunSection page={page} />
+        <ProofSection page={page} />
+        <CtaSection page={page} />
       </main>
       <Footer />
     </div>

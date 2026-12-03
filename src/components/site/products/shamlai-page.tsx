@@ -26,7 +26,7 @@ import { TrailArrow } from "../icons";
  * grids from sm/md/lg up. All tour imagery lazy-loaded.
  */
 
-const P = SHAMLAI_PRODUCT;
+type ShamlaiProductData = typeof SHAMLAI_PRODUCT;
 
 /* Intrinsic capture dims — reserve the exact box before lazy images load
    so nothing shifts when they pop in (audit FIX E pattern). Desktop
@@ -199,7 +199,7 @@ function SectionHeading({
 
 /* ── HERO — minimal by design (client brief: "অল্প কথায় মূল কথা") ── */
 
-function HeroSection() {
+function HeroSection({ p }: { p: ShamlaiProductData }) {
   return (
     <section
       id="top"
@@ -245,7 +245,7 @@ function HeroSection() {
               </li>
               <li aria-hidden="true">/</li>
               <li aria-current="page" className="text-white/80">
-                {P.hero.breadcrumb}
+                {p.hero.breadcrumb}
               </li>
             </ol>
           </nav>
@@ -255,33 +255,33 @@ function HeroSection() {
               className="bg-gradient-brand h-px w-4 shrink-0"
               aria-hidden="true"
             />
-            {P.hero.eyebrow}
+            {p.hero.eyebrow}
           </p>
 
           <h1 className="font-heading mt-4 max-w-[16ch] text-[2.7rem] font-bold leading-[1.05] tracking-tight text-white sm:text-6xl md:text-[4.2rem]">
-            {P.hero.headline}{" "}
-            <span className="text-gradient-brand">{P.hero.accent}</span>
+            {p.hero.headline}{" "}
+            <span className="text-gradient-brand">{p.hero.accent}</span>
           </h1>
 
           <p className="mt-6 max-w-[52ch] leading-relaxed text-white/70 md:text-lg">
-            {P.hero.line}
+            {p.hero.line}
           </p>
 
           <div className="mt-9 flex flex-col gap-3 sm:flex-row sm:items-center">
             <a
-              href={P.liveUrl}
+              href={p.liveUrl}
               target="_blank"
               rel="noopener noreferrer"
               className="bg-gradient-brand inline-flex w-fit items-center justify-center gap-3 rounded-full px-7 py-3.5 text-[15px] font-semibold text-white transition-transform duration-200 hover:scale-[1.03]"
             >
               <TrailArrow className="h-3 w-[24px]" />
-              {P.ctaLive}
+              {p.ctaLive}
             </a>
             <Link
               href="/contact"
               className="inline-flex w-fit items-center justify-center gap-2.5 rounded-full border border-white/20 px-7 py-3.5 text-[15px] font-semibold text-white transition-colors duration-200 hover:border-white/50 hover:bg-white/[0.04]"
             >
-              {P.ctaContact}
+              {p.ctaContact}
             </Link>
           </div>
         </div>
@@ -290,7 +290,7 @@ function HeroSection() {
         <div className="relative mx-auto w-full max-w-[340px] md:mx-0 md:w-full md:max-w-[420px] md:justify-self-end">
           <div className="relative overflow-hidden rounded-3xl border border-white/12 shadow-[0_50px_120px_-40px_rgba(2,8,20,0.8)]">
             <img
-              src={P.hero.logo}
+              src={p.hero.logo}
               alt="Shamlai — শামলাই logo"
               width={640}
               height={640}
@@ -303,7 +303,7 @@ function HeroSection() {
               aria-hidden="true"
               className="h-1.5 w-1.5 rounded-full bg-amber-brand"
             />
-            {P.status}
+            {p.status}
           </span>
         </div>
       </div>
@@ -394,7 +394,7 @@ function FeatureBlock({
   );
 }
 
-function TourSection() {
+function TourSection({ p }: { p: ShamlaiProductData }) {
   return (
     <section
       data-header-theme="light"
@@ -404,13 +404,13 @@ function TourSection() {
       <div className="relative mx-auto max-w-[1400px] px-5 py-20 md:px-10 md:py-28">
         <SectionHeading
           eyebrow="The feature tour"
-          title={P.tourTitle}
-          accent={P.tourAccent}
-          intro={P.tourIntro}
+          title={p.tourTitle}
+          accent={p.tourAccent}
+          intro={p.tourIntro}
         />
 
         <div className="mt-16 flex flex-col gap-20 md:mt-20 md:gap-24">
-          {P.featureTour.map((f, i) => (
+          {p.featureTour.map((f, i) => (
             <FeatureBlock key={f.no} f={f} flip={i % 2 === 1} />
           ))}
         </div>
@@ -421,7 +421,7 @@ function TourSection() {
 
 /* ── AI (dark) — the flagship difference ──────────────────── */
 
-function AiSection() {
+function AiSection({ p }: { p: ShamlaiProductData }) {
   return (
     <section
       data-header-theme="dark"
@@ -430,9 +430,9 @@ function AiSection() {
       <div className="relative mx-auto max-w-[1400px] px-5 py-20 md:px-10 md:py-28">
         <SectionHeading
           eyebrow="Feature 12 — the reason it exists"
-          title={P.aiTitle}
-          accent={P.aiAccent}
-          intro={P.aiIntro}
+          title={p.aiTitle}
+          accent={p.aiAccent}
+          intro={p.aiIntro}
           dark
         />
 
@@ -443,7 +443,7 @@ function AiSection() {
               aria-hidden="true"
               className="absolute bottom-4 left-[19px] top-4 w-px bg-gradient-to-b from-white/25 via-white/12 to-transparent md:left-[23px]"
             />
-            {P.aiSteps.map((step, i) => (
+            {p.aiSteps.map((step, i) => (
               <li key={step.title} className="relative flex gap-5 md:gap-7">
                 <span
                   aria-hidden="true"
@@ -467,22 +467,22 @@ function AiSection() {
           <div className="lg:sticky lg:top-24">
             <div className="flex flex-col items-center gap-6 sm:flex-row sm:items-start">
               <WindowShot
-                src={P.aiShot.src}
-                alt={P.aiShot.alt}
-                caption={P.aiShot.caption}
+                src={p.aiShot.src}
+                alt={p.aiShot.alt}
+                caption={p.aiShot.caption}
                 dark
               />
               <div className="w-[170px] sm:w-[150px] lg:w-[168px]">
                 <PhoneShot
-                  src={P.aiMobileShot.src}
-                  alt={P.aiMobileShot.alt}
-                  caption={P.aiMobileShot.caption}
+                  src={p.aiMobileShot.src}
+                  alt={p.aiMobileShot.alt}
+                  caption={p.aiMobileShot.caption}
                   dark
                 />
               </div>
             </div>
             <p className="mt-8 border-t border-white/10 pt-5 text-[12.5px] tracking-wide text-white/50">
-              {P.aiFootnote}
+              {p.aiFootnote}
             </p>
           </div>
         </div>
@@ -493,7 +493,7 @@ function AiSection() {
 
 /* ── MOBILE-FIRST (light) — the phone-first proof ─────────── */
 
-function MobileFirstSection() {
+function MobileFirstSection({ p }: { p: ShamlaiProductData }) {
   return (
     <section
       data-header-theme="light"
@@ -503,13 +503,13 @@ function MobileFirstSection() {
       <div className="relative mx-auto max-w-[1400px] px-5 py-20 md:px-10 md:py-28">
         <SectionHeading
           eyebrow="Mobile-first, by design"
-          title={P.mobileTitle}
-          accent={P.mobileAccent}
-          intro={P.mobileIntro}
+          title={p.mobileTitle}
+          accent={p.mobileAccent}
+          intro={p.mobileIntro}
         />
 
         <ul className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:gap-x-8">
-          {P.mobileBullets.map((b) => (
+          {p.mobileBullets.map((b) => (
             <li key={b} className="flex items-start gap-3 sm:items-center">
               <span
                 aria-hidden="true"
@@ -524,7 +524,7 @@ function MobileFirstSection() {
 
         {/* six real mobile screens in phone chrome */}
         <div className="mt-14 grid grid-cols-2 gap-x-5 gap-y-10 sm:grid-cols-3 lg:grid-cols-6 lg:gap-x-4">
-          {P.mobileShots.map((s) => (
+          {p.mobileShots.map((s) => (
             <div key={s.src} className="mx-auto w-full max-w-[210px]">
               <PhoneShot src={s.src} alt={s.alt} caption={s.caption} />
             </div>
@@ -537,7 +537,7 @@ function MobileFirstSection() {
 
 /* ── TOOLKIT (paper) — the supporting features, quietly ───── */
 
-function ToolkitSection() {
+function ToolkitSection({ p }: { p: ShamlaiProductData }) {
   return (
     <section
       data-header-theme="light"
@@ -546,10 +546,10 @@ function ToolkitSection() {
       <div className="noise-overlay" />
       <div className="relative mx-auto max-w-[1400px] px-5 py-16 md:px-10 md:py-20">
         <p className="text-[11px] font-medium uppercase tracking-[0.22em] text-navy">
-          {P.kitTitle} <span className="text-navy/45">{P.kitAccent}</span>
+          {p.kitTitle} <span className="text-navy/45">{p.kitAccent}</span>
         </p>
         <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-          {P.kitItems.map((k) => (
+          {p.kitItems.map((k) => (
             <figure
               key={k.src}
               className="group relative flex flex-col overflow-hidden rounded-2xl border border-navy/10 bg-white/85 p-3 shadow-[0_18px_50px_-30px_rgba(12,22,44,0.18)] transition-transform duration-300 hover:-translate-y-1"
@@ -580,7 +580,7 @@ function ToolkitSection() {
 
 /* ── REALITIES (light) ────────────────────────────────────── */
 
-function RealitiesSection() {
+function RealitiesSection({ p }: { p: ShamlaiProductData }) {
   return (
     <section
       data-header-theme="light"
@@ -590,13 +590,13 @@ function RealitiesSection() {
       <div className="relative mx-auto max-w-[1400px] px-5 py-20 md:px-10 md:py-28">
         <SectionHeading
           eyebrow="Why it fits"
-          title={P.bdTitle}
-          accent={P.bdAccent}
-          intro={P.bdIntro}
+          title={p.bdTitle}
+          accent={p.bdAccent}
+          intro={p.bdIntro}
         />
 
         <div className="mt-12 grid gap-5 sm:grid-cols-2 md:mt-16 lg:gap-6">
-          {P.realities.map((r) => (
+          {p.realities.map((r) => (
             <article
               key={r.title}
               className="flex flex-col rounded-2xl border border-navy/10 bg-white/80 p-6 shadow-[0_18px_50px_-30px_rgba(12,22,44,0.18)] transition-transform duration-300 hover:-translate-y-1 md:p-7"
@@ -614,14 +614,14 @@ function RealitiesSection() {
         {/* quiet stack strip — chips only, no heroics */}
         <div className="mt-14 rounded-2xl border border-navy/10 bg-white/80 p-6 shadow-[0_18px_50px_-30px_rgba(12,22,44,0.18)] md:p-8">
           <p className="text-[11px] font-medium uppercase tracking-[0.22em] text-navy">
-            {P.stackTitle}{" "}
-            <span className="text-navy/45">{P.stackAccent}</span>
+            {p.stackTitle}{" "}
+            <span className="text-navy/45">{p.stackAccent}</span>
           </p>
           <p className="mt-3 max-w-[74ch] text-[13.5px] leading-relaxed text-ink/65">
-            {P.stackIntro}
+            {p.stackIntro}
           </p>
           <ul className="mt-5 flex flex-wrap gap-2.5">
-            {P.stackChips.map((c) => (
+            {p.stackChips.map((c) => (
               <li
                 key={c}
                 className="rounded-full border border-navy/15 bg-[#d9eaf3] px-4 py-1.5 text-xs font-medium tracking-wide text-navy"
@@ -645,7 +645,7 @@ const RELATED = [
   { label: "Contact", href: "/contact" },
 ];
 
-function CtaSection() {
+function CtaSection({ p }: { p: ShamlaiProductData }) {
   return (
     <section
       data-header-theme="dark"
@@ -665,15 +665,15 @@ function CtaSection() {
           <div className="relative grid items-center gap-10 lg:grid-cols-[1.4fr_1fr]">
             <div>
               <h2 className="font-heading text-3xl font-semibold leading-[1.1] tracking-tight text-white md:text-[2.6rem]">
-                {P.ctaTitle}
+                {p.ctaTitle}
               </h2>
               <p className="mt-4 max-w-[52ch] leading-relaxed text-white/65">
-                {P.ctaBody}
+                {p.ctaBody}
               </p>
             </div>
             <div className="flex flex-col items-start gap-4 lg:items-end">
               <a
-                href={P.liveUrl}
+                href={p.liveUrl}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="bg-gradient-brand inline-flex w-full items-center justify-center gap-3 rounded-full px-8 py-4 text-[15px] font-semibold text-white transition-transform duration-200 hover:scale-[1.03] sm:w-fit"
@@ -719,18 +719,22 @@ function CtaSection() {
 
 /* ── Page shell ───────────────────────────────────────────── */
 
-export function ShamlaiProductPage() {
+// SiteControl (2026-12-03): the route may pass DB-driven product data
+// (re-seeded from this module when v2 shipped) — the code data stays the
+// default so the page is safe without props. Each section takes `p`.
+export function ShamlaiProductPage({ data }: { data?: ShamlaiProductData }) {
+  const p = data ?? SHAMLAI_PRODUCT;
   return (
     <div className="flex min-h-screen flex-col bg-navy-deep">
       <Header live />
       <main className="flex-1">
-        <HeroSection />
-        <TourSection />
-        <AiSection />
-        <MobileFirstSection />
-        <ToolkitSection />
-        <RealitiesSection />
-        <CtaSection />
+        <HeroSection p={p} />
+        <TourSection p={p} />
+        <AiSection p={p} />
+        <MobileFirstSection p={p} />
+        <ToolkitSection p={p} />
+        <RealitiesSection p={p} />
+        <CtaSection p={p} />
       </main>
       <Footer />
     </div>

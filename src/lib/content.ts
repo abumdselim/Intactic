@@ -1,0 +1,147 @@
+import { db } from "@/lib/db";
+import { INDUSTRIES, type Industry } from "@/components/site/industries/data";
+import { PRODUCTS_PAGE, type ProductsPageData } from "@/components/site/products/data";
+import { SHAMLAI_PRODUCT } from "@/components/site/products/shamlai-data";
+import { CONTACT } from "@/components/site/header/nav-data";
+
+/**
+ * Content readers — the git-independent LIVE pipeline (client request,
+ * 2026-12-03: admin panel changes must hit the public site instantly,
+ * never through a commit/redeploy).
+ *
+ * RULE: DB FIRST, CODE AS THE SAFETY NET.
+ *   • A ContentDoc row (full JSON document) OVERRIDES the code data file.
+ *   • A missing/corrupt row silently falls back to the code data — an
+ *     empty database or a bad save can never take the site down.
+ *   • Public pages are force-dynamic, so every request renders the
+ *     current DB state: admin save → next visitor sees it. Instant.
+ */
+
+/* ── Industries ──────────────────────────────────────────────── */
+
+export async function getIndustries(): Promise<Industry[]> {
+  try {
+    const rows = await db.contentDoc.findMany({
+      where: { key: { startsWith: "industry:" } },
+    });
+    if (!rows.length) return INDUSTRIES;
+    const overridden = new Map(
+      rows.map((r) => [r.key.slice("industry:".length), r])
+    );
+    const base = INDUSTRIES.map((b) => {
+      const row = overridden.get(b.slug);
+      // no DB doc → serve the CODE data (audit fix, 2026-12-03: returning
+      // null here silently dropped the industry from the site the moment
+      // its row was reset — the fallback contract is DB-first, never
+      // DB-only)
+      if (!row) return b;
+      overridden.delete(b.slug);
+      if (!row.published) return null; // explicitly hidden in the admin
+      try {
+        return JSON.parse(row.dataJson) as Industry;
+      } catch {
+        return b; // corrupt row → code fallback, site stays up
+      }
+    }).filter((i): i is Industry => i !== null);
+    // industries created in the admin (no code counterpart), in doc order
+    for (const row of rows) {
+      const slug = row.key.slice("industry:".length);
+      if (overridden.has(slug) && row.published) {
+        try {
+          base.push(JSON.parse(row.dataJson) as Industry);
+        } catch {
+          /* skip corrupt */
+        }
+      }
+    }
+    return base;
+  } catch {
+    return INDUSTRIES; // DB unreachable → code data, site stays up
+  }
+}
+
+export async function getIndustry(slug: string): Promise<Industry | null> {
+  try {
+    const row = await db.contentDoc.findUnique({
+      where: { key: `industry:${slug}` },
+    });
+    if (row && row.published) {
+      try {
+        return JSON.parse(row.dataJson) as Industry;
+      } catch {
+        /* fall through to code */
+      }
+    }
+    if (row && !row.published) return null; // unpublished = hidden
+  } catch {
+    /* fall through to code */
+  }
+  return INDUSTRIES.find((i) => i.slug === slug) ?? null;
+}
+
+/* ── Products ────────────────────────────────────────────────── */
+
+export async function getProductsIndex(): Promise<ProductsPageData> {
+  try {
+    const row = await db.contentDoc.findUnique({
+      where: { key: "products_index" },
+    });
+    if (row?.published) return JSON.parse(row.dataJson) as ProductsPageData;
+  } catch {
+    /* fall through */
+  }
+  return PRODUCTS_PAGE;
+}
+
+export async function getShamlai() {
+  try {
+    const row = await db.contentDoc.findUnique({
+      where: { key: "product:shamlai" },
+    });
+    if (row?.published) return JSON.parse(row.dataJson);
+  } catch {
+    /* fall through */
+  }
+  return SHAMLAI_PRODUCT;
+}
+
+/* ── Site settings ───────────────────────────────────────────── */
+
+export type SiteSettings = {
+  email: string;
+  phonePrimary: string;
+  phonePrimaryHref: string;
+  phoneSecondary: string;
+  phoneSecondaryHref: string;
+  /** The footer's own hotline row (kept separate: the live footer and the
+   *  contact page show different numbers today — both stay exact). */
+  phoneFooter: string;
+  phoneFooterHref: string;
+  locations: string;
+};
+
+export const SETTINGS_DEFAULTS: SiteSettings = {
+  email: CONTACT.email,
+  phonePrimary: CONTACT.phonePrimary,
+  phonePrimaryHref: CONTACT.phonePrimaryHref,
+  phoneSecondary: CONTACT.phoneSecondary,
+  phoneSecondaryHref: CONTACT.phoneSecondaryHref,
+  phoneFooter: "+880 1410 788786",
+  phoneFooterHref: "tel:+8801410788786",
+  locations: CONTACT.locations,
+};
+
+export async function getSettings(): Promise<SiteSettings> {
+  const out = { ...SETTINGS_DEFAULTS };
+  try {
+    const rows = await db.siteSetting.findMany();
+    for (const r of rows) {
+      if (r.key in out && r.value.trim()) {
+        (out as Record<string, string>)[r.key] = r.value.trim();
+      }
+    }
+  } catch {
+    /* defaults */
+  }
+  return out;
+}

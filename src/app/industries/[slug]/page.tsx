@@ -1,14 +1,11 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { IndustryPage } from "@/components/site/industries/page-shell";
-import { INDUSTRIES, getIndustry } from "@/components/site/industries/data";
+import { getIndustry } from "@/lib/content";
 
-/** Required for output:"export" — all industry pages are static. */
-export const dynamic = "force-static";
-
-export function generateStaticParams() {
-  return INDUSTRIES.map((i) => ({ slug: i.slug }));
-}
+/** Server mode (SiteControl, 2026-12-03): rendered per request from the
+    runtime DB — an admin edit is live on the page's next visit. */
+export const dynamic = "force-dynamic";
 
 export async function generateMetadata({
   params,
@@ -16,7 +13,7 @@ export async function generateMetadata({
   params: Promise<{ slug: string }>;
 }): Promise<Metadata> {
   const { slug } = await params;
-  const industry = getIndustry(slug);
+  const industry = await getIndustry(slug);
   if (!industry) return {};
   return {
     title: industry.metaTitle,
@@ -36,7 +33,7 @@ export default async function IndustryDetailPage({
   params: Promise<{ slug: string }>;
 }) {
   const { slug } = await params;
-  const industry = getIndustry(slug);
+  const industry = await getIndustry(slug);
   if (!industry) notFound();
   return <IndustryPage industry={industry} />;
 }

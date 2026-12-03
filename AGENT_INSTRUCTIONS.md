@@ -1670,6 +1670,86 @@ wordmark via potrace, IoU 0.997). Never redraw the logo.
       intentional decorative bleeds list), clipped:[] everywhere, 768px
       offenders gone; clean tsc + production build (22 pages).
 
+52. **SiteControl — the professional admin panel (client request, 2026-12-03:
+    "সাইটের একেবারে সকল কিছু কন্ট্রোল করার জন্যে একটা প্রফেশনাল মানের
+    রেস্পন্সিভ এডমিন প্যানেল... ডিজাইনের পর সবকিছু অডিট করে যাচাই... বাগ
+    থাকলে ফিক্স করে আবার অডিট — ধাপে ধাপে সেরাদের সেরা") + the HARD
+    constraint: admin→live with ZERO git dependency ("গিটহাবের উপরে
+    নির্ভরতা ছাড়াই... ইন্সট্যান্ট সাইটে লাইভ").**
+    - **Architecture (git-free by design):** SQLite (db/custom.db via
+      Prisma) is the RUNTIME source of truth. next.config.ts dropped
+      `output: "export"` — the site now runs as a Next server; every
+      public page is `force-dynamic`, so each request renders the
+      current DB state. Admin save → ContentDoc row → the visitor's very
+      next request shows it. No commit, no redeploy, anywhere. Code data
+      files remain the fallback: DB-first, never DB-only.
+    - **Data model:** Lead (contact submissions, status new/read/
+      replied/archived), ContentDoc (full page documents as JSON:
+      "industry:<slug>" ×8, "product:shamlai", "products_index"),
+      SiteSetting (email, phones incl. the footer's own hotline pair,
+      locations). prisma/seed.ts (tsx, idempotent — never overwrites an
+      admin edit) seeded all 10 documents from the code data.
+    - **Auth:** /admin/login → ADMIN_PASSWORD (.env) timing-safe compare;
+      session = HMAC-SHA256-signed HttpOnly cookie "admin.<exp>.<sig>",
+      7 days, verified in (protected)/layout (requireAdmin), server
+      actions (assertAdmin) AND src/proxy.ts (Next 16's renamed
+      middleware — WebCrypto mirror of the node signature).
+    - **Modules (all responsive, brand navy/amber language):** Dashboard
+      (pipeline stats + latest inquiries), Leads (status tabs with
+      counts, mark read/replied/archived/reopen, two-step delete),
+      Industries (8 rows, publish toggle, live-view, full-doc editor),
+      Products (flagship + overview page docs), Settings (contact
+      surface). The shell is a fixed navy sidebar ≥lg and a slide-over
+      drawer <lg with sticky top bar.
+    - **DocEditor (components/admin/doc-editor.tsx):** auto-schema
+      recursive form — walks ANY document and renders inputs (short),
+      textareas (long), groups (objects, 2 levels), repeatable rows
+      (object arrays, string lists) with add/remove; JSON textarea for
+      deep/nested data. Saves via server actions + revalidatePath("/",
+      "layout"); "Reset to code" deletes the row → the site instantly
+      falls back to the version-controlled data.
+    - **Public wiring:** contact form now ALSO POSTs to /api/leads
+      (validated, persisted; the approved mailto hand-off untouched and
+      still fires if the API is unreachable). Footer + contact page
+      read settings via a root-layout context (SettingsProvider →
+      useSettings). Home carousel/grid takes getIndustries() from DB;
+      products/shamlai/industries pages render their DB documents
+      through prop threading (server components — context was
+      impossible there, learned the hard way via two Turbopack
+      "createContext in RSC" failures).
+    - **Audit round 1 (functional, live):** login → dashboard ✓; industry
+      hero edit → save → public page contained the new sentence on the
+      next request (PROBE3: DB true + live page 1) ✓; "Reset to code" →
+      change gone, code copy back ✓; contact POST → lead in the admin
+      inbox ✓; mark read ✓; settings email change → footer live, then
+      reverted ✓; logout ✓. Responsive sweep of 8 admin routes ×
+      390/768/1440: zero overflow, zero clipped text (first-visit
+      compile artifacts re-probed clean); full public re-sweep after
+      the wiring: 48/48 docW === viewport.
+    - **Bugs found & fixed in the audit loop:**
+      1. SECURITY — unauthenticated GET /admin/leads returned 307 whose
+         RSC flight body still carried lead PII (layout redirect ran
+         after page data entered the stream). Fixed with the proxy-level
+         guard: strangers now get a clean redirect, zero body. Verified:
+         curl grep → 0 while authed access still renders.
+      2. getIndustries() dropped an industry from the entire site when
+         its DB row was reset (missing row returned null instead of the
+         code fallback) — edtech vanished from home; fixed to
+         DB-first-never-DB-only, verified 8/8 industries restored.
+      3. smooth-scroll missed its usePathname import (dev 500s); fixed.
+      4. DocEditor's "Unsaved changes" hint never showed after the first
+         save (dirty && !savedAt); now shows whenever dirty.
+      5. Test-data hygiene: SITECONTROL/PROBE probes and the Audit Bot
+         lead deleted; edtech reset to the code copy.
+    - **Verified end state:** clean tsc, production build ✓ (8 dynamic
+      pages + static assets), no console errors on fresh loads, admin
+      sweep clean at all three viewports. .env carries DATABASE_URL,
+      ADMIN_PASSWORD (client: "intactic-admin-2026" — change it there),
+      SESSION_SECRET. Cloudflare Pages static-export serving is replaced
+      by server hosting (the admin panel cannot exist without a server;
+      noted deliberately).
+
+
 ---
 
 46. **Flagship product story #1 — Shamlai (client request, 2026-12-03:

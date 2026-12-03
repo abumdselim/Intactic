@@ -2,6 +2,10 @@ import type { Metadata } from "next";
 import { OfficialPage, OfficialSection } from "@/components/site/official/page-shell";
 import { CONTACT } from "@/components/site/header/nav-data";
 
+/** Server mode (SiteControl, 2026-12-03): renders per request so the
+    footer/contact settings follow the admin panel live. */
+export const dynamic = "force-dynamic";
+
 export const metadata: Metadata = {
   title: "Terms & Conditions",
   alternates: { canonical: "/terms" },

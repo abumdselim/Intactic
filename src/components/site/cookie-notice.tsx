@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { usePathname } from "next/navigation";
 import Link from "next/link";
 import { AnimatePresence, motion } from "framer-motion";
 
@@ -25,9 +26,11 @@ import { AnimatePresence, motion } from "framer-motion";
 const CONSENT_KEY = "intactic-cookie-consent";
 
 export function CookieNotice() {
+  const pathname = usePathname();
   const [visible, setVisible] = useState(false);
 
   useEffect(() => {
+    if (pathname?.startsWith("/admin")) return; // never a site notice in the admin panel
     let stored: string | null = null;
     try {
       stored = window.localStorage.getItem(CONSENT_KEY);
@@ -48,6 +51,8 @@ export function CookieNotice() {
     }
     setVisible(false);
   };
+
+  if (pathname?.startsWith("/admin")) return null;
 
   return (
     <AnimatePresence>

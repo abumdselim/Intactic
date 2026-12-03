@@ -4,6 +4,8 @@ import "./globals.css";
 import { Toaster } from "@/components/ui/toaster";
 import { SmoothScroll } from "@/components/site/smooth-scroll";
 import { CookieNotice } from "@/components/site/cookie-notice";
+import { SettingsProvider } from "@/components/site/settings-context";
+import { getSettings } from "@/lib/content";
 
 /** ────────────────────────────────────────────────────────────────────────
  * TYPOGRAPHY — Plus Jakarta Sans is THE one and only type family of the
@@ -173,11 +175,15 @@ const jsonLd = {
   ],
 };
 
-export default function RootLayout({
+export default async function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  // Site-wide settings from SQLite (admin-editable, instant — SiteControl
+  // 2026-12-03): delivered into every client component via context, so
+  // the footer's email/phones follow the admin panel live.
+  const settings = await getSettings();
   return (
     <html lang="en" className="scroll-smooth">
       <body className={`${plusJakartaSans.variable} font-body antialiased`}>
@@ -186,10 +192,12 @@ export default function RootLayout({
           // structured data for search engines — Organization + WebSite
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
-        {children}
-        <SmoothScroll />
-        <Toaster />
-        <CookieNotice />
+        <SettingsProvider value={settings}>
+          {children}
+          <SmoothScroll />
+          <Toaster />
+          <CookieNotice />
+        </SettingsProvider>
       </body>
     </html>
   );

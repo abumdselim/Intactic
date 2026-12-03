@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect } from "react";
+import { usePathname } from "next/navigation";
 import Lenis from "lenis";
 import { beginAnchorGlide, endAnchorGlide } from "./header/state";
 
@@ -32,7 +33,12 @@ const anchorEase = (t: number) =>
  * Pauses automatically while the mobile menu locks body scroll.
  */
 export function SmoothScroll() {
+  const pathname = usePathname();
+
   useEffect(() => {
+    // SiteControl (2026-12-03): the admin panel scrolls natively — Lenis
+    // glide and the anchor-ride logic are site-only behaviors.
+    if (pathname?.startsWith("/admin")) return;
     // --- anchor-glide ride (client request, 2026-12) ---------------------
     // The header rides the programmatic jump; the ride ends on completion,
     // on a hard cap, or the moment real wheel/touch input arrives —
@@ -158,7 +164,7 @@ export function SmoothScroll() {
       endRide?.();
       lenis.destroy();
     };
-  }, []);
+  }, [pathname]);
 
   return null;
 }
