@@ -13,11 +13,18 @@ import { useSyncExternalStore } from "react";
  *  scrolled — past 12px → the mobile pill materializes. The first screen
  *             (fresh visit) shows NO shell at all.
  *  atTop    — first screen (scrollY <= 40) → mobile logo/cluster enlarged.
+ *  gliding  — a programmatic anchor jump (Scroll down click) is in
+ *             flight: the header RIDES the whole glide — visible from
+ *             click to landing, its mood crossfading moment-by-moment —
+ *             instead of flickering away and back (client request,
+ *             2026-12: "ফ্লো আরো স্মুথ হতে হবে"). Real wheel/touch input
+ *             ends the ride instantly and hands control back to `hidden`.
  */
 
 let stateHidden = false;
 let stateScrolled = false;
 let stateAtTop = true;
+let stateGliding = false;
 let lastY = 0;
 let listening = false;
 const listeners = new Set<() => void>();
@@ -30,7 +37,11 @@ function onScroll() {
   const nextScrolled = y > 12;
   const nextAtTop = y <= 40;
   let nextHidden = stateHidden;
-  if (y <= 96) {
+  if (stateGliding) {
+    // anchor glide in flight — the header rides it (visible throughout,
+    // mood crossfade per scroll position); real input ends the ride
+    nextHidden = false;
+  } else if (y <= 96) {
     // never hide while the pill is still being born / near the fold
     nextHidden = false;
   } else if (dy > 2) {
@@ -84,16 +95,31 @@ export function useHeaderState() {
 }
 
 /**
- * Bring the header home after a programmatic anchor jump (client request,
- * 2026-12): clicking the hero's "Scroll down" (or any in-page link) lands
- * the next section flush with the top of the page and the header must be
- * SHOWING in the header space there. Afterwards the normal up = show /
- * down = hide rhythm resumes untouched — arriving by real scrolling keeps
- * the header's own logic, this only covers the click-jump arrival.
+ * Anchor-glide ride control (client request, 2026-12): while a
+ * programmatic jump flies, the header stays visible for the WHOLE ride —
+ * it materializes into the pill and crossfades its mood as the page
+ * travels, instead of flickering away and back. The ride ends when the
+ * glide completes, on a hard cap, or the instant real wheel/touch input
+ * arrives (endAnchorGlide) — from that moment the header's own
+ * up = show / down = hide rhythm takes over. Arrival is always
+ * header-showing: the section lands flush with the page top and the
+ * header floats in the section's own top padding (client-marked space).
  */
-export function revealHeader() {
+export function beginAnchorGlide() {
+  stateGliding = true;
   lastY = window.scrollY;
-  if (!stateHidden) return;
-  stateHidden = false;
-  listeners.forEach((l) => l());
+  if (stateHidden) {
+    stateHidden = false;
+    listeners.forEach((l) => l());
+  }
+}
+
+export function endAnchorGlide() {
+  const wasGliding = stateGliding;
+  stateGliding = false;
+  lastY = window.scrollY;
+  if (stateHidden || wasGliding) {
+    stateHidden = false; // arrival — header home at the section top
+    listeners.forEach((l) => l());
+  }
 }

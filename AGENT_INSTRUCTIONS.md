@@ -7,6 +7,21 @@
 
 ---
 
+## 0. GOLDEN RULE — device isolation (client directive, 2026-12-03)
+
+> **A change made FOR one device view must NEVER affect another view.**
+> A PC-only change must not move, resize or restyle the mobile (or
+> tablet) view in any way, and a mobile-only change must not touch the
+> PC view. Implement with the device-split pattern (§2.3) or strictly
+> scoped responsive classes (`md:` for PC-only; a bare/unprefixed class
+> only when both views genuinely share the change — never let one view
+> inherit a change meant for the other). Before finishing ANY
+> view-targeted change, re-verify the OTHER view's geometry in a real
+> browser (1920 and 390 probes) and record both results in the work
+> log. This rule outranks convenience — no shared-class shortcuts.
+
+---
+
 ## 1. What this project is
 
 **Intactic** (Intactic Group) is a design-led software design & development
@@ -175,13 +190,15 @@ system. If you touch one, mirror the change in the other.
   - `atTop`: scrollY ≤ 40 → mobile logo/MENU enlarged (first screen).
   - `hidden`: y ≤ 96 never hides; dy > 2 hides; dy < -2 shows
     (hair-trigger, client request).
-  - `revealHeader()` — brings the header home after a programmatic
-    anchor jump (client request, 2026-12): clicking the hero's
-    "Scroll down" (or any in-page anchor) lands the section FLUSH with
-    the top of the page (offset 0 — the header floats in the section's
-    own top padding) and the header SHOWS once the glide settles; the
-    hide/show rhythm above resumes untouched afterwards. Arriving by
-    real scrolling keeps the header's own logic (scrolling down = still
+  - `beginAnchorGlide()` / `endAnchorGlide()` — the click-jump ride
+    (client request, 2026-12): clicking "Scroll down" (any in-page
+    anchor) lands the section FLUSH with the top of the page (offset 0)
+    and the header RIDES the whole glide — visible from click to
+    landing, mood crossfading moment-by-moment, no hide→show flicker —
+    with a cubic in-out ease (soft launch, soft landing). The ride ends
+    on completion / hard cap / real wheel-touch input, then the
+    hide/show rhythm above resumes untouched. Arriving by real
+    scrolling keeps the header's own logic (scrolling down = still
     hidden at arrival).
 - `theme.ts` — resolves whether the pill's viewport band (y 8..80)
   is majority-covered by a `[data-header-theme="light"]` section.
@@ -677,6 +694,47 @@ wordmark via potrace, IoU 0.997). Never redraw the logo.
       build`. Screenshots of the after-jump state match the client's
       marked header space (section-aware ink pill over the light
       capabilities section).
+
+31. **Smoother click-jump flow + PC hero rearrangement (client requests:
+    "ফ্লো টা আরো স্মুথ হতে হবে"; marked image: headline raised a touch,
+    rating + Talk-to-us placed under the headline as marked, Scroll down
+    to the RIGHT on PC; standing directive recorded as §0 GOLDEN RULE:
+    PC changes must never affect mobile, mobile changes never PC).**
+    - Ride: `header/state.ts` replaces `revealHeader` with
+      `beginAnchorGlide()` / `endAnchorGlide()` + a `gliding` flag —
+      while an anchor jump flies, `hidden` is pinned false so the header
+      stays visible for the WHOLE glide (no hide→show flicker);
+      `scrolled` and the mood band still update per scroll position, so
+      the pill materializes and crossfades moment-by-moment mid-ride.
+    - `smooth-scroll.tsx`: `startRide(cap)` wraps every anchor jump — the
+      ride ends on Lenis `onComplete`, a hard cap (1900ms; 2500ms on the
+      CSS-smooth reduced-motion path), or the FIRST real wheel/touchmove
+      event (one-shot listeners), instantly handing control back to the
+      hair-trigger hide/show logic. The anchor glide easing is now cubic
+      in-out (soft launch + soft landing); the ambient wheel feel keeps
+      Lenis's exponential-out signature.
+    - `hero.tsx` (ALL changes `md:`-scoped — mobile DOM/classes
+      untouched): the PC cluster (Rating + Talk to us) moved from the
+      bottom-right into the centered group DIRECTLY UNDER THE HEADLINE
+      (left-aligned, `md:mt-10`); the reflow lifts the headline to the
+      client-marked height; the meta bar gets `md:flex-row-reverse` →
+      Scroll down RIGHT, Globally based LEFT. RatingBlock / TalkToUs doc
+      comments updated to the new arrangement.
+    - **Verified (all pass):** PC ride samples (12 × 130ms) all
+      `headerTop 0` — zero flicker through the glide; flush landing
+      `capTop 0` + visible; wheel-down hides / wheel-up shows after
+      landing; a real wheel MID-GLIDE hands control back instantly
+      (hides on down, up-flick shows); manual wheel arrival stays
+      hidden; PC hero rects — h1 top 388 (37.3% of 1039, raised),
+      rating top 663 > h1 bottom 621 (under the headline), rating left
+      300 == headline left, rating right 548 < CTA left 580, Scroll
+      down RIGHT (left 1514, right 1620 == container edge), Globally
+      based LEFT (left 300); mobile 390 ride samples all visible +
+      flush landing and the mobile invariants UNCHANGED — CTA under
+      headline (top 476 > h1 bottom 444), rating pin above meta
+      (712 < 788), rating pin centered (center 195 == viewport center),
+      Scroll down centered (center 195); reduced-motion ride visible +
+      flush; `tsc` clean; clean `next build`.
 
 ---
 

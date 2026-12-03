@@ -280,8 +280,9 @@ function RotatingHeadline() {
   );
 }
 
-/** "Talk to us" CTA — one definition, used by BOTH device views (mobile CTA
- *  row under the headline, PC bottom-right cluster) so they stay identical. */
+/** "Talk to us" CTA — one definition, used by BOTH device views (mobile
+ *  CTA row under the headline, PC cluster under the headline) so they stay
+ *  identical. */
 function TalkToUs() {
   return (
     <a
@@ -295,8 +296,8 @@ function TalkToUs() {
 }
 
 /** 4.9 client-rating block — inline next to the CTA on sm+, pinned above
- *  the meta bar on phones (client request), and part of the PC bottom-right
- *  cluster at md+ (client-marked arrangement, 2026-12). */
+ *  the meta bar on phones (client request), and the PC cluster directly
+ *  under the headline at md+ (client-marked arrangement, 2026-12). */
 function RatingBlock({ className }: { className?: string }) {
   return (
     <a
@@ -339,9 +340,25 @@ export function Hero() {
         <div className="my-auto flex flex-col">
           <RotatingHeadline />
 
-          {/* CTA row — phones & tablets only: at md+ the button and the
-              rating move to the bottom-right cluster (client-marked
-              arrangement, 2026-12), leaving the headline to breathe alone */}
+          {/* PC cluster (client-marked, 2026-12): rating + CTA sit directly
+              under the headline, left-aligned in the same column. PC-only
+              (`md:flex`) — the mobile rhythm below is untouched by this
+              move. The headline raise comes free: the taller centered
+              group lifts the headline to the client-marked height. */}
+          <motion.div
+            variants={fadeUp}
+            initial="hidden"
+            animate="show"
+            custom={2}
+            className="hidden items-center gap-x-8 md:mt-10 md:flex"
+          >
+            <RatingBlock className="flex" />
+            <TalkToUs />
+          </motion.div>
+
+          {/* CTA row — phones & tablets only (md:hidden): Talk to us under
+              the headline, rating beside it from sm up. Untouched by the
+              PC cluster above. */}
           <motion.div
             variants={fadeUp}
             initial="hidden"
@@ -366,23 +383,11 @@ export function Hero() {
           <RatingBlock className="flex" />
         </motion.div>
 
-        {/* PC bottom-right cluster (client-marked, 2026-12): rating + CTA
-            right-aligned directly above the meta bar — the PC mirror of the
-            mobile rhythm (rating pinned above the meta line). The meta bar's
-            own md:pt-10 provides the marked gap. */}
-        <motion.div
-          variants={fadeUp}
-          initial="hidden"
-          animate="show"
-          custom={2}
-          className="hidden items-center justify-end gap-x-8 md:flex"
-        >
-          <RatingBlock className="flex" />
-          <TalkToUs />
-        </motion.div>
-
-        {/* bottom meta bar — pinned to the fold; centered on mobile, spread on larger screens */}
-        <div className="flex items-center justify-center gap-2.5 pb-5 pt-6 sm:justify-between md:pt-10">
+        {/* bottom meta bar — pinned to the fold; centered on mobile, spread
+            on larger screens. PC (client-marked, 2026-12): Scroll down lives
+            on the RIGHT, Globally based on the LEFT — the swap is
+            `md:flex-row-reverse` only, so phones/tablets keep their bar. */}
+        <div className="flex items-center justify-center gap-2.5 pb-5 pt-6 sm:justify-between md:flex-row-reverse md:pt-10">
           <a
             href="#capabilities"
             className="group flex items-center gap-2.5 font-heading text-sm text-white/70 transition-colors hover:text-white md:text-[15px]"

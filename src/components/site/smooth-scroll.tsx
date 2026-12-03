@@ -2,30 +2,75 @@
 
 import { useEffect } from "react";
 import Lenis from "lenis";
-import { revealHeader } from "./header/state";
+import { beginAnchorGlide, endAnchorGlide } from "./header/state";
+
+/**
+ * cubic in-out — the anchor glide launches softly and lands softly
+ * (client request, 2026-12: "ফ্লো আরো স্মুথ হতে হবে"; the old
+ * exponential-out read as a hard launch). The ambient wheel feel keeps
+ * Lenis's own exponential-out signature — this ease is only for the
+ * programmatic anchor glide.
+ */
+const anchorEase = (t: number) =>
+  t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
 
 /**
  * Lenis smooth scrolling — the "butter" scroll feel of premium sites.
  * Wraps the native wheel/anchor scroll in an eased, RAF-driven glide
  * (native touch scrolling stays untouched on phones). In-page anchors
  * (#capabilities, #contact…) glide instead of jumping and land the section
- * FLUSH with the top of the page; when the glide settles, the floating
- * header comes home (revealHeader) — the client-requested click behavior
- * (2026-12): "Scroll down" = next section starts exactly at the page top
- * WITH the header showing; afterwards the header's own up = show /
- * down = hide rhythm resumes untouched. Arriving by real scrolling keeps
- * the header's own logic. Disabled entirely for prefers-reduced-motion
- * users (native CSS-smooth anchors + the same reveal, so the click
- * behavior holds on every device).
+ * FLUSH with the top of the page, and the floating header RIDES the whole
+ * glide — visible from click to landing, mood crossfading moment-by-moment
+ * — instead of flickering away and back (client request, 2026-12:
+ * "Scroll down" = next section starts exactly at the page top WITH the
+ * header showing; afterwards the header's own up = show / down = hide
+ * rhythm resumes untouched. Arriving by real scrolling keeps the header's
+ * own logic). Real wheel/touch input mid-glide ends the ride instantly and
+ * hands control back to the header. Disabled entirely for
+ * prefers-reduced-motion users (native CSS-smooth anchors + the same ride
+ * contract, so the behavior holds on every device).
  * Pauses automatically while the mobile menu locks body scroll.
  */
 export function SmoothScroll() {
   useEffect(() => {
+    // --- anchor-glide ride (client request, 2026-12) ---------------------
+    // The header rides the programmatic jump; the ride ends on completion,
+    // on a hard cap, or the moment real wheel/touch input arrives —
+    // whichever comes first — and the header's own logic takes over.
+    let endRide: (() => void) | null = null;
+    const startRide = (capMs: number) => {
+      if (endRide) endRide();
+      beginAnchorGlide();
+      const stop = () => {
+        endAnchorGlide();
+        endRide = null;
+      };
+      const cleanup = () => {
+        window.removeEventListener("wheel", onUserInput);
+        window.removeEventListener("touchmove", onUserInput);
+        window.clearTimeout(cap);
+      };
+      const onUserInput = () => {
+        cleanup();
+        stop();
+      };
+      const cap = window.setTimeout(() => {
+        cleanup();
+        stop();
+      }, capMs);
+      window.addEventListener("wheel", onUserInput, { passive: true });
+      window.addEventListener("touchmove", onUserInput, { passive: true });
+      endRide = () => {
+        cleanup();
+        stop();
+      };
+    };
+
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
       // Reduced motion: Lenis is off and anchors glide via CSS
       // (`html.scroll-smooth`), already landing flush with the top.
-      // Bring the header home once the glide settles so the click
-      // behavior matches the Lenis path on every device.
+      // Same ride contract as the Lenis path: the header is visible from
+      // the click through the glide, control returns on real input.
       const onClickNative = (e: MouseEvent) => {
         const target = e.target as HTMLElement | null;
         const anchor = target?.closest?.('a[href^="#"]');
@@ -33,17 +78,19 @@ export function SmoothScroll() {
         const href = anchor.getAttribute("href");
         if (!href || href.length < 2) return;
         if (!document.getElementById(href.slice(1))) return;
-        // poll until scrollY stops moving (or 1.5s cap), then reveal
+        startRide(2500);
+        // poll until scrollY stops moving (or the cap), then end the ride
         let last = -1;
         let idle = 0;
         let waited = 0;
         const tick = () => {
+          if (!endRide) return; // ride already ended (user input or cap)
           const y = window.scrollY;
           idle = y === last ? idle + 100 : 0;
           last = y;
           waited += 100;
-          if (idle >= 250 || waited >= 1500) {
-            revealHeader();
+          if (idle >= 250 || waited >= 2200) {
+            endRide();
             return;
           }
           window.setTimeout(tick, 100);
@@ -51,7 +98,10 @@ export function SmoothScroll() {
         window.setTimeout(tick, 150);
       };
       document.addEventListener("click", onClickNative);
-      return () => document.removeEventListener("click", onClickNative);
+      return () => {
+        document.removeEventListener("click", onClickNative);
+        endRide?.();
+      };
     }
 
     const lenis = new Lenis({
@@ -90,12 +140,14 @@ export function SmoothScroll() {
         locked = false;
         lenis.start();
       }
+      startRide(1900);
       lenis.scrollTo(el, {
         duration: 1.4,
+        easing: anchorEase,
         // offset 0 — the section starts exactly at the page top; the
-        // header floats in the section's own top padding once it is
-        // revealed onComplete (client-marked header space)
-        onComplete: revealHeader,
+        // header rides the glide (visible throughout) and floats in the
+        // section's own top padding on arrival (client-marked space)
+        onComplete: () => endRide?.(),
       });
     };
     document.addEventListener("click", onClick);
@@ -103,6 +155,7 @@ export function SmoothScroll() {
     return () => {
       cancelAnimationFrame(raf);
       document.removeEventListener("click", onClick);
+      endRide?.();
       lenis.destroy();
     };
   }, []);
