@@ -322,30 +322,115 @@
   border-bottom: 1px dotted rgba(12, 22, 44, 0.22);
 }
 
-/* Frosted lower panel for the industry cards (client request, 2026-12-03:
-   the musemind frost — real backdrop blur under the brand navy, with the
-   panel's top edge dissolved by a soft mask instead of a hard line). */
-.frost-panel {
-  backdrop-filter: blur(16px) saturate(1.15);
-  -webkit-backdrop-filter: blur(16px) saturate(1.15);
-  background: linear-gradient(
-    to top,
-    rgba(9, 18, 38, 0.66),
-    rgba(9, 18, 38, 0.34) 55%,
-    rgba(9, 18, 38, 0.12)
-  );
-  mask-image: linear-gradient(to bottom, transparent, black 32%);
-  -webkit-mask-image: linear-gradient(to bottom, transparent, black 32%);
+/* ── Industries grid — the ≥1200px desktop refinement (2026-12-03) ── */
+/* The client-specified desktop floor for the 4-column card grid is
+   1200px, between Tailwind's lg (1024) and xl (1280). Tailwind v4 sorts
+   custom/arbitrary breakpoints (min-[1200px]:, --breakpoint-* tokens)
+   BEFORE the named ones, so a `desktop:` utility silently loses the
+   cascade to `md:grid-cols-2`. This unlayered rule is the deterministic
+   home for the 1200px refinement (unlayered CSS outranks the layered
+   Tailwind utilities); the mobile/tablet column counts and the ≤420px
+   centered cards stay in Tailwind (industries.tsx). */
+@media (min-width: 1200px) {
+  .industries-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    column-gap: 24px;
+    row-gap: 24px;
+  }
 }
 
-/* Hidden scrollbar for the native industry carousel track (swipe stays,
-   chrome doesn't) */
-.no-scrollbar {
-  -ms-overflow-style: none;
-  scrollbar-width: none;
+/* ── Industry cards — per-card accent system (2026-12-03) ── */
+/* Each card exposes its own accent pair inline (--card-accent-from /
+   --card-accent-to: warm #ff7a18→#ffc857 or cool #22d3ee→#3b82f6 — the
+   illustration set's checkerboard rhythm). The hover lift, accent
+   border, soft glow, focus ring and the Explore-more pill's gradient
+   fill all derive from the card's own accent. Geometry and typography
+   stay in Tailwind (industries.tsx); this block is the accent-driven
+   interaction system only. */
+.industry-card {
+  /* #050a18 behind the artwork (the illustrations' own fade color) +
+     a 1px hairline and a subtle inner top light so the edges feel
+     crisp against the navy-deep section */
+  background-color: #050a18;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  transition:
+    transform 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.3s ease,
+    box-shadow 0.55s ease;
 }
-.no-scrollbar::-webkit-scrollbar {
-  display: none;
+.industry-card:hover,
+.industry-card:focus-visible {
+  /* the premium lift — 5px, butter ease-out */
+  transform: translateY(-5px);
+  border-color: color-mix(in srgb, var(--card-accent-from) 45%, transparent);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.06),
+    0 20px 60px -20px
+      color-mix(in srgb, var(--card-accent-from) 35%, transparent);
+}
+.industry-card:focus-visible {
+  /* clear keyboard ring in the card's own accent */
+  outline: 2px solid var(--card-accent-from);
+  outline-offset: 3px;
+}
+
+/* Artwork zoom — the subject never crops (object-cover stays
+   top-anchored in the markup); the zoom breathes within the card */
+.industry-card img {
+  transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.industry-card:hover img,
+.industry-card:focus-visible img {
+  transform: scale(1.04);
+}
+
+/* Explore-more pill — outlined at rest; fills with the card's accent
+   gradient on hover/focus (a left-to-right wipe via background-size),
+   text flips to dark navy, the arrow slides 4px */
+.industry-card .explore-pill {
+  background-image: linear-gradient(
+    93deg,
+    var(--card-accent-from),
+    var(--card-accent-to)
+  );
+  background-repeat: no-repeat;
+  background-position: left;
+  background-size: 0% 100%;
+  transition:
+    background-size 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.25s ease,
+    color 0.25s ease;
+}
+.industry-card:hover .explore-pill,
+.industry-card:focus-visible .explore-pill {
+  background-size: 100% 100%;
+  border-color: transparent;
+  color: #050a18;
+}
+.industry-card .explore-pill svg {
+  transition: transform 0.25s ease;
+}
+.industry-card:hover .explore-pill svg,
+.industry-card:focus-visible .explore-pill svg {
+  transform: translateX(4px);
+}
+
+/* prefers-reduced-motion — no lift, no zoom, no pill slide (the accent
+   states themselves still apply, instantly) */
+@media (prefers-reduced-motion: reduce) {
+  .industry-card,
+  .industry-card img,
+  .industry-card .explore-pill,
+  .industry-card .explore-pill svg {
+    transition: none;
+  }
+  .industry-card:hover,
+  .industry-card:focus-visible,
+  .industry-card:hover img,
+  .industry-card:focus-visible img {
+    transform: none;
+  }
 }
 
 /* Hero fills exactly the first viewport on every device */

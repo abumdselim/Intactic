@@ -1857,6 +1857,72 @@ wordmark via potrace, IoU 0.997). Never redraw the logo.
       shamlai/v2/verify-*.png). AI usage on other pages untouched; no
       invented claims added ("among the first" carries the client's hedge).
 
+53. **Industries section redesign — the premium enterprise card family
+    (client brief, 2026-12-03: upgrade "Personalized for every industry"
+    to an enterprise-grade look with the new illustration set; keep the
+    copy, links and section heading, touch nothing else):** ART — the 8
+    new abstract illustrations ship under public/images/industries/
+    (kebab-case: edtech, ecommerce, legaltech, pharma, telecom, retail,
+    software-ites, startups) as pre-optimized WebP + SVG; the framework
+    optimizer is OFF (next.config images.unoptimized) so the 1200×1500
+    PNGs were converted offline to 22–40 KB WebPs (sharp-family tooling,
+    pixels untouched, no crop — artwork top ~60%, navy fade below), SVGs
+    placed alongside for future use but NEVER as card images; LAYOUT —
+    the mobile swipe slider + round buttons RETIRED (superseded by the
+    brief's explicit 1/2/4 column grid): ONE responsive grid — 1 column
+    on phones (≤420px card, centered via justify-items-center), 2 columns
+    md+, 4 columns from 1200px (min-[1200px]:), 20/24px gaps, every card
+    aspect-4/5 rounded-3xl (24px) on bg #050a18 with 1px white/8 hairline
+    + inner top light, 56–72px breathing room under the unchanged header
+    (copy, hrefs, data-header-theme, section shell byte-identical);
+    CARDS — one reusable IndustryCard driven by the items array (the
+    DB-first pipeline is untouched: home still passes getIndustries();
+    unknown admin-created slugs keep the accent rhythm by position and
+    fall back to the previous photo set + empty alt); per-card accent
+    pair --card-accent-from/--card-accent-to set inline (warm
+    #ff7a18→#ffc857 / cool #22d3ee→#3b82f6 — the illustration set's own
+    checkerboard, verified against each artwork's dominant gradient)
+    drives the hover lift (5px), accent border (~45%), soft glow
+    (0 20px 60px -20px, ~35%), focus-visible ring and the Explore-more
+    pill's gradient fill (left-to-right background-size wipe, dark-navy
+    #050a18 text, TrailArrow slides 4px); glass icon chip top-left (40px
+    rounded square, white/8 + backdrop-blur + white/14 border) carrying
+    the HOUSE pictograms from industries/icons.tsx with the stroke in
+    the card's accent (§2.1.6 held — no lucide imports); artwork never
+    crops (object-cover object-top, intrinsic 1200×1500 attrs, lazy,
+    light #050a18/80 bottom veil only — the illustrations already fade);
+    names 21px/600 tracking-tight, blurbs 13px/400 white/68 line-clamp-2,
+    pills 13px/600 border-white/35 (FONT_SYSTEM industries note amended:
+    card-name step 500→600 with the premium card family); MOTION —
+    entrance fade + 16px rise, 70ms stagger, once on scroll-in, fully
+    disabled under prefers-reduced-motion (hook-guarded initial state +
+    CSS guards for lift/zoom/slide); DEAD CSS — .frost-panel and
+    .no-scrollbar (both orphaned by this redesign) removed from
+    globals.css; TAILWIND v4 CASCADE LESSON (worth remembering) — BOTH
+    arbitrary `min-[1200px]:` variants AND custom `--breakpoint-*` theme
+    tokens sort BEFORE the named breakpoints in v4.1 (verified in the
+    generated CSS and in an isolated @tailwindcss/postcss compile,
+    scripts/tw_test_breakpoint.mjs), so a 1200px utility silently loses
+    the cascade to `md:grid-cols-2`; the ≥1200px refinement therefore
+    lives as an UNLAYERED `.industries-grid` media rule in globals.css
+    (unlayered CSS outranks the layered Tailwind utilities — the
+    deterministic override); note Turbopack dev can serve a stale CSS
+    chunk after globals.css/@theme edits — `rm -rf .next` + restart
+    before trusting a dev-CSS probe; VERIFIED — tsc clean, eslint clean
+    (the one remaining warning is pre-existing in page-shell.tsx, not
+    this change), production build clean (color-mix hover states compile
+    with @supports fallbacks); DOM-probed at 1440/1024/768/390: 4/2/2/1
+    columns, 20→24px gaps, header→grid 56/72px, card ratio 0.800,
+    0px horizontal overflow at every width, ≤420px cards centered on
+    phones (350px @390, 20/20 margins); accent checkerboard probed per
+    card — warm/cool/warm/cool · cool/warm/cool/warm, exactly the brief;
+    hover probe: translateY(-5px), accent border at 45%, glow
+    0 20px 60px -20px at 35%, image scale 1.04, pill gradient fill
+    100%×100%, text rgb(5,10,24), arrow translateX(4px); focus-visible:
+    2px accent outline; all 8 imgs lazy + meaningful alt, all 8 WebPs
+    HTTP 200; zero console/page errors; screenshots at 1440/1024/768/390
+    + hover in download/screenshots/industries-redesign/.
+
 ---
 
 53. **Production migration to Cloudflare Workers + the deploy-pipeline
