@@ -1,5 +1,3 @@
-"use client";
-
 import { useId } from "react";
 import { cn } from "@/lib/utils";
 
@@ -20,8 +18,17 @@ import { cn } from "@/lib/utils";
  *     launch trajectory
  *   • motion is decorative only — a slow drift/pulse via SMIL, all
  *     wrapped in a <prefers-reduced-motion> CSS guard (pure CSS, no JS)
- *   • gradients/ids are namespaced with useId so multiple scenes can
- *     coexist on one page (related-industry strip) without id clashes
+ *   • gradients/ids are namespaced with useId (supported in server
+ *     components, React 19) so multiple scenes can coexist on one page
+ *     (related-industry strip) without id clashes
+ *
+ * 2026-12-03 (client report — scenes missing on every detail page):
+ * the file carried a "use client" directive, which made the exported
+ * INDUSTRY_VISUALS record a client-reference proxy — the server
+ * component page-shell could not index it, `Visual` resolved falsy and
+ * every hero panel rendered WITHOUT its SVG scene. Directive removed:
+ * this module is pure SVG + SMIL (no state, no handlers), safe to
+ * render on the server, and the registry is a real object again.
  */
 
 /* ── shared pieces ────────────────────────────────────────── */

@@ -1530,6 +1530,54 @@ wordmark via potrace, IoU 0.997). Never redraw the logo.
       overflow, all 8 detail pages shadow/box-free, mobile-menu CTA
       gradient navy-free w/ navy text, clean tsc + production build.
 
+48. **Industry icons v2 + image upgrades + RESTORED the silently-missing
+    SVG hero scenes (client request, 2026-12-03: "প্রত্যেকটা Industries
+    এর আইকন বা ছবি গুলো আরো বেশি প্রফেশনাল হওয়া উচিত").**
+    - **ICONS v2 (industries/icons.tsx rewritten):** every industry +
+      challenge pictogram redrawn as a LAYERED composition (primary
+      object full-stroke + secondary context at ~50% opacity + exactly
+      one pixel accent) — EdTech mortarboard-over-open-book, E-Commerce
+      bag with rising trend line, Legal scales with fulcrum pixel,
+      Pharma 45° capsule + molecule orbit, Telecom lattice mast with
+      crossbar + side waves, Retail scalloped-awning storefront,
+      Software browser window + brackets + app-dot pixel, Startups
+      rocket on dashed ascent trajectory with star pixel; challenge
+      icons gained checks/ticks/curved cords. Monochrome currentColor
+      kept (navy on cards, amber in hero eyebrow, white in chips).
+      VLM-verified crisp + balanced on light cards and at 18px amber.
+    - **IMAGE AUDIT (VLM contact sheets of all 16 jpgs):** weak slots
+      flagged — software-ites (flat neon clip-art, off-style), retail
+      card (plain generic storefront), startups hero (over-cropped
+      rocket blob), legaltech hero (clashing cyan circuit overlay).
+    - **IMAGE API DOWN (z-ai image → 400 1301 content-filter on EVERY
+      prompt incl. "a cute cat" — service-side, unresolvable in
+      session):** fell back to `z-ai image-search` (web images) with a
+      watermark-aware screening loop (first round caught Dreamstime/
+      XDP watermarks — all rejected, re-searched). FINAL SWAPS:
+      software-ites card → navy circuit-macro with gold traces (sw3-0),
+      software-ites hero → moody night desk with amber city glow
+      (1920×1080), retail card → gold boutique interior (kept from
+      round 1 — warm but premium, best family fit after 3 A/B rounds),
+      retail hero → arched golden-pendant hall, startups hero →
+      long-exposure night launch arc, legaltech hero → brass scales on
+      dark law books. All cover-cropped to the exact site ratios
+      (800×1000 / 1600×900, q88). Full-set VLM review: "7-8 of 8 read
+      as one premium family… layout clean".
+    - **REGRESSION FIXED — SVG hero scenes were missing on ALL 8 detail
+      pages** (client-visible bug caught during this audit): visuals.tsx
+      carried a "use client" directive, which turned the exported
+      INDUSTRY_VISUALS record into a client-reference proxy — the
+      server component page-shell indexed it to `undefined` and every
+      hero panel rendered thumbnail→stat-strip with NO scene. Directive
+      removed (the module is pure SVG + SMIL + useId, which is legal in
+      server components on React 19); dev-server restart confirmed
+      scene aria-labels on all 8 pages (a stale HMR graph masked the
+      fix for one reload — restart before re-probing).
+    - **Verified:** scene present on 8/8 pages (served HTML), home grid
+      premium + clean, startups panel VLM pass ("photo + trajectory
+      scene + stat strip, professional"), 0 overflow, clean tsc +
+      production build (22 static pages).
+
 ---
 
 46. **Flagship product story #1 — Shamlai (client request, 2026-12-03:
