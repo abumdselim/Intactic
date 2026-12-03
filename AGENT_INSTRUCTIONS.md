@@ -381,6 +381,12 @@ src/
                           on PC / under on mobile, log 42) + 4.9 rating, meta bar
                           (Globally-based line PC-removed, mobile -24px lift)
     capabilities.tsx    — light section: heading, 4 capability rows, CSS dashboard mockup, 4 real stat cards
+    contact/            — contact page modules: contact-form.tsx (two-group
+                          inquiry form: 01 About you / 02 The project, amber
+                          focus ring + aria-wired destructive errors + first-
+                          invalid focus, full-width mobile CTA, mailto success
+                          panel with re-open fallback — log 43), availability.tsx
+                          (live per-city timezone board)
     footer.tsx          — brand + socials, Sitemap & Company columns (side-by-side on mobile),
                           corporate hairline-row "Get in touch": the single hotline (icon +
                           +880 1410 788786) sits NEXT TO the heading on every device, then
@@ -1246,6 +1252,59 @@ wordmark via potrace, IoU 0.997). Never redraw the logo.
       320×568/360×640; zero horizontal overflow; zero console errors;
       vision review of both shots positive; clean `tsc` + `next build`
       (11 routes).
+
+43. **Contact-form professional refinement (client request, 2026-12-03:
+    "Contact page এর ফর্মটা আরো প্রফেশনালি রিফাইন কর")।** The inquiry
+    form is restructured as a two-step narrative with agency-grade
+    interaction polish — same fields, same honest mailto mechanism,
+    nothing else on the page moved.
+    - **Structure:** two numbered groups with a hairline break —
+      `01 — About you` (name · company · email) and `02 — The project`
+      (service · budget · details). Group headers are 13px/500 uppercase
+      0.18em (eyebrow step, one notch above the 11px/500/0.2em field
+      labels); the muted step numbers echo the capability stat numerals.
+      "Company" is now marked **(optional)** in normal case — the only
+      non-required field.
+    - **Control states:** amber focus treatment upgraded from a border
+      tint to a real 3px focus RING (`focus:ring-[3px]
+      focus:ring-amber-brand/25`, border stays amber/70, bg lifts to
+      pure white — `transition-[border-color,background-color,
+      box-shadow]` so the ring eases in over 200ms). Invalid controls
+      carry a destructive border + `aria-invalid`, messages are
+      `role="alert"` wired via `aria-describedby` (`f-<k>-err` ids).
+      Failed submit FOCUSES the first invalid control (order: name →
+      email → service → budget → details), so the visitor lands exactly
+      where the fix is. Selects say "Select a service…" /
+      "Select a budget range…" instead of bare "Select…". All controls
+      gained `name` attrs for autofill; textarea got `spellCheck`.
+    - **Submit row:** separated by a hairline (`border-t pt-6`); CTA is
+      FULL-WIDTH on phones (`w-full sm:w-auto`, still the log-40 neon
+      #fffc00 + navy-deep + TrailArrow lock); under it an honest
+      privacy microcopy (12px/400): "Nothing is sent from this page —
+      your details only prefill the draft in your own email app, so
+      they stay yours."
+    - **Success panel:** on a valid submit the old amber paragraph
+      became a proper status card — `role="status"`, amber check chip
+      (new `IconCheck` in icons.tsx, the success sibling of
+      ChevronDown: same 24-box/1.6-stroke/round-caps language), 15px/600
+      title "Your email draft is ready." + 15px body with a direct
+      "write to us" mailto link, and the submit button relabels to
+      **"Open the email draft"** as the re-open fallback. Compose now
+      trims name/company/email/details before building the mailto.
+    - **Verified (DOM, 1280/390/360/320 + full submit flow at 390/1280):
+      groups 01/02 present; label→id wiring all green; 5 role=alert
+      errors on empty submit with name focused + aria wiring exact;
+      settled focus ring = amber 3px/25% + amber/70 border (probed AFTER
+      the 200ms transition — a t=0 read shows the old value by design);
+      invalid border destructive/60→70; success panel + relabel + mailto
+      (`mailto:hello@intactic.net?subject=…&body=…`) all green, 0 alerts
+      left; CTA 300px full-width at 390 / 270 @360 / 230 @320 / 203px
+      auto at 1280; zero horizontal overflow; zero console errors;
+      vision review of the re-shot desktop card positive (the first
+      shot's "01 hidden" was the fixed-pill-over-element-screenshot
+      artifact, gone once scrolled clear); clean `tsc` + `next build`
+      (11 routes). Screenshots: download/screenshots/contact-form-{desktop,
+      mobile,success-mobile}.png; probe: scripts/verify_contact_form.py.
 
 ---
 

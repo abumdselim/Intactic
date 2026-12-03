@@ -186,6 +186,14 @@ exactly one step:
   renders at the regular body size **15px** (navy + underline, 400 inline
   / 500 for value links) — never oversized, never undersized. The home
   hero h1 stays 600 (wrap invariant §7 — unchanged).
+- **Contact form micro-hierarchy (2026-12-03, work log 43 — client
+  request "professionally refined"):** in-card group headers ("01 —
+  About you", "02 — The project") are **13px/500 uppercase 0.18em**
+  with muted step numbers — the top of the eyebrow range, one notch
+  above the field labels (11px/500/0.2em, unchanged). The success
+  panel title is 15px/600 (chip-step 3) with 15px/400 body and 15px
+  inline links; the privacy caption under the submit row is 12px/400.
+  All map to existing ladder steps — no new weights introduced.
 
 ---
 

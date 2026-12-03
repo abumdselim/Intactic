@@ -375,6 +375,22 @@ export function IconMail({ className }: IconProps) {
   );
 }
 
+/** Check — one confident stroke for success/confirm states; the success
+ *  sibling of ChevronDown (same 1.6 stroke, round caps, 24-box). */
+export function IconCheck({ className }: IconProps) {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true" className={cn("h-4 w-4", className)}>
+      <path
+        d="m5 12.5 4.6 4.6L19 7.4"
+        stroke="currentColor"
+        strokeWidth="1.6"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </svg>
+  );
+}
+
 /** Premium rating star — a refined five-point star with soft joins and a
  *  hairline inner facet; reads instantly, feels jewelry-grade at 14px. */
 export function IconStarPremium({ className }: IconProps) {
