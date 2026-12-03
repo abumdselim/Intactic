@@ -33,6 +33,22 @@ import { TrailArrow } from "../icons";
 
 /* ── Hero ─────────────────────────────────────────────────── */
 
+/** Hero art + honest alt text for the approved isometric illustration
+ *  set (art pack v2, 2026-12-03: one glass pedestal, one hero object,
+ *  navy + brand amber only — 1600×1000, 16:10). Slugs without shipped
+ *  artwork keep the previous photo set; admin-created industries have
+ *  neither, same as before. */
+const HERO_ART: Record<string, string> = {
+  edtech: "Isometric illustration of a graduation cap on a stack of books atop a glass pedestal",
+  ecommerce: "Isometric illustration of a parcel with an amber tape band beside a payment card on a glass pedestal",
+  legaltech: "Isometric illustration of a courthouse with columns and a glowing doorway on a glass pedestal",
+  pharma: "Isometric illustration of three glass vials with amber liquid beside a floating molecule on a glass pedestal",
+  telecom: "Isometric illustration of a lattice tower with expanding signal rings on a glass pedestal",
+  retail: "Isometric illustration of a storefront with an amber-striped awning on a glass pedestal",
+  "software-ites": "Isometric illustration of stacked glass layers with a glowing code glyph on a glass pedestal",
+  startups: "Isometric illustration of a rocket launching from its pad on a glass pedestal",
+};
+
 function HeroSection({ industry }: { industry: Industry }) {
   const Icon = INDUSTRY_ICONS[industry.icon] ?? INDUSTRY_ICONS.PixelGrid;
   const Visual = INDUSTRY_VISUALS[industry.slug];
@@ -133,22 +149,28 @@ function HeroSection({ industry }: { industry: Industry }) {
           </div>
         </div>
 
-        {/* hero panel — the industry artwork: AI thumbnail up top, the
-            hand-built SVG data scene below it (client request,
-            2026-12-03: "উন্নত svg ভিজ্যুয়াল সহ খুবই খুবই হাই
-            প্রোফেশনাল গ্রেড পেইজ"), stats woven between the two so the
-            panel reads as one instrument, not two stacked images.
-            Shadow-free (client: no shadows) — the panel separates from
-            the background by its hairline border alone. */}
+        {/* hero panel — the industry artwork: the approved isometric hero
+            illustration up top (art pack v2, 2026-12-03: one glass
+            pedestal, one hero object, navy + brand amber — replaces the
+            retired photoreal set), the hand-built SVG data scene below it,
+            stats woven between the two so the panel reads as one
+            instrument, not two stacked images. Shadow-free (client: no
+            shadows) — the panel separates from the background by its
+            hairline border alone. */}
         <div className="relative mx-auto w-full max-w-[520px] md:mx-0 md:justify-self-end">
           <div className="overflow-hidden rounded-3xl border border-white/10">
-            {/* thumbnail — the industry's visual identity */}
-            {/* eslint-disable-next-line @next/next/no-img-element */}
+            {/* hero illustration — that industry's visual identity */}
             <img
-              src={`/industries/${industry.slug}-hero.jpg`}
-              alt={`${industry.name} — professional context`}
-              className="aspect-[16/10] w-full select-none object-cover"
+              src={
+                HERO_ART[industry.slug]
+                  ? `/images/industries/${industry.slug}-hero.webp`
+                  : `/industries/${industry.slug}-hero.jpg`
+              }
+              alt={HERO_ART[industry.slug] ?? `${industry.name} — professional context`}
+              width={1600}
+              height={1000}
               draggable={false}
+              className="aspect-[16/10] w-full select-none object-cover"
             />
             {/* SVG scene — that industry's story in miniature, drawn in
                 the brand language; sits on its own navy canvas so the

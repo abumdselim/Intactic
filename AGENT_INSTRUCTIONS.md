@@ -1921,7 +1921,56 @@ wordmark via potrace, IoU 0.997). Never redraw the logo.
     100%×100%, text rgb(5,10,24), arrow translateX(4px); focus-visible:
     2px accent outline; all 8 imgs lazy + meaningful alt, all 8 WebPs
     HTTP 200; zero console/page errors; screenshots at 1440/1024/768/390
-    + hover in download/screenshots/industries-redesign/.
+    + hover in download/screenshots/industries-redesign/. Preserved as
+    branch `industries-redesign` (local commit f213a01 + a full git
+    bundle in the workspace) — NOT pushed, per client instruction.
+
+54. **Art pack v2 — the "Isometric Platform" set on both surfaces
+    (client, 2026-12-03: new zip with cards for the home grid AND 16:10
+    heroes for the detail pages; use them, show, client picks):** ART —
+    public/images/industries/ now carries the approved v2 set: the 8
+    isometric card WebPs REPLACE the v1 abstract cards (same paths,
+    26–46 KB, 1200×1500, budget ≤90 KB met) + the 8 hero WebPs
+    (1600×1000, 25–39 KB) + SVG sources for both; home grid unchanged
+    structurally (same IndustryCard, same 1/2/4 grid, same copy/links);
+    ACCENT DECISION — v2 is navy + brand amber/orange ONLY (verified in
+    source/gen2.py + the SVG gradients), so the ONE accent pair is now
+    the brand gradient #f5a524→#ff7a29 for ALL eight cards (the v1
+    warm/cool checkerboard is retired on this branch — cyan accents
+    clash with amber-only art; the v2 pack's own rhythm is its
+    alternating ambient-light direction, built into the artwork);
+    card canvas + veil + pill text aligned to the art's navy #070f20;
+    alt texts rewritten per v2 scenes (cap on books, parcel + payment
+    card, courthouse, vials + molecule, lattice tower, storefront
+    awning, stacked glass layers + code glyph, rocket on pad — read off
+    the SVG sources); DETAIL PAGES — the hero panel thumbnail
+    (page-shell.tsx) now renders /images/industries/{slug}-hero.webp
+    (aspect-[16/10] panel, exact fit, explicit 1600×1000 attrs, eager —
+    above the fold, honest per-scene alt, unknown slugs keep the old
+    photo); OG metadata per industry now derives from the hero art —
+    JPEG 1600×1000 (webp OG is unreliable on social platforms),
+    /images/industries/{slug}-hero-og.jpg, old photo path kept as the
+    unknown-slug fallback; the hand-built SVG scenes in visuals.tsx
+    STAY (v2 ships no replacements for them — one signature element
+    per section preserved); old photoreal files kept until approval
+    (deleted only after the client fixes a variant); NOT PUSHED —
+    branch `industries-redesign-v2` (v1 preserved on branch
+    `industries-redesign`), both local + bundled, client picks.
+    VERIFIED — tsc clean, eslint fully clean (the pre-existing
+    page-shell.tsx warning died with the stale eslint-disable the hero
+    rewrite removed), production build clean; DOM-probed at
+    1440/1024/768/390: 4/2/2/1 columns, 20→24px gaps, ratio 0.800,
+    accent #F5A524 on ALL 8 cards (accentAll probe), 0px horizontal
+    overflow at every width; 8/8 card WebPs lazy + v2-scene alt;
+    hover probe: translateY(-5px), amber border at 45%, glow at 35%,
+    image scale 1.04, pill fill 100%×100%, text rgb(7,15,32), arrow
+    translateX(4px); detail pages probed at 1440 + 390: hero WebP
+    1600×1000 loaded, aspect 1.600 in the 16/10 panel, no lazy
+    attribute (eager, above the fold), SVG scene + stat strip intact,
+    0px overflow; all 24 new assets HTTP 200; zero console/page
+    errors; screenshots in download/screenshots/industries-redesign-v2/
+    (home 1440/1024/768/390 + hover, edtech detail 1440+390, telecom
+    detail 1440).
 
 ---
 

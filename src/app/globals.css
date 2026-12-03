@@ -339,19 +339,19 @@
   }
 }
 
-/* ── Industry cards — per-card accent system (2026-12-03) ── */
-/* Each card exposes its own accent pair inline (--card-accent-from /
-   --card-accent-to: warm #ff7a18→#ffc857 or cool #22d3ee→#3b82f6 — the
-   illustration set's checkerboard rhythm). The hover lift, accent
-   border, soft glow, focus ring and the Explore-more pill's gradient
-   fill all derive from the card's own accent. Geometry and typography
-   stay in Tailwind (industries.tsx); this block is the accent-driven
-   interaction system only. */
+/* ── Industry cards — accent-driven interaction system (2026-12-03) ── */
+/* Each card exposes the accent pair inline (--card-accent-from /
+   --card-accent-to — with art pack v2: the ONE brand amber→orange pair
+   #f5a524→#ff7a29, the artwork's own only accent). The hover lift,
+   accent border, soft glow, focus ring and the Explore-more pill's
+   gradient fill all derive from the card's own accent. Geometry and
+   typography stay in Tailwind (industries.tsx); this block is the
+   accent-driven interaction system only. */
 .industry-card {
-  /* #050a18 behind the artwork (the illustrations' own fade color) +
+  /* #070f20 behind the artwork (the v2 pack's canvas + fade color) +
      a 1px hairline and a subtle inner top light so the edges feel
      crisp against the navy-deep section */
-  background-color: #050a18;
+  background-color: #070f20;
   border: 1px solid rgba(255, 255, 255, 0.08);
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
   transition:
@@ -406,7 +406,7 @@
 .industry-card:focus-visible .explore-pill {
   background-size: 100% 100%;
   border-color: transparent;
-  color: #050a18;
+  color: #070f20;
 }
 .industry-card .explore-pill svg {
   transition: transform 0.25s ease;

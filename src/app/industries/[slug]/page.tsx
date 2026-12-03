@@ -7,6 +7,20 @@ import { getIndustry } from "@/lib/content";
     runtime DB — an admin edit is live on the page's next visit. */
 export const dynamic = "force-dynamic";
 
+/** Slugs with shipped isometric hero art (art pack v2, 2026-12-03): their
+ *  OG image derives from the hero illustration — JPEG (webp OG is
+ *  unreliable on social platforms), 1600×1000. */
+const HERO_OG: Record<string, true> = {
+  edtech: true,
+  ecommerce: true,
+  legaltech: true,
+  pharma: true,
+  telecom: true,
+  retail: true,
+  "software-ites": true,
+  startups: true,
+};
+
 export async function generateMetadata({
   params,
 }: {
@@ -22,7 +36,19 @@ export async function generateMetadata({
     openGraph: {
       title: `${industry.metaTitle} — Intactic`,
       description: industry.metaDescription,
-      images: [{ url: `/industries/${industry.slug}-hero.jpg`, width: 1600, height: 900 }],
+      images: [
+        HERO_OG[industry.slug]
+          ? {
+              url: `/images/industries/${industry.slug}-hero-og.jpg`,
+              width: 1600,
+              height: 1000,
+            }
+          : {
+              url: `/industries/${industry.slug}-hero.jpg`,
+              width: 1600,
+              height: 900,
+            },
+      ],
     },
   };
 }

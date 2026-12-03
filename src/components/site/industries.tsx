@@ -9,22 +9,28 @@ import { INDUSTRY_ICONS } from "./industries/icons";
 
 /**
  * "Personalized for every industry" — the premium enterprise card
- * family (client brief, 2026-12-03: new abstract illustration set +
- * per-card warm/cool accent rhythm; copy, links and the section shell
- * unchanged):
+ * family (client brief, 2026-12-03; art pack v2, 2026-12-03: the approved
+ * "Isometric Platform" illustration set — one glass pedestal, one hero
+ * object per industry, navy + brand amber only; copy, links and the
+ * section shell unchanged):
  *   • ONE reusable IndustryCard driven by the items array (DB-first via
  *     the home route, code data as the safety net)
  *   • ONE responsive grid — 1 column on phones (≤420px card, centered),
  *     2 columns md+, 4 columns from 1200px; the mobile swipe slider
  *     and its round buttons are retired (superseded by this layout)
- *   • per-card accent pair --card-accent-from/--card-accent-to (warm
- *     #ff7a18→#ffc857 or cool #22d3ee→#3b82f6) keyed by slug — the
- *     illustration set's own checkerboard rhythm; hover lift, accent
- *     border, soft glow, focus ring and the Explore-more pill's
- *     gradient fill all derive from the card's own accent (that
- *     interaction system lives in globals.css: .industry-card)
- *   • artwork discipline: every illustration carries its subject in the
- *     top ~60% with a navy fade reserved below — object-cover with
+ *   • ONE accent pair for all eight cards — the brand amber→orange
+ *     gradient #f5a524→#ff7a29, the artwork's own only accent (art pack
+ *     v2 is amber-only by design; the pack's alternating ambient-light
+ *     direction card-to-card IS the visual rhythm — the v1 abstract
+ *     pack's warm/cool checkerboard lived on branch
+ *     industries-redesign, retired here because cyan accents clash
+ *     with amber-only art); per-card vars --card-accent-from /
+ *     --card-accent-to drive the hover lift, accent border, soft
+ *     glow, focus ring and the Explore-more pill's gradient fill
+ *     (that interaction system lives in globals.css: .industry-card)
+ *   • artwork discipline: each illustration carries its isometric
+ *     object at ~38–42% height on a shared pedestal with a clean dark
+ *     zone reserved below for the copy — object-cover with
  *     object-position top center, never cropped; lazy WebP with
  *     intrinsic size + the aspect-ratio box = zero layout shift
  *   • entrance: fade + 16px rise per card, 70ms stagger, once on
@@ -52,51 +58,37 @@ const cardReveal = {
   }),
 };
 
-/* Per-card accent pairs — the checkerboard rhythm of the illustration
-   set (row 1: warm/cool/warm/cool, row 2: cool/warm/cool/warm); each
-   artwork's own dominant gradient matches its card's accent. */
-const ACCENT_WARM = { from: "#FF7A18", to: "#FFC857" } as const;
-const ACCENT_COOL = { from: "#22D3EE", to: "#3B82F6" } as const;
+/* The one accent pair — the brand amber→orange gradient, the artwork's
+   own only accent (art pack v2, 2026-12-03: navy + amber/orange only;
+   the rhythm across the 8 cards is the pack's alternating ambient-light
+   direction, not an accent alternation). */
+const ACCENT = { from: "#F5A524", to: "#FF7A29" } as const;
 
-const CARD_ACCENTS: Record<string, { from: string; to: string }> = {
-  edtech: ACCENT_WARM,
-  ecommerce: ACCENT_COOL,
-  legaltech: ACCENT_WARM,
-  pharma: ACCENT_COOL,
-  telecom: ACCENT_COOL,
-  retail: ACCENT_WARM,
-  "software-ites": ACCENT_COOL,
-  startups: ACCENT_WARM,
-};
-
-/** Honest alt text for the shipped illustration set, by slug (read off
- *  the artwork itself). Admin industries without shipped artwork fall
- *  back to the previous photo set with alt="" — the card text already
- *  names the industry. */
+/** Honest alt text for the shipped isometric illustration set, by slug
+ *  (read off the artwork itself). Admin industries without shipped
+ *  artwork fall back to the previous photo set with alt="" — the card
+ *  text already names the industry. */
 const CARD_ALTS: Record<string, string> = {
   edtech:
-    "Abstract illustration of a graduation cap above an open book, representing EdTech software.",
+    "Isometric illustration of a graduation cap on a stack of books atop a glass pedestal, representing EdTech software.",
   ecommerce:
-    "Abstract illustration of a shopping bag with a rising trend line, representing e-commerce software.",
+    "Isometric illustration of a parcel with an amber tape band beside a payment card, representing e-commerce software.",
   legaltech:
-    "Abstract illustration of the scales of justice, representing Legal Tech software.",
+    "Isometric illustration of a courthouse with columns and a glowing doorway, representing Legal Tech software.",
   pharma:
-    "Abstract illustration of a laboratory flask with molecules, representing Pharma software.",
+    "Isometric illustration of three glass vials with amber liquid beside a floating molecule, representing Pharma software.",
   telecom:
-    "Abstract illustration of a signal tower radiating connection rings, representing Telecom software.",
+    "Isometric illustration of a lattice tower with expanding signal rings, representing Telecom software.",
   retail:
-    "Abstract illustration of a storefront with a scalloped awning, representing Retail software.",
+    "Isometric illustration of a storefront with an amber-striped awning, representing Retail software.",
   "software-ites":
-    "Abstract illustration of a code window with connected circuit nodes, representing Software & ITES.",
+    "Isometric illustration of stacked glass layers with a glowing code glyph, representing Software & ITES.",
   startups:
-    "Abstract illustration of a rocket launch beside an orbiting planet, representing Startups software.",
+    "Isometric illustration of a rocket launching from its pad, representing Startups software.",
 };
 
 function IndustryCard({ ind, index }: { ind: Industry; index: number }) {
   const reduce = useReducedMotion();
-  // unknown (admin-created) slugs keep the checkerboard rhythm by position
-  const accent =
-    CARD_ACCENTS[ind.slug] ?? (index % 2 === 0 ? ACCENT_WARM : ACCENT_COOL);
   const artwork = CARD_ALTS[ind.slug];
   const Icon = INDUSTRY_ICONS[ind.icon] ?? PixelGrid;
 
@@ -113,8 +105,8 @@ function IndustryCard({ ind, index }: { ind: Industry; index: number }) {
         href={`/industries/${ind.slug}`}
         style={
           {
-            "--card-accent-from": accent.from,
-            "--card-accent-to": accent.to,
+            "--card-accent-from": ACCENT.from,
+            "--card-accent-to": ACCENT.to,
           } as CSSProperties
         }
         className="industry-card group relative block aspect-[4/5] overflow-hidden rounded-3xl"
@@ -138,10 +130,10 @@ function IndustryCard({ ind, index }: { ind: Industry; index: number }) {
         />
 
         {/* legibility veil — deliberately light: the illustrations already
-            fade to the card navy in their lower zone */}
+            fade to their canvas navy in the lower zone */}
         <div
           aria-hidden="true"
-          className="absolute inset-x-0 bottom-0 h-[44%] bg-gradient-to-t from-[#050A18]/80 to-transparent"
+          className="absolute inset-x-0 bottom-0 h-[40%] bg-gradient-to-t from-[#070F20]/75 to-transparent"
         />
 
         {/* icon chip — glass square, top-left; the house pictogram's
