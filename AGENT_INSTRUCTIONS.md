@@ -186,7 +186,9 @@ system. If you touch one, mirror the change in the other.
 
 **Shared runtime (never duplicate listeners):**
 - `state.ts` — ONE window scroll listener → `useSyncExternalStore`:
-  - `scrolled`: scrollY > 12 → pill is born (first screen = no shell).
+  - `scrolled`: HYSTERESIS — pill is born past 12px, dies only at
+    scrollY ≤ 6 (2026-12-03, no-flash directive). A single 12px
+    threshold could flap and replay the shell birth/death.
   - `atTop`: scrollY ≤ 40 → mobile logo/MENU enlarged (first screen).
   - `hidden`: y ≤ 96 never hides; dy > 2 hides; dy < -2 shows
     (hair-trigger, client request).
@@ -204,23 +206,37 @@ system. If you touch one, mirror the change in the other.
   is majority-covered by a `[data-header-theme="light"]` section.
   Sections opt in: hero dark, capabilities light, footer dark; absence
   of the attribute = dark. Returns binary `overLight`; each component
-  smooths it with its own spring.
+  tweens it with a monotonic expo-out crossfade (0.22s).
 
-**The "mood" spring (ONE value drives EVERY color in a component):**
-`useMotionValue` target → `useSpring(stiffness 190, damping 26)` →
-`useTransform` 3-stop ranges:
+**The birth/death choreography (2026-12-03 — supersedes the old mood
+spring; see work log 35):** TWO motion values per component, both
+animated imperatively (`animate()`) with direction-aware MONOTONIC
+tweens — never a spring, never a color-alpha interpolation:
+- `mood` (0 free · 1 ink · 2 white) — drives the CONTENTS colors
+  (`fg`, MENU text, dots) through `useTransform` 3-stop ranges.
+- `fillSel` (1 ink · 2 white) — selects the opaque fill LAYER SET
+  (shell + MENU mini-pill + dots chip, each TWO opaque layers
+  crossfaded by opacity) and HOLDS its value through a death, so every
+  fill fades through exactly ONE alpha path (its own layer opacity).
+- DEATH (pill → free): contents colors lead (0.14s expo-out) while the
+  fill dissolves with a slow start (0.22s ease-in-out) — the luminance
+  crossing is ~1 frame, no flash, no blink, total ≈ 220ms.
+- BIRTH (free → pill): fill materializes crisp (0.2s expo-out); contents
+  colors flip 0.05s later (0.14s expo-out).
+- INVERSION (ink ↔ white while scrolled): both values crossfade
+  0.22s expo-out — opaque ↔ opaque, always readable.
 - mood 0 — first screen: transparent shell, WHITE contents.
 - mood 1 — pill over LIGHT section: INK `#12131a` shell, white contents.
 - mood 2 — pill over DARK section: WHITE `#ffffff` shell, navy
   `#0c162c` contents.
-Shell crossfades: `pillBg`, `pillBorder` (transparent at mood 0),
-`fg` (contents). The shell layer itself is `absolute inset-0
-rounded-full border` behind the contents, born via opacity + scale
-0.94→1 (SHELL_SPRING 240/26/0.9). NO box-shadow anywhere on the shell.
+Shell fade: `absolute inset-0 rounded-full` behind the contents,
+born/dissolved via opacity + scale 0.97→1 — SHELL_BIRTH 0.2s expo-out /
+SHELL_DEATH 0.22s ease-in-out (monotonic tweens). NO box-shadow
+anywhere on the shell.
 
 **Feel constants:**
-- Desktop HIDE_SPRING `{220, 26, 0.9}` + opacity fade + scale 0.97.
-- Mobile HIDE_SPRING `{240, 27, 0.8}` + opacity fade + scale 0.97.
+- Both devices HIDE_SPRING `{320, 34, 0.9}` (critical damping, ζ=1.0)
+  + opacity fade + scale 0.97.
 - Verified glide sample (50ms): 0,0,0,−1,−7,−59,−81,−95,−102,−106,
   −107,−108 — monotonic settle, zero bounce.
 - Never hide while a dropdown/menu is open (desktop checks
@@ -885,6 +901,62 @@ wordmark via potrace, IoU 0.997). Never redraw the logo.
       build with routes /, /about, /contact, /privacy, /terms. Screenshots
       verify hero neon rating, contact page (PC+mobile), availability
       cards, footer deck button, pinned pill at page bottoms.
+
+---
+
+35. **No rubber-band + zero-flash pill merge (client request, 2026-12-03:
+    "mobile view — the page can be dragged past its end, on every page;
+    and when the pill returns into the hero the MENU buttons flash —
+    make every leg of free → pill → free butter-smooth").**
+    - **Rubber-band killed site-wide (every page shares globals.css):**
+      `overscroll-behavior-y: none` on `html` + `body` — no elastic
+      drag past the top/footer, no pull-to-refresh, and no scrollY
+      oscillation around the top (which was one of the flash triggers).
+      The mobile menu's own scrollable body keeps its
+      `overscroll-contain`.
+    - **`state.ts` hysteresis:** `scrolled` is born past 12px but dies
+      only at y ≤ 6 — a single threshold could flap and replay the
+      shell birth/death (visible flicker at the merge moment).
+    - **Flash root causes (measured via per-frame rAF sampling of
+      computed styles):** (a) `menuBg`/`chipBg` interpolated COLOR+ALPHA
+      — the MENU mini-pill passed from opaque navy through a
+      semi-transparent gray smudge (the exact translucency disease the
+      shell was cured of in log 32; the button/chip had been left
+      behind); (b) the fill's effective opacity was shellOpacity ×
+      moodLayerOpacity — two overlapping fades — so the fill vanished
+      ~40% faster than the contents' color crossfade, leaving the logo
+      mid-navy on an already-dark hero for 80–120ms.
+    - **The choreography (both device trees, mirrored — §2.4 rewritten):**
+      new `fillSel` motion value selects the opaque fill LAYER SET
+      (shell, MENU mini-pill, dots chip — each two opaque layers) and
+      HOLDS through a death → ONE alpha path per fill. The `mood` now
+      drives ONLY the contents colors and is animated imperatively
+      (animate(), direction-aware): DEATH = contents lead (0.14s
+      expo-out) while the fill dissolves with a slow start (0.22s
+      ease-in-out) — the logo/background luminance curves cross at
+      their steepest point, a ~1-frame dip; BIRTH = fill materializes
+      crisp (0.2s expo-out), contents flip 0.05s later; INVERSION =
+      plain 0.22s expo-out crossfade (opaque↔opaque). No springs on any
+      color path — monotonic, crisp, zero wobble, zero linger.
+    - **Verified (agent-browser, all pass):** mobile 390×844 — first
+      screen shell opacity 0 + white contents; birth at 60px = white
+      fill + navy contents (DOM + pixels: pure 255,255,255 pill, navy
+      logo/minipill); ink pill over capabilities (pixels 18,19,26);
+      per-frame death samples: MENU fill constant rgb(12,22,44), only
+      opacity 1→0.99→0.94→0.82→0.64→0.44→0 monotonic, logo at 255
+      white ~30ms after the death starts while the fill is still 94%
+      visible (contents lead), fill gone ≈220ms; rapid cycle
+      free→pill→free→pill→free clean each time; hysteresis — dead state
+      stays dead at y=8, born state stays born at y=8; atTop logo
+      163→116px (1.4×); anchor-glide ride: 12 samples all
+      [scrollY, opacity 1] (zero flicker), capTop 0 flush landing,
+      header visible; menu opens (bg #d9eaf3, scroll-lock) and closes
+      (unlocked); hero = 844/844 and 667/667 at 390/375; zero
+      horizontal overflow; zero console errors. Desktop 1280×800 —
+      first screen no shell; birth = white pill + navy nav; ink pill
+      over light; death sampled: contents white at fill 95%, fill gone
+      ~220ms, monotonic; /contact pinned pill present mid-page. `tsc`
+      clean (examples/ ignored); `eslint` clean.
 
 ---
 

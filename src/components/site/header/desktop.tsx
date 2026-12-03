@@ -1,12 +1,12 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import {
   AnimatePresence,
+  animate,
   motion,
   useMotionValue,
   useReducedMotion,
-  useSpring,
   useTransform,
 } from "framer-motion";
 import { Logo } from "../logo";
@@ -25,13 +25,33 @@ const EASE = [0.32, 0.72, 0, 1] as const;
  * so identical character on any refresh-rate display.
  */
 const HIDE_SPRING = { type: "spring", stiffness: 320, damping: 34, mass: 0.9 } as const;
-/**
- * Pill birth/death: a SHORT tween, not a spring (client request: no
- * কাপাকাপি, no latency). Springs only approach their target asymptotically
- * — the pill lingered semi-transparent for ~0.8s (measured). An expo-out
- * tween is monotonic, lands crisply on time, and can never wobble.
- */
-const SHELL_FADE = { duration: 0.26, ease: [0.22, 1, 0.36, 1] } as const;
+
+/* ── Pill birth/death choreography — MIRRORED from mobile.tsx (§2.4: the
+   same system on both devices; client request, 2026-12-03: "no flash at
+   all, butter on every leg of the cycle"). Rules:
+   1. ONE alpha path per fill — `fillSel` (1 ink · 2 white) selects the
+      opaque layer set and HOLDS through a death; only the shell's own
+      opacity fades (the old double-fade — shellOpacity × moodLayer —
+      outpaced the contents recolor and blinked the logo).
+   2. CONTENTS LEAD, FILL FOLLOWS on death: colors run a fast 0.14s
+      expo-out while the fill dissolves with a slow-start 0.22s
+      ease-in-out — the luminance crossing is ~1 frame, invisible.
+   3. FILL LEADS, CONTENTS FOLLOW on birth: the fill materializes crisp
+      (0.2s expo-out) and the contents flip 0.05s later, staying
+      max-contrast white until the fill is arriving. Inversions (ink ↔
+      white, opaque ↔ opaque) ride a plain 0.22s expo-out crossfade. */
+const EXPO_OUT = [0.22, 1, 0.36, 1] as const;
+/** birth: fill materializes crisp (the approved "no latency" snap) */
+const SHELL_BIRTH = { duration: 0.2, ease: EXPO_OUT } as const;
+/** death: fill dissolves with a slow start so the leading contents
+    colors always have something to read against */
+const SHELL_DEATH = { duration: 0.22, ease: [0.4, 0, 0.2, 1] as const };
+/** contents colors on death (pill → free): lead the fill */
+const CONTENTS_DEATH = { duration: 0.14, ease: EXPO_OUT } as const;
+/** contents colors on birth (free → pill): let the fill arrive first */
+const CONTENTS_BIRTH = { duration: 0.14, ease: EXPO_OUT, delay: 0.05 } as const;
+/** contents colors on inversion (ink pill ↔ white pill, opaque↔opaque) */
+const CONTENTS_INVERT = { duration: 0.22, ease: EXPO_OUT } as const;
 
 /**
  * PC header — the adaptive pill, same system as mobile (client request):
@@ -60,12 +80,15 @@ export function HeaderDesktop({ pinned = false }: { pinned?: boolean }) {
   const [active, setActive] = useState<string | null>(null);
 
   const activeLink = NAV_LINKS.find((l) => l.label === active) ?? null;
+  const pillAlive = scrolled || pinned;
 
-  // header "mood" — one spring drives EVERY color:
+  // header "mood" — drives the CONTENTS colors (logo, nav links, CTA text):
   //   0 = FIRST SCREEN: no shell, plain white cluster over the dark hero
   //   1 = pill over a LIGHT section → INK shell, white contents
   //   2 = pill over a DARK section  → WHITE shell, navy contents
   // Official pages: pinned → the shell is born at first paint (never 0).
+  // Animated IMPERATIVELY with direction-aware monotonic tweens — the
+  // choreography mirrored from mobile.tsx (see the block above).
   const moodTarget = pinned
     ? overLight
       ? 1
@@ -75,24 +98,50 @@ export function HeaderDesktop({ pinned = false }: { pinned?: boolean }) {
       : overLight
         ? 1
         : 2;
-  const moodSource = useMotionValue(moodTarget);
+  const mood = useMotionValue(moodTarget);
+  const prevMood = useRef(moodTarget);
   useEffect(() => {
-    moodSource.set(moodTarget);
-  }, [moodTarget, moodSource]);
-  const mood = useSpring(moodSource, {
-    stiffness: 400,
-    damping: 38,
-    mass: 0.9,
-    restDelta: 0.001,
-  });
+    const from = prevMood.current;
+    prevMood.current = moodTarget;
+    if (reduced) {
+      mood.set(moodTarget);
+      return;
+    }
+    const t =
+      moodTarget === 0
+        ? CONTENTS_DEATH // pill → free: contents lead the dissolving fill
+        : from === 0
+          ? CONTENTS_BIRTH // free → pill: fill arrives, then colors flip
+          : CONTENTS_INVERT; // ink ↔ white while scrolled
+    const controls = animate(mood, moodTarget, t);
+    return () => controls.stop();
+  }, [moodTarget, reduced, mood]);
+
+  // Fill selection (`fillSel`): WHICH opaque fill the shell shows — it
+  // follows only the section inversion and HOLDS through a death, so the
+  // shell fades through exactly ONE alpha path (its own opacity). Kills
+  // the old double-fade (shellOpacity × moodLayerOpacity).
+  const fillSel = useMotionValue(overLight ? 1 : 2);
+  const prevFill = useRef(overLight ? 1 : 2);
+  useEffect(() => {
+    const target = overLight ? 1 : 2;
+    const from = prevFill.current;
+    prevFill.current = target;
+    if (from === target) return;
+    const controls = animate(
+      fillSel,
+      target,
+      reduced ? { duration: 0 } : CONTENTS_INVERT
+    );
+    return () => controls.stop();
+  }, [overLight, reduced, fillSel]);
 
   const fg = useTransform(mood, [0, 1, 2], ["#ffffff", "#ffffff", "#0c162c"]);
   // pill fill: TWO OPAQUE layers crossfaded by opacity (client request,
-  // 2026-12) — the fill NEVER interpolates through translucency, so there
-  // is no "dirty" semi-transparent phase (the measured source of the
-  // কাপাকাপি shimmer); the shell's own short fade is the only alpha path.
-  const inkLayerOpacity = useTransform(mood, [0, 1, 2], [1, 1, 0]);
-  const whiteLayerOpacity = useTransform(mood, [0, 1, 2], [0, 0, 1]);
+  // 2026-12) — the fill NEVER interpolates through translucency; the
+  // shell's own opacity is the only alpha path.
+  const inkLayerOpacity = useTransform(fillSel, [1, 2], [1, 0]);
+  const whiteLayerOpacity = useTransform(fillSel, [1, 2], [0, 1]);
 
   return (
     <motion.header
@@ -110,16 +159,24 @@ export function HeaderDesktop({ pinned = false }: { pinned?: boolean }) {
       <div className="px-4 pt-3 lg:px-6 xl:pt-3.5">
         <div className="relative mx-auto flex h-16 max-w-[1400px] items-center justify-between gap-6 px-6 lg:px-8">
           {/* pill shell — born the moment scrolling starts (12px), behind
-              the free-floating cluster; NO shadow, solid fill only. The
-              fade is a short tween: monotonic, crisp end, zero wobble. */}
+              the free-floating cluster; NO shadow, solid fill only.
+              Birth: crisp expo-out. Death: contents colors LEAD while
+              this fill dissolves with a slow start — flash-free merge
+              back into the free hero state (mirrored from mobile). */}
           <motion.div
             aria-hidden="true"
             initial={false}
             animate={{
-              opacity: scrolled || pinned ? 1 : 0,
-              scale: scrolled || pinned ? 1 : 0.97,
+              opacity: pillAlive ? 1 : 0,
+              scale: pillAlive ? 1 : 0.97,
             }}
-            transition={reduced ? { duration: 0 } : SHELL_FADE}
+            transition={
+              reduced
+                ? { duration: 0 }
+                : pillAlive
+                  ? SHELL_BIRTH
+                  : SHELL_DEATH
+            }
             style={{ willChange: "transform, opacity" }}
             className="absolute inset-0 rounded-full"
           >

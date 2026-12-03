@@ -149,10 +149,19 @@
   }
   html {
     background-color: #070f20;
+    /* Kill the mobile elastic overscroll: the document must NEVER be
+       dragged past its ends — no rubber-band, no pull-to-refresh, no
+       scrollY oscillation around the top (which also re-triggered the
+       header pill's birth/death). Site-wide: every page shares this
+       stylesheet (client request, 2026-12-03). */
+    overscroll-behavior-y: none;
   }
   body {
     @apply bg-background text-foreground;
     font-family: var(--font-body), ui-sans-serif, system-ui, sans-serif;
+    /* mirror on body — iOS Safari applies the root-scroller rule most
+       reliably when both elements opt out */
+    overscroll-behavior-y: none;
   }
 }
 

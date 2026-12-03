@@ -10,7 +10,8 @@ import { useSyncExternalStore } from "react";
  *             spring); the lightest up-flick brings them home. Very
  *             sensitive on purpose (client request, 2026-12): a 2px/frame
  *             drift is already an intent.
- *  scrolled — past 12px → the mobile pill materializes. The first screen
+ *  scrolled — past 12px → the mobile pill materializes (dies again only
+ *             at/below 6px — hysteresis, see onScroll). The first screen
  *             (fresh visit) shows NO shell at all.
  *  atTop    — first screen (scrollY <= 40) → mobile logo/cluster enlarged.
  *  gliding  — a programmatic anchor jump (Scroll down click) is in
@@ -34,7 +35,14 @@ function onScroll() {
   const dy = y - lastY;
   lastY = y;
 
-  const nextScrolled = y > 12;
+  // Hysteresis (client request, 2026-12-03: "no flash at all"): the pill is
+  // BORN past 12px but only DIES at/below 6px. A single 12px threshold can
+  // flap true/false around the boundary (iOS momentum settle, sub-pixel
+  // jitters) and each flap replays the shell's birth/death — the visible
+  // flicker at the moment the pill merges back into the hero. The 6px gap
+  // is imperceptible (both are "first screen") and makes the death
+  // decision one-way.
+  const nextScrolled = stateScrolled ? y > 6 : y > 12;
   const nextAtTop = y <= 40;
   let nextHidden = stateHidden;
   if (stateGliding) {

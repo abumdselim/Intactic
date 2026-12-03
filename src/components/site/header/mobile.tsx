@@ -1,12 +1,12 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import {
   AnimatePresence,
+  animate,
   motion,
   useMotionValue,
   useReducedMotion,
-  useSpring,
   useTransform,
 } from "framer-motion";
 import { Logo } from "../logo";
@@ -23,11 +23,43 @@ const EASE = [0.32, 0.72, 0, 1] as const;
     (client request, 2026-12): critically damped (ζ = 1.0) — no overshoot,
     no bounce — settling in ~0.25s instead of drifting ~1s. */
 const HIDE_SPRING = { type: "spring", stiffness: 320, damping: 34, mass: 0.9 } as const;
-/** pill birth/death: a SHORT tween, not a spring (client request: no
-    কাপাকাপি, no latency). Springs only approach their target asymptotically
-    — the pill lingered semi-transparent ~0.5s after returning to the hero
-    (measured). An expo-out tween is monotonic, lands crisply on time. */
-const SHELL_FADE = { duration: 0.26, ease: [0.22, 1, 0.36, 1] } as const;
+
+/* ── Pill birth/death choreography (client request, 2026-12-03: "no flash
+   AT ALL when the pill merges back into the hero — butter on every leg
+   of the cycle: free → pill → free") ────────────────────────────────────
+   Root causes measured in the old implementation:
+   (a) menuBg/chipBg interpolated COLOR+ALPHA — the MENU mini-pill passed
+       from opaque navy through a semi-transparent gray smudge to nothing
+       (the exact "dirty translucency" the shell fill had already been
+       cured of; the button/chip were left on the old path).
+   (b) The fill's effective opacity was shellOpacity × layerOpacity — TWO
+       overlapping fades — so the fill vanished ~40% faster than the
+       contents' color crossfade: the logo spent 80–120ms mid-navy on an
+       already-dark hero (a visible dim/blink).
+   Fix, in three rules:
+   1. ONE alpha path per fill — the layer set (which opaque fill) is
+      selected by `fillSel`, which HOLDS its value through a death: only
+      the shell's own opacity ever fades.
+   2. CONTENTS LEAD, FILL FOLLOWS on death (contents colors run a fast
+      front-loaded 0.14s expo-out while the fill runs a slower back-
+      loaded 0.22s ease-in-out). The two luminance curves cross at their
+      steepest point → the logo's contrast dip lasts ~1 frame, invisible.
+   3. FILL LEADS, CONTENTS FOLLOW on birth (fill materializes with the
+      crisp 0.2s expo-out; contents flip after a 0.05s head start so they
+      stay max-contrast white until the fill is arriving). All tweens are
+      monotonic — no spring asymptote, no lingering semi-state. */
+const EXPO_OUT = [0.22, 1, 0.36, 1] as const;
+/** birth: fill materializes crisp (the approved "no latency" snap) */
+const SHELL_BIRTH = { duration: 0.2, ease: EXPO_OUT } as const;
+/** death: fill dissolves with a slow start so the leading contents
+    colors always have something to read against */
+const SHELL_DEATH = { duration: 0.22, ease: [0.4, 0, 0.2, 1] as const };
+/** contents colors on death (pill → free): lead the fill */
+const CONTENTS_DEATH = { duration: 0.14, ease: EXPO_OUT } as const;
+/** contents colors on birth (free → pill): let the fill arrive first */
+const CONTENTS_BIRTH = { duration: 0.14, ease: EXPO_OUT, delay: 0.05 } as const;
+/** contents colors on inversion (ink pill ↔ white pill, opaque↔opaque) */
+const CONTENTS_INVERT = { duration: 0.22, ease: EXPO_OUT } as const;
 
 /**
  * Mobile header — the adaptive pill (client request, 2026-12):
@@ -41,8 +73,12 @@ const SHELL_FADE = { duration: 0.26, ease: [0.22, 1, 0.36, 1] } as const;
  *     light section → INK (#12131a) pill, WHITE contents
  *   In pill mode the MENU button becomes a mini-pill contrasting with
  *   the shell.
- * - ONE spring value ("mood": 0 first screen · 1 ink pill · 2 white pill)
- *   drives EVERY color crossfade — physics-based, frame-rate independent.
+ * - ONE motion value ("mood": 0 first screen · 1 ink pill · 2 white pill)
+ *   drives the CONTENTS color crossfades; a separate "fillSel" (1 ink ·
+ *   2 white) selects the opaque fill layers and holds through a death.
+ *   Both are animated with monotonic, direction-aware tweens (see the
+ *   choreography block above) — flash-free on every leg of the cycle
+ *   (free → pill → free → pill), frame-rate independent by construction.
  * - Hide/show is hair-trigger (client request): a 2px/frame down-drift
  *   floats the pill away, the lightest up-flick glides it home — butter
  *   glide spring (low stiffness, high damping): one long smooth settle,
@@ -56,13 +92,18 @@ export function HeaderMobile({ pinned = false }: { pinned?: boolean }) {
   const { hidden, scrolled, atTop } = useHeaderState();
   const overLight = useHeaderTheme();
   const reduced = useReducedMotion();
+  const pillAlive = scrolled || pinned;
 
-  // header "mood" — one spring drives EVERY color:
+  // header "mood" — drives the CONTENTS colors (logo, MENU text, dots):
   //   0 = FIRST SCREEN: no shell, plain white cluster over the dark hero
   //       (MENU is bare text + dots — zero pill, client request)
   //   1 = pill over a LIGHT section → INK shell, white contents
   //   2 = pill over a DARK section  → WHITE shell, navy contents
   // Official pages: pinned → the shell is born at first paint (never 0).
+  // The mood is animated IMPERATIVELY (animate()) with direction-aware
+  // transitions — see the choreography block above the constants: contents
+  // colors LEAD the fill on death, FOLLOW it on birth, ride a plain
+  // expo-out crossfade on inversions (opaque ↔ opaque, always readable).
   const moodTarget = pinned
     ? overLight
       ? 1
@@ -72,38 +113,64 @@ export function HeaderMobile({ pinned = false }: { pinned?: boolean }) {
       : overLight
         ? 1
         : 2;
-  const moodSource = useMotionValue(moodTarget);
+  const mood = useMotionValue(moodTarget);
+  const prevMood = useRef(moodTarget);
   useEffect(() => {
-    moodSource.set(moodTarget);
-  }, [moodTarget, moodSource]);
-  const mood = useSpring(moodSource, {
-    stiffness: 400,
-    damping: 38,
-    mass: 0.9,
-    restDelta: 0.001,
-  });
+    const from = prevMood.current;
+    prevMood.current = moodTarget;
+    if (reduced) {
+      mood.set(moodTarget);
+      return;
+    }
+    const t =
+      moodTarget === 0
+        ? CONTENTS_DEATH // pill → free: contents lead the dissolving fill
+        : from === 0
+          ? CONTENTS_BIRTH // free → pill: fill arrives, then colors flip
+          : CONTENTS_INVERT; // ink ↔ white while scrolled
+    const controls = animate(mood, moodTarget, t);
+    return () => controls.stop();
+  }, [moodTarget, reduced, mood]);
 
-  // pill shell fill: TWO OPAQUE layers crossfaded by opacity (client
-  // request, 2026-12) — the fill NEVER interpolates through translucency,
-  // so there is no "dirty" semi-transparent phase and no shimmer (the
-  // measured source of the কাপাকাপি); the shell's short tween is the only
-  // alpha path.
-  const inkLayerOpacity = useTransform(mood, [0, 1, 2], [1, 1, 0]);
-  const whiteLayerOpacity = useTransform(mood, [0, 1, 2], [0, 0, 1]);
+  // Fill selection (`fillSel`): WHICH opaque fill the pill shows —
+  //   1 = ink (over a light section) · 2 = white (over a dark section).
+  // It follows ONLY the section inversion and HOLDS its value when the
+  // pill dies — so the shell, the MENU mini-pill and the dots chip each
+  // fade through exactly ONE alpha path (their own layer opacity). This
+  // kills the old double-fade (shellOpacity × moodLayerOpacity) that made
+  // the fill vanish faster than the contents could recolor.
+  const fillSel = useMotionValue(overLight ? 1 : 2);
+  const prevFill = useRef(overLight ? 1 : 2);
+  useEffect(() => {
+    const target = overLight ? 1 : 2;
+    const from = prevFill.current;
+    prevFill.current = target;
+    if (from === target) return;
+    const controls = animate(
+      fillSel,
+      target,
+      reduced ? { duration: 0 } : CONTENTS_INVERT
+    );
+    return () => controls.stop();
+  }, [overLight, reduced, fillSel]);
+
+  // pill shell fill: TWO OPAQUE layers crossfaded by opacity — the fill
+  // NEVER interpolates through translucency (client request, 2026-12).
+  const inkLayerOpacity = useTransform(fillSel, [1, 2], [1, 0]);
+  const whiteLayerOpacity = useTransform(fillSel, [1, 2], [0, 1]);
+  // MENU mini-pill + dots chip fills: the SAME two-opaque-layer technique
+  // (the old menuBg/chipBg color interpolation passed through
+  // semi-transparent gray — the flash on the menu buttons, client report
+  // 2026-12-03). Button fill contrasts the shell (white on ink pill,
+  // navy on white pill); the chip mirrors the shell's own fill.
+  const btnInkLayer = useTransform(fillSel, [1, 2], [1, 0]);
+  const btnWhiteLayer = useTransform(fillSel, [1, 2], [0, 1]);
+  const chipInkLayer = useTransform(fillSel, [1, 2], [1, 0]);
+  const chipWhiteLayer = useTransform(fillSel, [1, 2], [0, 1]);
+
+  // contents colors ride the mood (crossfaded, opaque, never translucent)
   const fg = useTransform(mood, [0, 1, 2], ["#ffffff", "#ffffff", "#0c162c"]);
-  const menuBg = useTransform(mood, [0, 1, 2], [
-    "rgba(255,255,255,0)",
-    "#ffffff",
-    "#0c162c",
-  ]);
   const menuFg = useTransform(mood, [0, 1, 2], ["#ffffff", "#12131a", "#ffffff"]);
-  // mini-dots chip + dots: transparent chip / white dots on the first
-  // screen; inside the pill the chip contrasts with the button fill
-  const chipBg = useTransform(mood, [0, 1, 2], [
-    "rgba(255,255,255,0)",
-    "#12131a",
-    "#ffffff",
-  ]);
   const dotBg = useTransform(mood, [0, 1, 2], ["#ffffff", "#ffffff", "#0c162c"]);
 
   const [open, setOpen] = useState(false);
@@ -142,16 +209,27 @@ export function HeaderMobile({ pinned = false }: { pinned?: boolean }) {
         <div className="px-4 pt-2.5">
           <div className="relative flex h-16 items-center justify-between px-4">
             {/* pill shell — materializes the moment scrolling starts (12px),
-                behind the cluster, then inverts against the section beneath.
-                The fade is a short tween: monotonic, crisp end, zero wobble. */}
+              behind the cluster, then inverts against the section beneath.
+              Birth: crisp expo-out (approved no-latency snap). Death: the
+              contents colors LEAD (0.14s) while this fill dissolves with a
+              slow start (0.22s ease-in-out) — the luminance crossing is
+              one frame, no flash, no blink. ONE alpha path: the opaque
+              layer set inside is selected by fillSel, which holds through
+              the death. */}
             <motion.div
               aria-hidden="true"
               initial={false}
               animate={{
-                opacity: scrolled || pinned ? 1 : 0,
-                scale: scrolled || pinned ? 1 : 0.97,
+                opacity: pillAlive ? 1 : 0,
+                scale: pillAlive ? 1 : 0.97,
               }}
-              transition={reduced ? { duration: 0 } : SHELL_FADE}
+              transition={
+                reduced
+                  ? { duration: 0 }
+                  : pillAlive
+                    ? SHELL_BIRTH
+                    : SHELL_DEATH
+              }
               style={{ willChange: "transform, opacity" }}
               className="absolute inset-0 rounded-full"
             >
@@ -198,22 +276,71 @@ export function HeaderMobile({ pinned = false }: { pinned?: boolean }) {
                 aria-expanded={open}
                 aria-label="Open menu"
                 whileTap={{ scale: 0.94 }}
-                style={{ backgroundColor: menuBg, color: menuFg }}
-                className="inline-flex items-center gap-2.5 rounded-full py-1.5 pl-4 pr-1.5 text-xs font-semibold tracking-wide transition-transform duration-200 hover:scale-[1.03]"
+                style={{ color: menuFg }}
+                className="relative inline-flex items-center gap-2.5 rounded-full py-1.5 pl-4 pr-1.5 text-xs font-semibold tracking-wide transition-transform duration-200 hover:scale-[1.03]"
               >
-                MENU
-                {/* mini-dots chip — solid only in pill mode; on the first
-                    screen its bg is fully transparent → bare white dots */}
+                {/* MENU mini-pill fill — TWO OPAQUE layers (white on the ink
+                    pill, navy on the white pill) selected by fillSel; the
+                    set fades with the shell's own birth/death curve. The old
+                    interpolated backgroundColor passed through translucent
+                    gray — THE flash on the menu buttons (client report,
+                    2026-12-03). Text and dots sit above (relative). */}
                 <motion.span
-                  className="flex h-6 w-9 items-center justify-center rounded-full"
-                  style={{ backgroundColor: chipBg }}
+                  aria-hidden="true"
+                  initial={false}
+                  animate={{ opacity: pillAlive ? 1 : 0 }}
+                  transition={
+                    reduced
+                      ? { duration: 0 }
+                      : pillAlive
+                        ? SHELL_BIRTH
+                        : SHELL_DEATH
+                  }
+                  className="absolute inset-0 rounded-full"
                 >
                   <motion.span
-                    className="h-1 w-1 rounded-full"
+                    style={{ opacity: btnInkLayer }}
+                    className="absolute inset-0 rounded-full bg-white"
+                  />
+                  <motion.span
+                    style={{ opacity: btnWhiteLayer }}
+                    className="absolute inset-0 rounded-full bg-[#0c162c]"
+                  />
+                </motion.span>
+                <span className="relative">MENU</span>
+                {/* mini-dots chip — same treatment: opaque fill set (ink
+                    chip on the ink pill, white chip on the white pill),
+                    fading with the shell; bare white dots on the first
+                    screen */}
+                <motion.span className="relative flex h-6 w-9 items-center justify-center rounded-full">
+                  <motion.span
+                    aria-hidden="true"
+                    initial={false}
+                    animate={{ opacity: pillAlive ? 1 : 0 }}
+                    transition={
+                      reduced
+                        ? { duration: 0 }
+                        : pillAlive
+                          ? SHELL_BIRTH
+                          : SHELL_DEATH
+                    }
+                    className="absolute inset-0 rounded-full"
+                  >
+                    <motion.span
+                      style={{ opacity: chipInkLayer }}
+                      className="absolute inset-0 rounded-full bg-[#12131a]"
+                    />
+                    <motion.span
+                      style={{ opacity: chipWhiteLayer }}
+                      className="absolute inset-0 rounded-full bg-white"
+                    />
+                  </motion.span>
+                  <motion.span
+                    className="relative h-1 w-1 rounded-full"
                     style={{ backgroundColor: dotBg }}
                   />
                   <motion.span
-                    className="ml-1 h-1 w-1 rounded-full"
+                    className="relative ml-1 h-1 w-1 rounded-full"
                     style={{ backgroundColor: dotBg }}
                   />
                 </motion.span>
