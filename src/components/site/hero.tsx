@@ -3,6 +3,7 @@
 import { motion } from "framer-motion";
 import { Star } from "lucide-react";
 import { ChevronDown, PixelGrid, TrailArrow } from "./icons";
+import { cn } from "@/lib/utils";
 
 /**
  * Hero background — Musemind-style flowing light ribbon.
@@ -157,6 +158,36 @@ const fadeUp = {
   }),
 };
 
+/** 4.9 client-rating block — inline next to the CTA on sm+, pinned above
+ *  the meta bar on phones (client request). */
+function RatingBlock({ className }: { className?: string }) {
+  return (
+    <a
+      href="#work"
+      className={cn("group items-center gap-3", className)}
+    >
+      <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-white/20 transition-colors group-hover:border-amber-brand">
+        <span className="bg-gradient-brand-soft flex h-5 w-5 items-center justify-center rounded-md">
+          <PixelGrid className="h-2.5 w-2.5 text-navy-deep" />
+        </span>
+      </span>
+      <span className="text-left leading-tight">
+        <span className="flex items-center gap-1.5 font-heading text-lg font-semibold">
+          4.9
+          <span className="flex gap-0.5 text-amber-brand" aria-label="4.9 out of 5 stars">
+            {Array.from({ length: 5 }).map((_, i) => (
+              <Star key={i} className="h-3.5 w-3.5 fill-current" />
+            ))}
+          </span>
+        </span>
+        <span className="text-xs text-white/55">
+          Average client rating, 2024–2026
+        </span>
+      </span>
+    </a>
+  );
+}
+
 export function Hero() {
   return (
     <section
@@ -193,28 +224,20 @@ export function Hero() {
               Talk to us
             </a>
 
-            <a href="#work" className="group flex items-center gap-3">
-              <span className="flex h-11 w-11 items-center justify-center rounded-full border border-white/20 transition-colors group-hover:border-amber-brand">
-                <span className="bg-gradient-brand-soft flex h-5 w-5 items-center justify-center rounded-md">
-                  <PixelGrid className="h-2.5 w-2.5 text-navy-deep" />
-                </span>
-              </span>
-              <span className="leading-tight">
-                <span className="flex items-center gap-1.5 font-heading text-lg font-semibold">
-                  4.9
-                  <span className="flex gap-0.5 text-amber-brand" aria-label="4.9 out of 5 stars">
-                    {Array.from({ length: 5 }).map((_, i) => (
-                      <Star key={i} className="h-3.5 w-3.5 fill-current" />
-                    ))}
-                  </span>
-                </span>
-                <span className="text-xs text-white/55">
-                  Average client rating, 2024–2026
-                </span>
-              </span>
-            </a>
+            <RatingBlock className="hidden sm:flex" />
           </motion.div>
         </div>
+
+        {/* rating pinned just above the meta bar on phones (client request) */}
+        <motion.div
+          variants={fadeUp}
+          initial="hidden"
+          animate="show"
+          custom={2}
+          className="flex justify-center pb-1 sm:hidden"
+        >
+          <RatingBlock className="flex" />
+        </motion.div>
 
         {/* bottom meta bar — pinned to the fold; centered on mobile, spread on larger screens */}
         <div className="flex items-center justify-center gap-2.5 pb-5 pt-6 sm:justify-between md:pt-10">

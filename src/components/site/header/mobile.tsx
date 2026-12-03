@@ -17,6 +17,16 @@ import { Clock } from "./clock";
 export function HeaderMobile() {
   const [open, setOpen] = useState(false);
   const [openSection, setOpenSection] = useState<string | null>(null);
+  const [atTop, setAtTop] = useState(true);
+
+  // First-screen state: logo + menu render larger, then settle into the
+  // regular header size on scroll (client request).
+  useEffect(() => {
+    const onScroll = () => setAtTop(window.scrollY <= 40);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
 
   const close = () => {
     setOpen(false);
@@ -39,11 +49,25 @@ export function HeaderMobile() {
     <div className="md:hidden">
       <header className="fixed inset-x-0 top-0 z-50">
         <div className="mx-auto flex h-16 items-center justify-between px-5 sm:h-[68px] sm:px-8">
-          <a href="#top" aria-label="Intactic — home">
+          <motion.a
+            href="#top"
+            aria-label="Intactic — home"
+            initial={false}
+            animate={{ scale: atTop ? 1.4 : 1 }}
+            transition={{ duration: 0.45, ease: [0.32, 0.72, 0, 1] }}
+            style={{ transformOrigin: "left center" }}
+            className="inline-flex"
+          >
             <Logo />
-          </a>
+          </motion.a>
 
-          <div className="flex items-center gap-3">
+          <motion.div
+            initial={false}
+            animate={{ scale: atTop ? 1.22 : 1 }}
+            transition={{ duration: 0.45, ease: [0.32, 0.72, 0, 1] }}
+            style={{ transformOrigin: "right center" }}
+            className="flex items-center gap-3"
+          >
             <a
               href="#contact"
               className="bg-gradient-brand hidden items-center gap-2 rounded-full px-4 py-2 text-[13px] font-medium text-white transition-transform duration-200 hover:scale-[1.03] sm:inline-flex"
@@ -63,7 +87,7 @@ export function HeaderMobile() {
                 <span className="ml-1 h-1 w-1 rounded-full bg-white" />
               </span>
             </button>
-          </div>
+          </motion.div>
         </div>
       </header>
 

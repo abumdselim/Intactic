@@ -249,6 +249,16 @@ luminance→alpha (`scripts/process_logo.py`). Never redraw the logo.
       parallel fiber strands), soft mirrored reflection below, radial
       blooms at the right crest, slow transform-only drift, noise +
       vignette kept. Verified at 1440×900 and 390×844.
+22. **Mobile hero polish (client requests).**
+    - 4.9 rating block moved OUT of the CTA row on phones: it now sits
+      centered directly above the "Scroll down" meta bar (extracted into a
+      reusable `RatingBlock`; inline next to the CTA on sm+, bottom-pinned
+      below sm).
+    - First-screen header state on mobile: logo renders 1.4× (20→28px) and
+      the MENU cluster 1.22× while `scrollY <= 40`, animating back to normal
+      header size on scroll (transform-only scale, origins left/right so
+      edges stay pinned). Scrolled header itself unchanged per client.
+      Verified via DOM measurements: logo 28→20px, menu 43.9→36px.
 
 ---
 
