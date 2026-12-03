@@ -29,7 +29,7 @@ export function LogoMark({ className }: { className?: string }) {
       viewBox="0 0 682 752"
       fill="currentColor"
       aria-hidden="true"
-      className={className}
+      className={cn("pointer-events-none select-none", className)}
     >
       {MARK_SQUARES.map(([x, y, s]) => (
         <rect key={`${x}-${y}`} x={x} y={y} width={s} height={s} />
@@ -38,7 +38,16 @@ export function LogoMark({ className }: { className?: string }) {
   );
 }
 
-/** Full lockup — symbol + wordmark. `tone` picks the ink color. */
+/**
+ * Full lockup — symbol + wordmark. `tone` picks the ink color.
+ *
+ * Download protection (client request, 2026-12-03: "লোগো সরাসরি
+ * হেডার এবং ফুটার থেকে ডাউনলোড করা যাবেনা — যতটুকু পসিবল"): the mark
+ * is an INLINE svg (no src URL to fetch), the graphic itself is
+ * pointer-events-none + select-none so the browser's image context
+ * menu and text/element selection never engage it — every usage wraps
+ * it in a link that additionally blocks onContextMenu/onDragStart.
+ */
 export function Logo({
   className,
   tone = "light",
@@ -53,6 +62,7 @@ export function Logo({
       aria-label="Intactic"
       fill="currentColor"
       className={cn(
+        "pointer-events-none select-none",
         "h-[20px] w-auto sm:h-[22px] md:h-6 lg:h-7",
         tone === "light" ? "text-white" : "text-ink",
         className
@@ -66,5 +76,41 @@ export function Logo({
         <path d={WORDMARK_PATH} />
       </g>
     </svg>
+  );
+}
+
+/**
+ * The one way a logo may appear on the site: wrapped in a home link
+ * with every save/download vector closed (right-click menu, drag-out,
+ * iOS long-press callout, selection). Client request, 2026-12-03:
+ * "যেকোনো পেজ থেকে বা যেকোনো জায়গা থেকে লোগো তে ক্লিক করলে
+ * হোমপেজে রিডাইরেক্ট করবে" — the link ALWAYS targets "/". `children`
+ * stays open so the header views can keep their motion color spans.
+ */
+export function LogoLink({
+  children,
+  className,
+  onClick,
+  label = "Intactic — home",
+}: {
+  children: React.ReactNode;
+  className?: string;
+  onClick?: () => void;
+  label?: string;
+}) {
+  const block = (e: React.SyntheticEvent) => e.preventDefault();
+  return (
+    <a
+      href="/"
+      aria-label={label}
+      onClick={onClick}
+      onContextMenu={block}
+      onDragStart={block}
+      draggable={false}
+      className={cn("inline-flex select-none", className)}
+      style={{ WebkitTouchCallout: "none", WebkitUserSelect: "none" }}
+    >
+      {children}
+    </a>
   );
 }

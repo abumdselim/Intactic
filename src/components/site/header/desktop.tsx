@@ -10,7 +10,7 @@ import {
   useReducedMotion,
   useTransform,
 } from "framer-motion";
-import { Logo } from "../logo";
+import { Logo, LogoLink } from "../logo";
 import { PixelGrid, TrailArrow } from "../icons";
 import { cn } from "@/lib/utils";
 import { NAV_LINKS } from "./nav-data";
@@ -200,11 +200,11 @@ export function HeaderDesktop({ pinned = false }: { pinned?: boolean }) {
             />
           </motion.div>
 
-          <a href={pinned ? "/" : "#top"} aria-label="Intactic — home" className="relative z-10 shrink-0">
+          <LogoLink className="relative z-10 shrink-0">
             <motion.span className="inline-flex" style={{ color: fg }}>
               <Logo className="text-current" />
             </motion.span>
-          </a>
+          </LogoLink>
 
           <nav aria-label="Primary" className="relative z-10">
             <ul className="flex items-center">
@@ -241,9 +241,10 @@ export function HeaderDesktop({ pinned = false }: { pinned?: boolean }) {
       </div>
 
       {/* mega dropdown — musemind white icon-card floating below the pill:
-          eyebrow + [pictogram] Title → + tagline rows, hairline separators */}
+          eyebrow + [pictogram] Title → + tagline rows, hairline separators.
+          Childless nav entries (Home) hover to an underline only — no card. */}
       <AnimatePresence>
-        {activeLink && (
+        {activeLink && activeLink.children.length > 0 && (
           <motion.div
             key={activeLink.label}
             initial={{ opacity: 0, y: 8 }}

@@ -2,11 +2,11 @@
 
 import { usePathname } from "next/navigation";
 import { cn } from "@/lib/utils";
-import { Logo } from "./logo";
+import { Logo, LogoLink } from "./logo";
 import {
   IconDownload,
-  IconFacebook,
-  IconLinkedIn,
+  IconFacebookF,
+  IconLinkedInIn,
   IconMail,
   IconPhone,
   TrailArrow,
@@ -30,28 +30,33 @@ const COMPANY = [
 ];
 
 /**
- * Brand-color social chip (client request, 2026-12-03): every platform
- * renders on its OWN saturated brand color with a WHITE glyph — the
- * professional corporate-footer treatment. Amber lift on hover is kept.
+ * Original-brand social chips (client request, 2026-12-03): the
+ * AUTHENTIC platform glyphs in their ORIGINAL brand colors, sitting on
+ * light-radius square boxes — Facebook blue with the white "f",
+ * LinkedIn blue with the white "in". ONLY the email chip inverts: a
+ * WHITE box carrying the brand-amber envelope.
  */
 const SOCIALS = [
   {
     label: "Facebook — @getintactic",
     href: "https://www.facebook.com/getintactic",
-    Icon: IconFacebook,
+    Icon: IconFacebookF,
     chip: "bg-[#1877F2]",
+    glyph: "text-white",
   },
   {
     label: "LinkedIn — Intactic Group",
     href: "https://www.linkedin.com/company/intacticgroup",
-    Icon: IconLinkedIn,
+    Icon: IconLinkedInIn,
     chip: "bg-[#0A66C2]",
+    glyph: "text-white",
   },
   {
     label: "Email — hello@intactic.net",
     href: "mailto:hello@intactic.net",
     Icon: IconMail,
-    chip: "bg-gradient-brand-soft",
+    chip: "bg-white",
+    glyph: "text-amber-brand",
   },
 ];
 
@@ -121,14 +126,18 @@ export function Footer() {
           <div>
             {/* brand lockup — client request (2026-12-03): the footer logo
                 is a step BIGGER (h-9 ≈ 36px vs the old h-7 ≈ 28px) so the
-                lockup anchors the column like a proper corporate masthead. */}
-            <Logo className="h-9 w-auto md:h-10" />
+                lockup anchors the column like a proper corporate masthead.
+                Wrapped in LogoLink: click → homepage from anywhere, and
+                the mark can't be saved/dragged/selected (logo.tsx). */}
+            <LogoLink>
+              <Logo className="h-9 w-auto md:h-10" />
+            </LogoLink>
             <p className="mt-6 max-w-[38ch] text-sm leading-relaxed text-white/90">
               A design-led software company crafting end-to-end digital
               products — from first sketch to production and beyond.
             </p>
             <div className="mt-7 flex gap-3">
-              {SOCIALS.map(({ label, href, Icon, chip }) => (
+              {SOCIALS.map(({ label, href, Icon, chip, glyph }) => (
                 <a
                   key={label}
                   href={href}
@@ -136,25 +145,26 @@ export function Footer() {
                   rel="noopener noreferrer"
                   aria-label={label}
                   className={cn(
-                    "flex h-11 w-11 items-center justify-center rounded-full text-white transition-all duration-200 hover:-translate-y-1 hover:brightness-110",
+                    "flex h-10 w-10 items-center justify-center rounded-[8px] transition-all duration-200 hover:-translate-y-1 hover:brightness-110",
                     chip
                   )}
                 >
-                  <Icon className="h-[18px] w-[18px]" />
+                  <Icon className={cn("h-[18px] w-auto", glyph)} />
                 </a>
               ))}
             </div>
 
-            {/* company profile — client request, 2026-12-03: the corporate
-                deck download, named the standard corporate way. Neon circle
-                button (#fffc00) exactly like the client's reference. */}
+            {/* company profile — client request, 2026-12-03 (this turn):
+                the neon yellow disc goes SMALLER (h-11 ≈ 44px, icon 18px,
+                down from h-14 ≈ 56px) and carries NO shadow at any state
+                — flat brand-yellow circle, hairline of nothing else. */}
             <a
               href="/company-profile.pdf"
               download
               className="group mt-8 inline-flex items-center gap-4"
             >
-              <span className="flex h-14 w-14 shrink-0 items-center justify-center rounded-full bg-[#fffc00] text-navy-deep transition-transform duration-200 group-hover:scale-[1.06] group-active:scale-[0.97]">
-                <IconDownload className="h-[22px] w-[22px]" />
+              <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-[#fffc00] text-navy-deep shadow-none transition-transform duration-200 group-hover:scale-[1.05] group-active:scale-[0.97]">
+                <IconDownload className="h-[18px] w-[18px]" />
               </span>
               <span className="leading-tight">
                 <span className="font-heading block text-[15px] font-medium text-white">

@@ -10,7 +10,7 @@ import {
   useReducedMotion,
   useTransform,
 } from "framer-motion";
-import { Logo } from "../logo";
+import { Logo, LogoLink } from "../logo";
 import { ChevronDown, PixelGrid, TrailArrow } from "../icons";
 import { cn } from "@/lib/utils";
 import { NAV_LINKS } from "./nav-data";
@@ -253,14 +253,21 @@ export function HeaderMobile({ pinned = false }: { pinned?: boolean }) {
               />
             </motion.div>
 
+            {/* logo — client request (2026-12-03): from ANY page and ANY
+                scroll position a click must land on the homepage; the
+                mark is inline svg + pointer-events-none (see logo.tsx),
+                and the link closes right-click / drag / long-press. */}
             <motion.a
-              href={pinned ? "/" : "#top"}
+              href="/"
               aria-label="Intactic — home"
+              onContextMenu={(e) => e.preventDefault()}
+              onDragStart={(e) => e.preventDefault()}
+              draggable={false}
+              style={{ transformOrigin: "left center", WebkitTouchCallout: "none" }}
               initial={false}
               animate={{ scale: atTop && !pinned ? 1.4 : 1 }}
               transition={{ duration: reduced ? 0 : 0.32, ease: EASE }}
-              style={{ transformOrigin: "left center" }}
-              className="relative z-10 inline-flex"
+              className="relative z-10 inline-flex select-none"
             >
               <motion.span className="inline-flex" style={{ color: fg }}>
                 <Logo className="text-current" />
@@ -377,7 +384,9 @@ export function HeaderMobile({ pinned = false }: { pinned?: boolean }) {
             {/* overlay top bar — mirrors the floating pill's inset */}
             <div className="px-4 pt-2.5">
               <div className="flex h-16 items-center justify-between px-4">
-                <Logo tone="dark" />
+                <LogoLink onClick={close}>
+                  <Logo tone="dark" />
+                </LogoLink>
                 <button
                   onClick={() => setOpen(false)}
                   aria-label="Close menu"
@@ -426,34 +435,39 @@ export function HeaderMobile({ pinned = false }: { pinned?: boolean }) {
                               >
                                 {link.label}
                               </a>
-                              <button
-                                onClick={() =>
-                                  setOpenSection(isOpen ? null : link.label)
-                                }
-                                aria-expanded={isOpen}
-                                aria-label={`Toggle ${link.label} submenu`}
-                                className={cn(
-                                  "flex h-10 w-10 shrink-0 items-center justify-center rounded-full border transition-all duration-200 active:scale-95",
-                                  isOpen
-                                    ? "border-ink/70 text-ink"
-                                    : "border-ink/25 text-ink/60 hover:border-ink hover:text-ink"
-                                )}
-                              >
-                                <motion.span
-                                  animate={{ rotate: isOpen ? 180 : 0 }}
-                                  transition={{ duration: 0.35, ease: EASE }}
-                                  className="flex"
+                              {/* accordion chevron only for sections that
+                                  actually have children — Home is a plain
+                                  row (nav-data.ts, client request). */}
+                              {link.children.length > 0 && (
+                                <button
+                                  onClick={() =>
+                                    setOpenSection(isOpen ? null : link.label)
+                                  }
+                                  aria-expanded={isOpen}
+                                  aria-label={`Toggle ${link.label} submenu`}
+                                  className={cn(
+                                    "flex h-10 w-10 shrink-0 items-center justify-center rounded-full border transition-all duration-200 active:scale-95",
+                                    isOpen
+                                      ? "border-ink/70 text-ink"
+                                      : "border-ink/25 text-ink/60 hover:border-ink hover:text-ink"
+                                  )}
                                 >
-                                  <ChevronDown className="h-[17px] w-[17px]" />
-                                </motion.span>
-                              </button>
+                                  <motion.span
+                                    animate={{ rotate: isOpen ? 180 : 0 }}
+                                    transition={{ duration: 0.35, ease: EASE }}
+                                    className="flex"
+                                  >
+                                    <ChevronDown className="h-[17px] w-[17px]" />
+                                  </motion.span>
+                                </button>
+                              )}
                             </div>
 
                             {/* submenu — musemind white icon card: eyebrow,
                                 [pictogram] Title → + tagline rows, hairlines.
                                 Smooth height reveal, one open at a time. */}
                             <AnimatePresence initial={false}>
-                              {isOpen && (
+                              {isOpen && link.children.length > 0 && (
                                 <motion.ul
                                   initial={{ height: 0, opacity: 0 }}
                                   animate={{ height: "auto", opacity: 1 }}

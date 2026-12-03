@@ -1578,6 +1578,45 @@ wordmark via potrace, IoU 0.997). Never redraw the logo.
       scene + stat strip, professional"), 0 overflow, clean tsc +
       production build (22 static pages).
 
+49. **Logo → home everywhere + logo download-lock + Home first in the
+    menus + original-brand social chips + smaller profile button
+    (client request, 2026-12-03: "যেকোনো পেজ থেকে... লোগো তে ক্লিক করলে
+    হোমপেজে রিডাইরেক্ট... লোগো ডাউনলোড করা যাবেনা... মেন্যুর ভেতরে
+    শুরুতেই Home লিংক... সোস্যাল আইকন অরিজিনাল কালারে হালকা-রেডিয়াস
+    বক্সে; ইমেইল সাদা বক্সে ব্র্যান্ড কালারে... প্রোফাইল বাটন ছোট +
+    শ্যাডো-মুক্ত").**
+    - **Logo → home, always:** logo.tsx gains `LogoLink` — the ONE way
+      a logo appears: `<a href="/">` (desktop header previously went
+      `#top` when unpinned; footer logo had NO link at all; mobile
+      drawer logo had none either). Desktop, mobile header, drawer and
+      footer all wired through it (mobile header keeps its motion.a
+      scale animation, now with href="/").
+    - **Download lock ("যতটুকু পসিবল"):** the mark is an INLINE svg (no
+      src to fetch), both Logo/LogoMark svgs are pointer-events-none +
+      select-none, and every logo link blocks onContextMenu +
+      onDragStart with draggable=false and `-webkit-touch-callout:none`
+      (no right-click save, no drag-out, no iOS long-press callout).
+    - **Home first in BOTH menus:** nav-data.ts gains a first entry
+      `Home` (`href:"/"`, `children: []`); the mobile drawer renders it
+      as a plain row (accordion chevron + submenu now guarded by
+      `children.length > 0`) and the desktop nav shows it first with
+      the mega dropdown guarded the same way (hover = underline only).
+    - **Original social chips:** icons.tsx gains the AUTHENTIC glyphs
+      (facebook-f, linkedin-in solid letterforms) rendered on 40×40
+      rounded-[8px] boxes — Facebook #1877F2 with white "f", LinkedIn
+      #0A66C2 with white "in"; ONLY the email chip inverts per request:
+      white box + brand-amber (#f5a524) envelope.
+    - **Profile button:** yellow disc h-14→h-11 (44px, icon 22→18px),
+      shadow-none at every state.
+    - **Verified (DOM, vision endpoint was corrupt):** header+footer
+      logo href="/" and a real click from /industries/startups lands on
+      "/"; drawer = 7 rows with Home first (no chevron) then
+      Capabilities; desktop nav = [Home, Capabilities, …] and hovering
+      Home opens NO mega card; social boxes 40px/8px radius with
+      computed bg rgb(24,119,242)/rgb(10,102,194)/white and glyph fills
+      white/white/amber; profile disc 44×44 with all computed shadow
+      layers transparent; clean tsc + production build (22 pages).
+
 ---
 
 46. **Flagship product story #1 — Shamlai (client request, 2026-12-03:

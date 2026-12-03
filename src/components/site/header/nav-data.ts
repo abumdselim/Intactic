@@ -22,6 +22,16 @@ export const NAV_LINKS: {
   children: NavChild[];
 }[] = [
   {
+    // Client request (2026-12-03): "মেন্যুর ভেতরে শুরুতেই একটা Home নামে
+    // লিংক থাকবে — একদম সবার শুরুতে" — the first entry of BOTH device
+    // menus; an empty children list means a plain row (no accordion
+    // chevron in the drawer, no mega dropdown on desktop).
+    label: "Home",
+    href: "/",
+    note: "Back to the homepage",
+    children: [],
+  },
+  {
     label: "Capabilities",
     href: "#capabilities",
     note: "What we do",
