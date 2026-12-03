@@ -198,14 +198,17 @@ export function ContactForm() {
       </div>
 
       <div className="mt-7 flex flex-col items-start gap-4 sm:flex-row sm:items-center sm:justify-between">
+        {/* Client request (2026-12-03): official-page buttons are #fffc00
+            with DEEP NAVY inner elements (text + TrailArrow). */}
         <button
           type="submit"
-          className="bg-gradient-brand inline-flex items-center gap-2.5 rounded-full px-7 py-3.5 text-sm font-semibold text-white transition-transform duration-200 hover:scale-[1.03] active:scale-[0.98]"
+          className="inline-flex items-center gap-2.5 rounded-full bg-[#fffc00] px-7 py-3.5 text-sm font-semibold text-navy-deep transition-transform duration-200 hover:scale-[1.03] active:scale-[0.98]"
         >
           <TrailArrow className="h-3 w-[24px]" />
           Send the inquiry
         </button>
-        <p className="text-xs text-ink/60">
+        {/* Client request (2026-12-03): links are REGULAR size (15px). */}
+        <p className="text-[15px] text-ink/60">
           Prefer email? Write to{" "}
           <a
             href={`mailto:${CONTACT.email}`}

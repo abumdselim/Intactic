@@ -135,9 +135,9 @@ exactly one step:
 | Step | Weight | Tailwind | Role | Live examples on the site |
 |---|---|---|---|---|
 | 1 | **400 Regular** | `font-normal` / *(default)* | Body copy, descriptions, taglines, captions, **header nav links & pill CTA** (client doctrine: "normal, never bold"), quiet links ("Scroll down", "Back to top"), credit line, clock, stat notes | capability row bodies, menu card taglines, hero caption, footer © line |
-| 2 | **500 Medium** | `font-medium` | Sub-headings & card titles (h3-class), medium section h2s (xl–2xl), **eyebrow micro-labels** (uppercase 10–13px + tracking), **data values** (emails, phones, time windows), dropdown row titles | capability row titles, city names, "EMAIL US / CALL US" labels, form labels, contact values, official-page section h2s |
-| 3 | **600 SemiBold** | `font-semibold` | **All H1s and large H2s (3xl+)**, **every action CTA/button**, emphasized values (4.9 rating, stat labels, MENU/CLOSE chips), footer column headings, the "Cookies" emphasis word | hero rotating h1, official/contact h1s, "Talk to us", "Accept", "Explore our services", "Send the inquiry", footer "Sitemap/Company/Get in touch" |
-| 4 | **700 Bold** | `font-bold` | **Hero stat numerals only** — the big numbers that anchor a section | capabilities stat cards: 04 / 98% / 05 / 100% (+ `tabular-nums`) |
+| 2 | **500 Medium** | `font-medium` | Sub-headings & card titles (h3-class), medium section h2s (xl–2xl), **eyebrow micro-labels** (uppercase 10–13px + tracking), **data values** (emails, phones, time windows), dropdown row titles | capability row titles, city names, "EMAIL US / CALL US" labels, form labels, contact values |
+| 3 | **600 SemiBold** | `font-semibold` | **All H1s and large H2s (3xl+)**, **every action CTA/button**, emphasized values (4.9 rating, stat labels, MENU/CLOSE chips), footer column headings, the "Cookies" emphasis word | hero rotating h1, "Talk to us", "Accept", "Explore our services", "Send the inquiry", footer "Sitemap/Company/Get in touch", official-page card h2s (What we do, How we work…) |
+| 4 | **700 Bold** | `font-bold` | **Official-page H1s & display H2s** (client request, 2026-12-03: bold + bigger) and the hero stat numerals | official/contact h1s ("Let's start the conversation."), availability + closing h2s ("One team, every timezone.", "Ready when you are."), capabilities stat cards: 04 / 98% / 05 / 100% (+ `tabular-nums`) |
 | 5 | **800 ExtraBold** | `.font-accent` (utility) | **The ONE accent word inside a large display heading**, and the floating stat chips | "…treated with **respect.**", "…start the **conversation.**", "Ready when **you are.**", "Design and engineering, **one roof.**", "One team, **every timezone.**", "Clear terms before we **begin.**", "Cookies, kept **minimal.**", chips "+38%", "6 weeks" |
 
 ### How to choose, in order:
@@ -179,6 +179,13 @@ exactly one step:
   0.18em, NO decorative dash (the gradient dash was removed at client
   request). The official-page `Eyebrow` keeps its gradient hairline dash —
   that is a separate light-canvas device, not the footer pattern.
+- **Official pages (client request, 2026-12-03, work log 40):** H1s are
+  BOLD (700) on a unified bigger ramp `text-[2.6rem] sm:text-6xl
+  md:text-7xl`; card-section h2s are 600 at 24/30px; display h2s
+  (availability, closing band) are 700. Every content LINK on these pages
+  renders at the regular body size **15px** (navy + underline, 400 inline
+  / 500 for value links) — never oversized, never undersized. The home
+  hero h1 stays 600 (wrap invariant §7 — unchanged).
 
 ---
 

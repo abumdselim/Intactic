@@ -44,7 +44,9 @@ export default function ContactPage() {
           />
           <div className="relative mx-auto max-w-[1200px] px-5 pb-10 pt-32 md:px-10 md:pb-14 md:pt-44">
             <Eyebrow>Contact</Eyebrow>
-            <h1 className="font-heading mt-4 max-w-[20ch] text-4xl font-semibold leading-[1.05] tracking-tight text-ink sm:text-5xl md:text-7xl">
+            {/* Client request (2026-12-03): BOLD (700) + BIGGER, same unified
+                ramp as every official page. */}
+            <h1 className="font-heading mt-4 max-w-[20ch] text-[2.6rem] font-bold leading-[1.05] tracking-tight text-ink sm:text-6xl md:text-7xl">
               Let&apos;s start the{" "}
               <span className="font-accent text-navy">conversation.</span>
             </h1>
@@ -71,7 +73,9 @@ export default function ContactPage() {
                 <p className="text-[10px] font-medium uppercase tracking-[0.2em] text-ink/60">
                   Email
                 </p>
-                <p className="font-heading mt-2 break-all text-xl font-medium text-ink transition-colors group-hover:text-orange-brand sm:text-2xl">
+                {/* Client request (2026-12-03): links are REGULAR size (15px) —
+                    mirrors the footer contact values exactly. */}
+                <p className="font-heading mt-2 break-all text-[15px] font-medium text-ink transition-colors group-hover:text-orange-brand">
                   {CONTACT.email}
                 </p>
               </a>
@@ -83,13 +87,13 @@ export default function ContactPage() {
                 <div className="mt-2 flex flex-col gap-1">
                   <a
                     href={CONTACT.phonePrimaryHref}
-                    className="tabular-clock text-lg font-medium text-ink transition-colors hover:text-orange-brand"
+                    className="tabular-clock text-[15px] font-medium text-ink transition-colors hover:text-orange-brand"
                   >
                     {CONTACT.phonePrimary}
                   </a>
                   <a
                     href={CONTACT.phoneSecondaryHref}
-                    className="tabular-clock text-lg font-medium text-ink transition-colors hover:text-orange-brand"
+                    className="tabular-clock text-[15px] font-medium text-ink transition-colors hover:text-orange-brand"
                   >
                     {CONTACT.phoneSecondary}
                   </a>
@@ -100,7 +104,7 @@ export default function ContactPage() {
                 <p className="text-[10px] font-medium uppercase tracking-[0.2em] text-ink/60">
                   Working hours
                 </p>
-                <p className="tabular-clock mt-2 text-lg font-medium text-ink">
+                <p className="tabular-clock mt-2 text-[15px] font-medium text-ink">
                   10:00 AM – 12:00 AM{" "}
                   <span className="text-sm text-ink/60">GMT+6, daily</span>
                 </p>
@@ -132,7 +136,7 @@ export default function ContactPage() {
                   "radial-gradient(closest-side, rgba(245,165,36,0.4), rgba(217,234,243,0))",
               }}
             />
-            <h2 className="font-heading relative text-3xl font-semibold tracking-tight text-ink md:text-5xl">
+            <h2 className="font-heading relative text-3xl font-bold tracking-tight text-ink md:text-5xl">
               Ready when{" "}
               <span className="font-accent text-navy">you are.</span>
             </h2>
@@ -140,9 +144,11 @@ export default function ContactPage() {
               Book no slots, fill no funnels — a single email starts the
               project conversation.
             </p>
+            {/* Client request (2026-12-03): official-page buttons are
+                #fffc00 with DEEP NAVY inner elements (text + arrow). */}
             <a
               href={`mailto:${CONTACT.email}?subject=${encodeURIComponent("Project inquiry")}`}
-              className="bg-gradient-brand relative mt-7 inline-flex items-center gap-2.5 rounded-full px-8 py-4 text-sm font-semibold text-white transition-transform duration-200 hover:scale-[1.03] active:scale-[0.98]"
+              className="relative mt-7 inline-flex items-center gap-2.5 rounded-full bg-[#fffc00] px-8 py-4 text-sm font-semibold text-navy-deep transition-transform duration-200 hover:scale-[1.03] active:scale-[0.98]"
             >
               Write to {CONTACT.email}
             </a>

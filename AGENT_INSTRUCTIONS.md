@@ -149,6 +149,7 @@ and more intentional** — not the one with more features.
 | `--grad-brand` | navy → amber → orange | `.bg-gradient-brand`, `.text-gradient-brand`, `.ring-gradient-brand-light`, `.bg-gradient-brand-soft` |
 | Light section surface | `#d9eaf3` | Capabilities background AND the canvas of every official page (/about, /privacy, /cookies, /terms, /contact) — `text-ink` on it |
 | Utilities | `.noise-overlay`, `.dot-rule` (light) / `.dot-rule-dark` (dark), `.tabular-clock`, `.hero-vh`, aurora keyframes `aurora-1..4` | |
+| Official-page buttons | `#fffc00` fill + **navy-deep** contents | The sanctioned button look on /about /privacy /cookies /terms /contact (client request, 2026-12-03, log 40) — same neon as the footer deck button. Official-page headings: h1 700 (ramp `2.6rem/6xl/7xl`), card h2 600, links 15px |
 
 Dark → light rhythm: Hero (deep navy) → Capabilities (light `#d9eaf3`) →
 future sections alternate deliberately → Footer (FLAT deep navy — the blurred
@@ -1124,6 +1125,40 @@ wordmark via potrace, IoU 0.997). Never redraw the logo.
       Back to top" claim was a hallucination, DOM-refuted); vision review
       of the flat navy + hairline rows positive on both devices; clean
       `tsc` (site code) + `next build` (11 routes).
+
+---
+
+40. **Official pages restyle — neon buttons + bold big headings +
+    regular-size links (client request, 2026-12-03: "অফিসিয়াল পেইজ গুলোতে
+    বাটনগুলো #fffc00 এই কালারে হবে এবং ভেতরের এলিমেন্টস গুলো আমাদের ব্রান্ড
+    কালারে হবে, ডিপ নেভী; শিরোনামগুলো বোল্ড এবং বড় হবে; লিংক গুলা হবে
+    রেগুলার সাইজ ফন্টে")।**
+    - **Buttons:** the two official-page CTAs — "Send the inquiry" (form)
+      and "Write to hello@intactic.net" (closing band) — are now
+      `bg-[#fffc00]` with **navy-deep** contents (text + TrailArrow via
+      currentColor), 600 weight per ladder, hover/active scale kept. Home
+      CTAs (Talk to us white / Explore gradient) and the header pill CTA
+      are UNTOUCHED (scoped to official pages only, §0 respected).
+    - **Headings:** H1s BOLD (700 — ladder step 4 amended, FONT_SYSTEM
+      updated in this commit) and BIGGER on a unified ramp
+      `text-[2.6rem] sm:text-6xl md:text-7xl` (was 36/48/60px 600; contact
+      was already 72px — now every official page shares one ramp);
+      OfficialSection card h2s 500→600 and 20/24px→24/30px; display h2s
+      ("One team, every timezone." / "Ready when you are.") 600→700.
+      Home hero h1 stays 600 (wrap invariant untouched).
+    - **Links → regular size (15px):** form note link 12px→15px;
+      availability "Somewhere else?" card line 13px→15px; direct-lines
+      email card xl/2xl→15px/500 and phones lg→15px/500 (mirrors the
+      approved footer contact values); working-hours value lg→15px for
+      rail consistency. Inline sentence links were already 15px/400.
+    - **Verified (DOM, 1280 + 390, /contact /about /cookies):** buttons
+      rgb(255,252,0) + contents rgb(7,15,32) incl. arrow icon; h1 700 /
+      72px desktop / 41.6px mobile, leading 1.05; card h2s 600 30/24px;
+      every link exactly 15px; zero horizontal overflow; zero console
+      errors; HOME regression green (hero h1 600/112px, Talk-to-us white,
+      Explore gradient intact); vision review of both devices positive
+      (heading large+bold, neon button with navy contents, links regular
+      size); clean `tsc` + `next build` (11 routes).
 
 ---
 

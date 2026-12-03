@@ -39,7 +39,9 @@ export function OfficialPage({
           />
           <div className="relative mx-auto max-w-[1000px] px-5 pb-8 pt-32 md:px-10 md:pt-44">
             <Eyebrow>{eyebrow}</Eyebrow>
-            <h1 className="font-heading mt-4 max-w-[22ch] text-4xl font-semibold leading-[1.05] tracking-tight text-ink sm:text-5xl md:text-6xl">
+            {/* Client request (2026-12-03): official-page H1s are BOLD (700)
+                and BIGGER — unified ramp, same on every official page. */}
+            <h1 className="font-heading mt-4 max-w-[22ch] text-[2.6rem] font-bold leading-[1.05] tracking-tight text-ink sm:text-6xl md:text-7xl">
               {title}{" "}
               <span className="font-accent text-navy">{accent}</span>
             </h1>
@@ -73,7 +75,8 @@ export function Eyebrow({ children }: { children: ReactNode }) {
   );
 }
 
-/** One titled block inside an official page. */
+/** One titled block inside an official page. Section titles are
+ *  semibold + a step bigger (client request, 2026-12-03). */
 export function OfficialSection({
   title,
   children,
@@ -83,7 +86,7 @@ export function OfficialSection({
 }) {
   return (
     <div className="rounded-2xl border border-navy/10 bg-white/70 p-6 shadow-[0_18px_50px_-30px_rgba(12,22,44,0.18)] md:p-8">
-      <h2 className="font-heading text-xl font-medium tracking-tight text-ink md:text-2xl">
+      <h2 className="font-heading text-2xl font-semibold tracking-tight text-ink md:text-3xl">
         {title}
       </h2>
       <div className="mt-4 flex flex-col gap-3 text-[15px] leading-relaxed text-ink/70">

@@ -184,7 +184,7 @@ export function AvailabilityWorldwide() {
     <section className="relative mx-auto max-w-[1200px] px-5 pb-24 md:px-10">
       <div className="mb-10 flex flex-col gap-4 md:mb-14">
         <Eyebrow>Global availability</Eyebrow>
-        <h2 className="font-heading max-w-[24ch] text-3xl font-semibold leading-[1.1] tracking-tight text-ink md:text-5xl">
+        <h2 className="font-heading max-w-[24ch] text-3xl font-bold leading-[1.1] tracking-tight text-ink md:text-5xl">
           One team,{" "}
           <span className="font-accent text-navy">every timezone.</span>
         </h2>
@@ -259,7 +259,8 @@ export function AvailabilityWorldwide() {
             </div>
           </div>
           <div className="mt-4 border-t border-navy/10 pt-4">
-            <p className="text-[13px] leading-relaxed text-ink/70">
+            {/* Client request (2026-12-03): links are REGULAR size (15px). */}
+            <p className="text-[15px] leading-relaxed text-ink/70">
               Email reaches us around the clock —{" "}
               <a
                 href={`mailto:${CONTACT.email}`}
