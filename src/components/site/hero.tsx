@@ -167,9 +167,10 @@ const fadeUp = {
  * Rotating hero headline (client request): the same heading slot cycles
  * through short, same-size phrases — character-controlled, one phrase at a
  * time, at a fixed interval. The heading block's height is RESERVED
- * (`min-h` = 3 lines) so nothing below it ever shifts by a hair; every
- * phrase is written to wrap into the same 3 lines at every breakpoint.
- * Reduced-motion users get a static headline.
+ * (`min-h` = 3 lines) and each phrase is stacked absolutely, so nothing
+ * around it ever shifts by a hair; phrases crossfade IN SYNC (outgoing
+ * drifts up while the incoming rises) — no dead frame, buttery on PC and
+ * mobile alike. Reduced-motion users get a static headline.
  */
 const PHRASES = [
   "Software, crafted end to end.",
@@ -180,22 +181,22 @@ const PHRASES = [
 const PHRASE_HOLD_MS = 4000;
 
 const charVariants = {
-  hidden: { opacity: 0, y: "0.6em" },
+  hidden: { opacity: 0, y: "0.55em" },
   show: (i: number) => ({
     opacity: 1,
     y: "0em",
     transition: {
-      delay: 0.06 + i * 0.024,
-      duration: 0.56,
+      delay: 0.05 + i * 0.02,
+      duration: 0.68,
       ease: [0.22, 1, 0.36, 1] as const,
     },
   }),
   out: (i: number) => ({
     opacity: 0,
-    y: "-0.5em",
+    y: "-0.55em",
     transition: {
-      delay: i * 0.01,
-      duration: 0.24,
+      delay: i * 0.006,
+      duration: 0.42,
       ease: [0.32, 0.72, 0, 1] as const,
     },
   }),
@@ -228,10 +229,19 @@ function RotatingHeadline() {
   return (
     <h1
       aria-label={phrase}
-      className="font-heading min-h-[3.12em] max-w-[13ch] text-[13.5vw] font-medium leading-[1.04] tracking-[-0.02em] text-white sm:text-[11vw] lg:text-[7rem]"
+      className="font-heading relative min-h-[3.12em] max-w-[13ch] text-[13.5vw] font-medium leading-[1.04] tracking-[-0.02em] text-white sm:text-[11vw] lg:text-[7rem]"
     >
-      <AnimatePresence mode="wait" initial>
-        <motion.span key={phrase} className="block" aria-hidden="true">
+      {/* SYNC crossfade (client request: "very smooth on PC too"): the
+          outgoing and incoming phrases are stacked absolutely, so the old
+          line drifts up-and-out WHILE the new one rises in — no dead frame
+          between phrases, and the reserved min-h keeps every element
+          around the heading perfectly still. */}
+      <AnimatePresence initial>
+        <motion.span
+          key={phrase}
+          className="absolute inset-0 block"
+          aria-hidden="true"
+        >
           {phrase.split(" ").map((word, wi, words) => (
             <span key={wi} className="inline-block whitespace-nowrap">
               {[...word].map((ch, ci) => {
@@ -318,7 +328,7 @@ export function Hero() {
     >
       <LightRibbon />
 
-      <div className="relative mx-auto flex w-full max-w-[1400px] min-h-0 flex-1 flex-col px-5 pb-4 pt-[88px] sm:pb-6 md:px-10 md:pb-8 md:pt-24">
+      <div className="relative mx-auto flex w-full max-w-[1400px] min-h-0 flex-1 flex-col px-5 pb-4 pt-[88px] sm:pb-6 md:px-10 md:pb-8 md:pt-[9.5rem] xl:pt-[11rem]">
         {/* content group — vertically centered between header and bottom bar */}
         <div className="my-auto flex flex-col">
           <RotatingHeadline />

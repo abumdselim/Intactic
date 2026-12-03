@@ -80,6 +80,34 @@ and more intentional** — not the one with more features.
 10. **Approval flow.** The client approves section by section, with mobile
     and desktop screenshots. Build → screenshot → show → wait. Never batch
     unapproved sections into the live site.
+11. **The header is a living pill, not a bar (2026-12 client doctrine).**
+    - **First screen = freedom.** At page entry there is NO pill on ANY
+      device — the free cluster (logo / links / MENU / CTA) floats bare
+      over the hero. The pill is BORN the moment scrolling starts (12px).
+    - **Inversion, not shadow.** The pill inverts against whatever section
+      floats beneath it — dark section → WHITE pill + navy `#0c162c`
+      contents; light section → INK `#12131a` pill + white contents.
+      ZERO drop shadow anywhere around the pill on any device — separation
+      comes from the solid fill alone.
+    - **Hair-trigger hide/show.** A 2px/frame down-drift floats the pill
+      away; the lightest up-flick glides it home — butter glide springs
+      (low stiffness, high damping, real mass), monotonic settle, never a
+      bounce, never hidden while a menu/dropdown is open.
+    - **Links: normal + bright.** Header links are `font-normal`, never
+      bold, never gray/muted — always the FULL foreground color.
+12. **Hero doctrine: everything fixed, one living element.** All hero
+    elements stay absolutely still (zero layout shift, ever). The ONLY
+    motion inside the content is the rotating headline: short,
+    character-controlled phrases (~13ch, wrap to the same 3 lines) cycling
+    every 4s with a sync char-level crossfade. Vertical placement on PC:
+    the heading sits comfortably below the header (top padding
+    `md:pt-[9.5rem] xl:pt-[11rem]` + `my-auto` centering) — never leaning
+    toward the header.
+13. **Physics, not durations (frame-rate independence).** Every animated
+    interaction uses springs (stiffness/damping/mass) so the feel is
+    identical on 60Hz and 144Hz displays. `prefers-reduced-motion` snaps
+    everything instantly. Color theme crossfades ride ONE spring value per
+    component ("mood"), never per-property duration loops.
 
 ### 2.2 Brand tokens (globals.css)
 
@@ -131,6 +159,105 @@ Rules (fixed, do not deviate):
 floating pill + inline nav + popover dropdowns; mobile: floating pill +
 full-screen accordion overlay).
 
+### 2.4 The header pill system — complete spec (2026-12, client-approved)
+
+Both `header/desktop.tsx` and `header/mobile.tsx` implement the SAME
+system. If you touch one, mirror the change in the other.
+
+**Shared runtime (never duplicate listeners):**
+- `state.ts` — ONE window scroll listener → `useSyncExternalStore`:
+  - `scrolled`: scrollY > 12 → pill is born (first screen = no shell).
+  - `atTop`: scrollY ≤ 40 → mobile logo/MENU enlarged (first screen).
+  - `hidden`: y ≤ 96 never hides; dy > 2 hides; dy < -2 shows
+    (hair-trigger, client request).
+- `theme.ts` — resolves whether the pill's viewport band (y 8..80)
+  is majority-covered by a `[data-header-theme="light"]` section.
+  Sections opt in: hero dark, capabilities light, footer dark; absence
+  of the attribute = dark. Returns binary `overLight`; each component
+  smooths it with its own spring.
+
+**The "mood" spring (ONE value drives EVERY color in a component):**
+`useMotionValue` target → `useSpring(stiffness 190, damping 26)` →
+`useTransform` 3-stop ranges:
+- mood 0 — first screen: transparent shell, WHITE contents.
+- mood 1 — pill over LIGHT section: INK `#12131a` shell, white contents.
+- mood 2 — pill over DARK section: WHITE `#ffffff` shell, navy
+  `#0c162c` contents.
+Shell crossfades: `pillBg`, `pillBorder` (transparent at mood 0),
+`fg` (contents). The shell layer itself is `absolute inset-0
+rounded-full border` behind the contents, born via opacity + scale
+0.94→1 (SHELL_SPRING 240/26/0.9). NO box-shadow anywhere on the shell.
+
+**Feel constants:**
+- Desktop HIDE_SPRING `{220, 26, 0.9}` + opacity fade + scale 0.97.
+- Mobile HIDE_SPRING `{240, 27, 0.8}` + opacity fade + scale 0.97.
+- Verified glide sample (50ms): 0,0,0,−1,−7,−59,−81,−95,−102,−106,
+  −107,−108 — monotonic settle, zero bounce.
+- Never hide while a dropdown/menu is open (desktop checks
+  `activeLink`, mobile's overlay lives outside the header motion).
+- `useReducedMotion` → all transitions snap (`{duration: 0}`).
+
+**Contents styling (client doctrine):** links `font-normal`, always
+full-brightness `fg` (motion-value color; muted states via span
+`opacity-*` only if the client ever asks again — current doctrine:
+NO gray). Logo inlines via `motion.span style={{color: fg}}` +
+`<Logo className="text-current"/>` (logo.tsx is `fill="currentColor"`).
+Mega dropdown = navy popover (`bg-navy-soft/95`, may keep its card
+shadow — it is a card, not the pill). Contact CTA keeps the amber
+gradient (reads on both pills).
+
+### 2.5 The hero headline system — complete spec (client-approved)
+
+`hero.tsx` → `RotatingHeadline`:
+- 4 phrases, each ~13ch, written to wrap into the SAME 3 lines at
+  every breakpoint (`max-w-[13ch]`, `min-h-[3.12em]` reserves height).
+- Every 4s the phrase swaps via a SYNC crossfade: outgoing chars drift
+  up-and-out (y −0.55em, 0.42s) WHILE incoming chars rise in
+  (y +0.55em→0, 0.68s, stagger 0.02/char) — both phrases stacked
+  `absolute inset-0`, so there is no dead frame and ZERO layout shift
+  (verified: CTA/meta/height byte-identical across 32 samples).
+- `aria-label` carries the live phrase; both stacked spans are
+  `aria-hidden`.
+- Reduced motion → static phrase, no interval.
+- Hero vertical rhythm (PC): container `md:pt-[9.5rem] xl:pt-[11rem]`,
+  content group `my-auto` → the heading sits comfortably below the
+  header (~210px top on an 800px viewport), never leaning toward it.
+
+### 2.6 The design process — how every change on this site is made
+
+Follow this loop for ANY future change, exactly:
+
+1. **Read this file + the relevant component in full.** Never edit
+   blind; the philosophy (§2.1) overrides convenience.
+2. **Clarify with the client (in Bengali) if the request is ambiguous.**
+   Site copy stays English. Never invent facts (§2.1.3).
+3. **Design for both devices up front** — §2.3 pattern; mobile is
+   FIRST-CLASS, not a shrink. Same system, mirrored feels.
+4. **Implement in the smallest coherent increment** (one behavior per
+   change), physics-based motion (§2.1.13), `tsc --noEmit` clean
+   (ignore `examples/` errors).
+5. **Verify before showing (never skip, §6):** run the dev server →
+   agent-browser at 1280×800 AND 390×844 → assert computed styles /
+   geometry in the DOM (not just screenshots) → screenshot both
+   devices → `z-ai vision` describes them back → pixel-check anything
+   the vision model claims (it hallucinated "shadows" twice — the
+   DOM/pixels are the truth, vision is only a second opinion) →
+   `npx next build` clean.
+6. **Show the client both screenshots**, wait for approval.
+7. **Append work-log entry (§4) describing WHAT + WHY + the verified
+   evidence**, commit with a message that reads like a changelog line,
+   push to `main` → Cloudflare Pages deploys automatically.
+
+How the current design evolved (context for future judgement calls):
+base brand/tokens → header device split → Hero v3 (light-ribbon,
+Inter Tight, no body copy) → mobile hero polish → Brand v2 (traced
+logo) + floating pill headers + rotating headline + Lenis → mobile
+adaptive pill (section inversion) → mobile zero-pill first screen +
+hair-trigger hide/show → desktop same inversion → shadow-free pill +
+butter springs + normal bright links + PC zero-pill first screen →
+hero re-centered + sync crossfade. Each step was one client request,
+implemented small, verified hard.
+
 ---
 
 ## 3. File map
@@ -144,14 +271,18 @@ src/
     icon.png / apple-icon.png — generated from brand logo (navy tile + white mark)
   components/site/
     header/              — DEVICE-SPLIT (see §2.3): index.tsx orchestrator,
-                           desktop.tsx (floating glass pill + inline nav + popover dropdowns),
-                           mobile.tsx (adaptive pill: transparent at top, materializes
-                           on scroll, inverts against the section beneath),
+                           desktop.tsx (adaptive pill: free cluster on first
+                           screen, pill born on scroll, inverts against the
+                           section beneath; navy popover dropdowns),
+                           mobile.tsx (same system: zero-pill first screen,
+                           scroll-born pill, section inversion, MENU mini-pill),
                            nav-data.ts (shared links/contact), clock.tsx,
                            state.ts (shared scroll store: hidden/scrolled/atTop),
-                           theme.ts (section-aware pill theme: overLight)
+                           theme.ts (section-aware pill theme: overLight) —
+                           full spec in §2.4
     hero.tsx            — .hero-vh hero, Musemind-style blue-white light-ribbon SVG
-                          background, rotating character-controlled headline,
+                          background, rotating character-controlled headline
+                          (sync crossfade, §2.5), PC top rhythm §2.1.12,
                           Talk-to-us + 4.9 rating, meta bar
     capabilities.tsx    — light section: heading, 4 capability rows, CSS dashboard mockup, 4 real stat cards
     footer.tsx          — brand + socials, Sitemap & Company columns (side-by-side on mobile),
@@ -426,6 +557,33 @@ wordmark via potrace, IoU 0.997). Never redraw the logo.
       (opacity 0, boxShadow "none"), scrolled → white pill over
       dark / ink pill over light, fontWeight "400", full-bright nav
       colors, clean `next build`.
+
+28. **Hero: PC placement + butter sync crossfade (client request:
+    "the hero heading leans toward the header — fix it; show the
+    mobile-style rotating headline on PC too, very smoothly").**
+    - **Placement**: heading was at y=170 on an 800px viewport (leaning
+      toward the header). Container top padding `md:pt-24` (96px) →
+      `md:pt-[9.5rem] xl:pt-[11rem]`; with `my-auto` the heading now
+      sits at y=210 (800px) / ~275 (900px) — comfortably below the
+      header, heading-block center ≈ viewport center. Mobile rhythm
+      untouched (`pt-[88px]`).
+    - **Rotation was already live on PC** (same RotatingHeadline
+      component, 4s interval — the client had likely checked before
+      the Cloudflare deploy finished). Upgraded the transition anyway
+      from `mode="wait"` (dead frame between phrases) to a SYNC
+      crossfade: both phrases stacked `absolute inset-0` inside a
+      `relative` h1 (min-h still reserves 3 lines) — outgoing chars
+      drift up-and-out (0.42s) while incoming chars rise in (0.68s,
+      stagger 0.02/char), overlapping in one continuous wave.
+    - **Zero shift proof**: sampled 32 frames across 9.5s spanning 2
+      swaps — CTA top 599, meta top 727, h1 height 349 — EXACTLY
+      constant (1 unique layout). Mid-crossfade: 2 absolute spans
+      stacked, vision reads a clean single phrase with a trailing
+      brightness wave — no double exposure.
+    - Also documented for future agents (client request): §2.1
+      principles 11–13 (pill doctrine, hero doctrine, physics-first),
+      §2.4 header pill system spec, §2.5 hero headline spec, §2.6 the
+      full design-process loop. Clean `next build`.
 
 ---
 
