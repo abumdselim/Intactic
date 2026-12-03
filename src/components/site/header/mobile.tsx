@@ -18,12 +18,15 @@ import { useHeaderState } from "./state";
 import { useHeaderTheme } from "./theme";
 
 const EASE = [0.32, 0.72, 0, 1] as const;
-/** butter glide (client request: "even smoother"): low stiffness + high
-    damping + real mass — the pill DRIFTS out and FLOATS home in one long
-    settle, never a bounce. Same character as the desktop header. */
-const HIDE_SPRING = { type: "spring", stiffness: 240, damping: 27, mass: 0.8 } as const;
-/** pill birth: soft, slightly softer than the hide — it *eases in* */
-const SHELL_SPRING = { type: "spring", stiffness: 260, damping: 26, mass: 0.9 } as const;
+/** butter glide, tuned for ZERO perceived latency and ZERO wobble
+    (client request, 2026-12): critically damped (ζ = 1.0) — no overshoot,
+    no bounce — settling in ~0.25s instead of drifting ~1s. */
+const HIDE_SPRING = { type: "spring", stiffness: 320, damping: 34, mass: 0.9 } as const;
+/** pill birth/death: a SHORT tween, not a spring (client request: no
+    কাপাকাপি, no latency). Springs only approach their target asymptotically
+    — the pill lingered semi-transparent ~0.5s after returning to the hero
+    (measured). An expo-out tween is monotonic, lands crisply on time. */
+const SHELL_FADE = { duration: 0.26, ease: [0.22, 1, 0.36, 1] } as const;
 
 /**
  * Mobile header — the adaptive pill (client request, 2026-12):
@@ -31,7 +34,8 @@ const SHELL_SPRING = { type: "spring", stiffness: 260, damping: 26, mass: 0.9 } 
  * - FIRST SCREEN: absolutely NO pill — not even the MENU button. The
  *   enlarged logo + plain white MENU cluster floats free over the hero.
  * - The moment scrolling starts (12px): the pill materializes around
- *   them (soft spring birth) and INVERTS against the section beneath:
+ *   them (crisp expo-out fade — lands on time, never lingers) and
+ *   INVERTS against the section beneath:
  *     dark section  → WHITE pill, NAVY (#0c162c) contents
  *     light section → INK (#12131a) pill, WHITE contents
  *   In pill mode the MENU button becomes a mini-pill contrasting with
@@ -63,17 +67,19 @@ export function HeaderMobile() {
     moodSource.set(moodTarget);
   }, [moodTarget, moodSource]);
   const mood = useSpring(moodSource, {
-    stiffness: 190,
-    damping: 26,
+    stiffness: 400,
+    damping: 38,
+    mass: 0.9,
     restDelta: 0.001,
   });
 
-  // pill shell + contents crossfade, all from the single mood spring
-  const pillBg = useTransform(mood, [0, 1, 2], [
-    "rgba(18,19,26,0)",
-    "#12131a",
-    "#ffffff",
-  ]);
+  // pill shell fill: TWO OPAQUE layers crossfaded by opacity (client
+  // request, 2026-12) — the fill NEVER interpolates through translucency,
+  // so there is no "dirty" semi-transparent phase and no shimmer (the
+  // measured source of the কাপাকাপি); the shell's short tween is the only
+  // alpha path.
+  const inkLayerOpacity = useTransform(mood, [0, 1, 2], [1, 1, 0]);
+  const whiteLayerOpacity = useTransform(mood, [0, 1, 2], [0, 0, 1]);
   const fg = useTransform(mood, [0, 1, 2], ["#ffffff", "#ffffff", "#0c162c"]);
   const menuBg = useTransform(mood, [0, 1, 2], [
     "rgba(255,255,255,0)",
@@ -126,25 +132,35 @@ export function HeaderMobile() {
         <div className="px-4 pt-2.5">
           <div className="relative flex h-16 items-center justify-between px-4">
             {/* pill shell — materializes the moment scrolling starts (12px),
-                behind the cluster, then inverts against the section beneath */}
+                behind the cluster, then inverts against the section beneath.
+                The fade is a short tween: monotonic, crisp end, zero wobble. */}
             <motion.div
               aria-hidden="true"
               initial={false}
               animate={{
                 opacity: scrolled ? 1 : 0,
-                scale: scrolled ? 1 : 0.94,
+                scale: scrolled ? 1 : 0.97,
               }}
-              transition={reduced ? { duration: 0 } : SHELL_SPRING}
-              style={{ backgroundColor: pillBg, willChange: "transform, opacity" }}
+              transition={reduced ? { duration: 0 } : SHELL_FADE}
+              style={{ willChange: "transform, opacity" }}
               className="absolute inset-0 rounded-full"
-            />
+            >
+              <motion.div
+                style={{ opacity: inkLayerOpacity }}
+                className="absolute inset-0 rounded-full bg-[#12131a]"
+              />
+              <motion.div
+                style={{ opacity: whiteLayerOpacity }}
+                className="absolute inset-0 rounded-full bg-white"
+              />
+            </motion.div>
 
             <motion.a
               href="#top"
               aria-label="Intactic — home"
               initial={false}
               animate={{ scale: atTop ? 1.4 : 1 }}
-              transition={{ duration: reduced ? 0 : 0.45, ease: EASE }}
+              transition={{ duration: reduced ? 0 : 0.32, ease: EASE }}
               style={{ transformOrigin: "left center" }}
               className="relative z-10 inline-flex"
             >
@@ -156,7 +172,7 @@ export function HeaderMobile() {
             <motion.div
               initial={false}
               animate={{ scale: atTop ? 1.22 : 1 }}
-              transition={{ duration: reduced ? 0 : 0.45, ease: EASE }}
+              transition={{ duration: reduced ? 0 : 0.32, ease: EASE }}
               style={{ transformOrigin: "right center" }}
               className="relative z-10 flex items-center gap-3"
             >
@@ -201,10 +217,10 @@ export function HeaderMobile() {
         {open && (
           <motion.div
             key="menu"
-            initial={{ opacity: 0, y: -8 }}
+            initial={{ opacity: 0, y: -6 }}
             animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -16, transition: { duration: 0.42, ease: [0.4, 0, 0.2, 1] } }}
-            transition={{ duration: 0.45, ease: EASE }}
+            exit={{ opacity: 0, y: -12, transition: { duration: 0.28, ease: [0.4, 0, 0.2, 1] } }}
+            transition={{ duration: 0.28, ease: EASE }}
             style={{ transformOrigin: "50% 0%", willChange: "transform, opacity" }}
             className="fixed inset-0 z-[60] flex flex-col bg-navy-deep"
             role="dialog"
@@ -251,8 +267,8 @@ export function HeaderMobile() {
                             initial={{ opacity: 0, y: 12 }}
                             animate={{ opacity: 1, y: 0 }}
                             transition={{
-                              delay: 0.1 + i * 0.04,
-                              duration: 0.45,
+                              delay: 0.04 + i * 0.02,
+                              duration: 0.28,
                               ease: [0.22, 1, 0.36, 1],
                             }}
                             className="dot-rule last:border-0"
@@ -295,7 +311,7 @@ export function HeaderMobile() {
                                   initial={{ height: 0, opacity: 0 }}
                                   animate={{ height: "auto", opacity: 1 }}
                                   exit={{ height: 0, opacity: 0 }}
-                                  transition={{ duration: 0.38, ease: EASE }}
+                                  transition={{ duration: 0.28, ease: EASE }}
                                   className="overflow-hidden"
                                 >
                                   <li className="flex flex-col pb-4 pl-1">

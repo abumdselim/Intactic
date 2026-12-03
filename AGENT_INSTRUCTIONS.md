@@ -736,6 +736,44 @@ wordmark via potrace, IoU 0.997). Never redraw the logo.
       Scroll down centered (center 195); reduced-motion ride visible +
       flush; `tsc` clean; clean `next build`.
 
+32. **Pill motion rework — ZERO কাপাকাপি, ZERO latency (client request,
+    2026-12-03: PC pill birth/death shimmered; the mobile pill→free
+    return and the mobile menu felt laggy; "iOS-level smoothness or
+    better, no compromise"). Measured, not guessed — a per-frame rAF
+    sampler (scripts/measure_pill.py) captured opacity/scrollY curves
+    before and after.**
+    - Root cause (measured): the pill's birth/death stacked TWO
+      asymptotic fades — the shell's opacity spring (~1s settle) AND the
+      background alpha (transparent→solid) on the slow mood spring
+      (stiffness 190). The pill lingered semi-transparent ~0.5-0.8s
+      (measured: PC birth crisp 567ms, PC death 783ms, mobile return
+      500ms); the slow crawl of two overlapping springs read as a
+      shimmer (কাপাকাপি). The springs were also slightly underdamped
+      (ζ≈0.88) — micro-overshoot wobble.
+    - Fix (desktop.tsx + mobile.tsx, device-split trees):
+      (1) the pill fill is now TWO OPAQUE layers (ink + white)
+      crossfaded by opacity via the mood spring — the fill NEVER passes
+      through translucency; the shell's own fade is the only alpha path.
+      (2) Shell birth/death is a short expo-out TWEEN (0.26s,
+      [0.22,1,0.36,1]) — monotonic, lands crisply on time, can never
+      wobble (springs only approach asymptotically); birth scale
+      amplitude 0.94→0.97. (3) Mood spring re-tuned critical-damped
+      (400/38/0.9, ζ=1.0, ~0.22s). (4) Hide/show spring critical-damped
+      (320/34/0.9, ζ=1.0, ~0.25s settle — still a glide, no bounce, no
+      wobble). (5) Mobile atTop logo/cluster rescale 0.45s→0.32s.
+      (6) Menu: panel 0.45s→0.28s (y -6), item stagger
+      0.1+0.04i→0.04+0.02i, duration 0.3→0.28s, submenu 0.38→0.28s,
+      exit 0.42→0.28s.
+    - Measured AFTER (same sampler): pill latency — PC birth 233ms, PC
+      death 200ms, mobile return 200ms (from the scrollY-threshold
+      crossing to full settle; every curve monotonic, zero oscillation);
+      menu fully visible ~450ms (panel itself ~250-280ms).
+    - Regression: verify_smooth_flow.py ALL PASS (ride, flush landing,
+      rhythm, interrupt, mobile + reduced-motion, hero geometry
+      unchanged); `tsc` clean; clean `next build`; screenshots confirm
+      the pill's look is unchanged (the two opaque layers render
+      identically to the old fill).
+
 ---
 
 ## 5. Roadmap — what the next agent must build (in order)

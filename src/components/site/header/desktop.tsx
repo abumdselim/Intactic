@@ -18,14 +18,19 @@ import { useHeaderTheme } from "./theme";
 
 const EASE = [0.32, 0.72, 0, 1] as const;
 /**
- * Butter glide (client request: "even smoother"): low stiffness + high
- * damping + real mass — the pill DRIFTS out and FLOATS home in one long
- * settle, never a bounce. Identical character on any refresh-rate
- * display (physics, not durations).
+ * Butter glide, tuned for ZERO perceived latency and ZERO wobble (client
+ * request, 2026-12): critically damped (ζ = 1.0) — no overshoot, no
+ * bounce, no oscillation — and fast enough to settle in ~0.25s. Physics,
+ * so identical character on any refresh-rate display.
  */
-const HIDE_SPRING = { type: "spring", stiffness: 220, damping: 26, mass: 0.9 } as const;
-/** pill birth: soft, slightly softer than the hide — it *eases in* */
-const SHELL_SPRING = { type: "spring", stiffness: 240, damping: 26, mass: 0.9 } as const;
+const HIDE_SPRING = { type: "spring", stiffness: 320, damping: 34, mass: 0.9 } as const;
+/**
+ * Pill birth/death: a SHORT tween, not a spring (client request: no
+ * কাপাকাপি, no latency). Springs only approach their target asymptotically
+ * — the pill lingered semi-transparent for ~0.8s (measured). An expo-out
+ * tween is monotonic, lands crisply on time, and can never wobble.
+ */
+const SHELL_FADE = { duration: 0.26, ease: [0.22, 1, 0.36, 1] } as const;
 
 /**
  * PC header — the adaptive pill, same system as mobile (client request):
@@ -63,22 +68,19 @@ export function HeaderDesktop() {
     moodSource.set(moodTarget);
   }, [moodTarget, moodSource]);
   const mood = useSpring(moodSource, {
-    stiffness: 190,
-    damping: 26,
+    stiffness: 400,
+    damping: 38,
+    mass: 0.9,
     restDelta: 0.001,
   });
 
-  const pillBg = useTransform(mood, [0, 1, 2], [
-    "rgba(255,255,255,0)",
-    "#12131a",
-    "#ffffff",
-  ]);
-  const pillBorder = useTransform(mood, [0, 1, 2], [
-    "rgba(255,255,255,0)",
-    "rgba(255,255,255,0.12)",
-    "rgba(12,22,44,0.10)",
-  ]);
   const fg = useTransform(mood, [0, 1, 2], ["#ffffff", "#ffffff", "#0c162c"]);
+  // pill fill: TWO OPAQUE layers crossfaded by opacity (client request,
+  // 2026-12) — the fill NEVER interpolates through translucency, so there
+  // is no "dirty" semi-transparent phase (the measured source of the
+  // কাপাকাপি shimmer); the shell's own short fade is the only alpha path.
+  const inkLayerOpacity = useTransform(mood, [0, 1, 2], [1, 1, 0]);
+  const whiteLayerOpacity = useTransform(mood, [0, 1, 2], [0, 0, 1]);
 
   return (
     <motion.header
@@ -96,22 +98,28 @@ export function HeaderDesktop() {
       <div className="px-4 pt-3 lg:px-6 xl:pt-3.5">
         <div className="relative mx-auto flex h-16 max-w-[1400px] items-center justify-between gap-6 px-6 lg:px-8">
           {/* pill shell — born the moment scrolling starts (12px), behind
-              the free-floating cluster; NO shadow, solid fill only */}
+              the free-floating cluster; NO shadow, solid fill only. The
+              fade is a short tween: monotonic, crisp end, zero wobble. */}
           <motion.div
             aria-hidden="true"
             initial={false}
             animate={{
               opacity: scrolled ? 1 : 0,
-              scale: scrolled ? 1 : 0.94,
+              scale: scrolled ? 1 : 0.97,
             }}
-            transition={reduced ? { duration: 0 } : SHELL_SPRING}
-            style={{
-              backgroundColor: pillBg,
-              borderColor: pillBorder,
-              willChange: "transform, opacity",
-            }}
-            className="absolute inset-0 rounded-full border"
-          />
+            transition={reduced ? { duration: 0 } : SHELL_FADE}
+            style={{ willChange: "transform, opacity" }}
+            className="absolute inset-0 rounded-full"
+          >
+            <motion.div
+              style={{ opacity: inkLayerOpacity }}
+              className="absolute inset-0 rounded-full border border-white/[0.12] bg-[#12131a]"
+            />
+            <motion.div
+              style={{ opacity: whiteLayerOpacity }}
+              className="absolute inset-0 rounded-full border border-[rgba(12,22,44,0.10)] bg-white"
+            />
+          </motion.div>
 
           <a href="#top" aria-label="Intactic — home" className="relative z-10 shrink-0">
             <motion.span className="inline-flex" style={{ color: fg }}>
