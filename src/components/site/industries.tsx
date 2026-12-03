@@ -18,9 +18,8 @@ import { INDUSTRIES, type Industry } from "./industries/data";
  *     and its round buttons are retired (superseded by this layout)
  *   • per-card accent pair --card-accent-from/--card-accent-to (warm
  *     #ff7a18→#ffc857 or cool #22d3ee→#3b82f6) keyed by slug — the
- *     illustration set's own checkerboard rhythm; the Explore-more
- *     pill's gradient fill and the keyboard focus ring derive from
- *     the card's own accent (that interaction system lives in
+ *     illustration set's own checkerboard rhythm; it powers ONLY the
+ *     keyboard focus ring now (that interaction system lives in
  *     globals.css: .industry-card)
  *   • artwork discipline: every illustration carries its subject in the
  *     top ~60% with a navy fade reserved below — object-cover with
@@ -31,6 +30,11 @@ import { INDUSTRIES, type Industry } from "./industries/data";
  *     card wears a solid white 1px border, and NOTHING casts a
  *     shadow — hover = lift + image zoom + pill fill only (the same
  *     shadow-free rule the detail-page panels already follow)
+ *   • 2026-12-03 refinement 2 (client): the Explore-more pill wipes
+ *     solid WHITE on hover (never the per-card warm/cool fill) with
+ *     the text + arrow in the brand's dark navy (--navy); the
+ *     two-line blurb locks to regular weight in bright full white
+ *     (text-white, not /68)
  *   • entrance: fade + 16px rise per card, 70ms stagger, once on
  *     scroll into view — fully disabled under prefers-reduced-motion
  */
@@ -152,7 +156,7 @@ function IndustryCard({ ind, index }: { ind: Industry; index: number }) {
           <h3 className="font-heading text-[21px] font-semibold leading-tight tracking-tight text-white">
             {ind.name}
           </h3>
-          <p className="mt-2 line-clamp-2 max-w-[30ch] text-[13px] leading-[1.5] text-white/[0.68]">
+          <p className="mt-2 line-clamp-2 max-w-[30ch] text-[13px] font-normal leading-[1.5] text-white">
             {ind.cardBlurb}
           </p>
           <span className="explore-pill mt-4 inline-flex w-fit items-center gap-2 rounded-full border border-white/35 px-4 py-1.5 text-[13px] font-semibold tracking-wide text-white">

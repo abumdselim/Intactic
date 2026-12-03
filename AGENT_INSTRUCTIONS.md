@@ -2038,6 +2038,34 @@ wordmark via potrace, IoU 0.997). Never redraw the logo.
     zero console/page errors; screenshots refreshed in
     download/screenshots/industries-final/.
 
+57. **Industry cards — client refinement 2 (2026-12-03: "প্রত্যেকটা
+    Explore more বাটনে হোভার আসবে সাদা। হলুদ অথবা নীল নয়। সাদার মধ্যে
+    ভেতরের টেক্সট এর এরো টা আমাদের ব্রান্ড কালার ডার্ক নেভিব্লু তে হবে।
+    আর প্রতিটা কার্ডের শিরোনামের নিচে যে দু লাইনের ছোট্ট ডেস্ক্রিপশন
+    সেগুলোর ফন্ট আরো একটু থিন হবে এবং উজ্জ্বল সাদা হবে। থিন মানে
+    রেগুলার ওয়েটে হলেই হয়"):** on branch `industries-final` — the
+    Explore-more pill's hover wipe is now SOLID WHITE (was the card's
+    warm/cool gradient — client: never yellow or blue), and inside the
+    white the text + TrailArrow flip to the brand's dark navy
+    --navy #0c162c (the token from :root, not the old #050a18 canvas
+    tone; the arrow is currentColor so it follows the text
+    automatically); the pill's accent vars now power nothing on hover
+    — the card's own accent drives ONLY the keyboard focus ring. The
+    two-line blurb under each card title locks to explicit font-normal
+    (regular 400 — it already computed 400, now pinned) and bright
+    full white (text-white, was white/68). Rest state unchanged
+    (white/35 border, white semibold label). VERIFIED — tsc clean,
+    eslint clean, production build clean; DOM-probed at
+    1440/1024/768/390: 4/2/2/1 columns, checkerboard exactly v1,
+    borderWhite + shadowNone true at every width, 0px overflow;
+    blurbRegular true + blurbWhite true on all 8 cards; hover:
+    translateY(-5px), border stays white, boxShadow none, image scale
+    1.04, pill wipe = linear-gradient(93deg, rgb(255,255,255),
+    rgb(255,255,255)) at 100%×100%, pill text rgb(12,22,44) + arrow
+    color rgb(12,22,44), arrow translateX(4px); detail pages untouched
+    and re-probed green; zero console/page errors; screenshots
+    refreshed in download/screenshots/industries-final/.
+
 ---
 
 53. **Production migration to Cloudflare Workers + the deploy-pipeline

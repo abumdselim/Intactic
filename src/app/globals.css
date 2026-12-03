@@ -342,14 +342,16 @@
 /* ── Industry cards — accent-driven interaction system (2026-12-03) ── */
 /* Each card exposes its own accent pair inline (--card-accent-from /
    --card-accent-to: warm #ff7a18→#ffc857 or cool #22d3ee→#3b82f6 — the
-   illustration set's checkerboard rhythm). The Explore-more pill's
-   gradient fill and the keyboard focus ring derive from the card's own
-   accent. Client refinement (2026-12-03): every card wears a solid
-   WHITE 1px border and casts NO shadow at all — the card separates
-   from the background by its border alone, the same shadow-free rule
-   the detail-page panels follow; hover = lift + image zoom + pill
-   fill. Geometry and typography stay in Tailwind (industries.tsx);
-   this block is the interaction system only. */
+   illustration set's checkerboard rhythm). The card's own accent now
+   powers ONLY the keyboard focus ring. Client refinements (2026-12-03):
+   every card wears a solid WHITE 1px border and casts NO shadow at all
+   — the card separates from the background by its border alone, the
+   same shadow-free rule the detail-page panels follow — and the
+   Explore-more pill wipes solid WHITE on hover with its text + arrow
+   in the brand's dark navy (--navy), never the per-card warm/cool
+   fill; hover = lift + image zoom + pill wipe. Geometry and
+   typography stay in Tailwind (industries.tsx); this block is the
+   interaction system only. */
 .industry-card {
   /* #050a18 behind the artwork (the illustrations' own fade color) +
      the client's solid white border — shadow-free, no glow, no inset */
@@ -379,15 +381,15 @@
   transform: scale(1.04);
 }
 
-/* Explore-more pill — outlined at rest; fills with the card's accent
-   gradient on hover/focus (a left-to-right wipe via background-size),
-   text flips to dark navy, the arrow slides 4px */
+/* Explore-more pill — outlined at rest; on hover/focus it wipes solid
+   WHITE left-to-right (via background-size) and the text + TrailArrow
+   flip to the brand's dark navy --navy (the arrow is currentColor, so
+   it follows the text); client refinement (2026-12-03: "প্রত্যেকটা
+   Explore more বাটনে হোভার আসবে সাদা... ভেতরের টেক্সট এর এরো টা
+   আমাদের ব্রান্ড কালার ডার্ক নেভিব্লু তে হবে") — no per-card
+   warm/cool fill anymore; the arrow also slides 4px */
 .industry-card .explore-pill {
-  background-image: linear-gradient(
-    93deg,
-    var(--card-accent-from),
-    var(--card-accent-to)
-  );
+  background-image: linear-gradient(93deg, #ffffff, #ffffff);
   background-repeat: no-repeat;
   background-position: left;
   background-size: 0% 100%;
@@ -400,7 +402,7 @@
 .industry-card:focus-visible .explore-pill {
   background-size: 100% 100%;
   border-color: transparent;
-  color: #050a18;
+  color: var(--navy);
 }
 .industry-card .explore-pill svg {
   transition: transform 0.25s ease;
