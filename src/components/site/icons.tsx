@@ -374,3 +374,156 @@ export function IconMail({ className }: IconProps) {
     </svg>
   );
 }
+
+/** Premium rating star — a refined five-point star with soft joins and a
+ *  hairline inner facet; reads instantly, feels jewelry-grade at 14px. */
+export function IconStarPremium({ className }: IconProps) {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true" className={cn("h-3.5 w-3.5", className)}>
+      <path
+        d="M12 2.6l2.7 5.7 6.1.9-4.5 4.4 1.1 6.2-5.4-3-5.4 3 1.1-6.2L3.2 9.2l6.1-.9L12 2.6Z"
+        fill="currentColor"
+        stroke="currentColor"
+        strokeWidth="1.2"
+        strokeLinejoin="round"
+      />
+      <path
+        d="M12 6.8l1.6 3.4 3.5.6"
+        stroke="rgba(12,22,44,0.35)"
+        strokeWidth="1.1"
+        strokeLinecap="round"
+        fill="none"
+      />
+    </svg>
+  );
+}
+
+/** Rating medallion — quality-badge pictogram: ring, center star, pixel
+ *  clasp echoing the brand mark. Replaces the generic pixel grid in the
+ *  hero rating block (client request: a more professional icon). */
+export function IconRatingBadge({ className }: IconProps) {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true" className={cn("h-5 w-5", className)}>
+      <circle cx="11.6" cy="12" r="8.1" stroke="currentColor" strokeWidth="1.6" />
+      <path
+        d="M11.6 6.9l1.6 3.2 3.5.5-2.6 2.5.6 3.5-3.1-1.7-3.1 1.7.6-3.5-2.6-2.5 3.5-.5 1.6-3.2Z"
+        fill="currentColor"
+      />
+      <rect x="18.1" y="3.1" width="3" height="3" rx="0.9" fill="currentColor" />
+    </svg>
+  );
+}
+
+/** Download — tray with an arriving arrow and a pixel landing dot. */
+export function IconDownload({ className }: IconProps) {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true" className={cn("h-5 w-5", className)}>
+      <path
+        d="M12 3.5v10M8.3 10l3.7 3.7L15.7 10"
+        stroke="currentColor"
+        strokeWidth="1.7"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+      <path
+        d="M4.5 15.5v2.4a2.6 2.6 0 0 0 2.6 2.6h9.8a2.6 2.6 0 0 0 2.6-2.6v-2.4"
+        stroke="currentColor"
+        strokeWidth="1.7"
+        strokeLinecap="round"
+      />
+      <rect x="10.9" y="19.6" width="2.2" height="2.2" rx="0.7" fill="currentColor" />
+    </svg>
+  );
+}
+
+/* ---- Day-part pictograms (global availability section, contact page).
+   House style: 1.6 stroke, one pixel accent, geometry reads at 22px. ---- */
+
+/** Morning — sun's lower limb rising over the horizon line. */
+export function IconSunrise({ className }: IconProps) {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true" className={cn("h-[22px] w-[22px]", className)}>
+      <path d="M3.2 18.5h17.6" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
+      <path
+        d="M6.8 15.4a5.2 5.2 0 0 1 10.4 0"
+        stroke="currentColor"
+        strokeWidth="1.6"
+        strokeLinecap="round"
+      />
+      <path d="M12 4.6v2.6M5.2 7.6l1.7 1.7M18.8 7.6l-1.7 1.7" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
+      <rect x="10.9" y="11.2" width="2.2" height="2.2" rx="0.7" fill="currentColor" />
+    </svg>
+  );
+}
+
+/** Midday — full sun, tall rays, pixel core. */
+export function IconSunHigh({ className }: IconProps) {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true" className={cn("h-[22px] w-[22px]", className)}>
+      <circle cx="12" cy="12" r="4.4" stroke="currentColor" strokeWidth="1.6" />
+      <path
+        d="M12 3.2v2.2M12 18.6v2.2M3.2 12h2.2M18.6 12h2.2M5.8 5.8l1.6 1.6M16.6 16.6l1.6 1.6M18.2 5.8l-1.6 1.6M7.4 16.6l-1.6 1.6"
+        stroke="currentColor"
+        strokeWidth="1.6"
+        strokeLinecap="round"
+      />
+      <rect x="10.9" y="10.9" width="2.2" height="2.2" rx="0.7" fill="currentColor" />
+    </svg>
+  );
+}
+
+/** Evening — sun dipping below the horizon, pixel slipping with it. */
+export function IconSunset({ className }: IconProps) {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true" className={cn("h-[22px] w-[22px]", className)}>
+      <path d="M3.2 18.5h17.6" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
+      <path
+        d="M7.4 15.4a4.6 4.6 0 0 1 9.2 0"
+        stroke="currentColor"
+        strokeWidth="1.6"
+        strokeLinecap="round"
+      />
+      <path d="M12 3.4v2.4M17.8 5.4l-1.6 1.6M6.2 5.4l1.6 1.6" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
+      <path d="M3.4 14.6l2.1-1.2M20.6 14.6l-2.1-1.2" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" opacity="0.6" />
+      <rect x="10.9" y="12.4" width="2.2" height="2.2" rx="0.7" fill="currentColor" />
+    </svg>
+  );
+}
+
+/** Night — crescent moon with a pixel star companion. */
+export function IconMoonStars({ className }: IconProps) {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true" className={cn("h-[22px] w-[22px]", className)}>
+      <path
+        d="M14.8 3.6a8.4 8.4 0 1 0 5.6 8.1 6.6 6.6 0 0 1-5.6-8.1Z"
+        stroke="currentColor"
+        strokeWidth="1.6"
+        strokeLinejoin="round"
+      />
+      <rect x="16.9" y="4.1" width="2.3" height="2.3" rx="0.8" fill="currentColor" />
+      <path d="M19.6 15.2v2.4M18.4 16.4h2.4" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round" />
+    </svg>
+  );
+}
+
+/** First light to midnight (HQ window) — half sun, half moon share one sky. */
+export function IconSunMoon({ className }: IconProps) {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true" className={cn("h-[22px] w-[22px]", className)}>
+      <path
+        d="M9.1 20.4A8.4 8.4 0 0 1 9.1 3.6a8.4 8.4 0 0 0 0 16.8Z"
+        stroke="currentColor"
+        strokeWidth="1.6"
+        strokeLinejoin="round"
+      />
+      <path
+        d="M15.9 6.2a4.9 4.9 0 1 1-3.4 6.2"
+        stroke="currentColor"
+        strokeWidth="1.6"
+        strokeLinecap="round"
+      />
+      <rect x="14.7" y="14.2" width="2.3" height="2.3" rx="0.8" fill="currentColor" />
+      <path d="M18.9 17.9v2.3M17.75 19.05h2.3" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round" />
+    </svg>
+  );
+}

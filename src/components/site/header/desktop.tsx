@@ -53,7 +53,7 @@ const SHELL_FADE = { duration: 0.26, ease: [0.22, 1, 0.36, 1] } as const;
  *   eyebrow + [pictogram] Title → + tagline rows — the same language as
  *   the mobile menu, hovering over both header moods.
  */
-export function HeaderDesktop() {
+export function HeaderDesktop({ pinned = false }: { pinned?: boolean }) {
   const { hidden, scrolled } = useHeaderState();
   const overLight = useHeaderTheme();
   const reduced = useReducedMotion();
@@ -65,7 +65,16 @@ export function HeaderDesktop() {
   //   0 = FIRST SCREEN: no shell, plain white cluster over the dark hero
   //   1 = pill over a LIGHT section → INK shell, white contents
   //   2 = pill over a DARK section  → WHITE shell, navy contents
-  const moodTarget = !scrolled ? 0 : overLight ? 1 : 2;
+  // Official pages: pinned → the shell is born at first paint (never 0).
+  const moodTarget = pinned
+    ? overLight
+      ? 1
+      : 2
+    : !scrolled
+      ? 0
+      : overLight
+        ? 1
+        : 2;
   const moodSource = useMotionValue(moodTarget);
   useEffect(() => {
     moodSource.set(moodTarget);
@@ -89,9 +98,9 @@ export function HeaderDesktop() {
     <motion.header
       initial={false}
       animate={{
-        y: hidden && !activeLink ? "-140%" : "0%",
-        opacity: hidden && !activeLink ? 0 : 1,
-        scale: hidden && !activeLink ? 0.97 : 1,
+        y: hidden && !pinned && !activeLink ? "-140%" : "0%",
+        opacity: hidden && !pinned && !activeLink ? 0 : 1,
+        scale: hidden && !pinned && !activeLink ? 0.97 : 1,
       }}
       transition={reduced ? { duration: 0 } : HIDE_SPRING}
       style={{ willChange: "transform, opacity" }}
@@ -107,8 +116,8 @@ export function HeaderDesktop() {
             aria-hidden="true"
             initial={false}
             animate={{
-              opacity: scrolled ? 1 : 0,
-              scale: scrolled ? 1 : 0.97,
+              opacity: scrolled || pinned ? 1 : 0,
+              scale: scrolled || pinned ? 1 : 0.97,
             }}
             transition={reduced ? { duration: 0 } : SHELL_FADE}
             style={{ willChange: "transform, opacity" }}
@@ -124,7 +133,7 @@ export function HeaderDesktop() {
             />
           </motion.div>
 
-          <a href="#top" aria-label="Intactic — home" className="relative z-10 shrink-0">
+          <a href={pinned ? "/" : "#top"} aria-label="Intactic — home" className="relative z-10 shrink-0">
             <motion.span className="inline-flex" style={{ color: fg }}>
               <Logo className="text-current" />
             </motion.span>
@@ -155,7 +164,7 @@ export function HeaderDesktop() {
           </nav>
 
           <a
-            href="#contact"
+            href="/contact"
             className="bg-gradient-brand relative z-10 inline-flex shrink-0 items-center gap-2.5 rounded-full px-5 py-2.5 text-sm font-normal text-white transition-transform duration-200 hover:scale-[1.03]"
           >
             <TrailArrow className="h-3 w-[26px]" />

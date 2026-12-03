@@ -829,6 +829,63 @@ wordmark via potrace, IoU 0.997). Never redraw the logo.
       `next build`; screenshots verify the new light menu, the Services
       icon card, the PC dropdown and the cookie pill on both devices.
 
+34. **Contact page + official pages + hero/footer restyle (client
+    request, 2026-12-03: "musemind-inspired contact page, no co-founder
+    quote, no branch cards — instead worldwide cities with time windows
+    matched to our 10AM–12AM GMT+6 availability, day-part icons in brand
+    color; official pages keep the pill pinned; hero rating icon+stars
+    in #fffc00; product→Business; footer deep navy + bright white texts
+    + Company Profile deck button like the reference").**
+    - **Routes (were missing — the header CTA pointed at a dead
+      `#contact` anchor):** /contact, /about, /privacy, /terms — all
+      static, each with metadata, Header + Footer, dark navy canvas.
+      Header CTAs now navigate to /contact; footer Company column has
+      the four real links; section anchors get a "/" prefix from
+      official pages (footer `at()` helper).
+    - **Pinned pill (client request):** header/index.tsx computes
+      `pinned = pathname !== "/"` and both views accept it — on official
+      pages the pill shell is born at first paint (mood never 0) and the
+      hide-spring never fires (`hidden && !pinned`). Home page rhythm
+      unchanged. Logo href is pinned-aware ("/" vs "#top").
+    - **Contact page** (`components/site/contact/`): musemind structure
+      in our brand language — hero ("Let's start the *conversation.*"),
+      inquiry form (name/company/email/service/budget/details; no mail
+      backend, so submit composes a mailto: with every field prefilled —
+      `data-mailto` mirrors the URL for tests), direct-lines rail, and
+      the UNIQUE section: **global availability** — 7 well-known cities
+      + "somewhere else" card; per city, TODAY'S overlap window with
+      10:00AM–12AM GMT+6 computed client-side via Intl+IANA timezone
+      (DST-safe, civil-hours 8AM–8PM preference rule, ≥2h fallback to
+      full overlap), refreshed every 30s, plus a live "now in Dhaka"
+      line. Day-part pictograms (sunrise/sun/sunset/moon/sun+moon) are
+      new house-style SVGs in brand amber. SSR renders neutral fallbacks
+      — no hydration mismatch.
+    - **Hero (client spec):** rating medallion icon (IconRatingBadge,
+      custom) + premium five-point stars (IconStarPremium) in **#fffc00**;
+      caption in the regular body font; "Scroll down" + "Globally
+      based" bright white, chevron #fffc00. Talk-to-us → /contact.
+    - **Capabilities headline:** "Everything your **Business** needs,
+      under one roof." (client: product→Business).
+    - **Footer:** all texts bright white, link headings light-bold
+      (font-semibold), Company links → the four official pages, and the
+      reference-matching **Company Profile** block: neon #fffc00 circular
+      download button + "Company Profile · PDF · 0.3 MB" →
+      /company-profile.pdf (real 2-page brand PDF, generated via the pdf
+      skill's html2pdf-next.js; source HTML kept in
+      scripts/company-profile.html; "Company Deck" renamed to the
+      standard corporate term per client request).
+    - **Tests (two rounds, all green):** new scripts/verify_pages.py —
+      pinned pill at top AND bottom on all 4 official pages (PC+mobile),
+      home first-screen shell-less (unchanged), zero horizontal overflow
+      at 1920/390/375, all 6 city windows EQUAL to an independent
+      zoneinfo implementation, live Dhaka clock, form composes a correct
+      mailto (URL-decoded check), status message, deck download link,
+      menu opens on /contact. verify_smooth_flow.py ALL PASS (its
+      hero_geo CTA selector updated to `/contact`). tsc clean; clean
+      build with routes /, /about, /contact, /privacy, /terms. Screenshots
+      verify hero neon rating, contact page (PC+mobile), availability
+      cards, footer deck button, pinned pill at page bottoms.
+
 ---
 
 ## 5. Roadmap — what the next agent must build (in order)

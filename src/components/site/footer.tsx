@@ -1,5 +1,9 @@
+"use client";
+
+import { usePathname } from "next/navigation";
 import { Logo } from "./logo";
 import {
+  IconDownload,
   IconFacebook,
   IconLinkedIn,
   IconMail,
@@ -16,10 +20,10 @@ const SITEMAP = [
 ];
 
 const COMPANY = [
-  { label: "About", href: "#about" },
-  { label: "Careers", href: "#careers" },
-  { label: "FAQ", href: "#faq" },
-  { label: "Contact", href: "#contact" },
+  { label: "About us", href: "/about" },
+  { label: "Contact", href: "/contact" },
+  { label: "Privacy Policy", href: "/privacy" },
+  { label: "Terms & Conditions", href: "/terms" },
 ];
 
 const SOCIALS = [
@@ -41,8 +45,9 @@ const SOCIALS = [
 ];
 
 function ColumnHeading({ children }: { children: string }) {
+  // Client request (2026-12-03): link headings lightly bold, bright white.
   return (
-    <p className="flex items-center gap-2.5 text-[11px] font-medium uppercase tracking-[0.22em] text-white/40">
+    <p className="flex items-center gap-2.5 text-[11px] font-semibold uppercase tracking-[0.22em] text-white">
       <span className="bg-gradient-brand h-px w-4 shrink-0" aria-hidden="true" />
       {children}
     </p>
@@ -50,6 +55,12 @@ function ColumnHeading({ children }: { children: string }) {
 }
 
 export function Footer() {
+  const pathname = usePathname();
+  // Home-section anchors only resolve on the home page; from the official
+  // pages they navigate home first ("/#capabilities" lands flush).
+  const at = (href: string) =>
+    href.startsWith("#") && pathname !== "/" ? `/${href}` : href;
+
   return (
     <footer
       data-header-theme="dark"
@@ -72,7 +83,7 @@ export function Footer() {
           {/* brand */}
           <div>
             <Logo />
-            <p className="mt-5 max-w-[38ch] text-sm leading-relaxed text-white/55">
+            <p className="mt-5 max-w-[38ch] text-sm leading-relaxed text-white/90">
               A design-led software company crafting end-to-end digital
               products — from first sketch to production and beyond.
             </p>
@@ -84,12 +95,33 @@ export function Footer() {
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label={label}
-                  className="flex h-11 w-11 items-center justify-center rounded-full border border-white/15 text-white/75 transition-all duration-200 hover:-translate-y-0.5 hover:border-amber-brand hover:text-amber-brand"
+                  className="flex h-11 w-11 items-center justify-center rounded-full border border-white/15 text-white transition-all duration-200 hover:-translate-y-0.5 hover:border-amber-brand hover:text-amber-brand"
                 >
                   <Icon className="h-[18px] w-[18px]" />
                 </a>
               ))}
             </div>
+
+            {/* company profile — client request, 2026-12-03: the corporate
+                deck download, named the standard corporate way. Neon circle
+                button (#fffc00) exactly like the client's reference. */}
+            <a
+              href="/company-profile.pdf"
+              download
+              className="group mt-8 inline-flex items-center gap-4"
+            >
+              <span className="flex h-14 w-14 shrink-0 items-center justify-center rounded-full bg-[#fffc00] text-navy-deep transition-transform duration-200 group-hover:scale-[1.06] group-active:scale-[0.97]">
+                <IconDownload className="h-[22px] w-[22px]" />
+              </span>
+              <span className="leading-tight">
+                <span className="font-heading block text-[15px] font-medium text-white">
+                  Company Profile
+                </span>
+                <span className="mt-0.5 block text-[13px] text-white/85">
+                  PDF · 0.3 MB
+                </span>
+              </span>
+            </a>
           </div>
 
           {/* link columns — side by side on mobile */}
@@ -100,8 +132,8 @@ export function Footer() {
                 {SITEMAP.map((link) => (
                   <li key={link.label}>
                     <a
-                      href={link.href}
-                      className="text-sm text-white/65 transition-colors hover:text-amber-brand"
+                      href={at(link.href)}
+                      className="text-sm text-white transition-colors hover:text-amber-brand"
                     >
                       {link.label}
                     </a>
@@ -117,7 +149,7 @@ export function Footer() {
                   <li key={link.label}>
                     <a
                       href={link.href}
-                      className="text-sm text-white/65 transition-colors hover:text-amber-brand"
+                      className="text-sm text-white transition-colors hover:text-amber-brand"
                     >
                       {link.label}
                     </a>
@@ -133,11 +165,11 @@ export function Footer() {
             <div className="mt-6 flex flex-col gap-6">
               {/* email */}
               <div className="group flex items-start gap-4">
-                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-white/12 bg-white/[0.05] text-white/75 transition-colors duration-200 group-hover:border-amber-brand/60 group-hover:text-amber-brand">
+                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-white/20 bg-white/[0.05] text-white transition-colors duration-200 group-hover:border-amber-brand/60 group-hover:text-amber-brand">
                   <IconMail className="h-[17px] w-[17px]" />
                 </span>
                 <div>
-                  <p className="text-[10px] uppercase tracking-[0.2em] text-white/40">
+                  <p className="text-[10px] uppercase tracking-[0.2em] text-white/85">
                     Email us
                   </p>
                   <a
@@ -151,23 +183,23 @@ export function Footer() {
 
               {/* phone */}
               <div className="group flex items-start gap-4">
-                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-white/12 bg-white/[0.05] text-white/75 transition-colors duration-200 group-hover:border-amber-brand/60 group-hover:text-amber-brand">
+                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-white/20 bg-white/[0.05] text-white transition-colors duration-200 group-hover:border-amber-brand/60 group-hover:text-amber-brand">
                   <IconPhone className="h-[17px] w-[17px]" />
                 </span>
                 <div>
-                  <p className="text-[10px] uppercase tracking-[0.2em] text-white/40">
+                  <p className="text-[10px] uppercase tracking-[0.2em] text-white/85">
                     Call us
                   </p>
                   <div className="mt-1 flex flex-col gap-0.5">
                     <a
                       href="tel:+8809678791213"
-                      className="tabular-clock text-[15px] text-white/85 transition-colors hover:text-amber-brand"
+                      className="tabular-clock text-[15px] text-white transition-colors hover:text-amber-brand"
                     >
                       +880 9678 791213
                     </a>
                     <a
                       href="tel:+8801410177888"
-                      className="tabular-clock text-[15px] text-white/85 transition-colors hover:text-amber-brand"
+                      className="tabular-clock text-[15px] text-white transition-colors hover:text-amber-brand"
                     >
                       +880 1410 177888
                     </a>
@@ -177,17 +209,17 @@ export function Footer() {
 
               {/* base */}
               <div className="group flex items-start gap-4">
-                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-white/12 bg-white/[0.05] text-white/75 transition-colors duration-200 group-hover:border-amber-brand/60 group-hover:text-amber-brand">
+                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-white/20 bg-white/[0.05] text-white transition-colors duration-200 group-hover:border-amber-brand/60 group-hover:text-amber-brand">
                   <IconGlobe className="h-[17px] w-[17px]" />
                 </span>
                 <div>
-                  <p className="text-[10px] uppercase tracking-[0.2em] text-white/40">
+                  <p className="text-[10px] uppercase tracking-[0.2em] text-white/85">
                     Based in
                   </p>
-                  <p className="font-heading mt-1 text-[15px] text-white/85">
-                    Dhaka <span className="text-white/35">·</span> Singapore
+                  <p className="font-heading mt-1 text-[15px] text-white">
+                    Dhaka <span className="text-white/70">·</span> Singapore
                   </p>
-                  <p className="mt-0.5 text-xs text-white/45">
+                  <p className="mt-0.5 text-xs text-white/85">
                     Serving clients globally, across time zones.
                   </p>
                 </div>
@@ -196,9 +228,9 @@ export function Footer() {
           </div>
         </div>
 
-        <div className="mt-14 flex flex-wrap items-center justify-between gap-4 border-t border-white/10 pb-2 pt-6 text-xs text-white/45">
+        <div className="mt-14 flex flex-wrap items-center justify-between gap-4 border-t border-white/15 pb-2 pt-6 text-xs text-white/85">
           <p>© Intactic Group 2026. All rights reserved.</p>
-          <a href="#top" className="transition-colors hover:text-amber-brand">
+          <a href={at("#top")} className="transition-colors hover:text-amber-brand">
             Back to top ↑
           </a>
         </div>

@@ -254,7 +254,7 @@ export function Capabilities() {
               custom={0}
               className="font-heading text-4xl font-medium leading-[1.08] tracking-tight text-ink md:text-6xl"
             >
-              Everything your product needs,{" "}
+              Everything your Business needs,{" "}
               <span className="text-ink/45">under one roof.</span>
             </motion.h2>
 

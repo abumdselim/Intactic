@@ -2,8 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import { Star } from "lucide-react";
-import { ChevronDown, PixelGrid, TrailArrow } from "./icons";
+import { ChevronDown, IconRatingBadge, IconStarPremium, TrailArrow } from "./icons";
 import { cn } from "@/lib/utils";
 
 /**
@@ -286,7 +285,7 @@ function RotatingHeadline() {
 function TalkToUs() {
   return (
     <a
-      href="#contact"
+      href="/contact"
       className="inline-flex items-center gap-3 rounded-full bg-white px-6 py-3 text-sm font-semibold text-ink transition-transform duration-200 hover:scale-[1.04] sm:px-8 sm:py-4 sm:text-[15px]"
     >
       <TrailArrow className="text-ink" />
@@ -297,28 +296,29 @@ function TalkToUs() {
 
 /** 4.9 client-rating block — inline next to the CTA on sm+, pinned above
  *  the meta bar on phones (client request), and the PC cluster directly
- *  under the headline at md+ (client-marked arrangement, 2026-12). */
+ *  under the headline at md+ (client-marked arrangement, 2026-12).
+ *  2026-12-03 restyle (client request): professional medallion icon +
+ *  premium star glyphs in the client's neon #fffc00; the caption sits in
+ *  the regular body font. */
 function RatingBlock({ className }: { className?: string }) {
   return (
     <a
       href="#work"
       className={cn("group items-center gap-3", className)}
     >
-      <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-white/20 transition-colors group-hover:border-amber-brand">
-        <span className="bg-gradient-brand-soft flex h-5 w-5 items-center justify-center rounded-md">
-          <PixelGrid className="h-2.5 w-2.5 text-navy-deep" />
-        </span>
+      <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-white/20 transition-colors group-hover:border-[#fffc00]/60">
+        <IconRatingBadge className="h-5 w-5 text-[#fffc00]" />
       </span>
       <span className="text-left leading-tight">
         <span className="flex items-center gap-1.5 font-heading text-lg font-semibold">
           4.9
-          <span className="flex gap-0.5 text-amber-brand" aria-label="4.9 out of 5 stars">
+          <span className="flex gap-0.5 text-[#fffc00]" aria-label="4.9 out of 5 stars">
             {Array.from({ length: 5 }).map((_, i) => (
-              <Star key={i} className="h-3.5 w-3.5 fill-current" />
+              <IconStarPremium key={i} className="h-3.5 w-3.5" />
             ))}
           </span>
         </span>
-        <span className="text-xs text-white/55">
+        <span className="text-xs text-white/75">
           Average client rating, 2024–2026
         </span>
       </span>
@@ -386,11 +386,12 @@ export function Hero() {
         {/* bottom meta bar — pinned to the fold; centered on mobile, spread
             on larger screens. PC (client-marked, 2026-12): Scroll down lives
             on the RIGHT, Globally based on the LEFT — the swap is
-            `md:flex-row-reverse` only, so phones/tablets keep their bar. */}
+            `md:flex-row-reverse` only, so phones/tablets keep their bar.
+            2026-12-03: both texts render in bright white (client request). */}
         <div className="flex items-center justify-center gap-2.5 pb-5 pt-6 sm:justify-between md:flex-row-reverse md:pt-10">
           <a
             href="#capabilities"
-            className="group flex items-center gap-2.5 font-heading text-sm text-white/70 transition-colors hover:text-white md:text-[15px]"
+            className="group flex items-center gap-2.5 font-heading text-sm text-white transition-colors hover:text-[#fffc00] md:text-[15px]"
           >
             Scroll down
             {/* gentle up-down bounce on the dropdown glyph */}
@@ -398,12 +399,12 @@ export function Hero() {
               aria-hidden="true"
               animate={{ y: [0, 5, 0] }}
               transition={{ repeat: Infinity, duration: 1.5, ease: "easeInOut" }}
-              className="text-amber-brand"
+              className="text-[#fffc00]"
             >
               <ChevronDown className="h-4 w-4 md:h-[18px] md:w-[18px]" />
             </motion.span>
           </a>
-          <span className="hidden text-[11px] uppercase tracking-[0.18em] text-white/55 sm:inline">
+          <span className="hidden text-[11px] uppercase tracking-[0.18em] text-white/90 sm:inline">
             Globally based — Dhaka · Singapore
           </span>
         </div>

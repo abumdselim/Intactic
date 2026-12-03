@@ -52,7 +52,7 @@ const SHELL_FADE = { duration: 0.26, ease: [0.22, 1, 0.36, 1] } as const;
  * Root wrapper carries `md:hidden`; the PC view lives in desktop.tsx.
  * Scroll state: shared store in state.ts; section theme: theme.ts.
  */
-export function HeaderMobile() {
+export function HeaderMobile({ pinned = false }: { pinned?: boolean }) {
   const { hidden, scrolled, atTop } = useHeaderState();
   const overLight = useHeaderTheme();
   const reduced = useReducedMotion();
@@ -62,7 +62,16 @@ export function HeaderMobile() {
   //       (MENU is bare text + dots — zero pill, client request)
   //   1 = pill over a LIGHT section → INK shell, white contents
   //   2 = pill over a DARK section  → WHITE shell, navy contents
-  const moodTarget = !scrolled ? 0 : overLight ? 1 : 2;
+  // Official pages: pinned → the shell is born at first paint (never 0).
+  const moodTarget = pinned
+    ? overLight
+      ? 1
+      : 2
+    : !scrolled
+      ? 0
+      : overLight
+        ? 1
+        : 2;
   const moodSource = useMotionValue(moodTarget);
   useEffect(() => {
     moodSource.set(moodTarget);
@@ -122,9 +131,9 @@ export function HeaderMobile() {
       <motion.header
         initial={false}
         animate={{
-          y: hidden ? "-150%" : "0%",
-          opacity: hidden ? 0 : 1,
-          scale: hidden ? 0.97 : 1,
+          y: hidden && !pinned ? "-150%" : "0%",
+          opacity: hidden && !pinned ? 0 : 1,
+          scale: hidden && !pinned ? 0.97 : 1,
         }}
         transition={reduced ? { duration: 0 } : HIDE_SPRING}
         style={{ willChange: "transform, opacity" }}
@@ -139,8 +148,8 @@ export function HeaderMobile() {
               aria-hidden="true"
               initial={false}
               animate={{
-                opacity: scrolled ? 1 : 0,
-                scale: scrolled ? 1 : 0.97,
+                opacity: scrolled || pinned ? 1 : 0,
+                scale: scrolled || pinned ? 1 : 0.97,
               }}
               transition={reduced ? { duration: 0 } : SHELL_FADE}
               style={{ willChange: "transform, opacity" }}
@@ -157,7 +166,7 @@ export function HeaderMobile() {
             </motion.div>
 
             <motion.a
-              href="#top"
+              href={pinned ? "/" : "#top"}
               aria-label="Intactic — home"
               initial={false}
               animate={{ scale: atTop ? 1.4 : 1 }}
@@ -178,7 +187,7 @@ export function HeaderMobile() {
               className="relative z-10 flex items-center gap-3"
             >
               <a
-                href="#contact"
+                href="/contact"
                 className="bg-gradient-brand hidden items-center gap-2 rounded-full px-4 py-2 text-[13px] font-medium text-white transition-transform duration-200 hover:scale-[1.03] sm:inline-flex"
               >
                 <TrailArrow className="h-2.5 w-[22px]" />
@@ -392,7 +401,7 @@ export function HeaderMobile() {
                       </p>
                     </div>
                     <a
-                      href="#contact"
+                      href="/contact"
                       onClick={close}
                       className="bg-gradient-brand inline-flex items-center justify-center gap-2.5 rounded-full px-5 py-3.5 text-sm font-medium text-white transition-transform duration-200 hover:scale-[1.02]"
                     >
