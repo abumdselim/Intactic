@@ -89,6 +89,18 @@ export function HeaderDesktop({ pinned = false }: { pinned?: boolean }) {
   const activeLink = NAV_LINKS.find((l) => l.label === active) ?? null;
   const pillAlive = scrolled || pinned;
 
+  // Audit fix (2026-12-03): Escape closes the mega dropdown — the standard
+  // keyboard escape hatch for a hover/focus-opened menu (the card only
+  // cleared on mouse-leave before, so keyboard users were trapped).
+  useEffect(() => {
+    if (!active) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setActive(null);
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [active]);
+
   // header "mood" — drives the CONTENTS colors (logo, nav links, CTA text):
   //   0 = FIRST SCREEN: no shell, plain white cluster over the dark hero
   //   1 = pill over a LIGHT section → INK shell, white contents
@@ -164,7 +176,7 @@ export function HeaderDesktop({ pinned = false }: { pinned?: boolean }) {
       transition={reduced ? { duration: 0 } : HIDE_SPRING}
       style={{ willChange: "transform, opacity" }}
       onMouseLeave={() => setActive(null)}
-      className="fixed inset-x-0 top-0 z-50 hidden md:block"
+      className="fixed inset-x-0 top-0 z-50 hidden lg:block"
     >
       <div className="px-4 pt-3 lg:px-6 xl:pt-3.5">
         <div className="relative mx-auto flex h-16 max-w-[1400px] items-center justify-between gap-6 px-6 lg:px-8">
@@ -242,7 +254,14 @@ export function HeaderDesktop({ pinned = false }: { pinned?: boolean }) {
 
       {/* mega dropdown — musemind white icon-card floating below the pill:
           eyebrow + [pictogram] Title → + tagline rows, hairline separators.
-          Childless nav entries (Home) hover to an underline only — no card. */}
+          Childless nav entries (Home) hover to an underline only — no card.
+          Audit fix (2026-12-03): the 6px air gap is BRIDGED by the
+          wrapper's own padding (pt-1.5, not mt-1.5) — with a margin the
+          strip below the header belonged to no element, so any real-mouse
+          path from a nav item to the card crossed dead space, fired the
+          header's mouseleave and closed the card before the pointer could
+          land on it (the dropdown was literally unreachable by mouse).
+          With padding, the pointer rides a descendant the whole way. */}
       <AnimatePresence>
         {activeLink && activeLink.children.length > 0 && (
           <motion.div
@@ -251,7 +270,7 @@ export function HeaderDesktop({ pinned = false }: { pinned?: boolean }) {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: 5 }}
             transition={{ duration: 0.26, ease: EASE }}
-            className="absolute inset-x-0 top-full mt-1.5"
+            className="absolute inset-x-0 top-full pt-1.5"
           >
             <div className="mx-auto max-w-[1400px] px-4 lg:px-6">
               <div className="ml-auto mr-2 w-fit">

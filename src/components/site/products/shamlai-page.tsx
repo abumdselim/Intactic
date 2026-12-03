@@ -52,7 +52,17 @@ function WindowShot({
             shamlai.app
           </span>
         </div>
-        <img src={src} alt={alt} loading="lazy" className="block h-auto w-full" />
+        {/* width/height reserve the intrinsic 1280x800 box before load —
+            lazy images can no longer shift layout as they pop in
+            (audit 2026-12-03: every asset in this page is 1280x800) */}
+        <img
+          src={src}
+          alt={alt}
+          width={1280}
+          height={800}
+          loading="lazy"
+          className="block h-auto w-full"
+        />
       </div>
       <figcaption className="mt-3 text-[12.5px] leading-relaxed text-white/55">
         {caption}
@@ -177,6 +187,8 @@ function HeroSection() {
             <img
               src="/products/shamlai/dashboard.jpg"
               alt={p.gallery[0].alt}
+              width={1280}
+              height={800}
               loading="eager"
               className="block h-auto w-full"
             />
@@ -291,6 +303,8 @@ function WhatSection() {
                 <img
                   src={shot.src}
                   alt={shot.alt}
+                  width={1280}
+                  height={800}
                   loading="lazy"
                   className="block h-auto w-full"
                 />
@@ -449,6 +463,8 @@ function RealitiesSection() {
             <img
               src={p.inventoryShot.src}
               alt={p.inventoryShot.alt}
+              width={1280}
+              height={800}
               loading="lazy"
               className="block h-auto w-full"
             />

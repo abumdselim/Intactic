@@ -192,14 +192,24 @@ export function HeaderMobile({ pinned = false }: { pinned?: boolean }) {
     const scrollbar = window.innerWidth - document.documentElement.clientWidth;
     document.body.style.overflow = "hidden";
     if (scrollbar > 0) document.body.style.paddingRight = `${scrollbar}px`;
+    // Audit fix (2026-12-03): Escape closes the menu drawer — the standard
+    // keyboard escape hatch for a modal surface.
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        setOpen(false);
+        setOpenSection(null);
+      }
+    };
+    window.addEventListener("keydown", onKey);
     return () => {
       document.body.style.overflow = "";
       document.body.style.paddingRight = "";
+      window.removeEventListener("keydown", onKey);
     };
   }, [open]);
 
   return (
-    <div className="md:hidden">
+    <div className="lg:hidden">
       <motion.header
         initial={false}
         animate={{

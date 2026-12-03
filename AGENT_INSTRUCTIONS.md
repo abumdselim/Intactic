@@ -1617,6 +1617,59 @@ wordmark via potrace, IoU 0.997). Never redraw the logo.
       white/white/amber; profile disc 44×44 with all computed shadow
       layers transparent; clean tsc + production build (22 pages).
 
+50. **Full professional audit — pill-centered + every page × 3 viewports
+    + smoothness (client request, 2026-12-03: "পুরো রিপোজিটরি ঘুরে...
+    পিল ডিজাইন কে কেন্দ্র করে... সবগুলো পেজের রেস্পন্সিভনেস... সব
+    সমস্যা খুজে বের করে... ধাপে ধাপে ফিক্স").** 16 routes × 390/768/1440
+    swept with a DOM overflow/clipped-text scanner (scripts/audit-sweep.sh
+    + overflow-scan.js), then the pill engine read end-to-end (state.ts,
+    theme.ts, clock.tsx, smooth-scroll.tsx, desktop/mobile.tsx) and every
+    finding verified live before fixing:
+    - **FIX A — desktop pill clipped on tablet:** the device split ran at
+      `md` (768px); at 768–1023 the desktop cluster (logo + 7 items +
+      CTA) overflowed the viewport (nav measured R807 > 768). Split moved
+      md→lg (1024): tablet now gets the mobile header + drawer (which
+      already carries Home first), desktop pill measured fitting at 1024
+      (L39 → R985 of 1024).
+    - **FIX B — industry stat strip spilled at md:** cells were 96px wide
+      with px-5 padding → 56px for 69px-wide values ("100%", "4.9/5");
+      unbreakable words crossed the divide into the next cell. md uses
+      px-3 + text-xl, lg restores text-2xl (strip 518px there); re-sweep:
+      clipped text count 0.
+    - **FIX C — the mega dropdown was UNREACHABLE BY MOUSE:** the 6px air
+      gap below the header (wrapper `mt-1.5`) belonged to no element, so
+      any real-mouse path from a nav item to the card crossed dead space,
+      fired the header's onMouseLeave and closed the card before the
+      pointer landed (verified with CDP-level mouse moves: card died at
+      y=86). Bridged with `pt-1.5` (padding, not margin) — pointer now
+      rides a descendant the whole way; live-verified: hover → cross gap
+      → land on the "Experience design" row, card stays open.
+    - **FIX D — no Escape hatch:** hover/focus-opened dropdown and the
+      modal drawer only closed on mouse-leave/outside clicks. Both now
+      close on Escape (desktop clears `active`, mobile closes drawer +
+      open section, scroll-lock cleanup intact).
+    - **FIX E — shamlai page CLS:** gallery/dashboard/inventory imgs were
+      `h-auto w-full` with no reserved box → lazy loads shifted layout.
+      All four slots now carry width={1280} height={800} (every asset on
+      the page is 1280×800 — measured); full-scroll CLS now 0.000.
+    - **Audited-clean (no change needed):** state.ts single passive
+      scroll listener with hysteresis; theme.ts dark-wins band test;
+      drawer scroll-lock with scrollbar compensation; Lenis anchor glide
+      lands flush (cross-page /#capabilities → capTop 0); clock
+      hydration-safe; reduced-motion honored in springs, Lenis and
+      Lenis-off anchors; contact form 6 fields unclipped at 390; home
+      CLS 0.000, all images lazy; no console errors on fresh loads.
+    - **False positives ruled out (audit hygiene):** a `LogoLink is not
+      defined` and later a `Cannot read properties of undefined (reading
+      'length')` page error appeared in EVERY sweep line — both traced to
+      one stale Turbopack compile caught mid-restart poisoning the
+      agent-browser error BUFFER (never cleared between pages); after
+      errors --clear + fresh loads: zero errors, and tsc + production
+      build are clean.
+    - **Verified:** re-sweep 48/48 combos docW === viewport (only
+      intentional decorative bleeds list), clipped:[] everywhere, 768px
+      offenders gone; clean tsc + production build (22 pages).
+
 ---
 
 46. **Flagship product story #1 — Shamlai (client request, 2026-12-03:

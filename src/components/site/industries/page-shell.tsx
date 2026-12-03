@@ -159,11 +159,17 @@ function HeroSection({ industry }: { industry: Industry }) {
                 <Visual className="w-full" />
               </div>
             )}
-            {/* stat strip — the panel's footer instrument */}
+            {/* stat strip — the panel's footer instrument.
+                Audit fix (2026-12-03): at md the 20px cells' padding
+                (px-5) left 56px for 69px-wide values ("100%", "4.9/5") —
+                unbreakable words spilled over the divide into the next
+                cell. md now uses px-3 and a one-step-smaller value
+                (text-xl), with lg restoring the full text-2xl once the
+                panel column is wide again. */}
             <div className="grid grid-cols-3 divide-x divide-white/10 border-t border-white/10 bg-[#060d1c]">
               {industry.stats.map((s) => (
-                <div key={s.label} className="px-2.5 py-3 text-center md:px-5 md:py-3.5">
-                  <p className="font-heading text-base font-bold text-white md:text-2xl">
+                <div key={s.label} className="px-2.5 py-3 text-center md:px-3 md:py-3.5">
+                  <p className="font-heading text-base font-bold text-white md:text-xl lg:text-2xl">
                     {s.value}
                   </p>
                   <p className="mt-0.5 text-[10px] leading-tight text-white/60 md:text-[11px]">
