@@ -180,12 +180,18 @@ const fadeUp = {
  * xl:text-[7rem] restores the approved large-screen size (it fits the 13ch
  * measure from 1280 up). If the phrases or the font ever change, re-run the
  * line-count probe at 320/640/768/1024/1280 before shipping.
+ *
+ * 2026-12-03 (log 42): a FIFTH phrase joined — "Partners, trusted from
+ * day one." — replica-probed at 10 widths (320–1920): exactly 3 lines
+ * <640 and exactly 2 lines ≥640, same as the original four; 31ch matches
+ * the longest approved phrase, so the reserved footprint is identical.
  */
 const PHRASES = [
   "Software, crafted end to end.",
   "Design, led from first sketch.",
   "Code, engineered to scale.",
   "Products, shipped with care.",
+  "Partners, trusted from day one.",
 ] as const;
 const PHRASE_HOLD_MS = 4000;
 
@@ -302,6 +308,23 @@ function TalkToUs() {
   );
 }
 
+/** "Explore our products" — the secondary hero CTA (client request,
+ *  2026-12-03): the home "Explore" gradient-pill language (same ramp and
+ *  interaction as "Explore our services"), sized EXACTLY like Talk to us
+ *  so the two pills sit as equal-height siblings — BESIDE it on PC,
+ *  directly UNDER it on mobile. Links to the #products section. */
+function ExploreProducts() {
+  return (
+    <a
+      href="#products"
+      className="bg-gradient-brand inline-flex items-center gap-3 rounded-full px-6 py-3 text-sm font-semibold text-white transition-transform duration-200 hover:scale-[1.04] sm:px-8 sm:py-4 sm:text-[15px]"
+    >
+      <TrailArrow />
+      Explore our products
+    </a>
+  );
+}
+
 /** 4.9 client-rating block — inline next to the CTA on sm+, pinned above
  *  the meta bar on phones (client request), and the PC cluster directly
  *  under the headline at md+ (client-marked arrangement, 2026-12).
@@ -344,15 +367,18 @@ export function Hero() {
       <LightRibbon />
 
       <div className="relative mx-auto flex w-full max-w-[1400px] min-h-0 flex-1 flex-col px-5 pb-4 pt-[88px] sm:pb-6 md:px-10 md:pb-8 md:pt-[9.5rem] xl:pt-[11rem]">
-        {/* content group — vertically centered between header and bottom stack */}
-        <div className="my-auto flex flex-col">
+        {/* content group — vertically centered between header and bottom
+            stack. Client request (2026-12-03): on MOBILE the group sits a
+            touch higher (a light -24px lift, + the taller CTA stack already
+            re-centers it upward); PC geometry is untouched. */}
+        <div className="my-auto flex -translate-y-6 flex-col md:translate-y-0">
           <RotatingHeadline />
 
           {/* PC cluster (client-marked, 2026-12): rating + CTA sit directly
               under the headline, left-aligned in the same column. PC-only
               (`md:flex`) — the mobile rhythm below is untouched by this
-              move. The headline raise comes free: the taller centered
-              group lifts the headline to the client-marked height. */}
+              move. 2026-12-03: "Explore our products" joins BESIDE
+              "Talk to us" (client request) as the gradient sibling. */}
           <motion.div
             variants={fadeUp}
             initial="hidden"
@@ -362,21 +388,25 @@ export function Hero() {
           >
             <RatingBlock className="flex" />
             <TalkToUs />
+            <ExploreProducts />
           </motion.div>
 
           {/* CTA row — phones & tablets only (md:hidden): Talk to us under
-              the headline, rating beside it from sm up. Untouched by the
-              PC cluster above. */}
+              the headline (rating beside it from sm up), and "Explore our
+              products" directly UNDER Talk to us (client request,
+              2026-12-03). */}
           <motion.div
             variants={fadeUp}
             initial="hidden"
             animate="show"
             custom={1}
-            className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-5 sm:mt-10 sm:gap-y-4 md:hidden"
+            className="mt-8 flex flex-col items-start gap-5 sm:mt-10 md:hidden"
           >
-            <TalkToUs />
-
-            <RatingBlock className="hidden sm:flex" />
+            <div className="flex flex-wrap items-center gap-x-6 gap-y-5 sm:gap-y-4">
+              <TalkToUs />
+              <RatingBlock className="hidden sm:flex" />
+            </div>
+            <ExploreProducts />
           </motion.div>
         </div>
 
@@ -393,9 +423,9 @@ export function Hero() {
 
         {/* bottom meta bar — pinned to the fold; centered on mobile, spread
             on larger screens. PC (client-marked, 2026-12): Scroll down lives
-            on the RIGHT, Globally based on the LEFT — the swap is
-            `md:flex-row-reverse` only, so phones/tablets keep their bar.
-            2026-12-03: both texts render in bright white (client request). */}
+            on the RIGHT. 2026-12-03 (client request): the "Globally based"
+            line is REMOVED on PC (md+) — it now lives only in the
+            tablet band (sm–md); phones never showed it. */}
         <div className="flex items-center justify-center gap-2.5 pb-5 pt-6 sm:justify-between md:flex-row-reverse md:pt-10">
           <a
             href="#capabilities"
@@ -412,7 +442,7 @@ export function Hero() {
               <ChevronDown className="h-4 w-4 md:h-[18px] md:w-[18px]" />
             </motion.span>
           </a>
-          <span className="hidden text-[11px] font-medium uppercase tracking-[0.18em] text-white/90 sm:inline">
+          <span className="hidden text-[11px] font-medium uppercase tracking-[0.18em] text-white/90 sm:inline md:hidden">
             Globally based — Dhaka · Singapore
           </span>
         </div>

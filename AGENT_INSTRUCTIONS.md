@@ -281,7 +281,8 @@ gradient (reads on both pills).
 ### 2.5 The hero headline system — complete spec (client-approved)
 
 `hero.tsx` → `RotatingHeadline`:
-- 4 phrases, each ~13ch, written to wrap into the SAME line count at every
+- 5 phrases, each ~13ch (log 42 added "Partners, trusted from day one."),
+  written to wrap into the SAME line count at every
   width (`max-w-[13ch]`): exactly 3 lines below 768px, exactly 2 lines at
   768px+ (real-render probe, 11 widths × 4 phrases). The reserve matches:
   `min-h-[3.12em] md:min-h-[2.08em]` — no dead hole on large screens.
@@ -302,8 +303,15 @@ gradient (reads on both pills).
   content group `my-auto` → the heading stays comfortably below the
   header and block-centered, never leaning toward it.
 - PC bottom-right cluster (client-marked, 2026-12): at md+ the
-  RatingBlock + TalkToUs sit right-aligned directly above the meta bar;
-  below md the approved mobile/tablet layout is unchanged.
+  RatingBlock + TalkToUs + ExploreProducts (gradient pill, log 42) sit
+  right-aligned directly above the meta bar; below md the approved
+  mobile/tablet layout: Talk to us, Explore our products directly UNDER
+  it (log 42), rating pinned above the meta bar on phones. The content
+  group carries a light `-translate-y-6` lift below md (log 42 — the
+  whole hero content sits a touch higher on mobile; PC untouched).
+- Meta bar (log 42): "Globally based — Dhaka · Singapore" is REMOVED on
+  PC (`md:hidden` on the span) — it only lives in the sm–md tablet band;
+  phones never showed it. Scroll down stays right on PC.
 
 ### 2.6 The design process — how every change on this site is made
 
@@ -367,9 +375,11 @@ src/
                            theme.ts (section-aware pill theme: overLight) —
                            full spec in §2.4
     hero.tsx            — .hero-vh hero, Musemind-style blue-white light-ribbon SVG
-                          background, rotating character-controlled headline
-                          (sync crossfade, §2.5), PC top rhythm §2.1.12,
-                          Talk-to-us + 4.9 rating, meta bar
+                          background, rotating character-controlled headline — 5
+                          phrases (sync crossfade, §2.5), PC top rhythm §2.1.12,
+                          Talk-to-us + Explore-our-products gradient CTA (beside
+                          on PC / under on mobile, log 42) + 4.9 rating, meta bar
+                          (Globally-based line PC-removed, mobile -24px lift)
     capabilities.tsx    — light section: heading, 4 capability rows, CSS dashboard mockup, 4 real stat cards
     footer.tsx          — brand + socials, Sitemap & Company columns (side-by-side on mobile),
                           corporate hairline-row "Get in touch": the single hotline (icon +
@@ -1191,6 +1201,51 @@ wordmark via potrace, IoU 0.997). Never redraw the logo.
       of the mobile shot confirms all four client points (the "pill
       overlap" note is just the fixed header over the scrolled footer —
       by design); clean `tsc` + `next build` (11 routes).
+
+---
+
+42. **Hero: fifth phrase + "Explore our products" CTA + mobile lift +
+    Globally-based line removed on PC (client request, 2026-12-03: hero
+    rotation "মোট ৫ টা" texts; "মোবাইলে Talk to us এর নিচে আরো একটা বাটন
+    এড হবে Explore our products নামে, পিসিতে Talk to us এর পাশে";
+    "সেকশনটা হালকা করে উপরের দিকে উঠবে মোবাইলে"; "পিসি ভিউতে Globally
+    based — Dhaka · Singapore এই লাইনটা আর থাকবে না")।**
+    - **Fifth phrase:** the rotation already had FOUR approved phrases
+      (the client counted three) — "Partners, trusted from day one."
+      joined as the fifth, so the total is exactly 5. Chosen from 4
+      probed candidates: a replica rig (exact h1 classes + word/nbsp
+      box structure, validated first against the documented invariant of
+      the existing four) showed "Ideas, turned into impact." wraps 2
+      lines on mobile and "Concepts, launched with intent." 3 lines on
+      desktop — both REJECTED; "Partners…" and "Brands…" passed 3/2 and
+      the partnership angle won. 31ch = longest approved phrase, same
+      footprint. Live-verified: all 5 phrases cycle and each renders
+      exactly 3 lines at 390 / 2 lines at 1280 (stable-hold sampling).
+    - **Explore our products CTA:** new gradient pill
+      (`bg-gradient-brand`, TrailArrow, scale hover) — the home
+      "Explore" CTA language — sized EXACTLY like Talk to us (same
+      px/py/text ramp) so the pair reads as equal-height siblings.
+      MOBILE: directly UNDER Talk to us (mobile CTA row restructured to
+      a column; rating stays beside Talk to us from sm up, pinned on
+      phones). PC: BESIDE Talk to us in the md+ cluster. Links to
+      `#products` — NOTE: that section is roadmap item 2 and does not
+      exist yet, so the anchor is dormant until it ships (flagged to
+      the client).
+    - **Mobile lift:** the content group carries `-translate-y-6`
+      (`md:translate-y-0`) — a deliberate -24px rise that stacks on the
+      automatic re-centering from the taller CTA stack: h1Top 280→224
+      (-56px) at 390. PC geometry byte-identical (h1Top 268→268).
+    - **Globally based line:** `md:hidden` added — gone on PC (1280 +
+      1920 verified display:none), kept in the sm–md tablet band
+      (700px: block), phones never showed it. Scroll down keeps its PC
+      right position (flex-row-reverse).
+    - **Verified (DOM + vision, 390/1280/1920 + 320/360/700):** rotation
+      PASS both devices (5 phrases, 3/2 lines); Explore below+left-
+      aligned on mobile, beside+equal-height (Δ<1px) on PC; gradient bg
+      rendered; hero height === innerHeight at every width incl.
+      320×568/360×640; zero horizontal overflow; zero console errors;
+      vision review of both shots positive; clean `tsc` + `next build`
+      (11 routes).
 
 ---
 

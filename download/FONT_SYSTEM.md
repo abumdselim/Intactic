@@ -201,8 +201,14 @@ With Plus Jakarta Sans 600 the verified invariant is:
   `sm:min-h-[2.08em]`)
 
 The transition sits EXACTLY on the `sm` breakpoint. Verified 2026-12-03
-by real-render probe at 27 widths (320→1920), all four phrases, all
-UNIFORM. The ramp that produces it:
+by real-render probe at 27 widths (320→1920), all phrases, all
+UNIFORM. **2026-12-03, log 42:** the set grew to FIVE phrases with
+"Partners, trusted from day one." (31ch = the longest approved phrase's
+length) — replica-probed at 10 widths (320→1920) BEFORE shipping:
+exactly 3 lines <640 and exactly 2 lines ≥640, identical footprint. A
+new phrase must pass that same probe before it may join the rotation.
+
+The ramp that produces it:
 
 ```
 text-[13.5vw]  sm:text-[10.3vw]  md:text-[9.6vw]  lg:text-[6.3rem]  xl:text-[7rem]
