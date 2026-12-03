@@ -28,6 +28,19 @@ import { TrailArrow } from "../icons";
 
 const P = SHAMLAI_PRODUCT;
 
+/* Intrinsic capture dims — reserve the exact box before lazy images load
+   so nothing shifts when they pop in (audit FIX E pattern). Desktop
+   captures are 1280x800 except the four 1280x750 first-tour shots;
+   phone captures are 480x1039; the hero logo is 640x640. */
+const WIDE_DIMS: Record<string, [number, number]> = {
+  "products.jpg": [1280, 750],
+  "categories.jpg": [1280, 750],
+  "orders.jpg": [1280, 750],
+  "finance.jpg": [1280, 750],
+};
+const shotDims = (src: string): [number, number] =>
+  WIDE_DIMS[src.split("/").pop() ?? ""] ?? [1280, 800];
+
 /* ── Browser-chrome frame (window mockup around a real screenshot) ── */
 
 function WindowShot({
@@ -71,6 +84,8 @@ function WindowShot({
         <img
           src={src}
           alt={alt}
+          width={shotDims(src)[0]}
+          height={shotDims(src)[1]}
           loading={eager ? undefined : "lazy"}
           className="block h-auto w-full"
         />
@@ -114,6 +129,8 @@ function PhoneShot({
           <img
             src={src}
             alt={alt}
+            width={480}
+            height={1039}
             loading={eager ? undefined : "lazy"}
             className="block h-auto w-full"
           />
@@ -275,6 +292,8 @@ function HeroSection() {
             <img
               src={P.hero.logo}
               alt="Shamlai — শামলাই logo"
+              width={640}
+              height={640}
               loading="eager"
               className="block aspect-square h-auto w-full"
             />
@@ -539,6 +558,8 @@ function ToolkitSection() {
                 <img
                   src={k.src}
                   alt={k.alt}
+                  width={shotDims(k.src)[0]}
+                  height={shotDims(k.src)[1]}
                   loading="lazy"
                   className="block h-auto w-full"
                 />
