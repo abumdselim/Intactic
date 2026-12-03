@@ -98,11 +98,16 @@ and more intentional** — not the one with more features.
 12. **Hero doctrine: everything fixed, one living element.** All hero
     elements stay absolutely still (zero layout shift, ever). The ONLY
     motion inside the content is the rotating headline: short,
-    character-controlled phrases (~13ch, wrap to the same 3 lines) cycling
-    every 4s with a sync char-level crossfade. Vertical placement on PC:
-    the heading sits comfortably below the header (top padding
-    `md:pt-[9.5rem] xl:pt-[11rem]` + `my-auto` centering) — never leaning
-    toward the header.
+    character-controlled phrases (~13ch, wrapping to the same 3 lines
+    below md and the same 2 lines at md+) cycling every 4s with a sync
+    char-level crossfade — and per the 2026-12 client directive it runs on
+    EVERY device (it no longer freezes under `prefers-reduced-motion`;
+    every other reduced-motion behavior on the site is untouched). PC
+    arrangement (client-marked, 2026-12): CTA row only below md; at md+ the
+    rating + "Talk to us" sit in a right-aligned cluster directly above the
+    meta bar. Vertical placement on PC: the heading sits comfortably below
+    the header (top padding `md:pt-[9.5rem] xl:pt-[11rem]` + `my-auto`
+    centering) — never leaning toward the header.
 13. **Physics, not durations (frame-rate independence).** Every animated
     interaction uses springs (stiffness/damping/mass) so the feel is
     identical on 60Hz and 144Hz displays. `prefers-reduced-motion` snaps
@@ -209,19 +214,29 @@ gradient (reads on both pills).
 ### 2.5 The hero headline system — complete spec (client-approved)
 
 `hero.tsx` → `RotatingHeadline`:
-- 4 phrases, each ~13ch, written to wrap into the SAME 3 lines at
-  every breakpoint (`max-w-[13ch]`, `min-h-[3.12em]` reserves height).
+- 4 phrases, each ~13ch, written to wrap into the SAME line count at every
+  width (`max-w-[13ch]`): exactly 3 lines below 768px, exactly 2 lines at
+  768px+ (real-render probe, 11 widths × 4 phrases). The reserve matches:
+  `min-h-[3.12em] md:min-h-[2.08em]` — no dead hole on large screens.
 - Every 4s the phrase swaps via a SYNC crossfade: outgoing chars drift
   up-and-out (y −0.55em, 0.42s) WHILE incoming chars rise in
   (y +0.55em→0, 0.68s, stagger 0.02/char) — both phrases stacked
   `absolute inset-0`, so there is no dead frame and ZERO layout shift
   (verified: CTA/meta/height byte-identical across 32 samples).
+- **Rotation runs on EVERY device.** 2026-12 client directive: the
+  client's PC reports `prefers-reduced-motion: reduce` (Windows animation
+  effects off), which silently froze the headline while mobile kept
+  rotating — the reduced-motion static branch was removed so the
+  signature element always cycles. Everything else on the site still
+  honors reduced motion (Lenis, header snaps).
 - `aria-label` carries the live phrase; both stacked spans are
   `aria-hidden`.
-- Reduced motion → static phrase, no interval.
 - Hero vertical rhythm (PC): container `md:pt-[9.5rem] xl:pt-[11rem]`,
-  content group `my-auto` → the heading sits comfortably below the
-  header (~210px top on an 800px viewport), never leaning toward it.
+  content group `my-auto` → the heading stays comfortably below the
+  header and block-centered, never leaning toward it.
+- PC bottom-right cluster (client-marked, 2026-12): at md+ the
+  RatingBlock + TalkToUs sit right-aligned directly above the meta bar;
+  below md the approved mobile/tablet layout is unchanged.
 
 ### 2.6 The design process — how every change on this site is made
 
@@ -584,6 +599,45 @@ wordmark via potrace, IoU 0.997). Never redraw the logo.
       principles 11–13 (pill doctrine, hero doctrine, physics-first),
       §2.4 header pill system spec, §2.5 hero headline spec, §2.6 the
       full design-process loop. Clean `next build`.
+
+29. **Hero: PC rotation root-caused + client-marked PC arrangement
+    (client request: "on PC, like mobile, keep every other hero element
+    still and make the huge headline cycle every few seconds — find out
+    why it doesn't and fix it professionally; configure the PC/large
+    view exactly as marked in my screenshot").**
+    - **Root cause found (evidence, not guesswork):** the rotation code
+      was live and functional — HEAD `868dbe5` deployed via Actions,
+      the live bundle contains all 4 phrases + the 4s interval, and a
+      local probe cycled phrases at 1280/1920. The ONLY static path was
+      `useReducedMotion()`: the client's PC reports
+      `prefers-reduced-motion: reduce` (Windows "animation effects"
+      off), so RotatingHeadline rendered its static branch — reproduced
+      locally by emulating reduced motion (aria-label frozen). Mobile
+      rotated because the phone reports no-preference.
+    - **Fix (client directive overrides the old spec):** the headline
+      now rotates on EVERY device — the reduced-motion static branch
+      and gate are gone from hero.tsx. The sync char crossfade is
+      transform/opacity-only. All other reduced-motion behaviors
+      (Lenis off, header snaps) untouched.
+    - **Marked PC arrangement:** CTA row is now `md:hidden` (phones and
+      tablets keep the approved layout); at md+ a bottom-right cluster —
+      RatingBlock + TalkToUs (extracted into one shared `TalkToUs` so
+      both views stay identical) — sits right-aligned directly above the
+      meta bar (the bar's `md:pt-10` provides the gap), mirroring
+      mobile's "rating pinned above the meta line" rhythm.
+    - **Dead-hole fix (the marked empty rectangle):** a real-render
+      probe (11 widths × 4 phrases, settled samples) proved every
+      phrase wraps to exactly 3 lines <768px and exactly 2 lines
+      ≥768px — the old global 3-line reserve left a ~116px dead hole
+      under the 2-line headline on large screens. Reserve is now
+      `min-h-[3.12em] md:min-h-[2.08em]`.
+    - **Verified:** `tsc --noEmit` clean (examples/ ignored); rotation
+      confirmed at 1920/1280/1440 AND with `reduced-motion: reduce`
+      emulated; hero height == viewport at 1920/1280/1440/390; hero/meta
+      geometry stable across swaps; phone view unchanged (button under
+      headline, rating centered above meta bar); cluster measured at
+      1920: rating 1165–1413, button 1445–1620 (container right edge),
+      meta top 1007; clean `next build`.
 
 ---
 

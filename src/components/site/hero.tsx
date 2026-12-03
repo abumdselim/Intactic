@@ -1,11 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import {
-  AnimatePresence,
-  motion,
-  useReducedMotion,
-} from "framer-motion";
+import { AnimatePresence, motion } from "framer-motion";
 import { Star } from "lucide-react";
 import { ChevronDown, PixelGrid, TrailArrow } from "./icons";
 import { cn } from "@/lib/utils";
@@ -167,10 +163,16 @@ const fadeUp = {
  * Rotating hero headline (client request): the same heading slot cycles
  * through short, same-size phrases — character-controlled, one phrase at a
  * time, at a fixed interval. The heading block's height is RESERVED
- * (`min-h` = 3 lines) and each phrase is stacked absolutely, so nothing
- * around it ever shifts by a hair; phrases crossfade IN SYNC (outgoing
- * drifts up while the incoming rises) — no dead frame, buttery on PC and
- * mobile alike. Reduced-motion users get a static headline.
+ * (`min-h` = 3 lines below md, 2 lines at md+ — a real-render probe verified
+ * every phrase wraps to exactly 3 lines <768px and exactly 2 lines ≥768px,
+ * so the reserve never leaves a dead hole) and each phrase is stacked
+ * absolutely, so nothing around it ever shifts by a hair; phrases crossfade
+ * IN SYNC (outgoing drifts up while the incoming rises) — no dead frame,
+ * buttery on PC and mobile alike. Client directive (2026-12): the rotation
+ * is the hero's ONE living element and must run on EVERY device — it no
+ * longer freezes under `prefers-reduced-motion` (that OS-level setting was
+ * silently freezing the headline on the client's PC while mobile kept
+ * rotating). Every other reduced-motion behavior on the site is untouched.
  */
 const PHRASES = [
   "Software, crafted end to end.",
@@ -203,33 +205,22 @@ const charVariants = {
 };
 
 function RotatingHeadline() {
-  const reduced = useReducedMotion();
   const [index, setIndex] = useState(0);
 
   useEffect(() => {
-    if (reduced) return;
     const id = setInterval(
       () => setIndex((i) => (i + 1) % PHRASES.length),
       PHRASE_HOLD_MS
     );
     return () => clearInterval(id);
-  }, [reduced]);
+  }, []);
 
   const phrase = PHRASES[index];
-
-  // Static headline for reduced-motion users.
-  if (reduced) {
-    return (
-      <h1 className="font-heading min-h-[3.12em] max-w-[13ch] text-[13.5vw] font-medium leading-[1.04] tracking-[-0.02em] text-white sm:text-[11vw] lg:text-[7rem]">
-        {phrase}
-      </h1>
-    );
-  }
 
   return (
     <h1
       aria-label={phrase}
-      className="font-heading relative min-h-[3.12em] max-w-[13ch] text-[13.5vw] font-medium leading-[1.04] tracking-[-0.02em] text-white sm:text-[11vw] lg:text-[7rem]"
+      className="font-heading relative min-h-[3.12em] max-w-[13ch] text-[13.5vw] font-medium leading-[1.04] tracking-[-0.02em] text-white sm:text-[11vw] md:min-h-[2.08em] lg:text-[7rem]"
     >
       {/* SYNC crossfade (client request: "very smooth on PC too"): the
           outgoing and incoming phrases are stacked absolutely, so the old
@@ -289,8 +280,23 @@ function RotatingHeadline() {
   );
 }
 
+/** "Talk to us" CTA — one definition, used by BOTH device views (mobile CTA
+ *  row under the headline, PC bottom-right cluster) so they stay identical. */
+function TalkToUs() {
+  return (
+    <a
+      href="#contact"
+      className="inline-flex items-center gap-3 rounded-full bg-white px-6 py-3 text-sm font-semibold text-ink transition-transform duration-200 hover:scale-[1.04] sm:px-8 sm:py-4 sm:text-[15px]"
+    >
+      <TrailArrow className="text-ink" />
+      Talk to us
+    </a>
+  );
+}
+
 /** 4.9 client-rating block — inline next to the CTA on sm+, pinned above
- *  the meta bar on phones (client request). */
+ *  the meta bar on phones (client request), and part of the PC bottom-right
+ *  cluster at md+ (client-marked arrangement, 2026-12). */
 function RatingBlock({ className }: { className?: string }) {
   return (
     <a
@@ -329,24 +335,21 @@ export function Hero() {
       <LightRibbon />
 
       <div className="relative mx-auto flex w-full max-w-[1400px] min-h-0 flex-1 flex-col px-5 pb-4 pt-[88px] sm:pb-6 md:px-10 md:pb-8 md:pt-[9.5rem] xl:pt-[11rem]">
-        {/* content group — vertically centered between header and bottom bar */}
+        {/* content group — vertically centered between header and bottom stack */}
         <div className="my-auto flex flex-col">
           <RotatingHeadline />
 
+          {/* CTA row — phones & tablets only: at md+ the button and the
+              rating move to the bottom-right cluster (client-marked
+              arrangement, 2026-12), leaving the headline to breathe alone */}
           <motion.div
             variants={fadeUp}
             initial="hidden"
             animate="show"
             custom={1}
-            className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-5 sm:mt-10 sm:gap-y-4"
+            className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-5 sm:mt-10 sm:gap-y-4 md:hidden"
           >
-            <a
-              href="#contact"
-              className="inline-flex items-center gap-3 rounded-full bg-white px-6 py-3 text-sm font-semibold text-ink transition-transform duration-200 hover:scale-[1.04] sm:px-8 sm:py-4 sm:text-[15px]"
-            >
-              <TrailArrow className="text-ink" />
-              Talk to us
-            </a>
+            <TalkToUs />
 
             <RatingBlock className="hidden sm:flex" />
           </motion.div>
@@ -361,6 +364,21 @@ export function Hero() {
           className="flex justify-center pb-1 sm:hidden"
         >
           <RatingBlock className="flex" />
+        </motion.div>
+
+        {/* PC bottom-right cluster (client-marked, 2026-12): rating + CTA
+            right-aligned directly above the meta bar — the PC mirror of the
+            mobile rhythm (rating pinned above the meta line). The meta bar's
+            own md:pt-10 provides the marked gap. */}
+        <motion.div
+          variants={fadeUp}
+          initial="hidden"
+          animate="show"
+          custom={2}
+          className="hidden items-center justify-end gap-x-8 md:flex"
+        >
+          <RatingBlock className="flex" />
+          <TalkToUs />
         </motion.div>
 
         {/* bottom meta bar — pinned to the fold; centered on mobile, spread on larger screens */}
