@@ -17,26 +17,36 @@ import { useHeaderState } from "./state";
 import { useHeaderTheme } from "./theme";
 
 const EASE = [0.32, 0.72, 0, 1] as const;
-/** butter: soft spring — slight settle, never a bounce */
-const HIDE_SPRING = { type: "spring", stiffness: 300, damping: 34, mass: 0.9 } as const;
+/**
+ * Butter glide (client request: "even smoother"): low stiffness + high
+ * damping + real mass — the pill DRIFTS out and FLOATS home in one long
+ * settle, never a bounce. Identical character on any refresh-rate
+ * display (physics, not durations).
+ */
+const HIDE_SPRING = { type: "spring", stiffness: 220, damping: 26, mass: 0.9 } as const;
+/** pill birth: soft, slightly softer than the hide — it *eases in* */
+const SHELL_SPRING = { type: "spring", stiffness: 240, damping: 26, mass: 0.9 } as const;
 
 /**
- * PC header — floating glass pill, detached from the viewport top, that
- * INVERTS against the section beneath — same system as mobile (client
- * request, 2026-12: "white on black and black on white"):
+ * PC header — the adaptive pill, same system as mobile (client request):
  *
- *   DARK section  → WHITE pill, NAVY (#0c162c) contents
- *   LIGHT section → INK (#12131a) pill, WHITE contents
- *
- * ONE spring value ("mood": 0 dark · 1 light) drives every color
- * crossfade — physics-based, frame-rate independent. The mega dropdown
- * stays a navy popover surface (mirrors the mobile menu overlay).
- * Hide/show on scroll comes from the shared store in state.ts; the
- * section theme from the shared store in theme.ts (one listener for
- * both device trees, §2.3).
+ * - FIRST SCREEN: absolutely NO pill — the free-floating cluster (logo,
+ *   links, CTA) floats over the hero, unboxed and independent. The pill
+ *   is born the moment scrolling starts (12px).
+ * - INVERTS against the section beneath:
+ *     dark section  → WHITE pill, NAVY (#0c162c) contents
+ *     light section → INK (#12131a) pill, WHITE contents
+ * - NO shadow around the pill anywhere (client request) — separation
+ *   comes purely from the solid fill against the page.
+ * - Link styling (client request): normal weight, never bold, never
+ *   gray — always full-brightness fg, dark or light.
+ * - ONE spring value ("mood": 0 first screen · 1 ink pill · 2 white
+ *   pill) drives every color crossfade. Hide/show: shared store
+ *   (state.ts) + buttery hide spring with opacity/scale fade. The mega
+ *   dropdown stays a navy popover (mirrors the mobile menu overlay).
  */
 export function HeaderDesktop() {
-  const { hidden } = useHeaderState();
+  const { hidden, scrolled } = useHeaderState();
   const overLight = useHeaderTheme();
   const reduced = useReducedMotion();
   const [active, setActive] = useState<string | null>(null);
@@ -44,9 +54,10 @@ export function HeaderDesktop() {
   const activeLink = NAV_LINKS.find((l) => l.label === active) ?? null;
 
   // header "mood" — one spring drives EVERY color:
-  //   0 = pill over a DARK section  → WHITE shell, navy contents
+  //   0 = FIRST SCREEN: no shell, plain white cluster over the dark hero
   //   1 = pill over a LIGHT section → INK shell, white contents
-  const moodTarget = overLight ? 1 : 0;
+  //   2 = pill over a DARK section  → WHITE shell, navy contents
+  const moodTarget = !scrolled ? 0 : overLight ? 1 : 2;
   const moodSource = useMotionValue(moodTarget);
   useEffect(() => {
     moodSource.set(moodTarget);
@@ -57,40 +68,58 @@ export function HeaderDesktop() {
     restDelta: 0.001,
   });
 
-  const pillBg = useTransform(mood, [0, 1], ["#ffffff", "#12131a"]);
-  const pillBorder = useTransform(mood, [0, 1], [
-    "rgba(12,22,44,0.10)",
-    "rgba(255,255,255,0.12)",
+  const pillBg = useTransform(mood, [0, 1, 2], [
+    "rgba(255,255,255,0)",
+    "#12131a",
+    "#ffffff",
   ]);
-  const fg = useTransform(mood, [0, 1], ["#0c162c", "#ffffff"]);
+  const pillBorder = useTransform(mood, [0, 1, 2], [
+    "rgba(255,255,255,0)",
+    "rgba(255,255,255,0.12)",
+    "rgba(12,22,44,0.10)",
+  ]);
+  const fg = useTransform(mood, [0, 1, 2], ["#ffffff", "#ffffff", "#0c162c"]);
 
   return (
     <motion.header
       initial={false}
-      animate={{ y: hidden && !activeLink ? "-140%" : "0%" }}
+      animate={{
+        y: hidden && !activeLink ? "-140%" : "0%",
+        opacity: hidden && !activeLink ? 0 : 1,
+        scale: hidden && !activeLink ? 0.97 : 1,
+      }}
       transition={reduced ? { duration: 0 } : HIDE_SPRING}
-      style={{ willChange: "transform" }}
+      style={{ willChange: "transform, opacity" }}
       onMouseLeave={() => setActive(null)}
       className="fixed inset-x-0 top-0 z-50 hidden md:block"
     >
-      {/* floating pill — detached from the top edge with real breathing room,
-          inverting against whatever section floats beneath it */}
       <div className="px-4 pt-3 lg:px-6 xl:pt-3.5">
-        <motion.div
-          style={{
-            backgroundColor: pillBg,
-            borderColor: pillBorder,
-            willChange: "background-color",
-          }}
-          className="mx-auto flex h-16 max-w-[1400px] items-center justify-between gap-6 rounded-full border shadow-[0_18px_50px_-24px_rgba(2,8,20,0.55)] px-6 lg:px-8"
-        >
-          <a href="#top" aria-label="Intactic — home" className="shrink-0">
+        <div className="relative mx-auto flex h-16 max-w-[1400px] items-center justify-between gap-6 px-6 lg:px-8">
+          {/* pill shell — born the moment scrolling starts (12px), behind
+              the free-floating cluster; NO shadow, solid fill only */}
+          <motion.div
+            aria-hidden="true"
+            initial={false}
+            animate={{
+              opacity: scrolled ? 1 : 0,
+              scale: scrolled ? 1 : 0.94,
+            }}
+            transition={reduced ? { duration: 0 } : SHELL_SPRING}
+            style={{
+              backgroundColor: pillBg,
+              borderColor: pillBorder,
+              willChange: "transform, opacity",
+            }}
+            className="absolute inset-0 rounded-full border"
+          />
+
+          <a href="#top" aria-label="Intactic — home" className="relative z-10 shrink-0">
             <motion.span className="inline-flex" style={{ color: fg }}>
               <Logo className="text-current" />
             </motion.span>
           </a>
 
-          <nav aria-label="Primary">
+          <nav aria-label="Primary" className="relative z-10">
             <ul className="flex items-center">
               {NAV_LINKS.map((link) => (
                 <li key={link.label} onMouseEnter={() => setActive(link.label)}>
@@ -98,18 +127,9 @@ export function HeaderDesktop() {
                     href={link.href}
                     onFocus={() => setActive(link.label)}
                     style={{ color: fg }}
-                    className="group relative inline-flex items-center px-4 py-2.5 text-sm font-medium"
+                    className="group relative inline-flex items-center px-4 py-2.5 text-sm font-normal"
                   >
-                    <span
-                      className={cn(
-                        "transition-opacity duration-200",
-                        active === link.label
-                          ? "opacity-100"
-                          : "opacity-60 group-hover:opacity-100"
-                      )}
-                    >
-                      {link.label}
-                    </span>
+                    {link.label}
                     <span
                       aria-hidden
                       className={cn(
@@ -125,15 +145,15 @@ export function HeaderDesktop() {
 
           <a
             href="#contact"
-            className="bg-gradient-brand inline-flex shrink-0 items-center gap-2.5 rounded-full px-5 py-2.5 text-sm font-medium text-white transition-transform duration-200 hover:scale-[1.03]"
+            className="bg-gradient-brand relative z-10 inline-flex shrink-0 items-center gap-2.5 rounded-full px-5 py-2.5 text-sm font-normal text-white transition-transform duration-200 hover:scale-[1.03]"
           >
             <TrailArrow className="h-3 w-[26px]" />
             Contact us
           </a>
-        </motion.div>
+        </div>
       </div>
 
-      {/* mega dropdown — navy popover card floating below the pill */}
+      {/* mega dropdown — navy popover card floating below the header */}
       <AnimatePresence>
         {activeLink && (
           <motion.div
@@ -156,7 +176,7 @@ export function HeaderDesktop() {
                         <a
                           href={activeLink.href}
                           onClick={() => setActive(null)}
-                          className="group/item flex items-center gap-3 rounded-xl px-4 py-2.5 text-sm text-white/70 transition-colors duration-200 hover:bg-white/[0.06] hover:text-white"
+                          className="group/item flex items-center gap-3 rounded-xl px-4 py-2.5 text-sm font-normal text-white/85 transition-colors duration-200 hover:bg-white/[0.06] hover:text-white"
                         >
                           <span
                             aria-hidden

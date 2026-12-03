@@ -389,6 +389,44 @@ wordmark via potrace, IoU 0.997). Never redraw the logo.
       correct; dropdown open → navy card, "WHAT WE DO" + 4 items
       readable, cohesive with the white pill; clean `next build`.
 
+27. **Header polish round (client requests: zero shadow anywhere around
+    the pill on ANY device; hide/unhide even more butter-smooth on ALL
+    devices; header links = normal weight, never bold, never gray —
+    always full-brightness; PC must match mobile: NO pill on site entry,
+    free-floating cluster, pill born on scroll).**
+    - **Zero-pill first screen on PC** (desktop.tsx): the old
+      always-on glass pill is GONE. New structure mirrors mobile —
+      a `relative` h-16 row with the contents laid bare (white over
+      the dark hero), plus an absolute shell layer that springs in
+      (scale 0.94→1 + opacity, SHELL_SPRING 240/26/0.9) the moment
+      `scrolled` flips (12px, shared store). Mood is now the SAME
+      3-state spring as mobile: 0 first screen (transparent shell,
+      white contents) · 1 ink pill / light section · 2 white pill /
+      dark section — pillBg/pillBorder crossfade through 3-stop
+      ranges including the transparent end.
+    - **No shadow**: shell classes on BOTH devices dropped
+      (desktop `shadow-[0_18px_50px…]`, mobile
+      `shadow-[0_14px_40px…]`); separation is pure solid fill vs
+      page. The mega dropdown keeps its popover shadow (it is a
+      card, not the pill). Pixel-verified: pill edge is a HARD cut
+      (white 255,255,255 → navy 7,15,33 in one row) on both devices.
+    - **Links normal + bright** (client: "নরমাল, উজ্জ্বল, গ্রে হবেনা"):
+      PC nav links `font-medium`→`font-normal`, muted
+      `opacity-60`→removed (always full-brightness fg — white in
+      moods 0/1, navy in mood 2). Contact CTA `font-medium`→
+      `font-normal`. Dropdown items bumped to `text-white/85`.
+    - **Butter hide/unhide** (client: "একদম বাটার স্মুথ"): springs
+      softened on BOTH devices — desktop HIDE_SPRING 300/34/0.9→
+      220/26/0.9 and now also fades opacity + scale 0.97 (was y
+      only); mobile 320/30/0.75→240/27/0.8. Sampled the actual
+      glide at 50ms: 0,0,0,−1,−7,−59,−81,−95,−102,−106,−107,−108 —
+      monotonic long settle, zero bounce, ~450ms. Hide at y=−110 on
+      down-scroll, home at y=0 on up-flick (both verified).
+    - Verified DOM + vision @1280 and @390: first screen no shell
+      (opacity 0, boxShadow "none"), scrolled → white pill over
+      dark / ink pill over light, fontWeight "400", full-bright nav
+      colors, clean `next build`.
+
 ---
 
 ## 5. Roadmap — what the next agent must build (in order)

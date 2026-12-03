@@ -18,8 +18,10 @@ import { useHeaderState } from "./state";
 import { useHeaderTheme } from "./theme";
 
 const EASE = [0.32, 0.72, 0, 1] as const;
-/** butter: quick to react (light mass), never a bounce — high damping */
-const HIDE_SPRING = { type: "spring", stiffness: 320, damping: 30, mass: 0.75 } as const;
+/** butter glide (client request: "even smoother"): low stiffness + high
+    damping + real mass — the pill DRIFTS out and FLOATS home in one long
+    settle, never a bounce. Same character as the desktop header. */
+const HIDE_SPRING = { type: "spring", stiffness: 240, damping: 27, mass: 0.8 } as const;
 /** pill birth: soft, slightly softer than the hide — it *eases in* */
 const SHELL_SPRING = { type: "spring", stiffness: 260, damping: 26, mass: 0.9 } as const;
 
@@ -36,9 +38,10 @@ const SHELL_SPRING = { type: "spring", stiffness: 260, damping: 26, mass: 0.9 } 
  *   the shell.
  * - ONE spring value ("mood": 0 first screen · 1 ink pill · 2 white pill)
  *   drives EVERY color crossfade — physics-based, frame-rate independent.
- * - Hide/show is deliberately hair-trigger (client request): a 2px/frame
- *   down-drift floats the pill away, the lightest up-flick glides it
- *   home — soft spring, slight settle, never a bounce.
+ * - Hide/show is hair-trigger (client request): a 2px/frame down-drift
+ *   floats the pill away, the lightest up-flick glides it home — butter
+ *   glide spring (low stiffness, high damping): one long smooth settle,
+ *   never a bounce.
  * - prefers-reduced-motion: everything snaps, nothing springs.
  *
  * Root wrapper carries `md:hidden`; the PC view lives in desktop.tsx.
@@ -133,7 +136,7 @@ export function HeaderMobile() {
               }}
               transition={reduced ? { duration: 0 } : SHELL_SPRING}
               style={{ backgroundColor: pillBg, willChange: "transform, opacity" }}
-              className="absolute inset-0 rounded-full shadow-[0_14px_40px_-14px_rgba(2,8,20,0.6)]"
+              className="absolute inset-0 rounded-full"
             />
 
             <motion.a
