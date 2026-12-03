@@ -96,6 +96,35 @@ Dark → light rhythm: Hero (deep navy) → Capabilities (light `#d9eaf3`) →
 future sections alternate deliberately → Footer (deep navy with blurred
 gradient watermark + gradient hairline on top).
 
+### 2.3 Device-view pattern (site-wide)
+
+Where a section genuinely needs a different design per device (not just
+responsive sizing), split it into a folder:
+
+```
+src/components/site/<section>/
+  index.tsx     — orchestrator ONLY: mounts desktop + mobile, no UI itself
+  desktop.tsx   — PC design; root element carries `hidden md:block`
+  mobile.tsx   — phone design; root wrapper carries `md:hidden`
+  *.data.ts     — shared content/config (single source of truth)
+  shared.tsx    — (optional) small pieces used by both
+```
+
+Rules (fixed, do not deviate):
+- The ONLY device split is the Tailwind `md` (768px) breakpoint, site-wide.
+  One breakpoint everywhere = the site never mixes device modes.
+- Both trees always mount; CSS does the switching. No JS/UA sniffing,
+  no hydration flash, no duplicated scroll listeners in the hidden tree.
+- Within each tree, size with `sm:` for phones-landscape/tablet-tall only;
+  never carry dead `md:`/`lg:` chains — the other device owns those.
+- Effects with side costs (scroll-lock, intervals) live in the tree that
+  uses them, and are cleaned up on unmount.
+- A section that does NOT need two designs stays a single `section.tsx`
+  file. Splitting is the exception, not the default.
+- First user of the pattern: `src/components/site/header/` (desktop: utility
+top bar + inline nav + mega dropdowns; mobile: MENU pill + full-screen
+accordion overlay).
+
 ---
 
 ## 3. File map
@@ -108,7 +137,10 @@ src/
     globals.css         — design tokens & utilities (see §2.2)
     icon.png / apple-icon.png — generated from brand logo
   components/site/
-    header.tsx          — fixed header + full-screen mega menu (accordion dropdowns)
+    header/              — DEVICE-SPLIT (see §2.3): index.tsx orchestrator,
+                           desktop.tsx (topbar + inline nav + mega dropdowns),
+                           mobile.tsx (MENU pill + full-screen accordion menu),
+                           nav-data.ts (shared links/contact), clock.tsx
     hero.tsx            — aurora hero, .hero-vh, centered "Scroll down" + bouncing chevron
     capabilities.tsx    — light section: heading, 4 capability rows, CSS dashboard mockup, 4 real stat cards
     footer.tsx          — brand + socials, Sitemap & Company columns (side-by-side on mobile),
@@ -180,6 +212,25 @@ luminance→alpha (`scripts/process_logo.py`). Never redraw the logo.
 18. **Deployment.** Static export configured; repo pushed to GitHub
     (`1drr/i`); GitHub Actions CI/CD deploys `out/` to Cloudflare Pages on
     every push to `main`; custom domain **intactic.tech** attached.
+19. **Stats icons v2 (client request).** Dedicated recognizable icons per
+    stat (rocket, repeat-cycle, briefcase, two-person team) drawn in house
+    style; icons freed from chips (bare on card); serif-italic numerals →
+    upright semibold Space Grotesk + `tabular-nums` for a corporate grade.
+20. **Header split per device + corporate desktop header (client request:
+    "PC header more corporate-grade; mobile equally professional; organize
+    the device-view approach professionally in the folder structure").**
+    `header.tsx` → `header/` folder per new §2.3 device-view pattern:
+    - **desktop.tsx** — utility top bar (email · phone · Dhaka/Singapore,
+      live clock) that collapses on scroll, inline 6-link nav with gradient
+      underline hovers, right-aligned mega dropdown panels (amber section
+      note + sub-links, hover + focus), gradient Contact-us CTA;
+      scrolled state = `navy-deep/85` + `backdrop-blur-xl` + hairline.
+    - **mobile.tsx** — MENU pill + full-screen overlay (accordion submenus,
+      staggered reveal, scroll-lock w/ scrollbar compensation), contact
+      block gains a full-width gradient Contact-us CTA.
+    - `nav-data.ts` single source of truth for links/contact; `clock.tsx`
+      shared. Verified at 1440×900 (top/scroll/hover states) and
+      390×844 / 375×667 (menu + submenu).
 
 ---
 
