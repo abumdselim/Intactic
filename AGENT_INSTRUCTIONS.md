@@ -147,7 +147,7 @@ and more intentional** — not the one with more features.
 | `--amber-brand` | `#f5a524` | Accent 1 (hover, highlights) |
 | `--orange-brand` | `#ff7a29` | Accent 2 (labels, icons hover) |
 | `--grad-brand` | navy → amber → orange | `.bg-gradient-brand`, `.text-gradient-brand`, `.ring-gradient-brand-light`, `.bg-gradient-brand-soft` |
-| Light section surface | `#d9eaf3` | Capabilities background (`text-ink`) |
+| Light section surface | `#d9eaf3` | Capabilities background AND the canvas of every official page (/about, /privacy, /cookies, /terms, /contact) — `text-ink` on it |
 | Utilities | `.noise-overlay`, `.dot-rule` (light) / `.dot-rule-dark` (dark), `.tabular-clock`, `.hero-vh`, aurora keyframes `aurora-1..4` | |
 
 Dark → light rhythm: Hero (deep navy) → Capabilities (light `#d9eaf3`) →
@@ -191,6 +191,19 @@ full-screen accordion overlay).
 
 Both `header/desktop.tsx` and `header/mobile.tsx` implement the SAME
 system. If you touch one, mirror the change in the other.
+
+**OFFICIAL PAGES — the frozen pill (client request, 2026-12-03):** on
+/about, /privacy, /cookies, /terms, /contact the header is the SCROLLED
+pill — INK `#12131a` shell + white contents — born at the FIRST paint and
+completely FROZEN: `pinned` (computed in index.tsx from the pathname)
+forces mood/fillSel to the ink state, disables the hide/show rhythm AND
+disables the mobile atTop logo/cluster enlargement. Zero header change on
+scroll, ever — not even an inversion over the navy footer at the page
+bottom. No other header functionality may be added to these pages (no
+free/hero state). The pages themselves are the light #d9eaf3 canvas (the
+Capabilities surface), so the ink pill is the natural scrolled look —
+amber TEXT is never used on that canvas (1.66:1); eyebrows are navy + the
+gradient hairline dash (the footer ColumnHeading pattern).
 
 **Shared runtime (never duplicate listeners):**
 - `state.ts` — ONE window scroll listener → `useSyncExternalStore`:
@@ -1034,6 +1047,43 @@ wordmark via potrace, IoU 0.997). Never redraw the logo.
       `.font-accent{…font-weight:800}` + `--font-pjs`; no retired
       classes anywhere; `tsc` (site code) + `eslint` clean; zero console
       errors; pill birth/inversion/death states unchanged.
+
+38. **Official pages → light #d9eaf3 canvas + the FROZEN scrolled pill
+    (client request, 2026-12-03: “সব অফিসিয়াল পেজের ব্যাকগ্রাউন্ড #d9eaf3;
+    স্ক্রলের পর যে হেডার দেখি সেটাই ঢুকার সাথে ফিক্সড — স্ক্রলে কোনো
+    পরিবর্তন হবে না, কোনো হেডার ফাংশনালিটি নয়”)।**
+    - **Canvas:** /about, /privacy, /cookies, /terms, /contact are now the
+      light brand surface `#d9eaf3` with `text-ink` — same language as the
+      Capabilities section: white/70 cards with navy/10 borders + a soft
+      card shadow, `text-ink/60–70` secondary text, amber kept ONLY for
+      the bloom, hairlines, chip tints and hover states (amber TEXT on
+      #d9eaf3 measures 1.66:1 — never used; eyebrows are navy + the
+      gradient hairline dash, exported as `Eyebrow` from page-shell.tsx
+      and reused on the contact page). Inline links = navy + underline,
+      amber hover decoration; form errors `text-destructive`; selects and
+      the status message restyled for light. The shared navy Footer stays
+      (brand anchor), data-header-theme="light" on the light sections.
+    - **Frozen header (the hard rule):** on these pages the pill is the
+      SCROLLED pill — INK shell, white contents — born at first paint and
+      FROZEN (§2.4 updated): `pinned` now forces mood/fillSel to ink in
+      BOTH device trees (no theme inversion — verified even at the page
+      bottom over the navy footer: ink layer stays 1), the hide/show
+      rhythm stays dead, and the mobile atTop logo/cluster enlargement is
+      gated `atTop && !pinned` (logo 116px, not 163px, at page entry — the
+      free-state look must never appear here). Home page behavior is
+      byte-identical (regression: first-screen shell 0 + logo 163, birth
+      at 60px = white pill over hero, ink over capabilities, death at
+      top).
+    - **Verified (multi-way, agent-browser):** all 5 pages at 390 + 1440 —
+      entry: shell opacity 1, ink 1, white 0 (ink pill from first paint),
+      visible header at y=0, light canvas rgb(217,234,243), zero
+      horizontal overflow; mid-page scroll: identical state; bottom
+      (over navy footer): ink layer still 1 — zero change through the
+      entire scroll; h1/accent/eyebrow/card/input colors measured correct;
+      home regression all green; mobile menu still #d9eaf3 with correct
+      weights; `tsc` + `eslint` clean; clean `next build` (11 routes);
+      zero console errors; 10 fresh screenshots (both devices) in
+      download/screenshots/light-*.png.
 
 ---
 

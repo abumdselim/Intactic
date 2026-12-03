@@ -99,15 +99,13 @@ export function HeaderMobile({ pinned = false }: { pinned?: boolean }) {
   //       (MENU is bare text + dots — zero pill, client request)
   //   1 = pill over a LIGHT section → INK shell, white contents
   //   2 = pill over a DARK section  → WHITE shell, navy contents
-  // Official pages: pinned → the shell is born at first paint (never 0).
-  // The mood is animated IMPERATIVELY (animate()) with direction-aware
-  // transitions — see the choreography block above the constants: contents
-  // colors LEAD the fill on death, FOLLOW it on birth, ride a plain
-  // expo-out crossfade on inversions (opaque ↔ opaque, always readable).
+  // Official pages (client request, 2026-12-03): the pill is the SCROLLED
+  // pill — INK, white contents, MENU mini-pill white — born at first paint
+  // and FROZEN: the canvas is the light #d9eaf3 and NOTHING about the
+  // header may change on scroll (no inversion over the navy footer, no
+  // hide/show, no free state). Imperative tweens apply to home only.
   const moodTarget = pinned
-    ? overLight
-      ? 1
-      : 2
+    ? 1
     : !scrolled
       ? 0
       : overLight
@@ -134,15 +132,16 @@ export function HeaderMobile({ pinned = false }: { pinned?: boolean }) {
 
   // Fill selection (`fillSel`): WHICH opaque fill the pill shows —
   //   1 = ink (over a light section) · 2 = white (over a dark section).
-  // It follows ONLY the section inversion and HOLDS its value when the
-  // pill dies — so the shell, the MENU mini-pill and the dots chip each
-  // fade through exactly ONE alpha path (their own layer opacity). This
-  // kills the old double-fade (shellOpacity × moodLayerOpacity) that made
-  // the fill vanish faster than the contents could recolor.
-  const fillSel = useMotionValue(overLight ? 1 : 2);
-  const prevFill = useRef(overLight ? 1 : 2);
+  // Home page: follows ONLY the section inversion and HOLDS its value when
+  // the pill dies — so the shell, the MENU mini-pill and the dots chip each
+  // fade through exactly ONE alpha path (their own layer opacity).
+  // Official pages: FROZEN to ink (1) — the light-canvas pill, never white,
+  // never inverting over the navy footer (client directive: zero header
+  // change on scroll).
+  const fillSel = useMotionValue(pinned || overLight ? 1 : 2);
+  const prevFill = useRef(pinned || overLight ? 1 : 2);
   useEffect(() => {
-    const target = overLight ? 1 : 2;
+    const target = pinned || overLight ? 1 : 2;
     const from = prevFill.current;
     prevFill.current = target;
     if (from === target) return;
@@ -152,7 +151,7 @@ export function HeaderMobile({ pinned = false }: { pinned?: boolean }) {
       reduced ? { duration: 0 } : CONTENTS_INVERT
     );
     return () => controls.stop();
-  }, [overLight, reduced, fillSel]);
+  }, [overLight, pinned, reduced, fillSel]);
 
   // pill shell fill: TWO OPAQUE layers crossfaded by opacity — the fill
   // NEVER interpolates through translucency (client request, 2026-12).
@@ -247,7 +246,7 @@ export function HeaderMobile({ pinned = false }: { pinned?: boolean }) {
               href={pinned ? "/" : "#top"}
               aria-label="Intactic — home"
               initial={false}
-              animate={{ scale: atTop ? 1.4 : 1 }}
+              animate={{ scale: atTop && !pinned ? 1.4 : 1 }}
               transition={{ duration: reduced ? 0 : 0.32, ease: EASE }}
               style={{ transformOrigin: "left center" }}
               className="relative z-10 inline-flex"
@@ -259,7 +258,7 @@ export function HeaderMobile({ pinned = false }: { pinned?: boolean }) {
 
             <motion.div
               initial={false}
-              animate={{ scale: atTop ? 1.22 : 1 }}
+              animate={{ scale: atTop && !pinned ? 1.22 : 1 }}
               transition={{ duration: reduced ? 0 : 0.32, ease: EASE }}
               style={{ transformOrigin: "right center" }}
               className="relative z-10 flex items-center gap-3"

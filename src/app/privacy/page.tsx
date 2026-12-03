@@ -32,7 +32,7 @@ export default function PrivacyPage() {
           cookie-notice choice. No analytics identifiers, advertising
           trackers or third-party pixels are placed by this website. The
           exact entry and how to remove it is documented in the{" "}
-          <a href="/cookies" className="text-amber-brand transition-colors hover:text-white">
+          <a href="/cookies" className="text-navy underline decoration-navy/30 underline-offset-[3px] transition-colors hover:decoration-amber-brand">
             Cookies Policy
           </a>
           .

@@ -86,13 +86,14 @@ export function HeaderDesktop({ pinned = false }: { pinned?: boolean }) {
   //   0 = FIRST SCREEN: no shell, plain white cluster over the dark hero
   //   1 = pill over a LIGHT section → INK shell, white contents
   //   2 = pill over a DARK section  → WHITE shell, navy contents
-  // Official pages: pinned → the shell is born at first paint (never 0).
-  // Animated IMPERATIVELY with direction-aware monotonic tweens — the
-  // choreography mirrored from mobile.tsx (see the block above).
+  // Official pages (client request, 2026-12-03): the pill is the SCROLLED
+  // pill — INK, white contents — born at first paint and FROZEN: the page
+  // canvas is the light #d9eaf3, so the over-light look is the only correct
+  // one, and NOTHING about the header may change on scroll (no inversion —
+  // even over the navy footer at the page bottom — no hide/show, no free
+  // state). Animated imperatively for the home page only.
   const moodTarget = pinned
-    ? overLight
-      ? 1
-      : 2
+    ? 1
     : !scrolled
       ? 0
       : overLight
@@ -117,14 +118,16 @@ export function HeaderDesktop({ pinned = false }: { pinned?: boolean }) {
     return () => controls.stop();
   }, [moodTarget, reduced, mood]);
 
-  // Fill selection (`fillSel`): WHICH opaque fill the shell shows — it
-  // follows only the section inversion and HOLDS through a death, so the
-  // shell fades through exactly ONE alpha path (its own opacity). Kills
-  // the old double-fade (shellOpacity × moodLayerOpacity).
-  const fillSel = useMotionValue(overLight ? 1 : 2);
-  const prevFill = useRef(overLight ? 1 : 2);
+  // Fill selection (`fillSel`): WHICH opaque fill the shell shows. On the
+  // home page it follows the section inversion and HOLDS through a death,
+  // so the shell fades through exactly ONE alpha path (its own opacity).
+  // Official pages: FROZEN to ink (1) — the light-canvas pill, never white,
+  // never inverting over the navy footer (client directive: zero change on
+  // scroll).
+  const fillSel = useMotionValue(pinned || overLight ? 1 : 2);
+  const prevFill = useRef(pinned || overLight ? 1 : 2);
   useEffect(() => {
-    const target = overLight ? 1 : 2;
+    const target = pinned || overLight ? 1 : 2;
     const from = prevFill.current;
     prevFill.current = target;
     if (from === target) return;
@@ -134,7 +137,7 @@ export function HeaderDesktop({ pinned = false }: { pinned?: boolean }) {
       reduced ? { duration: 0 } : CONTENTS_INVERT
     );
     return () => controls.stop();
-  }, [overLight, reduced, fillSel]);
+  }, [overLight, pinned, reduced, fillSel]);
 
   const fg = useTransform(mood, [0, 1, 2], ["#ffffff", "#ffffff", "#0c162c"]);
   // pill fill: TWO OPAQUE layers crossfaded by opacity (client request,

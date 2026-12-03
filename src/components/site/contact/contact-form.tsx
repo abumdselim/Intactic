@@ -32,9 +32,9 @@ const BUDGETS = [
 ];
 
 const FIELD =
-  "w-full rounded-xl border border-white/15 bg-white/[0.05] px-4 py-3.5 text-[15px] text-white placeholder:text-white/40 outline-none transition-colors duration-200 focus:border-amber-brand/70 focus:bg-white/[0.07]";
+  "w-full rounded-xl border border-navy/15 bg-white/80 px-4 py-3.5 text-[15px] text-ink placeholder:text-ink/40 outline-none transition-colors duration-200 focus:border-amber-brand/70 focus:bg-white";
 const LABEL =
-  "mb-2 block text-[11px] font-medium uppercase tracking-[0.2em] text-white/75";
+  "mb-2 block text-[11px] font-medium uppercase tracking-[0.2em] text-ink/70";
 
 export function ContactForm() {
   const [values, setValues] = useState({
@@ -101,20 +101,20 @@ export function ContactForm() {
           id={`f-${k}`}
           value={values[k]}
           onChange={set(k)}
-          className={cn(FIELD, "appearance-none pr-11", !values[k] && "text-white/40")}
+          className={cn(FIELD, "appearance-none pr-11", !values[k] && "text-ink/40")}
         >
-          <option value="" disabled className="bg-navy-deep">
+          <option value="" disabled className="bg-white">
             Select…
           </option>
           {opts.map((o) => (
-            <option key={o} value={o} className="bg-navy-deep text-white">
+            <option key={o} value={o} className="bg-white text-ink">
               {o}
             </option>
           ))}
         </select>
-        <ChevronDown className="pointer-events-none absolute right-4 top-1/2 h-4 w-4 -translate-y-1/2 text-white/50" />
+        <ChevronDown className="pointer-events-none absolute right-4 top-1/2 h-4 w-4 -translate-y-1/2 text-ink/45" />
       </div>
-      {errors[k] && <p className="mt-1.5 text-xs text-amber-brand">{errors[k]}</p>}
+      {errors[k] && <p className="mt-1.5 text-xs font-medium text-destructive">{errors[k]}</p>}
     </div>
   );
 
@@ -132,7 +132,7 @@ export function ContactForm() {
       onSubmit={submit}
       noValidate
       data-mailto={mailto}
-      className="rounded-3xl border border-white/12 bg-white/[0.03] p-6 sm:p-8"
+      className="rounded-3xl border border-navy/10 bg-white/70 p-6 shadow-[0_18px_50px_-30px_rgba(12,22,44,0.18)] sm:p-8"
     >
       <div className="grid gap-5 sm:grid-cols-2">
         <div>
@@ -147,7 +147,7 @@ export function ContactForm() {
             onChange={set("name")}
             autoComplete="name"
           />
-          {errors.name && <p className="mt-1.5 text-xs text-amber-brand">{errors.name}</p>}
+          {errors.name && <p className="mt-1.5 text-xs font-medium text-destructive">{errors.name}</p>}
         </div>
         <div>
           <label className={LABEL} htmlFor="f-company">
@@ -175,7 +175,7 @@ export function ContactForm() {
             onChange={set("email")}
             autoComplete="email"
           />
-          {errors.email && <p className="mt-1.5 text-xs text-amber-brand">{errors.email}</p>}
+          {errors.email && <p className="mt-1.5 text-xs font-medium text-destructive">{errors.email}</p>}
         </div>
         {selectWrap("service", SERVICES, "Service")}
         {selectWrap("budget", BUDGETS, "Project budget")}
@@ -192,7 +192,7 @@ export function ContactForm() {
             onChange={set("details")}
           />
           {errors.details && (
-            <p className="mt-1.5 text-xs text-amber-brand">{errors.details}</p>
+            <p className="mt-1.5 text-xs font-medium text-destructive">{errors.details}</p>
           )}
         </div>
       </div>
@@ -205,11 +205,11 @@ export function ContactForm() {
           <TrailArrow className="h-3 w-[24px]" />
           Send the inquiry
         </button>
-        <p className="text-xs text-white/60">
+        <p className="text-xs text-ink/60">
           Prefer email? Write to{" "}
           <a
             href={`mailto:${CONTACT.email}`}
-            className="text-amber-brand transition-colors hover:text-white"
+            className="text-navy underline decoration-navy/30 underline-offset-[3px] transition-colors hover:decoration-amber-brand"
           >
             {CONTACT.email}
           </a>
@@ -221,7 +221,7 @@ export function ContactForm() {
           <motion.p
             initial={{ opacity: 0, y: 6 }}
             animate={{ opacity: 1, y: 0 }}
-            className="mt-5 rounded-xl border border-amber-brand/40 bg-amber-brand/[0.08] px-4 py-3 text-sm text-white"
+            className="mt-5 rounded-xl border border-amber-brand/50 bg-amber-brand/[0.12] px-4 py-3 text-sm text-ink"
           >
             {status}
           </motion.p>

@@ -22,11 +22,14 @@ export default function CookiesPage() {
     >
       <OfficialSection title="The one thing we store">
         <p>
-          When you click <span className="font-medium text-white">Accept</span>{" "}
+          When you click <span className="font-medium text-ink">Accept</span>{" "}
           on the cookie notice, your browser saves a single entry in its local
-          storage on our behalf: <code className="font-medium">intactic-cookie-consent</code>{" "}
-          with the value <code>accepted</code>. Its only purpose is to remember
-          your choice so the notice does not appear again on your next visit.
+          storage on our behalf:{" "}
+          <code className="rounded-md bg-navy/[0.07] px-1.5 py-0.5 font-medium text-navy">intactic-cookie-consent</code>{" "}
+          with the value{" "}
+          <code className="rounded-md bg-navy/[0.07] px-1.5 py-0.5 font-medium text-navy">accepted</code>. Its only purpose is to
+          remember your choice so the notice does not appear again on your
+          next visit.
         </p>
         <p>
           This entry lives on your device, never leaves it, and is not sent to
@@ -60,11 +63,11 @@ export default function CookiesPage() {
         <p>
           How we handle the data you share through the contact form is covered
           in the{" "}
-          <a href="/privacy" className="text-amber-brand transition-colors hover:text-white">
+          <a href="/privacy" className="text-navy underline decoration-navy/30 underline-offset-[3px] transition-colors hover:decoration-amber-brand">
             Privacy Policy
           </a>
           . The ground rules for using this website are in the{" "}
-          <a href="/terms" className="text-amber-brand transition-colors hover:text-white">
+          <a href="/terms" className="text-navy underline decoration-navy/30 underline-offset-[3px] transition-colors hover:decoration-amber-brand">
             Terms &amp; Conditions
           </a>
           .

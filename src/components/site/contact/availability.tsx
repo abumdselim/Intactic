@@ -9,6 +9,7 @@ import {
   IconSunset,
 } from "../icons";
 import { CONTACT } from "../header/nav-data";
+import { Eyebrow } from "../official/page-shell";
 
 /**
  * Global availability (client request, 2026-12-03 — musemind-inspired
@@ -182,20 +183,18 @@ export function AvailabilityWorldwide() {
   return (
     <section className="relative mx-auto max-w-[1200px] px-5 pb-24 md:px-10">
       <div className="mb-10 flex flex-col gap-4 md:mb-14">
-        <p className="text-[11px] font-medium uppercase tracking-[0.22em] text-amber-brand">
-          Global availability
-        </p>
-        <h2 className="font-heading max-w-[24ch] text-3xl font-semibold leading-[1.1] tracking-tight text-white md:text-5xl">
+        <Eyebrow>Global availability</Eyebrow>
+        <h2 className="font-heading max-w-[24ch] text-3xl font-semibold leading-[1.1] tracking-tight text-ink md:text-5xl">
           One team,{" "}
-          <span className="font-accent text-white/90">every timezone.</span>
+          <span className="font-accent text-navy">every timezone.</span>
         </h2>
-        <p className="max-w-[62ch] leading-relaxed text-white/75">
+        <p className="max-w-[62ch] leading-relaxed text-ink/65">
           We work 10:00 AM – 12:00 AM Bangladesh Time (GMT+6), every day.
           Below is today&apos;s overlap with well-known cities worldwide —
           each window is comfortable for you and well inside our working
           hours, with the icon marking what that time is on our side.
         </p>
-        <p className="tabular-clock text-sm text-white/60">
+        <p className="tabular-clock text-sm font-medium text-ink/60">
           {dhakaNow
             ? `${dhakaNow} in Dhaka right now — ${openNow ? "we're online." : "we reopen at 10:00 AM."}`
             : "10:00 AM – 12:00 AM (GMT+6), every day."}
@@ -210,35 +209,35 @@ export function AvailabilityWorldwide() {
           return (
             <div
               key={c.city}
-              className="rounded-2xl border border-white/12 bg-white/[0.04] p-5 transition-colors duration-200 hover:border-amber-brand/40"
+              className="rounded-2xl border border-navy/10 bg-white/70 p-5 shadow-[0_18px_50px_-30px_rgba(12,22,44,0.18)] transition-colors duration-200 hover:border-amber-brand/50"
             >
               <div className="flex items-start gap-4">
                 <span
-                  className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-amber-brand/35 bg-amber-brand/[0.07] text-amber-brand"
+                  className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-amber-brand/40 bg-white text-orange-brand"
                   aria-label={meta.label}
                 >
                   <Icon className="h-[22px] w-[22px]" />
                 </span>
                 <div className="min-w-0 flex-1">
-                  <p className="font-heading text-lg font-medium text-white">
+                  <p className="font-heading text-lg font-medium text-ink">
                     {c.city}
                     {c.hq && (
-                      <span className="ml-2 rounded-full border border-amber-brand/40 px-2 py-0.5 align-middle text-[9px] font-semibold uppercase tracking-[0.16em] text-amber-brand">
+                      <span className="ml-2 rounded-full border border-amber-brand/50 bg-amber-brand/[0.08] px-2 py-0.5 align-middle text-[9px] font-semibold uppercase tracking-[0.16em] text-navy">
                         HQ
                       </span>
                     )}
                   </p>
-                  <p className="text-xs text-white/55">{c.country}</p>
+                  <p className="text-xs text-ink/60">{c.country}</p>
                 </div>
               </div>
-              <div className="mt-4 border-t border-white/10 pt-4">
-                <p className="tabular-clock text-[15px] font-medium text-white">
+              <div className="mt-4 border-t border-navy/10 pt-4">
+                <p className="tabular-clock text-[15px] font-medium text-ink">
                   {w ? w.local : "—"}
                 </p>
-                <p className="mt-1 text-[11px] font-medium uppercase tracking-[0.16em] text-white/50">
+                <p className="mt-1 text-[11px] font-medium uppercase tracking-[0.16em] text-ink/55">
                   {w ? meta.label : "Your local window"}
                 </p>
-                <p className="tabular-clock mt-2 text-xs font-medium text-white/60">
+                <p className="tabular-clock mt-2 text-xs font-medium text-ink/60">
                   {w ? `That's ${w.ours} for us (GMT+6)` : "10:00 AM – 12:00 AM for us (GMT+6)"}
                 </p>
               </div>
@@ -247,24 +246,24 @@ export function AvailabilityWorldwide() {
         })}
 
         {/* closer card — every timezone not listed */}
-        <div className="rounded-2xl border border-dashed border-white/20 bg-transparent p-5">
+        <div className="rounded-2xl border border-dashed border-navy/25 bg-transparent p-5">
           <div className="flex items-start gap-4">
-            <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-white/20 text-white/80">
+            <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-navy/15 bg-white/60 text-navy/70">
               <IconMoonStars className="h-[22px] w-[22px]" />
             </span>
             <div className="min-w-0 flex-1">
-              <p className="font-heading text-lg font-medium text-white">
+              <p className="font-heading text-lg font-medium text-ink">
                 Somewhere else?
               </p>
-              <p className="text-xs text-white/55">Every timezone covered</p>
+              <p className="text-xs text-ink/60">Every timezone covered</p>
             </div>
           </div>
-          <div className="mt-4 border-t border-white/10 pt-4">
-            <p className="text-[13px] leading-relaxed text-white/75">
+          <div className="mt-4 border-t border-navy/10 pt-4">
+            <p className="text-[13px] leading-relaxed text-ink/70">
               Email reaches us around the clock —{" "}
               <a
                 href={`mailto:${CONTACT.email}`}
-                className="text-amber-brand transition-colors hover:text-white"
+                className="text-navy underline decoration-navy/30 underline-offset-[3px] transition-colors hover:decoration-amber-brand"
               >
                 {CONTACT.email}
               </a>
