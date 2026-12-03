@@ -175,6 +175,14 @@ system. If you touch one, mirror the change in the other.
   - `atTop`: scrollY ≤ 40 → mobile logo/MENU enlarged (first screen).
   - `hidden`: y ≤ 96 never hides; dy > 2 hides; dy < -2 shows
     (hair-trigger, client request).
+  - `revealHeader()` — brings the header home after a programmatic
+    anchor jump (client request, 2026-12): clicking the hero's
+    "Scroll down" (or any in-page anchor) lands the section FLUSH with
+    the top of the page (offset 0 — the header floats in the section's
+    own top padding) and the header SHOWS once the glide settles; the
+    hide/show rhythm above resumes untouched afterwards. Arriving by
+    real scrolling keeps the header's own logic (scrolling down = still
+    hidden at arrival).
 - `theme.ts` — resolves whether the pill's viewport band (y 8..80)
   is majority-covered by a `[data-header-theme="light"]` section.
   Sections opt in: hero dark, capabilities light, footer dark; absence
@@ -638,6 +646,37 @@ wordmark via potrace, IoU 0.997). Never redraw the logo.
       headline, rating centered above meta bar); cluster measured at
       1920: rating 1165–1413, button 1445–1620 (container right edge),
       meta top 1007; clean `next build`.
+
+30. **Click-jump behavior: section flush at the top + header showing
+    (client request: "when Scroll down is clicked from the hero, on
+    mobile and PC alike, the next section must start exactly at the top
+    of the page; arriving by CLICK (no manual scrolling) the header
+    must be present in the marked header space; the up = show /
+    down = hide rhythm stays as before; arriving by real scrolling
+    keeps the header's own logic").**
+    - The old anchor glide landed sections 88/96px below the top
+      (header-clearing offset) and the jump read as scroll-down, so the
+      header stayed hidden — exactly the client's two screenshots
+      (section at top, empty header space).
+    - `smooth-scroll.tsx`: offset is now 0 — sections land flush; Lenis
+      `onComplete` fires `revealHeader()`. Reduced-motion path (Lenis
+      off, CSS-smooth anchors — this IS the client's PC): a native
+      click handler polls until scrollY settles (≤1.5s cap) and calls
+      `revealHeader()` too, so the behavior is identical on every
+      device.
+    - `header/state.ts`: new exported `revealHeader()` — syncs `lastY`
+      and flips `hidden` to false through the one shared store (both
+      device trees react via `useSyncExternalStore`); no second scroll
+      listener. Only real anchors get the treatment (the site's true
+      in-page anchors are `#top` and `#capabilities`).
+    - **Verified (all pass):** PC click-jump → `capTop 0` + header
+      visible; wheel-down after → hidden; wheel-up → visible (rhythm
+      resumed); manual wheel arrival → header still hidden (own logic);
+      mobile 390 click-jump → `capTop 0` + visible; reduced-motion PC
+      click-jump → `capTop 0` + visible; `tsc` clean; clean `next
+      build`. Screenshots of the after-jump state match the client's
+      marked header space (section-aware ink pill over the light
+      capabilities section).
 
 ---
 

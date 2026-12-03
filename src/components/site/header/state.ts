@@ -82,3 +82,18 @@ export function useHeaderState() {
   );
   return { hidden, scrolled, atTop };
 }
+
+/**
+ * Bring the header home after a programmatic anchor jump (client request,
+ * 2026-12): clicking the hero's "Scroll down" (or any in-page link) lands
+ * the next section flush with the top of the page and the header must be
+ * SHOWING in the header space there. Afterwards the normal up = show /
+ * down = hide rhythm resumes untouched — arriving by real scrolling keeps
+ * the header's own logic, this only covers the click-jump arrival.
+ */
+export function revealHeader() {
+  lastY = window.scrollY;
+  if (!stateHidden) return;
+  stateHidden = false;
+  listeners.forEach((l) => l());
+}
