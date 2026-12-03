@@ -372,9 +372,10 @@ src/
                           Talk-to-us + 4.9 rating, meta bar
     capabilities.tsx    — light section: heading, 4 capability rows, CSS dashboard mockup, 4 real stat cards
     footer.tsx          — brand + socials, Sitemap & Company columns (side-by-side on mobile),
-                          corporate hairline-row "Get in touch" (bare icons,
-                          tracked micro-labels, Start-a-conversation CTA), credit
-                          line; FLAT navy, zero gradient decoration (log 39)
+                          corporate hairline-row "Get in touch": the single hotline (icon +
+                          +880 1410 788786) sits NEXT TO the heading on every device, then
+                          Email-us row + Start-a-conversation CTA (Call-us & Based-in rows
+                          removed, log 41), credit line; FLAT navy, zero gradient decoration (log 39)
     logo.tsx            — Logo + LogoMark (inline SVG, traced 1:1 geometry)
     icons.tsx           — ORIGINAL brand icon set (add new icons here, follow §2.1.6)
     smooth-scroll.tsx   — Lenis butter-smooth scrolling + anchor glide (reduced-motion safe)
@@ -1159,6 +1160,37 @@ wordmark via potrace, IoU 0.997). Never redraw the logo.
       Explore gradient intact); vision review of both devices positive
       (heading large+bold, neon button with navy contents, links regular
       size); clean `tsc` + `next build` (11 routes).
+
+---
+
+41. **Footer hotline — one number beside the "Get in touch" heading,
+    "Based in" removed (client request, 2026-12-03: "Get in touch এর
+    পাশে Call us বসাও মোবাইল ভিউতে। পাশাপাশি। মোবাইল নাম্বার বসবে একটাই।
+    আর সেটা দেবে +8801410788786। নাম্বারের আগে আইকন বসাবে। Based in
+    সেকশনটা বাদ দিবে")।**
+    - **Hotline promoted to the heading row:** the "Get in touch" column
+      heading now shares its row with a `tel:` link — `IconPhone`
+      (h-3.5, bare, inherits currentColor) FIRST, then **one** number,
+      `+880 1410 788786`, at the approved footer value style (15px/500,
+      `tabular-clock`, white → amber hover). Flex `justify-between` +
+      `flex-wrap`: heading left, hotline right, side by side on mobile
+      (390) and desktop alike; below ~330px content the hotline wraps
+      gracefully (no overflow ever).
+    - **Removed at client request:** the old "Call us" row (two numbers:
+      +880 9678 791213 / +880 1410 177888) and the whole "Based in" row
+      (Dhaka · Singapore + caption) — `IconGlobe` import dropped. The
+      contact column is now heading+hotline, Email-us row, Start-a-
+      conversation CTA.
+    - **Verified (DOM, 1280/1920/390/360 + /about at 390):** hotline
+      present with icon as first child, same row (top/bottom overlap +
+      left > heading.right, centers aligned <2.5px); old hotlines 0;
+      "Based in"/Dhaka/Singapore text gone; Email + Start-a-conversation
+      intact; heading 13px/600/0.18em unchanged (log 39 lock respected);
+      zero horizontal overflow at every width incl. 320 (wrap only);
+      hero h1 600 regression green; zero console errors; vision review
+      of the mobile shot confirms all four client points (the "pill
+      overlap" note is just the fixed header over the scrolled footer —
+      by design); clean `tsc` + `next build` (11 routes).
 
 ---
 

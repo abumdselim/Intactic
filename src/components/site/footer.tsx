@@ -5,7 +5,6 @@ import { Logo } from "./logo";
 import {
   IconDownload,
   IconFacebook,
-  IconGlobe,
   IconLinkedIn,
   IconMail,
   IconPhone,
@@ -189,9 +188,22 @@ export function Footer() {
 
           {/* contact — corporate grade (client request, 2026-12-03):
               chip boxes removed, icons bare next to tracked micro-labels,
-              hairline-separated rows, closing with the /contact CTA. */}
+              hairline-separated rows, closing with the /contact CTA.
+              Update (client request, 2026-12-03, log 41): the single
+              hotline sits NEXT TO the heading — phone icon first, one
+              number only, side by side on mobile too; the old two-number
+              "Call us" row and the "Based in" row are removed. */}
           <div>
-            <ColumnHeading>Get in touch</ColumnHeading>
+            <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-2">
+              <ColumnHeading>Get in touch</ColumnHeading>
+              <a
+                href="tel:+8801410788786"
+                className="tabular-clock inline-flex items-center gap-2 text-[15px] font-medium text-white transition-colors hover:text-amber-brand"
+              >
+                <IconPhone className="h-3.5 w-3.5" />
+                +880 1410 788786
+              </a>
+            </div>
             <div className="mt-6 flex flex-col">
               <ContactRow label="Email us" Icon={IconMail} first>
                 <a
@@ -200,32 +212,6 @@ export function Footer() {
                 >
                   hello@intactic.net
                 </a>
-              </ContactRow>
-
-              <ContactRow label="Call us" Icon={IconPhone}>
-                <div className="flex flex-col gap-1">
-                  <a
-                    href="tel:+8809678791213"
-                    className="tabular-clock text-[15px] font-medium text-white transition-colors hover:text-amber-brand"
-                  >
-                    +880 9678 791213
-                  </a>
-                  <a
-                    href="tel:+8801410177888"
-                    className="tabular-clock text-[15px] font-medium text-white transition-colors hover:text-amber-brand"
-                  >
-                    +880 1410 177888
-                  </a>
-                </div>
-              </ContactRow>
-
-              <ContactRow label="Based in" Icon={IconGlobe}>
-                <p className="font-heading text-[15px] font-medium text-white">
-                  Dhaka <span className="text-white/70">·</span> Singapore
-                </p>
-                <p className="mt-1 text-xs text-white/85">
-                  Serving clients globally, across time zones.
-                </p>
               </ContactRow>
 
               {/* corporate conversion path — the one action of the block */}
