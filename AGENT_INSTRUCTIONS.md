@@ -1972,6 +1972,46 @@ wordmark via potrace, IoU 0.997). Never redraw the logo.
     (home 1440/1024/768/390 + hover, edtech detail 1440+390, telecom
     detail 1440).
 
+55. **FINAL MERGE — the client's pick (2026-12-03): home = v1, detail
+    pages = v2's professional configs ("হোমপেজে আমি v1 মানে আগের
+    ডীজাইনটাই বেশি উপভোগ করেছি... ব্রান্ডকে শুধু কর্পোরেট দেখালেই
+    হবেনা এটাকে জীবন্তও মনে হতে হবে... ভি২ থেকে যেসব কনফিগারেশন
+    খুব প্রফেশনাল মানের হয়েছে সেইসব নিয়ে ভি১ এর সাথে কোলাব"):** branch
+    `industries-final` (from industries-redesign-v2). The HOME restores
+    v1 exactly — industries.tsx + globals.css + the v1 abstract card
+    WebPs/SVGs checked out verbatim from branch industries-redesign
+    (warm/cool checkerboard #FF7A18→#FFC857 / #22D3EE→#3B82F6,
+    #050A18 canvas/veil/pill text, v1-scene alts; diff vs v1 branch is
+    empty — verified). KEPT from v2 — every config that proved out on
+    the detail pages: the isometric 16:10 hero art in the hero panel
+    (/images/industries/{slug}-hero.webp, 1600×1000, eager, explicit
+    dims, honest per-scene alts, unknown-slug photo fallback), the OG
+    JPEGs derived per industry ({slug}-hero-og.jpg), and the fully
+    clean lint (the stale eslint-disable stays removed — it died in
+    v2's page-shell hero rewrite, which this branch keeps). KNOWN
+    TRADE-OFF, documented for the client: home speaks v1's abstract
+    gradient language, detail heroes speak v2's isometric language —
+    the client's explicit pick; both share the navy canvas and the
+    brand's warmth, and each surface stays internally consistent
+    (home: one abstract family + checkerboard rhythm; detail: one
+    isometric family + brand amber). Old photoreal files kept until
+    push approval. NOT PUSHED — awaiting the client's word on
+    `industries-final`. VERIFIED — tsc clean, eslint fully clean,
+    production build clean; diff vs industries-redesign EMPTY for
+    industries.tsx + globals.css (home restored verbatim); diff vs
+    industries-redesign-v2 EMPTY for page-shell.tsx + [slug]/page.tsx
+    (detail configs kept verbatim); DOM-probed at 1440/1024/768/390:
+    4/2/2/1 columns, 20→24px gaps, ratio 0.800, checkerboard EXACTLY
+    v1 (FF7A18·22D3EE·FF7A18·22D3EE · 22D3EE·FF7A18·22D3EE·FF7A18),
+    0px overflow at every width; 8/8 v1 card WebPs loaded (1200×1500,
+    lazy, v1-scene alts); hover: translateY(-5px), warm #FF7A18 border
+    45%, glow 35%, image scale 1.04, pill fill 100%×100%, text
+    rgb(5,10,24), arrow translateX(4px); detail pages at 1440+390:
+    v2 hero WebPs 1600×1000 loaded, aspect 1.600, SVG scene + stat
+    strip intact, 0px overflow; zero console/page errors; screenshots
+    in download/screenshots/industries-final/ (home 1440/1024/768/390 +
+    hover, edtech detail 1440+390, telecom detail 1440).
+
 ---
 
 53. **Production migration to Cloudflare Workers + the deploy-pipeline
