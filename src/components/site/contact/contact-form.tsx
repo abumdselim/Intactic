@@ -34,7 +34,7 @@ const BUDGETS = [
 const FIELD =
   "w-full rounded-xl border border-white/15 bg-white/[0.05] px-4 py-3.5 text-[15px] text-white placeholder:text-white/40 outline-none transition-colors duration-200 focus:border-amber-brand/70 focus:bg-white/[0.07]";
 const LABEL =
-  "mb-2 block text-[11px] uppercase tracking-[0.2em] text-white/75";
+  "mb-2 block text-[11px] font-medium uppercase tracking-[0.2em] text-white/75";
 
 export function ContactForm() {
   const [values, setValues] = useState({
@@ -200,7 +200,7 @@ export function ContactForm() {
       <div className="mt-7 flex flex-col items-start gap-4 sm:flex-row sm:items-center sm:justify-between">
         <button
           type="submit"
-          className="bg-gradient-brand inline-flex items-center gap-2.5 rounded-full px-7 py-3.5 text-sm font-medium text-white transition-transform duration-200 hover:scale-[1.03] active:scale-[0.98]"
+          className="bg-gradient-brand inline-flex items-center gap-2.5 rounded-full px-7 py-3.5 text-sm font-semibold text-white transition-transform duration-200 hover:scale-[1.03] active:scale-[0.98]"
         >
           <TrailArrow className="h-3 w-[24px]" />
           Send the inquiry

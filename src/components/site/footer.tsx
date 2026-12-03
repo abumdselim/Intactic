@@ -23,6 +23,7 @@ const COMPANY = [
   { label: "About us", href: "/about" },
   { label: "Contact", href: "/contact" },
   { label: "Privacy Policy", href: "/privacy" },
+  { label: "Cookies Policy", href: "/cookies" },
   { label: "Terms & Conditions", href: "/terms" },
 ];
 
@@ -169,12 +170,12 @@ export function Footer() {
                   <IconMail className="h-[17px] w-[17px]" />
                 </span>
                 <div>
-                  <p className="text-[10px] uppercase tracking-[0.2em] text-white/85">
+                  <p className="text-[10px] font-medium uppercase tracking-[0.2em] text-white/85">
                     Email us
                   </p>
                   <a
                     href="mailto:hello@intactic.net"
-                    className="font-heading mt-1 block text-[15px] text-white transition-colors hover:text-amber-brand"
+                    className="font-heading mt-1 block text-[15px] font-medium text-white transition-colors hover:text-amber-brand"
                   >
                     hello@intactic.net
                   </a>
@@ -187,19 +188,19 @@ export function Footer() {
                   <IconPhone className="h-[17px] w-[17px]" />
                 </span>
                 <div>
-                  <p className="text-[10px] uppercase tracking-[0.2em] text-white/85">
+                  <p className="text-[10px] font-medium uppercase tracking-[0.2em] text-white/85">
                     Call us
                   </p>
                   <div className="mt-1 flex flex-col gap-0.5">
                     <a
                       href="tel:+8809678791213"
-                      className="tabular-clock text-[15px] text-white transition-colors hover:text-amber-brand"
+                      className="tabular-clock text-[15px] font-medium text-white transition-colors hover:text-amber-brand"
                     >
                       +880 9678 791213
                     </a>
                     <a
                       href="tel:+8801410177888"
-                      className="tabular-clock text-[15px] text-white transition-colors hover:text-amber-brand"
+                      className="tabular-clock text-[15px] font-medium text-white transition-colors hover:text-amber-brand"
                     >
                       +880 1410 177888
                     </a>
@@ -213,10 +214,10 @@ export function Footer() {
                   <IconGlobe className="h-[17px] w-[17px]" />
                 </span>
                 <div>
-                  <p className="text-[10px] uppercase tracking-[0.2em] text-white/85">
+                  <p className="text-[10px] font-medium uppercase tracking-[0.2em] text-white/85">
                     Based in
                   </p>
-                  <p className="font-heading mt-1 text-[15px] text-white">
+                  <p className="font-heading mt-1 text-[15px] font-medium text-white">
                     Dhaka <span className="text-white/70">·</span> Singapore
                   </p>
                   <p className="mt-0.5 text-xs text-white/85">

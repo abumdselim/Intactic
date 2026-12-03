@@ -215,7 +215,7 @@ function ProductMockup() {
         <p className="text-[10px] uppercase tracking-wider text-white/45">
           Sprint velocity
         </p>
-        <p className="font-serif-display text-2xl italic text-amber-brand">+38%</p>
+        <p className="font-accent text-2xl text-amber-brand">+38%</p>
       </motion.div>
       <motion.div
         initial={{ opacity: 0, y: 20 }}
@@ -227,7 +227,7 @@ function ProductMockup() {
         <p className="text-[10px] uppercase tracking-wider text-white/45">
           Avg. delivery
         </p>
-        <p className="font-serif-display text-2xl italic text-white">
+        <p className="font-accent text-2xl text-white">
           6 <span className="text-sm">weeks</span>
         </p>
       </motion.div>
@@ -252,7 +252,7 @@ export function Capabilities() {
               whileInView="show"
               viewport={{ once: true, margin: "-80px" }}
               custom={0}
-              className="font-heading text-4xl font-medium leading-[1.08] tracking-tight text-ink md:text-6xl"
+              className="font-heading text-4xl font-semibold leading-[1.08] tracking-tight text-ink md:text-6xl"
             >
               Everything your Business needs,{" "}
               <span className="text-ink/45">under one roof.</span>
@@ -310,7 +310,7 @@ export function Capabilities() {
             >
               <a
                 href="#services"
-                className="bg-gradient-brand inline-flex items-center gap-3 rounded-full px-7 py-3.5 text-[15px] font-medium text-white transition-transform duration-200 hover:scale-[1.04]"
+                className="bg-gradient-brand inline-flex items-center gap-3 rounded-full px-7 py-3.5 text-[15px] font-semibold text-white transition-transform duration-200 hover:scale-[1.04]"
               >
                 <TrailArrow />
                 Explore our services
@@ -344,7 +344,7 @@ export function Capabilities() {
               >
                 <stat.icon className="h-7 w-7 text-navy transition-colors duration-300 group-hover:text-orange-brand" />
               </span>
-              <p className="font-heading mt-5 text-[2.6rem] font-semibold leading-none tracking-tight text-navy tabular-nums md:text-[3.1rem]">
+              <p className="font-heading mt-5 text-[2.6rem] font-bold leading-none tracking-tight text-navy tabular-nums md:text-[3.1rem]">
                 {stat.value}
               </p>
               <span

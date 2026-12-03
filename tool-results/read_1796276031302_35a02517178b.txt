@@ -1,0 +1,1019 @@
+     1→# INTACTIC — Design Philosophy & Agent Instructions
+     2→
+     3→> **Read this file first, completely, before touching any code.**
+     4→> This is the single source of truth for the Intactic brand, its design
+     5→> philosophy, every decision made so far, and the rules any future AI agent
+     6→> (or human developer) must follow when continuing this project.
+     7→
+     8→---
+     9→
+    10→## 0. GOLDEN RULE — device isolation (client directive, 2026-12-03)
+    11→
+    12→> **A change made FOR one device view must NEVER affect another view.**
+    13→> A PC-only change must not move, resize or restyle the mobile (or
+    14→> tablet) view in any way, and a mobile-only change must not touch the
+    15→> PC view. Implement with the device-split pattern (§2.3) or strictly
+    16→> scoped responsive classes (`md:` for PC-only; a bare/unprefixed class
+    17→> only when both views genuinely share the change — never let one view
+    18→> inherit a change meant for the other). Before finishing ANY
+    19→> view-targeted change, re-verify the OTHER view's geometry in a real
+    20→> browser (1920 and 390 probes) and record both results in the work
+    21→> log. This rule outranks convenience — no shared-class shortcuts.
+    22→
+    23→---
+    24→
+    25→## 1. What this project is
+    26→
+    27→**Intactic** (Intactic Group) is a design-led software design & development
+    28→company. This repository contains its marketing website.
+    29→
+    30→| | |
+    31→|---|---|
+    32→| Brand | Intactic / Intactic Group |
+    33→| Domain | **intactic.tech** (live target) |
+    34→| Stack | Next.js 16 + TypeScript + Tailwind CSS 4 + framer-motion + shadcn scaffolding |
+    35→| Language of the site | English (demo content) |
+    36→| Deployment | Cloudflare Pages, CI/CD via GitHub Actions |
+    37→| Inspiration | musemind.com — for *quality bar only*. **Never copy** their layout, icons or content. |
+    38→
+    39→Contact facts (real, never invent alternatives):
+    40→
+    41→- Email — `hello@intactic.net`
+    42→- Facebook — `facebook.com/getintactic` (@getintactic)
+    43→- LinkedIn — `linkedin.com/company/intacticgroup` (Intactic Group)
+    44→- Phone — `+880 9678 791213` and `+880 1410 177888`
+    45→- Based in — Dhaka · Singapore, remote-first
+    46→- Legal credit line — `© Intactic Group 2026. All rights reserved.`
+    47→
+    48→---
+    49→
+    50→## 2. Design philosophy — "Simplicity with innovative unique design is modernism"
+    51→
+    52→The client's own words define the aesthetic. Every decision below derives
+    53→from it. When you face a choice, pick the option that is **simpler, calmer,
+    54→and more intentional** — not the one with more features.
+    55→
+    56→### 2.1 Core principles
+    57→
+    58→1. **One signature element per section.** Each section may have exactly one
+    59→   distinctive/innovative element (e.g. the bouncing chevron, the accordion
+    60→   mega-menu, the gradient hairline). Everything else stays quiet. Never two
+    61→   competing heroics.
+    62→2. **Depth beats noise.** Dark sections are deep navy with soft aurora
+    63→   gradients and a subtle noise overlay — never flat black, never loud.
+    64→3. **Honest data only.** The company is new. NEVER fake numbers. Real facts:
+    65→   4 live functional products, 98% client return rate, ~5 focused
+    66→   high-ROI industries (Bangladesh context), 100% in-house team. No invented
+    67→   years-of-experience, no invented client counts. If a number is unknown,
+    68→   use a qualitative claim or omit it.
+    69→4. **Butter-smooth motion.** All animation is transform/opacity only
+    70→   (60fps, GPU-safe). Standard ease: `[0.32, 0.72, 0, 1]` for menus,
+    71→   `[0.22, 1, 0.36, 1]` for reveals. Micro-displacements (≤16px), no big
+    72→   jumps. Scroll-lock must compensate scrollbar width (`paddingRight`).
+    73→5. **Viewport-exact hero.** The hero always fills exactly the first screen
+    74→   on ANY phone (`100svh` via the `.hero-vh` utility + `@supports` fallback,
+    75→   min-height 540px on `100vh`). The next section must never peek.
+    76→6. **Original iconography.** Icons are hand-drawn SVGs in
+    77→   `src/components/site/icons.tsx` — 24px grid, 1.6 stroke, round caps, one
+    78→   filled "pixel" accent each (echoing the logo's pixel motif). Never import
+    79→   lucide icons into brand UI (the star rating uses lucide's `Star` only,
+    80→   that is accepted). Never copy Musemind or any icon library verbatim.
+    81→7. **Responsive-first, not desktop-shrunk.** Every element has explicit
+    82→   mobile sizing (`h-16 sm:h-[68px] md:h-[72px]` pattern). The mega menu
+    83→   must never overflow or clip on any phone (scrollable content area +
+    84→   `overscroll-contain` as a safety net).
+    85→8. **Centered simplicity on mobile.** Single focus elements (like the
+    86→   scroll indicator) sit exactly centered on mobile; bars spread only from
+    87→   `sm:` up. No decorative rules/lines where whitespace can do the job —
+    88→   "নিচের লাইন দরকার নাই" (the client removed a hairline for this reason).
+    89→9. **Type hierarchy is fixed.** Inter Tight (`font-heading`) for
+    90→   headings/UI labels — corporate neo-grotesk display face in the
+    91→   PP Neue Montreal class (Musemind-style), swapped in at the client's
+    92→   request — Inter for body, Instrument Serif italic (`font-serif-display`)
+    93→   ONLY for large stat numerals. Uppercase micro labels use
+    94→   `tracking-[0.18em–0.22em]` at 10–12px.
+    95→10. **Approval flow.** The client approves section by section, with mobile
+    96→    and desktop screenshots. Build → screenshot → show → wait. Never batch
+    97→    unapproved sections into the live site.
+    98→11. **The header is a living pill, not a bar (2026-12 client doctrine).**
+    99→    - **First screen = freedom.** At page entry there is NO pill on ANY
+   100→      device — the free cluster (logo / links / MENU / CTA) floats bare
+   101→      over the hero. The pill is BORN the moment scrolling starts (12px).
+   102→    - **Inversion, not shadow.** The pill inverts against whatever section
+   103→      floats beneath it — dark section → WHITE pill + navy `#0c162c`
+   104→      contents; light section → INK `#12131a` pill + white contents.
+   105→      ZERO drop shadow anywhere around the pill on any device — separation
+   106→      comes from the solid fill alone.
+   107→    - **Hair-trigger hide/show.** A 2px/frame down-drift floats the pill
+   108→      away; the lightest up-flick glides it home — butter glide springs
+   109→      (low stiffness, high damping, real mass), monotonic settle, never a
+   110→      bounce, never hidden while a menu/dropdown is open.
+   111→    - **Links: normal + bright.** Header links are `font-normal`, never
+   112→      bold, never gray/muted — always the FULL foreground color.
+   113→12. **Hero doctrine: everything fixed, one living element.** All hero
+   114→    elements stay absolutely still (zero layout shift, ever). The ONLY
+   115→    motion inside the content is the rotating headline: short,
+   116→    character-controlled phrases (~13ch, wrapping to the same 3 lines
+   117→    below md and the same 2 lines at md+) cycling every 4s with a sync
+   118→    char-level crossfade — and per the 2026-12 client directive it runs on
+   119→    EVERY device (it no longer freezes under `prefers-reduced-motion`;
+   120→    every other reduced-motion behavior on the site is untouched). PC
+   121→    arrangement (client-marked, 2026-12): CTA row only below md; at md+ the
+   122→    rating + "Talk to us" sit in a right-aligned cluster directly above the
+   123→    meta bar. Vertical placement on PC: the heading sits comfortably below
+   124→    the header (top padding `md:pt-[9.5rem] xl:pt-[11rem]` + `my-auto`
+   125→    centering) — never leaning toward the header.
+   126→13. **Physics, not durations (frame-rate independence).** Every animated
+   127→    interaction uses springs (stiffness/damping/mass) so the feel is
+   128→    identical on 60Hz and 144Hz displays. `prefers-reduced-motion` snaps
+   129→    everything instantly. Color theme crossfades ride ONE spring value per
+   130→    component ("mood"), never per-property duration loops.
+   131→
+   132→### 2.2 Brand tokens (globals.css)
+   133→
+   134→| Token | Value | Use |
+   135→|---|---|---|
+   136→| `--navy` / `bg-navy` | `#0c162c` | Primary brand navy |
+   137→| `--navy-deep` / `bg-navy-deep` | `#070f20` | Hero/footer background, also `html` background (prevents white flash at page bottom) |
+   138→| `--navy-soft` / `bg-navy-soft` | lighter navy | Mockup panels |
+   139→| `--amber-brand` | `#f5a524` | Accent 1 (hover, highlights) |
+   140→| `--orange-brand` | `#ff7a29` | Accent 2 (labels, icons hover) |
+   141→| `--grad-brand` | navy → amber → orange | `.bg-gradient-brand`, `.text-gradient-brand`, `.ring-gradient-brand-light`, `.bg-gradient-brand-soft` |
+   142→| Light section surface | `#d9eaf3` | Capabilities background (`text-ink`) |
+   143→| Utilities | `.noise-overlay`, `.dot-rule` (light) / `.dot-rule-dark` (dark), `.tabular-clock`, `.hero-vh`, aurora keyframes `aurora-1..4` | |
+   144→
+   145→Dark → light rhythm: Hero (deep navy) → Capabilities (light `#d9eaf3`) →
+   146→future sections alternate deliberately → Footer (deep navy with blurred
+   147→gradient watermark + gradient hairline on top).
+   148→
+   149→### 2.3 Device-view pattern (site-wide)
+   150→
+   151→Where a section genuinely needs a different design per device (not just
+   152→responsive sizing), split it into a folder:
+   153→
+   154→```
+   155→src/components/site/<section>/
+   156→  index.tsx     — orchestrator ONLY: mounts desktop + mobile, no UI itself
+   157→  desktop.tsx   — PC design; root element carries `hidden md:block`
+   158→  mobile.tsx   — phone design; root wrapper carries `md:hidden`
+   159→  *.data.ts     — shared content/config (single source of truth)
+   160→  shared.tsx    — (optional) small pieces used by both
+   161→```
+   162→
+   163→Rules (fixed, do not deviate):
+   164→- The ONLY device split is the Tailwind `md` (768px) breakpoint, site-wide.
+   165→  One breakpoint everywhere = the site never mixes device modes.
+   166→- Both trees always mount; CSS does the switching. No JS/UA sniffing,
+   167→  no hydration flash, no duplicated scroll listeners in the hidden tree.
+   168→- Within each tree, size with `sm:` for phones-landscape/tablet-tall only;
+   169→  never carry dead `md:`/`lg:` chains — the other device owns those.
+   170→- Effects with side costs (scroll-lock, intervals) live in the tree that
+   171→  uses them, and are cleaned up on unmount.
+   172→- Cross-device shared runtime state (scroll position etc.) lives in ONE
+   173→  module-level store inside the folder (see `header/state.ts`): a single
+   174→  window listener feeding both trees via `useSyncExternalStore` — never
+   175→  duplicate side-effect listeners per tree.
+   176→- A section that does NOT need two designs stays a single `section.tsx`
+   177→  file. Splitting is the exception, not the default.
+   178→- First user of the pattern: `src/components/site/header/` (desktop:
+   179→floating pill + inline nav + popover dropdowns; mobile: floating pill +
+   180→full-screen accordion overlay).
+   181→
+   182→### 2.4 The header pill system — complete spec (2026-12, client-approved)
+   183→
+   184→Both `header/desktop.tsx` and `header/mobile.tsx` implement the SAME
+   185→system. If you touch one, mirror the change in the other.
+   186→
+   187→**Shared runtime (never duplicate listeners):**
+   188→- `state.ts` — ONE window scroll listener → `useSyncExternalStore`:
+   189→  - `scrolled`: HYSTERESIS — pill is born past 12px, dies only at
+   190→    scrollY ≤ 6 (2026-12-03, no-flash directive). A single 12px
+   191→    threshold could flap and replay the shell birth/death.
+   192→  - `atTop`: scrollY ≤ 40 → mobile logo/MENU enlarged (first screen).
+   193→  - `hidden`: y ≤ 96 never hides; dy > 2 hides; dy < -2 shows
+   194→    (hair-trigger, client request).
+   195→  - `beginAnchorGlide()` / `endAnchorGlide()` — the click-jump ride
+   196→    (client request, 2026-12): clicking "Scroll down" (any in-page
+   197→    anchor) lands the section FLUSH with the top of the page (offset 0)
+   198→    and the header RIDES the whole glide — visible from click to
+   199→    landing, mood crossfading moment-by-moment, no hide→show flicker —
+   200→    with a cubic in-out ease (soft launch, soft landing). The ride ends
+   201→    on completion / hard cap / real wheel-touch input, then the
+   202→    hide/show rhythm above resumes untouched. Arriving by real
+   203→    scrolling keeps the header's own logic (scrolling down = still
+   204→    hidden at arrival).
+   205→- `theme.ts` — resolves whether the pill's viewport band (y 8..80)
+   206→  is majority-covered by a `[data-header-theme="light"]` section.
+   207→  Sections opt in: hero dark, capabilities light, footer dark; absence
+   208→  of the attribute = dark. Returns binary `overLight`; each component
+   209→  tweens it with a monotonic expo-out crossfade (0.22s).
+   210→
+   211→**The birth/death choreography (2026-12-03 — supersedes the old mood
+   212→spring; see work log 35):** TWO motion values per component, both
+   213→animated imperatively (`animate()`) with direction-aware MONOTONIC
+   214→tweens — never a spring, never a color-alpha interpolation:
+   215→- `mood` (0 free · 1 ink · 2 white) — drives the CONTENTS colors
+   216→  (`fg`, MENU text, dots) through `useTransform` 3-stop ranges.
+   217→- `fillSel` (1 ink · 2 white) — selects the opaque fill LAYER SET
+   218→  (shell + MENU mini-pill + dots chip, each TWO opaque layers
+   219→  crossfaded by opacity) and HOLDS its value through a death, so every
+   220→  fill fades through exactly ONE alpha path (its own layer opacity).
+   221→- DEATH (pill → free): contents colors lead (0.14s expo-out) while the
+   222→  fill dissolves with a slow start (0.22s ease-in-out) — the luminance
+   223→  crossing is ~1 frame, no flash, no blink, total ≈ 220ms.
+   224→- BIRTH (free → pill): fill materializes crisp (0.2s expo-out); contents
+   225→  colors flip 0.05s later (0.14s expo-out).
+   226→- INVERSION (ink ↔ white while scrolled): both values crossfade
+   227→  0.22s expo-out — opaque ↔ opaque, always readable.
+   228→- mood 0 — first screen: transparent shell, WHITE contents.
+   229→- mood 1 — pill over LIGHT section: INK `#12131a` shell, white contents.
+   230→- mood 2 — pill over DARK section: WHITE `#ffffff` shell, navy
+   231→  `#0c162c` contents.
+   232→Shell fade: `absolute inset-0 rounded-full` behind the contents,
+   233→born/dissolved via opacity + scale 0.97→1 — SHELL_BIRTH 0.2s expo-out /
+   234→SHELL_DEATH 0.22s ease-in-out (monotonic tweens). NO box-shadow
+   235→anywhere on the shell.
+   236→
+   237→**Feel constants:**
+   238→- Both devices HIDE_SPRING `{320, 34, 0.9}` (critical damping, ζ=1.0)
+   239→  + opacity fade + scale 0.97.
+   240→- Verified glide sample (50ms): 0,0,0,−1,−7,−59,−81,−95,−102,−106,
+   241→  −107,−108 — monotonic settle, zero bounce.
+   242→- Never hide while a dropdown/menu is open (desktop checks
+   243→  `activeLink`, mobile's overlay lives outside the header motion).
+   244→- `useReducedMotion` → all transitions snap (`{duration: 0}`).
+   245→
+   246→**Contents styling (client doctrine):** links `font-normal`, always
+   247→full-brightness `fg` (motion-value color; muted states via span
+   248→`opacity-*` only if the client ever asks again — current doctrine:
+   249→NO gray). Logo inlines via `motion.span style={{color: fg}}` +
+   250→`<Logo className="text-current"/>` (logo.tsx is `fill="currentColor"`).
+   251→Mega dropdown = navy popover (`bg-navy-soft/95`, may keep its card
+   252→shadow — it is a card, not the pill). Contact CTA keeps the amber
+   253→gradient (reads on both pills).
+   254→
+   255→### 2.5 The hero headline system — complete spec (client-approved)
+   256→
+   257→`hero.tsx` → `RotatingHeadline`:
+   258→- 4 phrases, each ~13ch, written to wrap into the SAME line count at every
+   259→  width (`max-w-[13ch]`): exactly 3 lines below 768px, exactly 2 lines at
+   260→  768px+ (real-render probe, 11 widths × 4 phrases). The reserve matches:
+   261→  `min-h-[3.12em] md:min-h-[2.08em]` — no dead hole on large screens.
+   262→- Every 4s the phrase swaps via a SYNC crossfade: outgoing chars drift
+   263→  up-and-out (y −0.55em, 0.42s) WHILE incoming chars rise in
+   264→  (y +0.55em→0, 0.68s, stagger 0.02/char) — both phrases stacked
+   265→  `absolute inset-0`, so there is no dead frame and ZERO layout shift
+   266→  (verified: CTA/meta/height byte-identical across 32 samples).
+   267→- **Rotation runs on EVERY device.** 2026-12 client directive: the
+   268→  client's PC reports `prefers-reduced-motion: reduce` (Windows animation
+   269→  effects off), which silently froze the headline while mobile kept
+   270→  rotating — the reduced-motion static branch was removed so the
+   271→  signature element always cycles. Everything else on the site still
+   272→  honors reduced motion (Lenis, header snaps).
+   273→- `aria-label` carries the live phrase; both stacked spans are
+   274→  `aria-hidden`.
+   275→- Hero vertical rhythm (PC): container `md:pt-[9.5rem] xl:pt-[11rem]`,
+   276→  content group `my-auto` → the heading stays comfortably below the
+   277→  header and block-centered, never leaning toward it.
+   278→- PC bottom-right cluster (client-marked, 2026-12): at md+ the
+   279→  RatingBlock + TalkToUs sit right-aligned directly above the meta bar;
+   280→  below md the approved mobile/tablet layout is unchanged.
+   281→
+   282→### 2.6 The design process — how every change on this site is made
+   283→
+   284→Follow this loop for ANY future change, exactly:
+   285→
+   286→1. **Read this file + the relevant component in full.** Never edit
+   287→   blind; the philosophy (§2.1) overrides convenience.
+   288→2. **Clarify with the client (in Bengali) if the request is ambiguous.**
+   289→   Site copy stays English. Never invent facts (§2.1.3).
+   290→3. **Design for both devices up front** — §2.3 pattern; mobile is
+   291→   FIRST-CLASS, not a shrink. Same system, mirrored feels.
+   292→4. **Implement in the smallest coherent increment** (one behavior per
+   293→   change), physics-based motion (§2.1.13), `tsc --noEmit` clean
+   294→   (ignore `examples/` errors).
+   295→5. **Verify before showing (never skip, §6):** run the dev server →
+   296→   agent-browser at 1280×800 AND 390×844 → assert computed styles /
+   297→   geometry in the DOM (not just screenshots) → screenshot both
+   298→   devices → `z-ai vision` describes them back → pixel-check anything
+   299→   the vision model claims (it hallucinated "shadows" twice — the
+   300→   DOM/pixels are the truth, vision is only a second opinion) →
+   301→   `npx next build` clean.
+   302→6. **Show the client both screenshots**, wait for approval.
+   303→7. **Append work-log entry (§4) describing WHAT + WHY + the verified
+   304→   evidence**, commit with a message that reads like a changelog line,
+   305→   push to `main` → Cloudflare Pages deploys automatically.
+   306→
+   307→How the current design evolved (context for future judgement calls):
+   308→base brand/tokens → header device split → Hero v3 (light-ribbon,
+   309→Inter Tight, no body copy) → mobile hero polish → Brand v2 (traced
+   310→logo) + floating pill headers + rotating headline + Lenis → mobile
+   311→adaptive pill (section inversion) → mobile zero-pill first screen +
+   312→hair-trigger hide/show → desktop same inversion → shadow-free pill +
+   313→butter springs + normal bright links + PC zero-pill first screen →
+   314→hero re-centered + sync crossfade. Each step was one client request,
+   315→implemented small, verified hard.
+   316→
+   317→---
+   318→
+   319→## 3. File map
+   320→
+   321→```
+   322→src/
+   323→  app/
+   324→    page.tsx            — section composition (Hero → Capabilities → Footer, more coming)
+   325→    layout.tsx          — fonts, metadata, <SmoothScroll/> mount
+   326→    globals.css         — design tokens & utilities (see §2.2) + Lenis rules
+   327→    icon.png / apple-icon.png — generated from brand logo (navy tile + white mark)
+   328→  components/site/
+   329→    header/              — DEVICE-SPLIT (see §2.3): index.tsx orchestrator,
+   330→                           desktop.tsx (adaptive pill: free cluster on first
+   331→                           screen, pill born on scroll, inverts against the
+   332→                           section beneath; navy popover dropdowns),
+   333→                           mobile.tsx (same system: zero-pill first screen,
+   334→                           scroll-born pill, section inversion, MENU mini-pill),
+   335→                           nav-data.ts (shared links/contact), clock.tsx,
+   336→                           state.ts (shared scroll store: hidden/scrolled/atTop),
+   337→                           theme.ts (section-aware pill theme: overLight) —
+   338→                           full spec in §2.4
+   339→    hero.tsx            — .hero-vh hero, Musemind-style blue-white light-ribbon SVG
+   340→                          background, rotating character-controlled headline
+   341→                          (sync crossfade, §2.5), PC top rhythm §2.1.12,
+   342→                          Talk-to-us + 4.9 rating, meta bar
+   343→    capabilities.tsx    — light section: heading, 4 capability rows, CSS dashboard mockup, 4 real stat cards
+   344→    footer.tsx          — brand + socials, Sitemap & Company columns (side-by-side on mobile),
+   345→                          icon-chip "Get in touch", credit line
+   346→    logo.tsx            — Logo + LogoMark (inline SVG, traced 1:1 geometry)
+   347→    icons.tsx           — ORIGINAL brand icon set (add new icons here, follow §2.1.6)
+   348→    smooth-scroll.tsx   — Lenis butter-smooth scrolling + anchor glide (reduced-motion safe)
+   349→public/brand/           — intactic-logo.svg / intactic-logo-dark.svg / intactic-mark.svg
+   350→                          (canonical traced assets; logo.tsx inlines its own copy)
+   351→scripts/                — logo processing + Playwright screenshot verification scripts
+   352→```
+   353→
+   354→The official logo (2026) is the five-square quincunx mark + geometric
+   355→wordmark, traced 1:1 from the client's upload (geometry in logo.tsx,
+   356→wordmark via potrace, IoU 0.997). Never redraw the logo.
+   357→
+   358→---
+   359→
+   360→## 4. Work log — every update in order
+   361→
+   362→1. **Brand & base design.** Chose Intactic, dark/light hybrid theme,
+   363→   navy `#0c162c` + navy→amber→orange gradient, English demo content,
+   364→   animated aurora hero, Next.js + TS.
+   365→2. **Logo integration.** Uploaded official logo processed into transparent
+   366→   white/dark PNGs + pixel "I" mark; favicon and apple-icon generated.
+   367→3. **Header & menu.** Logo/MENU sizes made responsive and visually balanced
+   368→   (`h-16 sm:h-[68px] md:h-[72px]`, pill button scales). Full-screen mega
+   369→   menu: scroll-lock with scrollbar compensation, staggered link reveal,
+   370→   `transformOrigin: 50% 0%`.
+   371→4. **Hero badge saga.** "Software Design & Development Company" badge was
+   372→   redesigned twice, then **removed entirely** at client request.
+   373→5. **Original icons.** Full custom icon set created (pixel motif), replacing
+   374→   anything derivative.
+   375→6. **Mobile menu overflow fixed.** Font sizes stepped down per breakpoint,
+   376→   scrollable content area, centering wrapper `my-auto … md:contents` so
+   377→   mobile centers as a column while desktop uses the 2-col grid.
+   378→7. **Menu open/close made super smooth.** Pure transform/opacity, micro
+   379→   offsets, scrollbar-width compensation on scroll lock.
+   380→8. **Page-bottom white strip** fixed via `html { background-color:#070f20 }`.
+   381→9. **Hero = exact first screen.** `.hero-vh` with `100svh`; verified
+   382→   programmatically at 844/640/568 px heights.
+   383→10. **Capabilities light redesign.** `#d9eaf3` background, icons freed from
+   384→    boxes (bare, hover to orange), stat cards, CSS-only dashboard mockup.
+   385→11. **Footer v1.** Gradient hairline + blurred watermark, 3 columns, social
+   386→    circles (FB/LinkedIn/Email), sitemap, Get in touch, © line.
+   387→12. **Footer v2 (corporate polish).** "Get in touch" rebuilt with icon chips
+   388→    + micro labels (EMAIL US / CALL US / BASED IN); added **Company** column
+   389→    (About, Careers, FAQ, Contact) that sits **side-by-side with Sitemap on
+   390→    mobile** (`grid-cols-2 … md:contents`); credit line fixed to
+   391→    `© Intactic Group 2026. All rights reserved.`
+   392→13. **Stats made honest + corporate.** 04 live products · 98% clients
+   393→    return · 05 industries in focus · 100% in-house team. Icon chips,
+   394→    serif numerals, gradient hairlines, hover lift. All fake numbers
+   395→    (120+, 14 industries, 10+/4+ years) removed — client: company is new,
+   396→    present the real, limited work beautifully instead.
+   397→14. **Hero meta bar.** Clock removed. "CAPABILITIES" eyebrow label above the
+   398→    Capabilities heading removed (a separate Capabilities section comes
+   399→    later). Rotating circular "SCROLL TO EXPLORE" badge was built, then
+   400→    **removed** at client request (annotations N/M) — replaced by clean
+   401→    "Scroll down" text + amber chevron with gentle up-down bounce
+   402→    (annotation A).
+   403→15. **Mega menu v2.** Every nav link got a circular chevron toggle + smooth
+   404→    height-animated dropdown with sub-links (one open at a time, active
+   405→    chevron amber); close animation smoothed further (opacity + soft −16px
+   406→    drift, no scale). Sub-links currently point to their parent section
+   407→    anchors until dedicated pages exist.
+   408→16. **Mobile meta bar.** Scroll down + chevron centered exactly on mobile,
+   409→    bottom hairline removed. ("Simplicity with innovative unique design is
+   410→    modernism.")
+   411→17. **Dev indicator disabled** (`devIndicators: false`) — the floating "N"
+   412→    circle was Next.js dev tooling, not site UI.
+   413→18. **Deployment.** Static export configured; repo pushed to GitHub
+   414→    (`1drr/i`); GitHub Actions CI/CD deploys `out/` to Cloudflare Pages on
+   415→    every push to `main`; custom domain **intactic.tech** attached.
+   416→19. **Stats icons v2 (client request).** Dedicated recognizable icons per
+   417→    stat (rocket, repeat-cycle, briefcase, two-person team) drawn in house
+   418→    style; icons freed from chips (bare on card); serif-italic numerals →
+   419→    upright semibold Space Grotesk + `tabular-nums` for a corporate grade.
+   420→20. **Header split per device + corporate desktop header (client request:
+   421→    "PC header more corporate-grade; mobile equally professional; organize
+   422→    the device-view approach professionally in the folder structure").**
+   423→    `header.tsx` → `header/` folder per new §2.3 device-view pattern:
+   424→    - **desktop.tsx** — utility top bar (email · phone · Dhaka/Singapore,
+   425→      live clock) that collapses on scroll, inline 6-link nav with gradient
+   426→      underline hovers, right-aligned mega dropdown panels (amber section
+   427→      note + sub-links, hover + focus), gradient Contact-us CTA;
+   428→      scrolled state = `navy-deep/85` + `backdrop-blur-xl` + hairline.
+   429→    - **mobile.tsx** — MENU pill + full-screen overlay (accordion submenus,
+   430→      staggered reveal, scroll-lock w/ scrollbar compensation), contact
+   431→      block gains a full-width gradient Contact-us CTA.
+   432→    - `nav-data.ts` single source of truth for links/contact; `clock.tsx`
+   433→      shared. Verified at 1440×900 (top/scroll/hover states) and
+   434→      390×844 / 375×667 (menu + submenu).
+   435→21. **Hero v3 — Musemind-style (client request: remove the description
+   436→    paragraph, bright heading, add a light visual like musemind.com's).**
+   437→    - Description paragraph deleted; hero is now badge-free minimal:
+   438→      heading → CTA + rating (confidence-through-restraint layout).
+   439→    - Heading made fully bright white (gradient span removed), slightly
+   440→      larger (`lg:text-[7rem]`).
+   441→    - Heading font swapped Space Grotesk → **Inter Tight** site-wide
+   442→      (corporate PP-Neue-Montreal-class grotesk; §2.1.9 updated).
+   443→    - Old amber aurora blobs replaced by a **blue-white flowing light
+   444→      ribbon**: layered SVG strokes on an S-curve (deep-blue wide glow →
+   445→      electric-blue mid glow → bright core → hot white filament + 3 fine
+   446→      parallel fiber strands), soft mirrored reflection below, radial
+   447→      blooms at the right crest, slow transform-only drift, noise +
+   448→      vignette kept. Verified at 1440×900 and 390×844.
+   449→22. **Mobile hero polish (client requests).**
+   450→    - 4.9 rating block moved OUT of the CTA row on phones: it now sits
+   451→      centered directly above the "Scroll down" meta bar (extracted into a
+   452→      reusable `RatingBlock`; inline next to the CTA on sm+, bottom-pinned
+   453→      below sm).
+   454→    - First-screen header state on mobile: logo renders 1.4× (20→28px) and
+   455→      the MENU cluster 1.22× while `scrollY <= 40`, animating back to normal
+   456→      header size on scroll (transform-only scale, origins left/right so
+   457→      edges stay pinned). Scrolled header itself unchanged per client.
+   458→      Verified via DOM measurements: logo 28→20px, menu 43.9→36px.
+   459→23. **Brand v2 + floating pill headers + rotating hero headline + Lenis
+   460→    (client requests: replace the logo everywhere; header not glued to the
+   461→    top edge; buttery header motion on scroll; hero = rotating short
+   462→    same-size lines, everything else absolutely fixed).**
+   463→    - **New official logo everywhere.** Client's uploaded 2026 mark traced
+   464→      1:1: five SHARP squares in a quincunx (dice-5) — satellites (165/233/
+   465→      118/254 units) corner-kiss the 287-unit center square — plus the
+   466→      geometric wordmark (potrace trace, IoU 0.997). `logo.tsx` is now
+   467→      inline SVG (`LogoMark`, `Logo` with light/dark tone via currentColor);
+   468→      old brand PNGs deleted, canonical SVGs in `public/brand/`; favicon,
+   469→      apple-icon and `public/logo.svg` regenerated (navy tile + white mark).
+   470→    - **Headers = floating glass pills, detached from the top edge** on both
+   471→      devices: `px-4 pt-2.5` (mobile) / `px-4 pt-3` (desktop) inset +
+   472→      `rounded-full border` pill; `navy-deep/55 blur-md` at rest →
+   473→      `navy-deep/85 blur-xl` + shadow once scrolled. Desktop utility top
+   474→      bar REMOVED (email/phone/clock live on in mobile menu + footer);
+   475→      mega dropdown became a detached popover card under the pill.
+   476→    - **Butter scroll motion:** headers float away (y -140/-150%, spring
+   477→      300/34) when scrolling DOWN past 160px, glide back the instant the
+   478→      user scrolls up; suppressed while a dropdown is open. Shared scroll
+   479→      state in `header/state.ts` — ONE window listener → `useSyncExternalStore`
+   480→      for both trees (§2.3 rule added).
+   481→    - **Hero: rotating character-controlled headline.** 4 short phrases —
+   482→      "Software, crafted end to end." / "Design, led from first sketch." /
+   483→      "Code, engineered to scale." / "Products, shipped with care." — same
+   484→      heading slot, same font size, per-char rise+fade (enter 0.6em, exit
+   485→      -0.5em, staggered), 4s hold, `AnimatePresence mode="wait"`. The h1
+   486→      reserves `min-h-[3.12em]` (exactly 3 lines) so NOTHING below ever
+   487→      shifts — verified with a 105-sample layout probe over 4 phrase
+   488→      changes: 1 unique layout state; and a 10-width × 4-phrase line-count
+   489→      probe (320→1440px): every phrase renders exactly 3 lines. Live phrase
+   490→      exposed via `aria-label`; reduced-motion = static headline.
+   491→    - **Lenis butter-smooth scrolling** site-wide (`smooth-scroll.tsx`
+   492→      mounted in layout, duration 1.15): wheel glides, in-page anchors glide
+   493→      with header-clearing offset (-88 mobile / -96 desktop), auto-pauses
+   494→      while the mobile menu locks body scroll, disabled for
+   495→      prefers-reduced-motion (native `scroll-smooth` stays as fallback);
+   496→      Lenis CSS rules appended to globals.css.
+   497→    - Verified at 320/375/390/414 (pill states, hero rotation, menu overlay,
+   498→      footer, anchor glides, scroll-lock interplay) and 1024/1280/1440
+   499→      (pill, popover dropdown, glass states); no console errors.
+   500→24. **Mobile adaptive pill + section-aware theming (client request: pill
+   501→    materializes on scroll and inverts against the section beneath; super
+   502→    smooth on any refresh-rate display; most effort on pill design).**
+   503→    - **Sections opt in** via `data-header-theme="dark|light"` (hero dark,
+   504→      capabilities light, footer dark).
+   505→    - **New `header/theme.ts`** — ONE shared scroll listener resolves
+   506→      whether the pill's viewport band (y 8..80) is majority-covered by a
+   507→      light section (binary via useSyncExternalStore; resize + overscroll
+   508→      safe).
+   509→    - **Mobile pill v2 (`mobile.tsx`)**: first screen = NO shell (transparent
+   510→      enlarged cluster, the approved look); on scroll the shell
+   511→      materializes behind the cluster (spring 340/30 scale 0.9→1 + fade).
+   512→      One spring value (useSpring on a motion-value source — number props
+   513→      do NOT re-target in framer v12) drives every color crossfade
+   514→      (stiffness 170 / damping 26): dark section → WHITE pill + NAVY
+   515→      (#0c162c) logo + navy MENU pill w/ white text; light section → INK
+   516→      (#12131a) pill + white contents. The MENU button is a pill and
+   517→      inverts with the theme. Frame-rate independent by construction:
+   518→      springs/physics only, zero duration-based loops — identical feel on
+   519→      60/90/120Hz. prefers-reduced-motion: everything snaps.
+   520→    - **Desktop pill polish**: scrolled state bumped `navy-deep/85` → `/95`
+   521→      (the /85 glass read muddy over the light section).
+   522→    - Verified: all four pill states at DOM level (top transparent / white
+   523→      over dark / ink over light / white over footer), progressive color
+   524→      morph sampled mid-flight (not an instant flip), menu overlay + scroll
+   525→      lock + Lenis pause, 320px fit, reduced-motion static headline, no
+   526→      console errors; PC view re-checked over dark + light sections.
+   527→
+   528→25. **Mobile: zero-pill first screen + hair-trigger hide/show (client
+   529→    request: pill only AFTER scrolling starts; hide/unhide must feel
+   530→    extremely sensitive and buttery smooth).**
+   531→    - **state.ts sensitivity**: `scrolled` threshold 24→12px (pill born
+   532→      the moment scrolling starts); hide now dy>2 at y>96 (was dy>3 at
+   533→      y>160), show on dy<-2, never hidden at y≤96. A 2px/frame drift is
+   534→      already intent — verified: a 3px down-drift hides, a 3px up-flick
+   535→      restores.
+   536→    - **Zero-pill first screen**: MENU button's own mini-pill is GONE at
+   537→      the top — one "mood" spring (0 first screen · 1 ink pill · 2 white
+   538→      pill, stiffness 190 / damping 26) now drives EVERY color through
+   539→      useTransform 3-stop ranges: mood 0 = transparent button bg,
+   540→      transparent dots-chip, white MENU text + white dots, white logo.
+   541→      Inside the pill (mood 1/2) the chip/dots contrast with the button
+   542→      fill as before.
+   543→    - **Feel**: HIDE_SPRING 320/30/0.75 (lighter mass = hair-trigger
+   544→      response, high damping = no bounce) + opacity fade + 0.97 scale on
+   545→      hide; SHELL_SPRING 260/26/0.9 (softer birth, scale 0.94→1);
+   546→      whileTap 0.94 on MENU. reduced-motion: all snaps.
+   547→    - Verified at DOM + vision level: first screen has NO pill anywhere
+   548→      (logo 1.4× confirmed via rect 162.7/offset 116), white pill on dark
+   549→      at 30px, ink pill over the light section, hide at +3px drift
+   550→      (header top −110), restore on −3px, top reset, menu overlay, PC
+   551→      header unaffected, clean `next build`.
+   552→
+   553→26. **Desktop adaptive pill — same inversion system as mobile (client
+   554→    request: "on PC too, the header white-on-black / black-on-white").**
+   555→    - desktop.tsx now consumes `useHeaderTheme()` (shared store, one
+   556→      listener for both trees, §2.3) and crossfades EVERY pill color
+   557→      from ONE "mood" spring (0 dark · 1 light, stiffness 190 / damping
+   558→      26 — identical feel to mobile): DARK section → WHITE pill
+   559→      (#ffffff) + NAVY (#0c162c) contents; LIGHT section → INK pill
+   560→      (#12131a) + WHITE contents. Border crossfades too
+   561→      (rgba(12,22,44,.10) ↔ rgba(255,255,255,.12)); shadow constant.
+   562→    - Nav links: `motion.a style={{ color: fg }}` with muted state via
+   563→      span `opacity-60 group-hover:opacity-100` (motion-value color +
+   564→      CSS opacity — no hover/style conflict); logo wrapped in
+   565→      `motion.span` color fg + `Logo className="text-current"` (same
+   566→      pattern as mobile). The `scrolled` opacity split (55%→95%) is
+   567→      GONE — solid colors, exactly like the mobile pill.
+   568→    - Mega dropdown stays a navy popover surface (mirrors the mobile
+   569→      menu overlay); Contact CTA keeps the amber gradient (reads on
+   570→      both pills). Hide/show now also honors prefers-reduced-motion.
+   571→    - theme.ts: comment updated — band y 8..80 covers BOTH bands
+   572→      (mobile pt-2.5+h-16, desktop pt-3/3.5+h-16).
+   573→    - Verified DOM + vision @1280px: hero → white pill rgb(255,255,255)
+   574→      + navy nav rgb(12,22,44); light section → ink pill rgb(18,19,26)
+   575→      + white logo/nav; page bottom (band still over light) → ink,
+   576→      correct; dropdown open → navy card, "WHAT WE DO" + 4 items
+   577→      readable, cohesive with the white pill; clean `next build`.
+   578→
+   579→27. **Header polish round (client requests: zero shadow anywhere around
+   580→    the pill on ANY device; hide/unhide even more butter-smooth on ALL
+   581→    devices; header links = normal weight, never bold, never gray —
+   582→    always full-brightness; PC must match mobile: NO pill on site entry,
+   583→    free-floating cluster, pill born on scroll).**
+   584→    - **Zero-pill first screen on PC** (desktop.tsx): the old
+   585→      always-on glass pill is GONE. New structure mirrors mobile —
+   586→      a `relative` h-16 row with the contents laid bare (white over
+   587→      the dark hero), plus an absolute shell layer that springs in
+   588→      (scale 0.94→1 + opacity, SHELL_SPRING 240/26/0.9) the moment
+   589→      `scrolled` flips (12px, shared store). Mood is now the SAME
+   590→      3-state spring as mobile: 0 first screen (transparent shell,
+   591→      white contents) · 1 ink pill / light section · 2 white pill /
+   592→      dark section — pillBg/pillBorder crossfade through 3-stop
+   593→      ranges including the transparent end.
+   594→    - **No shadow**: shell classes on BOTH devices dropped
+   595→      (desktop `shadow-[0_18px_50px…]`, mobile
+   596→      `shadow-[0_14px_40px…]`); separation is pure solid fill vs
+   597→      page. The mega dropdown keeps its popover shadow (it is a
+   598→      card, not the pill). Pixel-verified: pill edge is a HARD cut
+   599→      (white 255,255,255 → navy 7,15,33 in one row) on both devices.
+   600→    - **Links normal + bright** (client: "নরমাল, উজ্জ্বল, গ্রে হবেনা"):
+   601→      PC nav links `font-medium`→`font-normal`, muted
+   602→      `opacity-60`→removed (always full-brightness fg — white in
+   603→      moods 0/1, navy in mood 2). Contact CTA `font-medium`→
+   604→      `font-normal`. Dropdown items bumped to `text-white/85`.
+   605→    - **Butter hide/unhide** (client: "একদম বাটার স্মুথ"): springs
+   606→      softened on BOTH devices — desktop HIDE_SPRING 300/34/0.9→
+   607→      220/26/0.9 and now also fades opacity + scale 0.97 (was y
+   608→      only); mobile 320/30/0.75→240/27/0.8. Sampled the actual
+   609→      glide at 50ms: 0,0,0,−1,−7,−59,−81,−95,−102,−106,−107,−108 —
+   610→      monotonic long settle, zero bounce, ~450ms. Hide at y=−110 on
+   611→      down-scroll, home at y=0 on up-flick (both verified).
+   612→    - Verified DOM + vision @1280 and @390: first screen no shell
+   613→      (opacity 0, boxShadow "none"), scrolled → white pill over
+   614→      dark / ink pill over light, fontWeight "400", full-bright nav
+   615→      colors, clean `next build`.
+   616→
+   617→28. **Hero: PC placement + butter sync crossfade (client request:
+   618→    "the hero heading leans toward the header — fix it; show the
+   619→    mobile-style rotating headline on PC too, very smoothly").**
+   620→    - **Placement**: heading was at y=170 on an 800px viewport (leaning
+   621→      toward the header). Container top padding `md:pt-24` (96px) →
+   622→      `md:pt-[9.5rem] xl:pt-[11rem]`; with `my-auto` the heading now
+   623→      sits at y=210 (800px) / ~275 (900px) — comfortably below the
+   624→      header, heading-block center ≈ viewport center. Mobile rhythm
+   625→      untouched (`pt-[88px]`).
+   626→    - **Rotation was already live on PC** (same RotatingHeadline
+   627→      component, 4s interval — the client had likely checked before
+   628→      the Cloudflare deploy finished). Upgraded the transition anyway
+   629→      from `mode="wait"` (dead frame between phrases) to a SYNC
+   630→      crossfade: both phrases stacked `absolute inset-0` inside a
+   631→      `relative` h1 (min-h still reserves 3 lines) — outgoing chars
+   632→      drift up-and-out (0.42s) while incoming chars rise in (0.68s,
+   633→      stagger 0.02/char), overlapping in one continuous wave.
+   634→    - **Zero shift proof**: sampled 32 frames across 9.5s spanning 2
+   635→      swaps — CTA top 599, meta top 727, h1 height 349 — EXACTLY
+   636→      constant (1 unique layout). Mid-crossfade: 2 absolute spans
+   637→      stacked, vision reads a clean single phrase with a trailing
+   638→      brightness wave — no double exposure.
+   639→    - Also documented for future agents (client request): §2.1
+   640→      principles 11–13 (pill doctrine, hero doctrine, physics-first),
+   641→      §2.4 header pill system spec, §2.5 hero headline spec, §2.6 the
+   642→      full design-process loop. Clean `next build`.
+   643→
+   644→29. **Hero: PC rotation root-caused + client-marked PC arrangement
+   645→    (client request: "on PC, like mobile, keep every other hero element
+   646→    still and make the huge headline cycle every few seconds — find out
+   647→    why it doesn't and fix it professionally; configure the PC/large
+   648→    view exactly as marked in my screenshot").**
+   649→    - **Root cause found (evidence, not guesswork):** the rotation code
+   650→      was live and functional — HEAD `868dbe5` deployed via Actions,
+   651→      the live bundle contains all 4 phrases + the 4s interval, and a
+   652→      local probe cycled phrases at 1280/1920. The ONLY static path was
+   653→      `useReducedMotion()`: the client's PC reports
+   654→      `prefers-reduced-motion: reduce` (Windows "animation effects"
+   655→      off), so RotatingHeadline rendered its static branch — reproduced
+   656→      locally by emulating reduced motion (aria-label frozen). Mobile
+   657→      rotated because the phone reports no-preference.
+   658→    - **Fix (client directive overrides the old spec):** the headline
+   659→      now rotates on EVERY device — the reduced-motion static branch
+   660→      and gate are gone from hero.tsx. The sync char crossfade is
+   661→      transform/opacity-only. All other reduced-motion behaviors
+   662→      (Lenis off, header snaps) untouched.
+   663→    - **Marked PC arrangement:** CTA row is now `md:hidden` (phones and
+   664→      tablets keep the approved layout); at md+ a bottom-right cluster —
+   665→      RatingBlock + TalkToUs (extracted into one shared `TalkToUs` so
+   666→      both views stay identical) — sits right-aligned directly above the
+   667→      meta bar (the bar's `md:pt-10` provides the gap), mirroring
+   668→      mobile's "rating pinned above the meta line" rhythm.
+   669→    - **Dead-hole fix (the marked empty rectangle):** a real-render
+   670→      probe (11 widths × 4 phrases, settled samples) proved every
+   671→      phrase wraps to exactly 3 lines <768px and exactly 2 lines
+   672→      ≥768px — the old global 3-line reserve left a ~116px dead hole
+   673→      under the 2-line headline on large screens. Reserve is now
+   674→      `min-h-[3.12em] md:min-h-[2.08em]`.
+   675→    - **Verified:** `tsc --noEmit` clean (examples/ ignored); rotation
+   676→      confirmed at 1920/1280/1440 AND with `reduced-motion: reduce`
+   677→      emulated; hero height == viewport at 1920/1280/1440/390; hero/meta
+   678→      geometry stable across swaps; phone view unchanged (button under
+   679→      headline, rating centered above meta bar); cluster measured at
+   680→      1920: rating 1165–1413, button 1445–1620 (container right edge),
+   681→      meta top 1007; clean `next build`.
+   682→
+   683→30. **Click-jump behavior: section flush at the top + header showing
+   684→    (client request: "when Scroll down is clicked from the hero, on
+   685→    mobile and PC alike, the next section must start exactly at the top
+   686→    of the page; arriving by CLICK (no manual scrolling) the header
+   687→    must be present in the marked header space; the up = show /
+   688→    down = hide rhythm stays as before; arriving by real scrolling
+   689→    keeps the header's own logic").**
+   690→    - The old anchor glide landed sections 88/96px below the top
+   691→      (header-clearing offset) and the jump read as scroll-down, so the
+   692→      header stayed hidden — exactly the client's two screenshots
+   693→      (section at top, empty header space).
+   694→    - `smooth-scroll.tsx`: offset is now 0 — sections land flush; Lenis
+   695→      `onComplete` fires `revealHeader()`. Reduced-motion path (Lenis
+   696→      off, CSS-smooth anchors — this IS the client's PC): a native
+   697→      click handler polls until scrollY settles (≤1.5s cap) and calls
+   698→      `revealHeader()` too, so the behavior is identical on every
+   699→      device.
+   700→    - `header/state.ts`: new exported `revealHeader()` — syncs `lastY`
+   701→      and flips `hidden` to false through the one shared store (both
+   702→      device trees react via `useSyncExternalStore`); no second scroll
+   703→      listener. Only real anchors get the treatment (the site's true
+   704→      in-page anchors are `#top` and `#capabilities`).
+   705→    - **Verified (all pass):** PC click-jump → `capTop 0` + header
+   706→      visible; wheel-down after → hidden; wheel-up → visible (rhythm
+   707→      resumed); manual wheel arrival → header still hidden (own logic);
+   708→      mobile 390 click-jump → `capTop 0` + visible; reduced-motion PC
+   709→      click-jump → `capTop 0` + visible; `tsc` clean; clean `next
+   710→      build`. Screenshots of the after-jump state match the client's
+   711→      marked header space (section-aware ink pill over the light
+   712→      capabilities section).
+   713→
+   714→31. **Smoother click-jump flow + PC hero rearrangement (client requests:
+   715→    "ফ্লো টা আরো স্মুথ হতে হবে"; marked image: headline raised a touch,
+   716→    rating + Talk-to-us placed under the headline as marked, Scroll down
+   717→    to the RIGHT on PC; standing directive recorded as §0 GOLDEN RULE:
+   718→    PC changes must never affect mobile, mobile changes never PC).**
+   719→    - Ride: `header/state.ts` replaces `revealHeader` with
+   720→      `beginAnchorGlide()` / `endAnchorGlide()` + a `gliding` flag —
+   721→      while an anchor jump flies, `hidden` is pinned false so the header
+   722→      stays visible for the WHOLE glide (no hide→show flicker);
+   723→      `scrolled` and the mood band still update per scroll position, so
+   724→      the pill materializes and crossfades moment-by-moment mid-ride.
+   725→    - `smooth-scroll.tsx`: `startRide(cap)` wraps every anchor jump — the
+   726→      ride ends on Lenis `onComplete`, a hard cap (1900ms; 2500ms on the
+   727→      CSS-smooth reduced-motion path), or the FIRST real wheel/touchmove
+   728→      event (one-shot listeners), instantly handing control back to the
+   729→      hair-trigger hide/show logic. The anchor glide easing is now cubic
+   730→      in-out (soft launch + soft landing); the ambient wheel feel keeps
+   731→      Lenis's exponential-out signature.
+   732→    - `hero.tsx` (ALL changes `md:`-scoped — mobile DOM/classes
+   733→      untouched): the PC cluster (Rating + Talk to us) moved from the
+   734→      bottom-right into the centered group DIRECTLY UNDER THE HEADLINE
+   735→      (left-aligned, `md:mt-10`); the reflow lifts the headline to the
+   736→      client-marked height; the meta bar gets `md:flex-row-reverse` →
+   737→      Scroll down RIGHT, Globally based LEFT. RatingBlock / TalkToUs doc
+   738→      comments updated to the new arrangement.
+   739→    - **Verified (all pass):** PC ride samples (12 × 130ms) all
+   740→      `headerTop 0` — zero flicker through the glide; flush landing
+   741→      `capTop 0` + visible; wheel-down hides / wheel-up shows after
+   742→      landing; a real wheel MID-GLIDE hands control back instantly
+   743→      (hides on down, up-flick shows); manual wheel arrival stays
+   744→      hidden; PC hero rects — h1 top 388 (37.3% of 1039, raised),
+   745→      rating top 663 > h1 bottom 621 (under the headline), rating left
+   746→      300 == headline left, rating right 548 < CTA left 580, Scroll
+   747→      down RIGHT (left 1514, right 1620 == container edge), Globally
+   748→      based LEFT (left 300); mobile 390 ride samples all visible +
+   749→      flush landing and the mobile invariants UNCHANGED — CTA under
+   750→      headline (top 476 > h1 bottom 444), rating pin above meta
+   751→      (712 < 788), rating pin centered (center 195 == viewport center),
+   752→      Scroll down centered (center 195); reduced-motion ride visible +
+   753→      flush; `tsc` clean; clean `next build`.
+   754→
+   755→32. **Pill motion rework — ZERO কাপাকাপি, ZERO latency (client request,
+   756→    2026-12-03: PC pill birth/death shimmered; the mobile pill→free
+   757→    return and the mobile menu felt laggy; "iOS-level smoothness or
+   758→    better, no compromise"). Measured, not guessed — a per-frame rAF
+   759→    sampler (scripts/measure_pill.py) captured opacity/scrollY curves
+   760→    before and after.**
+   761→    - Root cause (measured): the pill's birth/death stacked TWO
+   762→      asymptotic fades — the shell's opacity spring (~1s settle) AND the
+   763→      background alpha (transparent→solid) on the slow mood spring
+   764→      (stiffness 190). The pill lingered semi-transparent ~0.5-0.8s
+   765→      (measured: PC birth crisp 567ms, PC death 783ms, mobile return
+   766→      500ms); the slow crawl of two overlapping springs read as a
+   767→      shimmer (কাপাকাপি). The springs were also slightly underdamped
+   768→      (ζ≈0.88) — micro-overshoot wobble.
+   769→    - Fix (desktop.tsx + mobile.tsx, device-split trees):
+   770→      (1) the pill fill is now TWO OPAQUE layers (ink + white)
+   771→      crossfaded by opacity via the mood spring — the fill NEVER passes
+   772→      through translucency; the shell's own fade is the only alpha path.
+   773→      (2) Shell birth/death is a short expo-out TWEEN (0.26s,
+   774→      [0.22,1,0.36,1]) — monotonic, lands crisply on time, can never
+   775→      wobble (springs only approach asymptotically); birth scale
+   776→      amplitude 0.94→0.97. (3) Mood spring re-tuned critical-damped
+   777→      (400/38/0.9, ζ=1.0, ~0.22s). (4) Hide/show spring critical-damped
+   778→      (320/34/0.9, ζ=1.0, ~0.25s settle — still a glide, no bounce, no
+   779→      wobble). (5) Mobile atTop logo/cluster rescale 0.45s→0.32s.
+   780→      (6) Menu: panel 0.45s→0.28s (y -6), item stagger
+   781→      0.1+0.04i→0.04+0.02i, duration 0.3→0.28s, submenu 0.38→0.28s,
+   782→      exit 0.42→0.28s.
+   783→    - Measured AFTER (same sampler): pill latency — PC birth 233ms, PC
+   784→      death 200ms, mobile return 200ms (from the scrollY-threshold
+   785→      crossing to full settle; every curve monotonic, zero oscillation);
+   786→      menu fully visible ~450ms (panel itself ~250-280ms).
+   787→    - Regression: verify_smooth_flow.py ALL PASS (ride, flush landing,
+   788→      rhythm, interrupt, mobile + reduced-motion, hero geometry
+   789→      unchanged); `tsc` clean; clean `next build`; screenshots confirm
+   790→      the pill's look is unchanged (the two opaque layers render
+   791→      identically to the old fill).
+   792→
+   793→33. **Musemind design language — cookie notice + menu/dropdown rework
+   794→    (client request, 2026-12-03: "cookie notification for new users +
+   795→    menu like the musemind screenshots, links exactly like that, the
+   796→    Services dropdown analyzed deeply with icons; PC header arranged in
+   797→    the same design; mobile menu background #d9eaf3; verify the
+   798→    pill/hero → menu flow is super smooth").**
+   799→    - **nav-data.ts** — children are now structured `{label, tagline,
+   800→      icon}` (NavChild): every dropdown row gains a one-line tagline and
+   801→      an icon key; Services stays the flagship. Only the two header views
+   802→      consume NAV_LINKS (grep-verified).
+   803→    - **menu-icons.tsx (new)** — musemind-style grayscale pictogram
+   804→      family extending the house icon style (24px grid, 1.6 stroke, one
+   805→      pixel accent): 14 new pictograms (web, layers, spark, grid, gear,
+   806→      layout, server, cloud, database, star, trend, doc, book, note) +
+   807→      a `MENU_ICONS` registry (missing key falls back to PixelGrid — a
+   808→      typo can never crash the header).
+   809→    - **cookie-notice.tsx (new, mounted in layout.tsx)** — the musemind
+   810→      pill: floating white pill bottom-center, "This website uses
+   811→      **Cookies**." + black Accept button; only NEW visitors (no
+   812→      `intactic-cookie-consent` in localStorage); slides up at ~0.9s
+   813→      (expo-out, transform/opacity only), z-[70] above the mobile menu
+   814→      exactly like musemind's. **Critical detail:** the pill card is
+   815→      `pointer-events-none` with ONLY the Accept button interactive — on
+   816→      mobile the pill otherwise covers the hero's bottom-center
+   817→      "Scroll down" CTA and swallows its click (found by the ride
+   818→      regression: elementFromPoint at the CTA returned the cookie span).
+   819→      Visual identical to musemind; the CTA stays clickable beneath.
+   820→    - **Mobile menu (mobile.tsx)** — background now #d9eaf3 (client
+   821→      spec); musemind rows: ink links (font-heading ~1.55rem) with
+   822→      dot-rule-dark separators + circular outlined chevron buttons;
+   823→      expanded sections render the WHITE ICON CARD (rounded-2xl, soft
+   824→      shadow): eyebrow (link.note), then [pictogram] Title + TrailArrow →
+   825→      + tagline rows with hairlines, icons turning brand-amber on hover;
+   826→      logo uses tone="dark" (was white-on-light); contact block + Clock
+   827→      restyled to ink variants. Menu open/close motion unchanged
+   828→      (0.28s expo-out + item stagger).
+   829→    - **PC mega dropdown (desktop.tsx)** — same white icon-card language
+   830→      (w-[380px], solid white, ring-ink/5, deep soft shadow) replacing
+   831→      the navy popover; anchors right under the pill; works over both
+   832→      header moods.
+   833→    - **Smoothness measured (measure_menu.py):** menu fully visible from
+   834→      the FREE HERO state 331ms, from the BORN PILL state 325ms (state
+   835→      independent), max frame gap ≤33.4ms in the pill state (no dropped
+   836→      frames); Services card responds instantly (expo-out reveal).
+   837→    - **Regression gotcha (test-only):** Playwright's `pg.click()` first
+   838→      scrolls the target to viewport CENTER — on mobile that native
+   839→      instant scroll (anchor center 798 → 844/2 → scrollY 376) reads as
+   840→      a down-scroll and hides the header before the ride, failing the
+   841→      mid-glide check. verify_smooth_flow.py now taps anchors via JS
+   842→      dispatch (`js_tap`) like a real user; ALL SMOOTH-FLOW + HERO TESTS
+   843→      PASS (ride samples all (0,0), flush landing, rhythm, interrupt,
+   844→      reduced-motion, hero geometry unchanged). `tsc` clean; clean
+   845→      `next build`; screenshots verify the new light menu, the Services
+   846→      icon card, the PC dropdown and the cookie pill on both devices.
+   847→
+   848→34. **Contact page + official pages + hero/footer restyle (client
+   849→    request, 2026-12-03: "musemind-inspired contact page, no co-founder
+   850→    quote, no branch cards — instead worldwide cities with time windows
+   851→    matched to our 10AM–12AM GMT+6 availability, day-part icons in brand
+   852→    color; official pages keep the pill pinned; hero rating icon+stars
+   853→    in #fffc00; product→Business; footer deep navy + bright white texts
+   854→    + Company Profile deck button like the reference").**
+   855→    - **Routes (were missing — the header CTA pointed at a dead
+   856→      `#contact` anchor):** /contact, /about, /privacy, /terms — all
+   857→      static, each with metadata, Header + Footer, dark navy canvas.
+   858→      Header CTAs now navigate to /contact; footer Company column has
+   859→      the four real links; section anchors get a "/" prefix from
+   860→      official pages (footer `at()` helper).
+   861→    - **Pinned pill (client request):** header/index.tsx computes
+   862→      `pinned = pathname !== "/"` and both views accept it — on official
+   863→      pages the pill shell is born at first paint (mood never 0) and the
+   864→      hide-spring never fires (`hidden && !pinned`). Home page rhythm
+   865→      unchanged. Logo href is pinned-aware ("/" vs "#top").
+   866→    - **Contact page** (`components/site/contact/`): musemind structure
+   867→      in our brand language — hero ("Let's start the *conversation.*"),
+   868→      inquiry form (name/company/email/service/budget/details; no mail
+   869→      backend, so submit composes a mailto: with every field prefilled —
+   870→      `data-mailto` mirrors the URL for tests), direct-lines rail, and
+   871→      the UNIQUE section: **global availability** — 7 well-known cities
+   872→      + "somewhere else" card; per city, TODAY'S overlap window with
+   873→      10:00AM–12AM GMT+6 computed client-side via Intl+IANA timezone
+   874→      (DST-safe, civil-hours 8AM–8PM preference rule, ≥2h fallback to
+   875→      full overlap), refreshed every 30s, plus a live "now in Dhaka"
+   876→      line. Day-part pictograms (sunrise/sun/sunset/moon/sun+moon) are
+   877→      new house-style SVGs in brand amber. SSR renders neutral fallbacks
+   878→      — no hydration mismatch.
+   879→    - **Hero (client spec):** rating medallion icon (IconRatingBadge,
+   880→      custom) + premium five-point stars (IconStarPremium) in **#fffc00**;
+   881→      caption in the regular body font; "Scroll down" + "Globally
+   882→      based" bright white, chevron #fffc00. Talk-to-us → /contact.
+   883→    - **Capabilities headline:** "Everything your **Business** needs,
+   884→      under one roof." (client: product→Business).
+   885→    - **Footer:** all texts bright white, link headings light-bold
+   886→      (font-semibold), Company links → the four official pages, and the
+   887→      reference-matching **Company Profile** block: neon #fffc00 circular
+   888→      download button + "Company Profile · PDF · 0.3 MB" →
+   889→      /company-profile.pdf (real 2-page brand PDF, generated via the pdf
+   890→      skill's html2pdf-next.js; source HTML kept in
+   891→      scripts/company-profile.html; "Company Deck" renamed to the
+   892→      standard corporate term per client request).
+   893→    - **Tests (two rounds, all green):** new scripts/verify_pages.py —
+   894→      pinned pill at top AND bottom on all 4 official pages (PC+mobile),
+   895→      home first-screen shell-less (unchanged), zero horizontal overflow
+   896→      at 1920/390/375, all 6 city windows EQUAL to an independent
+   897→      zoneinfo implementation, live Dhaka clock, form composes a correct
+   898→      mailto (URL-decoded check), status message, deck download link,
+   899→      menu opens on /contact. verify_smooth_flow.py ALL PASS (its
+   900→      hero_geo CTA selector updated to `/contact`). tsc clean; clean
+   901→      build with routes /, /about, /contact, /privacy, /terms. Screenshots
+   902→      verify hero neon rating, contact page (PC+mobile), availability
+   903→      cards, footer deck button, pinned pill at page bottoms.
+   904→
+   905→---
+   906→
+   907→35. **No rubber-band + zero-flash pill merge (client request, 2026-12-03:
+   908→    "mobile view — the page can be dragged past its end, on every page;
+   909→    and when the pill returns into the hero the MENU buttons flash —
+   910→    make every leg of free → pill → free butter-smooth").**
+   911→    - **Rubber-band killed site-wide (every page shares globals.css):**
+   912→      `overscroll-behavior-y: none` on `html` + `body` — no elastic
+   913→      drag past the top/footer, no pull-to-refresh, and no scrollY
+   914→      oscillation around the top (which was one of the flash triggers).
+   915→      The mobile menu's own scrollable body keeps its
+   916→      `overscroll-contain`.
+   917→    - **`state.ts` hysteresis:** `scrolled` is born past 12px but dies
+   918→      only at y ≤ 6 — a single threshold could flap and replay the
+   919→      shell birth/death (visible flicker at the merge moment).
+   920→    - **Flash root causes (measured via per-frame rAF sampling of
+   921→      computed styles):** (a) `menuBg`/`chipBg` interpolated COLOR+ALPHA
+   922→      — the MENU mini-pill passed from opaque navy through a
+   923→      semi-transparent gray smudge (the exact translucency disease the
+   924→      shell was cured of in log 32; the button/chip had been left
+   925→      behind); (b) the fill's effective opacity was shellOpacity ×
+   926→      moodLayerOpacity — two overlapping fades — so the fill vanished
+   927→      ~40% faster than the contents' color crossfade, leaving the logo
+   928→      mid-navy on an already-dark hero for 80–120ms.
+   929→    - **The choreography (both device trees, mirrored — §2.4 rewritten):**
+   930→      new `fillSel` motion value selects the opaque fill LAYER SET
+   931→      (shell, MENU mini-pill, dots chip — each two opaque layers) and
+   932→      HOLDS through a death → ONE alpha path per fill. The `mood` now
+   933→      drives ONLY the contents colors and is animated imperatively
+   934→      (animate(), direction-aware): DEATH = contents lead (0.14s
+   935→      expo-out) while the fill dissolves with a slow start (0.22s
+   936→      ease-in-out) — the logo/background luminance curves cross at
+   937→      their steepest point, a ~1-frame dip; BIRTH = fill materializes
+   938→      crisp (0.2s expo-out), contents flip 0.05s later; INVERSION =
+   939→      plain 0.22s expo-out crossfade (opaque↔opaque). No springs on any
+   940→      color path — monotonic, crisp, zero wobble, zero linger.
+   941→    - **Verified (agent-browser, all pass):** mobile 390×844 — first
+   942→      screen shell opacity 0 + white contents; birth at 60px = white
+   943→      fill + navy contents (DOM + pixels: pure 255,255,255 pill, navy
+   944→      logo/minipill); ink pill over capabilities (pixels 18,19,26);
+   945→      per-frame death samples: MENU fill constant rgb(12,22,44), only
+   946→      opacity 1→0.99→0.94→0.82→0.64→0.44→0 monotonic, logo at 255
+   947→      white ~30ms after the death starts while the fill is still 94%
+   948→      visible (contents lead), fill gone ≈220ms; rapid cycle
+   949→      free→pill→free→pill→free clean each time; hysteresis — dead state
+   950→      stays dead at y=8, born state stays born at y=8; atTop logo
+   951→      163→116px (1.4×); anchor-glide ride: 12 samples all
+   952→      [scrollY, opacity 1] (zero flicker), capTop 0 flush landing,
+   953→      header visible; menu opens (bg #d9eaf3, scroll-lock) and closes
+   954→      (unlocked); hero = 844/844 and 667/667 at 390/375; zero
+   955→      horizontal overflow; zero console errors. Desktop 1280×800 —
+   956→      first screen no shell; birth = white pill + navy nav; ink pill
+   957→      over light; death sampled: contents white at fill 95%, fill gone
+   958→      ~220ms, monotonic; /contact pinned pill present mid-page. `tsc`
+   959→      clean (examples/ ignored); `eslint` clean.
+   960→
+   961→---
+   962→
+   963→## 5. Roadmap — what the next agent must build (in order)
+   964→
+   965→Client-approved order. Build one section, screenshot, get approval, then
+   966→continue:
+   967→
+   968→1. **Services** (`#services`) — design/engineering service blocks.
+   969→2. **Products** (`#products`) — the 4 live products; no invented metrics.
+   970→3. **Tech Stack** (`#stack`) — frontend/backend/cloud/AI capabilities.
+   971→4. **Testimonials** — real quotes only; none exist yet → if none are
+   972→   provided, use the 4.9 rating context or omit section until data arrives.
+   973→5. **Case Studies** (`#work`).
+   974→6. **Blog / Insights** (`#blog`).
+   975→7. **FAQ** (`#faq`).
+   976→8. **Contact** (`#contact`) — CTA + the real contact facts from §1.
+   977→9. **Multi-page structure** — dedicated pages for menu items (then update
+   978→   menu sub-link hrefs from parent anchors to real routes).
+   979→
+   980→Content rules: English only, no lorem ipsum left in production, no fake
+   981→numbers (§2.1.3), no copied Musemind content.
+   982→
+   983→## 6. Verification protocol (never skip)
+   984→
+   985→- `npx tsc --noEmit` — site code must be clean.
+   986→- Playwright multi-viewport screenshots (scripts/shot_verify*.py):
+   987→  1600×900, 390×844, 360×640, 320×568.
+   988→- Assert `#top` `offsetHeight === innerHeight` (hero fits exactly).
+   989→- Collect console errors — must be none.
+   990→- Visually inspect: no overflow/clipping, no leftover placeholders, no
+   991→  duplicated sections, no Markdown symbols in rendered text.
+   992→
+   993→## 7. Deployment & CI/CD
+   994→
+   995→- **Build:** `npm run build` produces a static export in `out/`
+   996→  (`output: "export"`, `images.unoptimized: true` in next.config.ts — the
+   997→  site has no server features; keep it that way unless truly needed).
+   998→- **Hosting:** Cloudflare Pages project **`intactic`** (production branch
+   999→  `main`, custom domain **intactic.tech**).
+  1000→- **CI/CD:** `.github/workflows/deploy.yml` — on push to `main`: install →
+  1001→  build → `wrangler pages deploy out --project-name=intactic`. Requires repo
+  1002→  secrets `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID`.
+  1003→- **Never commit secrets.** No tokens/keys in any repo file — CI reads them
+  1004→  from GitHub Actions secrets.
+  1005→- After deploy, verify: https://intactic.tech loads, hero fits, menu opens,
+  1006→  all anchors resolve.
+  1007→
+  1008→## 8. House rules for future agents
+  1009→
+  1010→1. Read this file fully; follow §2 without exception.
+  1011→2. Match existing code style (Tailwind utility chains, `cn()` helper,
+  1012→   `"use client"` where framer-motion is used).
+  1013→3. Add new brand icons to `icons.tsx` only, in the established style.
+  1014→4. Work in small approved increments; show mobile + desktop screenshots.
+  1015→5. Communicate with the client in Bengali; site content stays English.
+  1016→6. Ask the client before inventing ANY factual claim.
+  1017→7. Keep this file updated (append to §4) after every accepted change —
+  1018→   it is the living memory of the project.
+  1019→

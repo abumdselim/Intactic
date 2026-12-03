@@ -4,6 +4,10 @@
 > This is the single source of truth for the Intactic brand, its design
 > philosophy, every decision made so far, and the rules any future AI agent
 > (or human developer) must follow when continuing this project.
+>
+> **Read `FONT_SYSTEM.md` (repo root) immediately after this file.** It is
+> the mandatory typography law (Plus Jakarta Sans, one family, one weight
+> ladder) — the client directive behind it is never to be ignored.
 
 ---
 
@@ -86,12 +90,16 @@ and more intentional** — not the one with more features.
    scroll indicator) sit exactly centered on mobile; bars spread only from
    `sm:` up. No decorative rules/lines where whitespace can do the job —
    "নিচের লাইন দরকার নাই" (the client removed a hairline for this reason).
-9. **Type hierarchy is fixed.** Inter Tight (`font-heading`) for
-   headings/UI labels — corporate neo-grotesk display face in the
-   PP Neue Montreal class (Musemind-style), swapped in at the client's
-   request — Inter for body, Instrument Serif italic (`font-serif-display`)
-   ONLY for large stat numerals. Uppercase micro labels use
-   `tracking-[0.18em–0.22em]` at 10–12px.
+9. **Type system is PLUS JAKARTA SANS — one family, site-wide (2026-12-03
+    client directive: “সর্বত্র Plus Jakarta Sans”).** The retired Inter
+    Tight / Inter / Instrument Serif are GONE. Full spec — loading
+    architecture (one self-hosted variable woff2 via next/font, preloaded,
+    zero external font requests), the weight ladder (400 body/nav · 500
+    subheads/eyebrows/data-values · 600 H1/H2/all-CTAs/chips · 700 stat
+    numerals · 800 `.font-accent` accent words), tracking rules and the
+    hero wrap invariant — live in **FONT_SYSTEM.md, which is mandatory
+    reading and is never to be bypassed**. Uppercase micro labels: weight
+    500, `tracking-[0.16em–0.22em]` at 10–13px.
 10. **Approval flow.** The client approves section by section, with mobile
     and desktop screenshots. Build → screenshot → show → wait. Never batch
     unapproved sections into the live site.
@@ -322,8 +330,12 @@ implemented small, verified hard.
 src/
   app/
     page.tsx            — section composition (Hero → Capabilities → Footer, more coming)
-    layout.tsx          — fonts, metadata, <SmoothScroll/> mount
-    globals.css         — design tokens & utilities (see §2.2) + Lenis rules
+    layout.tsx          — THE font load (Plus Jakarta Sans, §2.1.9 + FONT_SYSTEM.md),
+                         metadata, <SmoothScroll/> mount
+    globals.css         — design tokens & utilities (see §2.2) + typography tokens
+                         (--font-pjs aliases, .font-accent) + Lenis rules
+    cookies/page.tsx    — Cookies Policy (linked from the cookie notice + footer)
+    about|contact|privacy|terms/page.tsx — official pages (pinned pill)
     icon.png / apple-icon.png — generated from brand logo (navy tile + white mark)
   components/site/
     header/              — DEVICE-SPLIT (see §2.3): index.tsx orchestrator,
@@ -960,6 +972,71 @@ wordmark via potrace, IoU 0.997). Never redraw the logo.
 
 ---
 
+36. **Cookies Policy link in the cookie notice + dedicated page (client
+    request, 2026-12-03: “লেখা লাইনের শেষে Cookies Policy পেজের লিংক”).**
+    - **cookie-notice.tsx**: the pill line now ends with an underlined
+      “Cookies Policy” link → `/cookies` (weight 500, `decoration-ink/30`,
+      hover amber). The pill keeps its strict pointer-events contract —
+      ONLY the Accept button and the policy link are interactive; the
+      card body stays click-through for the hero CTA beneath. Mobile
+      14px/`leading-snug`, pill max-w 440→500 — wraps to a clean two-line
+      capsule on phones (measured 358×57 @390, fits, zero overflow).
+    - **/cookies (new route, official-page shell)**: plain-language
+      policy describing EXACTLY what the site stores — one localStorage
+      entry (`intactic-cookie-consent`), no analytics/ad/session cookies,
+      no third-party pixels, fonts self-hosted (honest — verified in the
+      build), how to clear the choice, cross-links to Privacy/Terms.
+      “Cookies, kept *minimal.*” (accent word 800).
+    - Footer Company column gains “Cookies Policy”; the Privacy page’s
+      “What we collect” section cross-links it.
+    - **Verified (agent-browser):** pill shows for new visitors, link
+      navigates to /cookies (title/metadata/h1/accent all correct),
+      Accept → pill glides away + consent persisted, reload → pill stays
+      gone, zero console errors, `next build` clean with the new route.
+
+37. **TYPOGRAPHY SYSTEM — Plus Jakarta Sans everywhere (client request,
+    2026-12-03: “সর্বত্র Plus Jakarta Sans … যেখানে যে ওয়েট রাখা দরকার
+    সেখানে সেই ওয়েট … অনেক বেশি পলিশড, প্রফেশনাল এবং প্রিমিয়াম”;
+    full spec now lives in FONT_SYSTEM.md — mandatory reading).**
+    - **One family replaces three.** layout.tsx now loads a single
+      `Plus_Jakarta_Sans` VARIABLE instance (`--font-pjs`, latin,
+      self-hosted by next/font at build — verified in `out/`: the woff2
+      sits at `/_next/static/media/…`, `<link rel=preload as=font>`, ZERO
+      external font requests — which the Cookies page now states
+      honestly). Inter Tight / Inter / Instrument Serif fully retired;
+      `--font-mono` mapped to a system stack (was a dangling
+      `--font-geist-mono` reference).
+    - **Weight ladder (role-based, documented in FONT_SYSTEM.md §5):**
+      400 body/nav/quiet links (header doctrine locked) · 500
+      subheads/eyebrows/data values · 600 H1s, big H2s, ALL action CTAs,
+      chips, “Cookies” word · 700 stat numerals (+ tabular-nums — PJS has
+      REAL tabular figures: “11111”==“00000”==300px measured) · 800
+      `.font-accent` (new utility) for the one accent word in big
+      headings + the floating stat chips — replacing the italic-serif
+      accents with weight contrast inside the single family. Locked
+      client-approved exceptions kept (footer column headings 600, pill
+      CTA/nav 400, clock 400, MENU/CLOSE 600).
+    - **Hero wrap invariant RE-TUNED and re-verified (the hard part):**
+      PJS 600 is ~6–9% wider than Inter Tight — the old ramp broke the
+      no-layout-shift guarantee (measured: mixed 2/3-line wraps at
+      640–1151px; “Products, shipped” needs ≈965px @7rem, containers give
+      688–944). New ramp: `text-[13.5vw] sm:text-[10.3vw] md:text-[9.6vw]
+      lg:text-[6.3rem] xl:text-[7rem]` + `min-h-[3.12em] sm:min-h-[2.08em]`
+      (max-w 13ch unchanged). Probe across 27 widths (320→1920), all 4
+      phrases: **<640 uniform 3 lines, ≥640 uniform 2 lines — the
+      transition now sits EXACTLY on the sm breakpoint** (tighter than
+      the old design, which drifted inside 640–767). xl restores the
+      approved 7rem from 1280 up. Zero horizontal overflow, hero still
+      === viewport at every probed size.
+    - **Verified:** computed-style sweep on both devices — h1 600, nav
+      400, CTA 600, stats 700, `.font-accent` 800, body family PJS;
+      production build clean (11 routes); production CSS contains
+      `.font-accent{…font-weight:800}` + `--font-pjs`; no retired
+      classes anywhere; `tsc` (site code) + `eslint` clean; zero console
+      errors; pill birth/inversion/death states unchanged.
+
+---
+
 ## 5. Roadmap — what the next agent must build (in order)
 
 Client-approved order. Build one section, screenshot, get approval, then
@@ -1007,7 +1084,11 @@ numbers (§2.1.3), no copied Musemind content.
 
 ## 8. House rules for future agents
 
-1. Read this file fully; follow §2 without exception.
+1. Read this file fully; follow §2 without exception. **Then read
+   `FONT_SYSTEM.md` (repo root) before ANY typography work — Plus Jakarta
+   Sans is the site's one and only family; its weight ladder and loading
+   path are law. Font rules are never to be ignored, worked around, or
+   "temporarily" broken.**
 2. Match existing code style (Tailwind utility chains, `cn()` helper,
    `"use client"` where framer-motion is used).
 3. Add new brand icons to `icons.tsx` only, in the established style.
@@ -1015,4 +1096,5 @@ numbers (§2.1.3), no copied Musemind content.
 5. Communicate with the client in Bengali; site content stays English.
 6. Ask the client before inventing ANY factual claim.
 7. Keep this file updated (append to §4) after every accepted change —
-   it is the living memory of the project.
+   it is the living memory of the project. When typography was touched,
+   update FONT_SYSTEM.md in the SAME commit.

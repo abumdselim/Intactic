@@ -266,7 +266,7 @@ export function HeaderMobile({ pinned = false }: { pinned?: boolean }) {
             >
               <a
                 href="/contact"
-                className="bg-gradient-brand hidden items-center gap-2 rounded-full px-4 py-2 text-[13px] font-medium text-white transition-transform duration-200 hover:scale-[1.03] sm:inline-flex"
+                className="bg-gradient-brand hidden items-center gap-2 rounded-full px-4 py-2 text-[13px] font-semibold text-white transition-transform duration-200 hover:scale-[1.03] sm:inline-flex"
               >
                 <TrailArrow className="h-2.5 w-[22px]" />
                 Contact us
@@ -495,30 +495,30 @@ export function HeaderMobile({ pinned = false }: { pinned?: boolean }) {
                   {/* contact block */}
                   <div className="mt-8 flex flex-col gap-5 border-t border-ink/10 pt-6">
                     <div>
-                      <p className="text-xs uppercase tracking-[0.2em] text-ink/45">
+                      <p className="text-xs font-medium uppercase tracking-[0.2em] text-ink/45">
                         New business
                       </p>
                       <a
                         href={`mailto:${CONTACT.email}`}
-                        className="font-heading mt-2 block text-xl text-ink hover:text-amber-brand"
+                        className="font-heading mt-2 block text-xl font-medium text-ink hover:text-amber-brand"
                       >
                         {CONTACT.email}
                       </a>
                       <a
                         href={CONTACT.phonePrimaryHref}
-                        className="tabular-clock mt-1.5 block text-sm text-ink/65 transition-colors hover:text-amber-brand"
+                        className="tabular-clock mt-1.5 block text-sm font-medium text-ink/65 transition-colors hover:text-amber-brand"
                       >
                         {CONTACT.phonePrimary}
                       </a>
                       <a
                         href={CONTACT.phoneSecondaryHref}
-                        className="tabular-clock mt-1 block text-sm text-ink/65 transition-colors hover:text-amber-brand"
+                        className="tabular-clock mt-1 block text-sm font-medium text-ink/65 transition-colors hover:text-amber-brand"
                       >
                         {CONTACT.phoneSecondary}
                       </a>
                     </div>
                     <div>
-                      <p className="text-xs uppercase tracking-[0.2em] text-ink/45">
+                      <p className="text-xs font-medium uppercase tracking-[0.2em] text-ink/45">
                         Globally based
                       </p>
                       <p className="mt-2 text-sm leading-relaxed text-ink/65">
@@ -530,7 +530,7 @@ export function HeaderMobile({ pinned = false }: { pinned?: boolean }) {
                     <a
                       href="/contact"
                       onClick={close}
-                      className="bg-gradient-brand inline-flex items-center justify-center gap-2.5 rounded-full px-5 py-3.5 text-sm font-medium text-white transition-transform duration-200 hover:scale-[1.02]"
+                      className="bg-gradient-brand inline-flex items-center justify-center gap-2.5 rounded-full px-5 py-3.5 text-sm font-semibold text-white transition-transform duration-200 hover:scale-[1.02]"
                     >
                       <TrailArrow className="h-3 w-[24px]" />
                       Contact us

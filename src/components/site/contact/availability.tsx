@@ -182,14 +182,12 @@ export function AvailabilityWorldwide() {
   return (
     <section className="relative mx-auto max-w-[1200px] px-5 pb-24 md:px-10">
       <div className="mb-10 flex flex-col gap-4 md:mb-14">
-        <p className="text-[11px] uppercase tracking-[0.22em] text-amber-brand">
+        <p className="text-[11px] font-medium uppercase tracking-[0.22em] text-amber-brand">
           Global availability
         </p>
-        <h2 className="font-heading max-w-[24ch] text-3xl font-medium leading-[1.1] tracking-tight text-white md:text-5xl">
+        <h2 className="font-heading max-w-[24ch] text-3xl font-semibold leading-[1.1] tracking-tight text-white md:text-5xl">
           One team,{" "}
-          <span className="font-serif italic text-white/90">
-            every timezone.
-          </span>
+          <span className="font-accent text-white/90">every timezone.</span>
         </h2>
         <p className="max-w-[62ch] leading-relaxed text-white/75">
           We work 10:00 AM – 12:00 AM Bangladesh Time (GMT+6), every day.
@@ -225,7 +223,7 @@ export function AvailabilityWorldwide() {
                   <p className="font-heading text-lg font-medium text-white">
                     {c.city}
                     {c.hq && (
-                      <span className="ml-2 rounded-full border border-amber-brand/40 px-2 py-0.5 align-middle text-[9px] uppercase tracking-[0.16em] text-amber-brand">
+                      <span className="ml-2 rounded-full border border-amber-brand/40 px-2 py-0.5 align-middle text-[9px] font-semibold uppercase tracking-[0.16em] text-amber-brand">
                         HQ
                       </span>
                     )}
@@ -234,13 +232,13 @@ export function AvailabilityWorldwide() {
                 </div>
               </div>
               <div className="mt-4 border-t border-white/10 pt-4">
-                <p className="tabular-clock text-[15px] text-white">
+                <p className="tabular-clock text-[15px] font-medium text-white">
                   {w ? w.local : "—"}
                 </p>
-                <p className="mt-1 text-[11px] uppercase tracking-[0.16em] text-white/50">
+                <p className="mt-1 text-[11px] font-medium uppercase tracking-[0.16em] text-white/50">
                   {w ? meta.label : "Your local window"}
                 </p>
-                <p className="tabular-clock mt-2 text-xs text-white/60">
+                <p className="tabular-clock mt-2 text-xs font-medium text-white/60">
                   {w ? `That's ${w.ours} for us (GMT+6)` : "10:00 AM – 12:00 AM for us (GMT+6)"}
                 </p>
               </div>

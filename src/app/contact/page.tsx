@@ -35,14 +35,12 @@ export default function ContactPage() {
             }}
           />
           <div className="relative mx-auto max-w-[1200px] px-5 pb-10 pt-32 md:px-10 md:pb-14 md:pt-44">
-            <p className="text-[11px] uppercase tracking-[0.22em] text-amber-brand">
+            <p className="text-[11px] font-medium uppercase tracking-[0.22em] text-amber-brand">
               Contact
             </p>
-            <h1 className="font-heading mt-4 max-w-[20ch] text-4xl font-medium leading-[1.05] tracking-tight text-white sm:text-5xl md:text-7xl">
+            <h1 className="font-heading mt-4 max-w-[20ch] text-4xl font-semibold leading-[1.05] tracking-tight text-white sm:text-5xl md:text-7xl">
               Let&apos;s start the{" "}
-              <span className="font-serif italic text-white/95">
-                conversation.
-              </span>
+              <span className="font-accent text-white/95">conversation.</span>
             </h1>
             <p className="mt-5 max-w-[58ch] leading-relaxed text-white/75 md:text-lg">
               Tell us where your business is headed — we&apos;ll bring the
@@ -58,7 +56,7 @@ export default function ContactPage() {
             <ContactForm />
 
             <aside className="flex flex-col gap-4">
-              <p className="text-[11px] uppercase tracking-[0.22em] text-white/60">
+              <p className="text-[11px] font-medium uppercase tracking-[0.22em] text-white/60">
                 Direct lines
               </p>
 
@@ -66,28 +64,28 @@ export default function ContactPage() {
                 href={`mailto:${CONTACT.email}`}
                 className="group rounded-2xl border border-white/12 bg-white/[0.04] p-5 transition-colors duration-200 hover:border-amber-brand/40"
               >
-                <p className="text-[10px] uppercase tracking-[0.2em] text-white/60">
+                <p className="text-[10px] font-medium uppercase tracking-[0.2em] text-white/60">
                   Email
                 </p>
-                <p className="font-heading mt-2 break-all text-xl text-white transition-colors group-hover:text-amber-brand sm:text-2xl">
+                <p className="font-heading mt-2 break-all text-xl font-medium text-white transition-colors group-hover:text-amber-brand sm:text-2xl">
                   {CONTACT.email}
                 </p>
               </a>
 
               <div className="rounded-2xl border border-white/12 bg-white/[0.04] p-5">
-                <p className="text-[10px] uppercase tracking-[0.2em] text-white/60">
+                <p className="text-[10px] font-medium uppercase tracking-[0.2em] text-white/60">
                   Call
                 </p>
                 <div className="mt-2 flex flex-col gap-1">
                   <a
                     href={CONTACT.phonePrimaryHref}
-                    className="tabular-clock text-lg text-white transition-colors hover:text-amber-brand"
+                    className="tabular-clock text-lg font-medium text-white transition-colors hover:text-amber-brand"
                   >
                     {CONTACT.phonePrimary}
                   </a>
                   <a
                     href={CONTACT.phoneSecondaryHref}
-                    className="tabular-clock text-lg text-white transition-colors hover:text-amber-brand"
+                    className="tabular-clock text-lg font-medium text-white transition-colors hover:text-amber-brand"
                   >
                     {CONTACT.phoneSecondary}
                   </a>
@@ -95,10 +93,10 @@ export default function ContactPage() {
               </div>
 
               <div className="rounded-2xl border border-white/12 bg-white/[0.04] p-5">
-                <p className="text-[10px] uppercase tracking-[0.2em] text-white/60">
+                <p className="text-[10px] font-medium uppercase tracking-[0.2em] text-white/60">
                   Working hours
                 </p>
-                <p className="tabular-clock mt-2 text-lg text-white">
+                <p className="tabular-clock mt-2 text-lg font-medium text-white">
                   10:00 AM – 12:00 AM{" "}
                   <span className="text-sm text-white/60">GMT+6, daily</span>
                 </p>
@@ -130,9 +128,9 @@ export default function ContactPage() {
                   "radial-gradient(closest-side, rgba(245,165,36,0.4), rgba(7,15,32,0))",
               }}
             />
-            <h2 className="font-heading relative text-3xl font-medium tracking-tight text-white md:text-5xl">
+            <h2 className="font-heading relative text-3xl font-semibold tracking-tight text-white md:text-5xl">
               Ready when{" "}
-              <span className="font-serif italic text-white/95">you are.</span>
+              <span className="font-accent text-white/95">you are.</span>
             </h2>
             <p className="relative mx-auto mt-4 max-w-[52ch] leading-relaxed text-white/75">
               Book no slots, fill no funnels — a single email starts the
@@ -140,7 +138,7 @@ export default function ContactPage() {
             </p>
             <a
               href={`mailto:${CONTACT.email}?subject=${encodeURIComponent("Project inquiry")}`}
-              className="bg-gradient-brand relative mt-7 inline-flex items-center gap-2.5 rounded-full px-8 py-4 text-sm font-medium text-white transition-transform duration-200 hover:scale-[1.03] active:scale-[0.98]"
+              className="bg-gradient-brand relative mt-7 inline-flex items-center gap-2.5 rounded-full px-8 py-4 text-sm font-semibold text-white transition-transform duration-200 hover:scale-[1.03] active:scale-[0.98]"
             >
               Write to {CONTACT.email}
             </a>

@@ -162,16 +162,24 @@ const fadeUp = {
  * Rotating hero headline (client request): the same heading slot cycles
  * through short, same-size phrases — character-controlled, one phrase at a
  * time, at a fixed interval. The heading block's height is RESERVED
- * (`min-h` = 3 lines below md, 2 lines at md+ — a real-render probe verified
- * every phrase wraps to exactly 3 lines <768px and exactly 2 lines ≥768px,
- * so the reserve never leaves a dead hole) and each phrase is stacked
- * absolutely, so nothing around it ever shifts by a hair; phrases crossfade
- * IN SYNC (outgoing drifts up while the incoming rises) — no dead frame,
- * buttery on PC and mobile alike. Client directive (2026-12): the rotation
- * is the hero's ONE living element and must run on EVERY device — it no
- * longer freezes under `prefers-reduced-motion` (that OS-level setting was
- * silently freezing the headline on the client's PC while mobile kept
- * rotating). Every other reduced-motion behavior on the site is untouched.
+ * (`min-h` = 3 lines below sm, 2 lines from sm up — a real-render probe
+ * verified every phrase wraps to exactly 3 lines <640px and exactly 2 lines
+ * ≥640px across 320–1920, so the reserve never leaves a dead hole) and each
+ * phrase is stacked absolutely, so nothing around it ever shifts by a hair;
+ * phrases crossfade IN SYNC (outgoing drifts up while the incoming rises) —
+ * no dead frame, buttery on PC and mobile alike. Client directive (2026-12):
+ * the rotation is the hero's ONE living element and must run on EVERY device
+ * — it no longer freezes under `prefers-reduced-motion` (that OS-level
+ * setting was silently freezing the headline on the client's PC while mobile
+ * kept rotating). Every other reduced-motion behavior on the site is
+ * untouched.
+ *
+ * Plus Jakarta Sans metrics note (FONT_SYSTEM.md): the PJS 600 ramp is tuned
+ * so the wrap zones stay EXACTLY on the breakpoints — sm:text-[10.3vw] and
+ * md:text-[9.6vw] keep the 2-line structure with ~6–8% safety margin, and
+ * xl:text-[7rem] restores the approved large-screen size (it fits the 13ch
+ * measure from 1280 up). If the phrases or the font ever change, re-run the
+ * line-count probe at 320/640/768/1024/1280 before shipping.
  */
 const PHRASES = [
   "Software, crafted end to end.",
@@ -219,7 +227,7 @@ function RotatingHeadline() {
   return (
     <h1
       aria-label={phrase}
-      className="font-heading relative min-h-[3.12em] max-w-[13ch] text-[13.5vw] font-medium leading-[1.04] tracking-[-0.02em] text-white sm:text-[11vw] md:min-h-[2.08em] lg:text-[7rem]"
+      className="font-heading relative min-h-[3.12em] max-w-[13ch] text-[13.5vw] font-semibold leading-[1.04] tracking-[-0.02em] text-white sm:min-h-[2.08em] sm:text-[10.3vw] md:text-[9.6vw] lg:text-[6.3rem] xl:text-[7rem]"
     >
       {/* SYNC crossfade (client request: "very smooth on PC too"): the
           outgoing and incoming phrases are stacked absolutely, so the old
@@ -404,7 +412,7 @@ export function Hero() {
               <ChevronDown className="h-4 w-4 md:h-[18px] md:w-[18px]" />
             </motion.span>
           </a>
-          <span className="hidden text-[11px] uppercase tracking-[0.18em] text-white/90 sm:inline">
+          <span className="hidden text-[11px] font-medium uppercase tracking-[0.18em] text-white/90 sm:inline">
             Globally based — Dhaka · Singapore
           </span>
         </div>

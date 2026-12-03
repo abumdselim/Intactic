@@ -30,7 +30,12 @@ export default function PrivacyPage() {
         <p>
           We store one preference in your browser&apos;s local storage: your
           cookie-notice choice. No analytics identifiers, advertising
-          trackers or third-party pixels are placed by this website.
+          trackers or third-party pixels are placed by this website. The
+          exact entry and how to remove it is documented in the{" "}
+          <a href="/cookies" className="text-amber-brand transition-colors hover:text-white">
+            Cookies Policy
+          </a>
+          .
         </p>
       </OfficialSection>
 

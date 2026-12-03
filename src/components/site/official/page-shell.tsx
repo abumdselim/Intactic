@@ -35,12 +35,12 @@ export function OfficialPage({
             }}
           />
           <div className="relative mx-auto max-w-[1000px] px-5 pb-8 pt-32 md:px-10 md:pt-44">
-            <p className="text-[11px] uppercase tracking-[0.22em] text-amber-brand">
+            <p className="text-[11px] font-medium uppercase tracking-[0.22em] text-amber-brand">
               {eyebrow}
             </p>
-            <h1 className="font-heading mt-4 max-w-[22ch] text-4xl font-medium leading-[1.05] tracking-tight text-white sm:text-5xl md:text-6xl">
+            <h1 className="font-heading mt-4 max-w-[22ch] text-4xl font-semibold leading-[1.05] tracking-tight text-white sm:text-5xl md:text-6xl">
               {title}{" "}
-              <span className="font-serif italic text-white/95">{accent}</span>
+              <span className="font-accent text-white/95">{accent}</span>
             </h1>
             <p className="mt-5 max-w-[62ch] leading-relaxed text-white/75 md:text-lg">
               {intro}
