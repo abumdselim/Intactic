@@ -1,114 +1,90 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { Logo } from "../logo";
 import { TrailArrow } from "../icons";
 import { cn } from "@/lib/utils";
-import { CONTACT, NAV_LINKS } from "./nav-data";
-import { Clock } from "./clock";
+import { NAV_LINKS } from "./nav-data";
+import { useHeaderState } from "./state";
 
 const EASE = [0.32, 0.72, 0, 1] as const;
+/** butter: soft spring — slight settle, never a bounce */
+const HIDE_SPRING = { type: "spring", stiffness: 300, damping: 34, mass: 0.9 } as const;
 
 /**
- * PC header — corporate-grade: utility top bar, inline nav with
- * gradient-underline hovers, smooth mega dropdowns, gradient CTA.
- * Root carries `hidden md:block`; the mobile view lives in mobile.tsx.
+ * PC header — floating glass pill, detached from the viewport top (client
+ * request: "not glued to the top edge"). The pill floats away with a
+ * buttery spring while the user scrolls down and glides back the moment
+ * they scroll up. Root carries `hidden md:block`; the mobile view lives in
+ * mobile.tsx; scroll state comes from the shared store in state.ts.
  */
 export function HeaderDesktop() {
-  const [scrolled, setScrolled] = useState(false);
+  const { hidden, scrolled } = useHeaderState();
   const [active, setActive] = useState<string | null>(null);
-
-  useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 24);
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
 
   const activeLink = NAV_LINKS.find((l) => l.label === active) ?? null;
 
   return (
-    <header
+    <motion.header
+      initial={false}
+      animate={{ y: hidden && !activeLink ? "-140%" : "0%" }}
+      transition={HIDE_SPRING}
+      style={{ willChange: "transform" }}
       onMouseLeave={() => setActive(null)}
-      className={cn(
-        "fixed inset-x-0 top-0 z-50 hidden transition-[background-color,border-color,backdrop-filter] duration-300 md:block",
-        scrolled
-          ? "border-b border-white/10 bg-navy-deep/85 backdrop-blur-xl"
-          : "border-b border-transparent bg-transparent"
-      )}
+      className="fixed inset-x-0 top-0 z-50 hidden md:block"
     >
-      {/* utility top bar — contact details collapse away on scroll */}
-      <motion.div
-        initial={false}
-        animate={{ height: scrolled ? 0 : 36, opacity: scrolled ? 0 : 1 }}
-        transition={{ duration: 0.35, ease: EASE }}
-        className="hidden overflow-hidden lg:block"
-      >
-        <div className="mx-auto flex h-9 max-w-[1400px] items-center justify-between px-10">
-          <div className="flex items-center gap-5 text-[11px] uppercase tracking-[0.16em] text-white/45">
-            <a
-              href={`mailto:${CONTACT.email}`}
-              className="transition-colors duration-200 hover:text-white/85"
-            >
-              {CONTACT.email}
-            </a>
-            <span aria-hidden className="h-[3px] w-[3px] rounded-[1px] bg-amber-brand/70" />
-            <a
-              href={CONTACT.phonePrimaryHref}
-              className="tabular-clock transition-colors duration-200 hover:text-white/85"
-            >
-              {CONTACT.phonePrimary}
-            </a>
-            <span aria-hidden className="h-[3px] w-[3px] rounded-[1px] bg-amber-brand/70" />
-            <span>{CONTACT.locations}</span>
-          </div>
-          <Clock />
-        </div>
-      </motion.div>
-
-      {/* main bar — logo / inline nav / CTA */}
-      <div className="mx-auto flex h-[72px] max-w-[1400px] items-center justify-between px-10">
-        <a href="#top" aria-label="Intactic — home">
-          <Logo />
-        </a>
-
-        <nav aria-label="Primary">
-          <ul className="flex items-center">
-            {NAV_LINKS.map((link) => (
-              <li key={link.label} onMouseEnter={() => setActive(link.label)}>
-                <a
-                  href={link.href}
-                  onFocus={() => setActive(link.label)}
-                  className={cn(
-                    "group relative inline-flex items-center px-4 py-2.5 text-sm font-medium transition-colors duration-200",
-                    active === link.label ? "text-white" : "text-white/65 hover:text-white"
-                  )}
-                >
-                  {link.label}
-                  <span
-                    aria-hidden
-                    className={cn(
-                      "bg-gradient-brand absolute inset-x-4 bottom-[7px] h-[2px] origin-left rounded-full transition-transform duration-300",
-                      active === link.label ? "scale-x-100" : "scale-x-0 group-hover:scale-x-100"
-                    )}
-                  />
-                </a>
-              </li>
-            ))}
-          </ul>
-        </nav>
-
-        <a
-          href="#contact"
-          className="bg-gradient-brand inline-flex items-center gap-2.5 rounded-full px-5 py-2.5 text-sm font-medium text-white transition-transform duration-200 hover:scale-[1.03]"
+      {/* floating pill — detached from the top edge with real breathing room */}
+      <div className="px-4 pt-3 lg:px-6 xl:pt-3.5">
+        <div
+          className={cn(
+            "mx-auto flex h-16 max-w-[1400px] items-center justify-between gap-6 rounded-full border px-6 transition-[background-color,border-color,box-shadow] duration-500 lg:px-8",
+            scrolled
+              ? "border-white/10 bg-navy-deep/85 shadow-[0_18px_50px_-24px_rgba(2,8,20,0.85)] backdrop-blur-xl"
+              : "border-white/10 bg-navy-deep/55 backdrop-blur-md"
+          )}
         >
-          <TrailArrow className="h-3 w-[26px]" />
-          Contact us
-        </a>
+          <a href="#top" aria-label="Intactic — home" className="shrink-0">
+            <Logo />
+          </a>
+
+          <nav aria-label="Primary">
+            <ul className="flex items-center">
+              {NAV_LINKS.map((link) => (
+                <li key={link.label} onMouseEnter={() => setActive(link.label)}>
+                  <a
+                    href={link.href}
+                    onFocus={() => setActive(link.label)}
+                    className={cn(
+                      "group relative inline-flex items-center px-4 py-2.5 text-sm font-medium transition-colors duration-200",
+                      active === link.label ? "text-white" : "text-white/65 hover:text-white"
+                    )}
+                  >
+                    {link.label}
+                    <span
+                      aria-hidden
+                      className={cn(
+                        "bg-gradient-brand absolute inset-x-4 bottom-[7px] h-[2px] origin-left rounded-full transition-transform duration-300",
+                        active === link.label ? "scale-x-100" : "scale-x-0 group-hover:scale-x-100"
+                      )}
+                    />
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </nav>
+
+          <a
+            href="#contact"
+            className="bg-gradient-brand inline-flex shrink-0 items-center gap-2.5 rounded-full px-5 py-2.5 text-sm font-medium text-white transition-transform duration-200 hover:scale-[1.03]"
+          >
+            <TrailArrow className="h-3 w-[26px]" />
+            Contact us
+          </a>
+        </div>
       </div>
 
-      {/* mega dropdown — one panel, right-aligned under the nav */}
+      {/* mega dropdown — popover card floating below the pill */}
       <AnimatePresence>
         {activeLink && (
           <motion.div
@@ -117,10 +93,10 @@ export function HeaderDesktop() {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: 6 }}
             transition={{ duration: 0.26, ease: EASE }}
-            className="absolute inset-x-0 top-full"
+            className="absolute inset-x-0 top-full mt-1.5"
           >
-            <div className="mx-auto max-w-[1400px] px-10">
-              <div className="ml-auto w-fit">
+            <div className="mx-auto max-w-[1400px] px-4 lg:px-6">
+              <div className="ml-auto mr-2 w-fit">
                 <div className="w-[300px] rounded-2xl border border-white/10 bg-navy-soft/95 p-2 shadow-[0_32px_80px_-24px_rgba(2,8,20,0.7)] backdrop-blur-xl">
                   <p className="px-4 pb-1 pt-3 text-[10px] uppercase tracking-[0.2em] text-amber-brand">
                     {activeLink.note}
@@ -148,6 +124,6 @@ export function HeaderDesktop() {
           </motion.div>
         )}
       </AnimatePresence>
-    </header>
+    </motion.header>
   );
 }

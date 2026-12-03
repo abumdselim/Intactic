@@ -1,6 +1,11 @@
 "use client";
 
-import { motion } from "framer-motion";
+import { useEffect, useState } from "react";
+import {
+  AnimatePresence,
+  motion,
+  useReducedMotion,
+} from "framer-motion";
 import { Star } from "lucide-react";
 import { ChevronDown, PixelGrid, TrailArrow } from "./icons";
 import { cn } from "@/lib/utils";
@@ -158,6 +163,122 @@ const fadeUp = {
   }),
 };
 
+/**
+ * Rotating hero headline (client request): the same heading slot cycles
+ * through short, same-size phrases — character-controlled, one phrase at a
+ * time, at a fixed interval. The heading block's height is RESERVED
+ * (`min-h` = 3 lines) so nothing below it ever shifts by a hair; every
+ * phrase is written to wrap into the same 3 lines at every breakpoint.
+ * Reduced-motion users get a static headline.
+ */
+const PHRASES = [
+  "Software, crafted end to end.",
+  "Design, led from first sketch.",
+  "Code, engineered to scale.",
+  "Products, shipped with care.",
+] as const;
+const PHRASE_HOLD_MS = 4000;
+
+const charVariants = {
+  hidden: { opacity: 0, y: "0.6em" },
+  show: (i: number) => ({
+    opacity: 1,
+    y: "0em",
+    transition: {
+      delay: 0.06 + i * 0.024,
+      duration: 0.56,
+      ease: [0.22, 1, 0.36, 1] as const,
+    },
+  }),
+  out: (i: number) => ({
+    opacity: 0,
+    y: "-0.5em",
+    transition: {
+      delay: i * 0.01,
+      duration: 0.24,
+      ease: [0.32, 0.72, 0, 1] as const,
+    },
+  }),
+};
+
+function RotatingHeadline() {
+  const reduced = useReducedMotion();
+  const [index, setIndex] = useState(0);
+
+  useEffect(() => {
+    if (reduced) return;
+    const id = setInterval(
+      () => setIndex((i) => (i + 1) % PHRASES.length),
+      PHRASE_HOLD_MS
+    );
+    return () => clearInterval(id);
+  }, [reduced]);
+
+  const phrase = PHRASES[index];
+
+  // Static headline for reduced-motion users.
+  if (reduced) {
+    return (
+      <h1 className="font-heading min-h-[3.12em] max-w-[13ch] text-[13.5vw] font-medium leading-[1.04] tracking-[-0.02em] text-white sm:text-[11vw] lg:text-[7rem]">
+        {phrase}
+      </h1>
+    );
+  }
+
+  return (
+    <h1
+      aria-label={phrase}
+      className="font-heading min-h-[3.12em] max-w-[13ch] text-[13.5vw] font-medium leading-[1.04] tracking-[-0.02em] text-white sm:text-[11vw] lg:text-[7rem]"
+    >
+      <AnimatePresence mode="wait" initial>
+        <motion.span key={phrase} className="block" aria-hidden="true">
+          {phrase.split(" ").map((word, wi, words) => (
+            <span key={wi} className="inline-block whitespace-nowrap">
+              {[...word].map((ch, ci) => {
+                // running char index across the whole phrase → the stagger
+                // flows across word boundaries like one continuous line
+                const before = words
+                  .slice(0, wi)
+                  .reduce((n, w) => n + w.length + 1, 0);
+                const i = before + ci;
+                return (
+                  <motion.span
+                    key={ci}
+                    className="inline-block"
+                    style={{ willChange: "transform, opacity" }}
+                    variants={charVariants}
+                    initial="hidden"
+                    animate="show"
+                    exit="out"
+                    custom={i}
+                  >
+                    {ch}
+                  </motion.span>
+                );
+              })}
+              {wi < words.length - 1 && (
+                <motion.span
+                  className="inline-block"
+                  style={{ willChange: "transform, opacity" }}
+                  variants={charVariants}
+                  initial="hidden"
+                  animate="show"
+                  exit="out"
+                  custom={
+                    words.slice(0, wi + 1).reduce((n, w) => n + w.length + 1, 0) - 1
+                  }
+                >
+                  &nbsp;
+                </motion.span>
+              )}
+            </span>
+          ))}
+        </motion.span>
+      </AnimatePresence>
+    </h1>
+  );
+}
+
 /** 4.9 client-rating block — inline next to the CTA on sm+, pinned above
  *  the meta bar on phones (client request). */
 function RatingBlock({ className }: { className?: string }) {
@@ -196,18 +317,10 @@ export function Hero() {
     >
       <LightRibbon />
 
-      <div className="relative mx-auto flex w-full max-w-[1400px] min-h-0 flex-1 flex-col px-5 pb-4 pt-16 sm:pb-6 sm:pt-[68px] md:px-10 md:pb-8 md:pt-[72px]">
+      <div className="relative mx-auto flex w-full max-w-[1400px] min-h-0 flex-1 flex-col px-5 pb-4 pt-[88px] sm:pb-6 md:px-10 md:pb-8 md:pt-24">
         {/* content group — vertically centered between header and bottom bar */}
         <div className="my-auto flex flex-col">
-          <motion.h1
-            variants={fadeUp}
-            initial="hidden"
-            animate="show"
-            custom={0}
-            className="font-heading max-w-[13ch] text-[13.5vw] font-medium leading-[1.04] tracking-[-0.02em] text-white sm:text-[11vw] lg:text-[7rem]"
-          >
-            Software, crafted end to end.
-          </motion.h1>
+          <RotatingHeadline />
 
           <motion.div
             variants={fadeUp}

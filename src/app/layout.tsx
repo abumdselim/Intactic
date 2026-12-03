@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Inter_Tight, Inter, Instrument_Serif } from "next/font/google";
 import "./globals.css";
 import { Toaster } from "@/components/ui/toaster";
+import { SmoothScroll } from "@/components/site/smooth-scroll";
 
 // Inter Tight — corporate neo-grotesk display face (PP Neue Montreal class),
 // used site-wide for headings/UI via --font-heading.
@@ -55,6 +56,7 @@ export default function RootLayout({
         className={`${interTight.variable} ${inter.variable} ${instrumentSerif.variable} font-body antialiased`}
       >
         {children}
+        <SmoothScroll />
         <Toaster />
       </body>
     </html>

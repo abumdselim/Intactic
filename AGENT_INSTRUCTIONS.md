@@ -121,11 +121,15 @@ Rules (fixed, do not deviate):
   never carry dead `md:`/`lg:` chains — the other device owns those.
 - Effects with side costs (scroll-lock, intervals) live in the tree that
   uses them, and are cleaned up on unmount.
+- Cross-device shared runtime state (scroll position etc.) lives in ONE
+  module-level store inside the folder (see `header/state.ts`): a single
+  window listener feeding both trees via `useSyncExternalStore` — never
+  duplicate side-effect listeners per tree.
 - A section that does NOT need two designs stays a single `section.tsx`
   file. Splitting is the exception, not the default.
-- First user of the pattern: `src/components/site/header/` (desktop: utility
-top bar + inline nav + mega dropdowns; mobile: MENU pill + full-screen
-accordion overlay).
+- First user of the pattern: `src/components/site/header/` (desktop:
+floating pill + inline nav + popover dropdowns; mobile: floating pill +
+full-screen accordion overlay).
 
 ---
 
@@ -135,28 +139,32 @@ accordion overlay).
 src/
   app/
     page.tsx            — section composition (Hero → Capabilities → Footer, more coming)
-    layout.tsx          — fonts, metadata
-    globals.css         — design tokens & utilities (see §2.2)
-    icon.png / apple-icon.png — generated from brand logo
+    layout.tsx          — fonts, metadata, <SmoothScroll/> mount
+    globals.css         — design tokens & utilities (see §2.2) + Lenis rules
+    icon.png / apple-icon.png — generated from brand logo (navy tile + white mark)
   components/site/
     header/              — DEVICE-SPLIT (see §2.3): index.tsx orchestrator,
-                           desktop.tsx (topbar + inline nav + mega dropdowns),
-                           mobile.tsx (MENU pill + full-screen accordion menu),
-                           nav-data.ts (shared links/contact), clock.tsx
+                           desktop.tsx (floating pill + inline nav + popover dropdowns),
+                           mobile.tsx (floating pill + full-screen accordion menu),
+                           nav-data.ts (shared links/contact), clock.tsx,
+                           state.ts (shared scroll store: hidden/scrolled/atTop)
     hero.tsx            — .hero-vh hero, Musemind-style blue-white light-ribbon SVG
-                          background, bright all-white heading, no body copy
-                          (client request), Talk-to-us + 4.9 rating, meta bar
+                          background, rotating character-controlled headline,
+                          Talk-to-us + 4.9 rating, meta bar
     capabilities.tsx    — light section: heading, 4 capability rows, CSS dashboard mockup, 4 real stat cards
     footer.tsx          — brand + socials, Sitemap & Company columns (side-by-side on mobile),
                           icon-chip "Get in touch", credit line
-    logo.tsx            — Logo (white/dark PNG) + LogoMark
+    logo.tsx            — Logo + LogoMark (inline SVG, traced 1:1 geometry)
     icons.tsx           — ORIGINAL brand icon set (add new icons here, follow §2.1.6)
-public/brand/           — intactic-logo-white.png, intactic-logo-dark.png, intactic-mark.png
+    smooth-scroll.tsx   — Lenis butter-smooth scrolling + anchor glide (reduced-motion safe)
+public/brand/           — intactic-logo.svg / intactic-logo-dark.svg / intactic-mark.svg
+                          (canonical traced assets; logo.tsx inlines its own copy)
 scripts/                — logo processing + Playwright screenshot verification scripts
 ```
 
-The official logo PNG is white artwork on black, processed via
-luminance→alpha (`scripts/process_logo.py`). Never redraw the logo.
+The official logo (2026) is the five-square quincunx mark + geometric
+wordmark, traced 1:1 from the client's upload (geometry in logo.tsx,
+wordmark via potrace, IoU 0.997). Never redraw the logo.
 
 ---
 
@@ -259,6 +267,47 @@ luminance→alpha (`scripts/process_logo.py`). Never redraw the logo.
       header size on scroll (transform-only scale, origins left/right so
       edges stay pinned). Scrolled header itself unchanged per client.
       Verified via DOM measurements: logo 28→20px, menu 43.9→36px.
+23. **Brand v2 + floating pill headers + rotating hero headline + Lenis
+    (client requests: replace the logo everywhere; header not glued to the
+    top edge; buttery header motion on scroll; hero = rotating short
+    same-size lines, everything else absolutely fixed).**
+    - **New official logo everywhere.** Client's uploaded 2026 mark traced
+      1:1: five SHARP squares in a quincunx (dice-5) — satellites (165/233/
+      118/254 units) corner-kiss the 287-unit center square — plus the
+      geometric wordmark (potrace trace, IoU 0.997). `logo.tsx` is now
+      inline SVG (`LogoMark`, `Logo` with light/dark tone via currentColor);
+      old brand PNGs deleted, canonical SVGs in `public/brand/`; favicon,
+      apple-icon and `public/logo.svg` regenerated (navy tile + white mark).
+    - **Headers = floating glass pills, detached from the top edge** on both
+      devices: `px-4 pt-2.5` (mobile) / `px-4 pt-3` (desktop) inset +
+      `rounded-full border` pill; `navy-deep/55 blur-md` at rest →
+      `navy-deep/85 blur-xl` + shadow once scrolled. Desktop utility top
+      bar REMOVED (email/phone/clock live on in mobile menu + footer);
+      mega dropdown became a detached popover card under the pill.
+    - **Butter scroll motion:** headers float away (y -140/-150%, spring
+      300/34) when scrolling DOWN past 160px, glide back the instant the
+      user scrolls up; suppressed while a dropdown is open. Shared scroll
+      state in `header/state.ts` — ONE window listener → `useSyncExternalStore`
+      for both trees (§2.3 rule added).
+    - **Hero: rotating character-controlled headline.** 4 short phrases —
+      "Software, crafted end to end." / "Design, led from first sketch." /
+      "Code, engineered to scale." / "Products, shipped with care." — same
+      heading slot, same font size, per-char rise+fade (enter 0.6em, exit
+      -0.5em, staggered), 4s hold, `AnimatePresence mode="wait"`. The h1
+      reserves `min-h-[3.12em]` (exactly 3 lines) so NOTHING below ever
+      shifts — verified with a 105-sample layout probe over 4 phrase
+      changes: 1 unique layout state; and a 10-width × 4-phrase line-count
+      probe (320→1440px): every phrase renders exactly 3 lines. Live phrase
+      exposed via `aria-label`; reduced-motion = static headline.
+    - **Lenis butter-smooth scrolling** site-wide (`smooth-scroll.tsx`
+      mounted in layout, duration 1.15): wheel glides, in-page anchors glide
+      with header-clearing offset (-88 mobile / -96 desktop), auto-pauses
+      while the mobile menu locks body scroll, disabled for
+      prefers-reduced-motion (native `scroll-smooth` stays as fallback);
+      Lenis CSS rules appended to globals.css.
+    - Verified at 320/375/390/414 (pill states, hero rotation, menu overlay,
+      footer, anchor glides, scroll-lock interplay) and 1024/1280/1440
+      (pill, popover dropdown, glass states); no console errors.
 
 ---
 

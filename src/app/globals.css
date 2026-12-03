@@ -314,6 +314,23 @@
   }
 }
 
+/* Lenis butter-smooth scrolling (mounts in layout via SmoothScroll).
+   `html.scroll-smooth` stays as the no-JS / reduced-motion fallback —
+   Lenis takes over only when it actually loads. */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
 /* Live-clock tabular figures */
 .tabular-clock {
   font-variant-numeric: tabular-nums;

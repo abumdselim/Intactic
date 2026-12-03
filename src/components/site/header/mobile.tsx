@@ -7,26 +7,24 @@ import { ChevronDown, TrailArrow } from "../icons";
 import { cn } from "@/lib/utils";
 import { CONTACT, NAV_LINKS } from "./nav-data";
 import { Clock } from "./clock";
+import { useHeaderState } from "./state";
+
+const EASE = [0.32, 0.72, 0, 1] as const;
+/** butter: soft spring — slight settle, never a bounce */
+const HIDE_SPRING = { type: "spring", stiffness: 300, damping: 34, mass: 0.9 } as const;
 
 /**
- * Mobile header — on-brand MENU pill + full-screen overlay menu
- * (accordion submenus, staggered reveal, scroll-lock with scrollbar
- * compensation). Root wrapper carries `md:hidden`; the PC view lives
- * in desktop.tsx.
+ * Mobile header — floating glass pill, detached from the viewport top
+ * (client request: "not glued to the top edge"). First screen keeps the
+ * enlarged logo + MENU cluster (client-approved); scrolling down floats
+ * the pill away with a buttery spring, scrolling up glides it back.
+ * Root wrapper carries `md:hidden`; the PC view lives in desktop.tsx;
+ * scroll state comes from the shared store in state.ts.
  */
 export function HeaderMobile() {
+  const { hidden, scrolled, atTop } = useHeaderState();
   const [open, setOpen] = useState(false);
   const [openSection, setOpenSection] = useState<string | null>(null);
-  const [atTop, setAtTop] = useState(true);
-
-  // First-screen state: logo + menu render larger, then settle into the
-  // regular header size on scroll (client request).
-  useEffect(() => {
-    const onScroll = () => setAtTop(window.scrollY <= 40);
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
 
   const close = () => {
     setOpen(false);
@@ -47,49 +45,65 @@ export function HeaderMobile() {
 
   return (
     <div className="md:hidden">
-      <header className="fixed inset-x-0 top-0 z-50">
-        <div className="mx-auto flex h-16 items-center justify-between px-5 sm:h-[68px] sm:px-8">
-          <motion.a
-            href="#top"
-            aria-label="Intactic — home"
-            initial={false}
-            animate={{ scale: atTop ? 1.4 : 1 }}
-            transition={{ duration: 0.45, ease: [0.32, 0.72, 0, 1] }}
-            style={{ transformOrigin: "left center" }}
-            className="inline-flex"
+      <motion.header
+        initial={false}
+        animate={{ y: hidden ? "-150%" : "0%" }}
+        transition={HIDE_SPRING}
+        style={{ willChange: "transform" }}
+        className="fixed inset-x-0 top-0 z-50"
+      >
+        {/* floating pill — detached from the top edge with breathing room */}
+        <div className="px-4 pt-2.5">
+          <div
+            className={cn(
+              "flex h-16 items-center justify-between rounded-full border px-4 transition-[background-color,border-color,box-shadow] duration-500",
+              scrolled
+                ? "border-white/10 bg-navy-deep/85 shadow-[0_18px_50px_-24px_rgba(2,8,20,0.85)] backdrop-blur-xl"
+                : "border-white/10 bg-navy-deep/55 backdrop-blur-md"
+            )}
           >
-            <Logo />
-          </motion.a>
+            <motion.a
+              href="#top"
+              aria-label="Intactic — home"
+              initial={false}
+              animate={{ scale: atTop ? 1.4 : 1 }}
+              transition={{ duration: 0.45, ease: EASE }}
+              style={{ transformOrigin: "left center" }}
+              className="inline-flex"
+            >
+              <Logo />
+            </motion.a>
 
-          <motion.div
-            initial={false}
-            animate={{ scale: atTop ? 1.22 : 1 }}
-            transition={{ duration: 0.45, ease: [0.32, 0.72, 0, 1] }}
-            style={{ transformOrigin: "right center" }}
-            className="flex items-center gap-3"
-          >
-            <a
-              href="#contact"
-              className="bg-gradient-brand hidden items-center gap-2 rounded-full px-4 py-2 text-[13px] font-medium text-white transition-transform duration-200 hover:scale-[1.03] sm:inline-flex"
+            <motion.div
+              initial={false}
+              animate={{ scale: atTop ? 1.22 : 1 }}
+              transition={{ duration: 0.45, ease: EASE }}
+              style={{ transformOrigin: "right center" }}
+              className="flex items-center gap-3"
             >
-              <TrailArrow className="h-2.5 w-[22px]" />
-              Contact us
-            </a>
-            <button
-              onClick={() => setOpen(true)}
-              aria-expanded={open}
-              aria-label="Open menu"
-              className="inline-flex items-center gap-2.5 rounded-full bg-white py-1.5 pl-4 pr-1.5 text-xs font-semibold tracking-wide text-ink transition-transform duration-200 hover:scale-[1.03]"
-            >
-              MENU
-              <span className="flex h-6 w-9 items-center justify-center rounded-full bg-ink">
-                <span className="h-1 w-1 rounded-full bg-white" />
-                <span className="ml-1 h-1 w-1 rounded-full bg-white" />
-              </span>
-            </button>
-          </motion.div>
+              <a
+                href="#contact"
+                className="bg-gradient-brand hidden items-center gap-2 rounded-full px-4 py-2 text-[13px] font-medium text-white transition-transform duration-200 hover:scale-[1.03] sm:inline-flex"
+              >
+                <TrailArrow className="h-2.5 w-[22px]" />
+                Contact us
+              </a>
+              <button
+                onClick={() => setOpen(true)}
+                aria-expanded={open}
+                aria-label="Open menu"
+                className="inline-flex items-center gap-2.5 rounded-full bg-white py-1.5 pl-4 pr-1.5 text-xs font-semibold tracking-wide text-ink transition-transform duration-200 hover:scale-[1.03]"
+              >
+                MENU
+                <span className="flex h-6 w-9 items-center justify-center rounded-full bg-ink">
+                  <span className="h-1 w-1 rounded-full bg-white" />
+                  <span className="ml-1 h-1 w-1 rounded-full bg-white" />
+                </span>
+              </button>
+            </motion.div>
+          </div>
         </div>
-      </header>
+      </motion.header>
 
       <AnimatePresence>
         {open && (
@@ -98,7 +112,7 @@ export function HeaderMobile() {
             initial={{ opacity: 0, y: -8 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -16, transition: { duration: 0.42, ease: [0.4, 0, 0.2, 1] } }}
-            transition={{ duration: 0.45, ease: [0.32, 0.72, 0, 1] }}
+            transition={{ duration: 0.45, ease: EASE }}
             style={{ transformOrigin: "50% 0%", willChange: "transform, opacity" }}
             className="fixed inset-0 z-[60] flex flex-col bg-navy-deep"
             role="dialog"
@@ -107,26 +121,28 @@ export function HeaderMobile() {
           >
             <div className="noise-overlay" />
 
-            {/* overlay top bar */}
-            <div className="relative flex h-16 w-full items-center justify-between px-5 sm:h-[68px] sm:px-8">
-              <Logo />
-              <button
-                onClick={() => setOpen(false)}
-                aria-label="Close menu"
-                className="inline-flex items-center gap-2.5 rounded-full bg-white py-1.5 pl-4 pr-1.5 text-xs font-semibold tracking-wide text-ink transition-transform duration-200"
-              >
-                CLOSE
-                <span className="flex h-6 w-6 items-center justify-center rounded-full bg-ink">
-                  <svg viewBox="0 0 12 12" className="h-3 w-3 text-white">
-                    <path
-                      d="M2 2 L10 10 M10 2 L2 10"
-                      stroke="currentColor"
-                      strokeWidth="1.6"
-                      strokeLinecap="round"
-                    />
-                  </svg>
-                </span>
-              </button>
+            {/* overlay top bar — mirrors the floating pill's inset */}
+            <div className="px-4 pt-2.5">
+              <div className="flex h-16 items-center justify-between px-4">
+                <Logo />
+                <button
+                  onClick={() => setOpen(false)}
+                  aria-label="Close menu"
+                  className="inline-flex items-center gap-2.5 rounded-full bg-white py-1.5 pl-4 pr-1.5 text-xs font-semibold tracking-wide text-ink transition-transform duration-200 hover:scale-[1.03]"
+                >
+                  CLOSE
+                  <span className="flex h-6 w-6 items-center justify-center rounded-full bg-ink">
+                    <svg viewBox="0 0 12 12" className="h-3 w-3 text-white">
+                      <path
+                        d="M2 2 L10 10 M10 2 L2 10"
+                        stroke="currentColor"
+                        strokeWidth="1.6"
+                        strokeLinecap="round"
+                      />
+                    </svg>
+                  </span>
+                </button>
+              </div>
             </div>
 
             {/* scrollable body */}
@@ -172,7 +188,7 @@ export function HeaderMobile() {
                               >
                                 <motion.span
                                   animate={{ rotate: isOpen ? 180 : 0 }}
-                                  transition={{ duration: 0.35, ease: [0.32, 0.72, 0, 1] }}
+                                  transition={{ duration: 0.35, ease: EASE }}
                                   className="flex"
                                 >
                                   <ChevronDown className="h-[17px] w-[17px]" />
@@ -187,7 +203,7 @@ export function HeaderMobile() {
                                   initial={{ height: 0, opacity: 0 }}
                                   animate={{ height: "auto", opacity: 1 }}
                                   exit={{ height: 0, opacity: 0 }}
-                                  transition={{ duration: 0.38, ease: [0.32, 0.72, 0, 1] }}
+                                  transition={{ duration: 0.38, ease: EASE }}
                                   className="overflow-hidden"
                                 >
                                   <li className="flex flex-col pb-4 pl-1">
