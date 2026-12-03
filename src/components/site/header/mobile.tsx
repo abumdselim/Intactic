@@ -1,28 +1,69 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { AnimatePresence, motion } from "framer-motion";
+import {
+  AnimatePresence,
+  motion,
+  useMotionValue,
+  useReducedMotion,
+  useSpring,
+  useTransform,
+} from "framer-motion";
 import { Logo } from "../logo";
 import { ChevronDown, TrailArrow } from "../icons";
 import { cn } from "@/lib/utils";
 import { CONTACT, NAV_LINKS } from "./nav-data";
 import { Clock } from "./clock";
 import { useHeaderState } from "./state";
+import { useHeaderTheme } from "./theme";
 
 const EASE = [0.32, 0.72, 0, 1] as const;
 /** butter: soft spring — slight settle, never a bounce */
 const HIDE_SPRING = { type: "spring", stiffness: 300, damping: 34, mass: 0.9 } as const;
 
 /**
- * Mobile header — floating glass pill, detached from the viewport top
- * (client request: "not glued to the top edge"). First screen keeps the
- * enlarged logo + MENU cluster (client-approved); scrolling down floats
- * the pill away with a buttery spring, scrolling up glides it back.
- * Root wrapper carries `md:hidden`; the PC view lives in desktop.tsx;
- * scroll state comes from the shared store in state.ts.
+ * Mobile header — the adaptive pill (client request, 2026-12):
+ *
+ * - FIRST SCREEN: no shell at all — the enlarged logo + MENU cluster
+ *   floats free over the hero (client-approved look).
+ * - ON SCROLL: a pill materializes around them (spring pop-in) and
+ *   INVERTS against whatever section floats beneath it:
+ *     dark section  → WHITE pill, NAVY (#0c162c) contents
+ *     light section → INK (#12131a) pill, WHITE contents
+ *   The MENU button is itself a pill and inverts with the theme.
+ * - The color crossfade is driven by ONE spring value (physics-based,
+ *   frame-rate independent — identical feel on 60/90/120Hz displays).
+ * - Scrolling down floats the pill away; scrolling up glides it back.
+ * - prefers-reduced-motion: everything snaps, nothing springs.
+ *
+ * Root wrapper carries `md:hidden`; the PC view lives in desktop.tsx.
+ * Scroll state: shared store in state.ts; section theme: theme.ts.
  */
 export function HeaderMobile() {
   const { hidden, scrolled, atTop } = useHeaderState();
+  const overLight = useHeaderTheme();
+  const reduced = useReducedMotion();
+
+  // theme source: 1 = "light palette" (at first screen: white MENU pill +
+  // white logo — the approved transparent look), 0 = inverted white pill
+  // over a dark section. Smoothed by a gentle spring into every color.
+  const themeTarget = scrolled ? (overLight ? 1 : 0) : 1;
+  const themeSource = useMotionValue(themeTarget);
+  useEffect(() => {
+    themeSource.set(themeTarget);
+  }, [themeTarget, themeSource]);
+  const theme = useSpring(themeSource, {
+    stiffness: 170,
+    damping: 26,
+    restDelta: 0.001,
+  });
+
+  // pill shell + contents crossfade, all from the single spring
+  const pillBg = useTransform(theme, [0, 1], ["#ffffff", "#12131a"]);
+  const fg = useTransform(theme, [0, 1], ["#0c162c", "#ffffff"]);
+  const menuBg = useTransform(theme, [0, 1], ["#0c162c", "#ffffff"]);
+  const menuFg = useTransform(theme, [0, 1], ["#ffffff", "#12131a"]);
+
   const [open, setOpen] = useState(false);
   const [openSection, setOpenSection] = useState<string | null>(null);
 
@@ -43,6 +84,10 @@ export function HeaderMobile() {
     };
   }, [open]);
 
+  const shellAnim = reduced
+    ? { duration: 0 }
+    : ({ type: "spring", stiffness: 340, damping: 30 } as const);
+
   return (
     <div className="md:hidden">
       <motion.header
@@ -52,34 +97,39 @@ export function HeaderMobile() {
         style={{ willChange: "transform" }}
         className="fixed inset-x-0 top-0 z-50"
       >
-        {/* floating pill — detached from the top edge with breathing room */}
         <div className="px-4 pt-2.5">
-          <div
-            className={cn(
-              "flex h-16 items-center justify-between rounded-full border px-4 transition-[background-color,border-color,box-shadow] duration-500",
-              scrolled
-                ? "border-white/10 bg-navy-deep/85 shadow-[0_18px_50px_-24px_rgba(2,8,20,0.85)] backdrop-blur-xl"
-                : "border-white/10 bg-navy-deep/55 backdrop-blur-md"
-            )}
-          >
+          <div className="relative flex h-16 items-center justify-between px-4">
+            {/* pill shell — materializes on scroll behind the cluster,
+                then inverts against the section floating beneath it */}
+            <motion.div
+              aria-hidden="true"
+              initial={false}
+              animate={{ opacity: scrolled ? 1 : 0, scale: scrolled ? 1 : 0.9 }}
+              transition={shellAnim}
+              style={{ backgroundColor: pillBg, willChange: "transform, opacity" }}
+              className="absolute inset-0 rounded-full shadow-[0_14px_40px_-14px_rgba(2,8,20,0.6)]"
+            />
+
             <motion.a
               href="#top"
               aria-label="Intactic — home"
               initial={false}
               animate={{ scale: atTop ? 1.4 : 1 }}
-              transition={{ duration: 0.45, ease: EASE }}
+              transition={{ duration: reduced ? 0 : 0.45, ease: EASE }}
               style={{ transformOrigin: "left center" }}
-              className="inline-flex"
+              className="relative z-10 inline-flex"
             >
-              <Logo />
+              <motion.span className="inline-flex" style={{ color: fg }}>
+                <Logo className="text-current" />
+              </motion.span>
             </motion.a>
 
             <motion.div
               initial={false}
               animate={{ scale: atTop ? 1.22 : 1 }}
-              transition={{ duration: 0.45, ease: EASE }}
+              transition={{ duration: reduced ? 0 : 0.45, ease: EASE }}
               style={{ transformOrigin: "right center" }}
-              className="flex items-center gap-3"
+              className="relative z-10 flex items-center gap-3"
             >
               <a
                 href="#contact"
@@ -88,18 +138,28 @@ export function HeaderMobile() {
                 <TrailArrow className="h-2.5 w-[22px]" />
                 Contact us
               </a>
-              <button
+              <motion.button
                 onClick={() => setOpen(true)}
                 aria-expanded={open}
                 aria-label="Open menu"
-                className="inline-flex items-center gap-2.5 rounded-full bg-white py-1.5 pl-4 pr-1.5 text-xs font-semibold tracking-wide text-ink transition-transform duration-200 hover:scale-[1.03]"
+                style={{ backgroundColor: menuBg, color: menuFg }}
+                className="inline-flex items-center gap-2.5 rounded-full py-1.5 pl-4 pr-1.5 text-xs font-semibold tracking-wide transition-transform duration-200 hover:scale-[1.03]"
               >
                 MENU
-                <span className="flex h-6 w-9 items-center justify-center rounded-full bg-ink">
-                  <span className="h-1 w-1 rounded-full bg-white" />
-                  <span className="ml-1 h-1 w-1 rounded-full bg-white" />
-                </span>
-              </button>
+                <motion.span
+                  className="flex h-6 w-9 items-center justify-center rounded-full"
+                  style={{ backgroundColor: menuFg }}
+                >
+                  <motion.span
+                    className="h-1 w-1 rounded-full"
+                    style={{ backgroundColor: menuBg }}
+                  />
+                  <motion.span
+                    className="ml-1 h-1 w-1 rounded-full"
+                    style={{ backgroundColor: menuBg }}
+                  />
+                </motion.span>
+              </motion.button>
             </motion.div>
           </div>
         </div>

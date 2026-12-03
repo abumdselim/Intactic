@@ -313,6 +313,7 @@ export function Hero() {
   return (
     <section
       id="top"
+      data-header-theme="dark"
       className="hero-vh relative flex flex-col overflow-hidden bg-navy-deep text-white"
     >
       <LightRibbon />

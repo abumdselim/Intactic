@@ -239,6 +239,7 @@ export function Capabilities() {
   return (
     <section
       id="capabilities"
+      data-header-theme="light"
       className="relative overflow-hidden bg-[#d9eaf3] text-ink"
     >
       <div className="noise-overlay" />

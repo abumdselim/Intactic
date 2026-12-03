@@ -40,7 +40,7 @@ export function HeaderDesktop() {
           className={cn(
             "mx-auto flex h-16 max-w-[1400px] items-center justify-between gap-6 rounded-full border px-6 transition-[background-color,border-color,box-shadow] duration-500 lg:px-8",
             scrolled
-              ? "border-white/10 bg-navy-deep/85 shadow-[0_18px_50px_-24px_rgba(2,8,20,0.85)] backdrop-blur-xl"
+              ? "border-white/10 bg-navy-deep/95 shadow-[0_18px_50px_-24px_rgba(2,8,20,0.85)] backdrop-blur-xl"
               : "border-white/10 bg-navy-deep/55 backdrop-blur-md"
           )}
         >

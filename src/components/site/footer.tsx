@@ -51,7 +51,10 @@ function ColumnHeading({ children }: { children: string }) {
 
 export function Footer() {
   return (
-    <footer className="relative overflow-hidden bg-navy-deep text-white">
+    <footer
+      data-header-theme="dark"
+      className="relative overflow-hidden bg-navy-deep text-white"
+    >
       {/* gradient hairline */}
       <div aria-hidden="true" className="bg-gradient-brand h-px w-full opacity-70" />
       {/* blurred gradient watermark */}

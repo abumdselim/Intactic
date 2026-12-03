@@ -144,10 +144,12 @@ src/
     icon.png / apple-icon.png — generated from brand logo (navy tile + white mark)
   components/site/
     header/              — DEVICE-SPLIT (see §2.3): index.tsx orchestrator,
-                           desktop.tsx (floating pill + inline nav + popover dropdowns),
-                           mobile.tsx (floating pill + full-screen accordion menu),
+                           desktop.tsx (floating glass pill + inline nav + popover dropdowns),
+                           mobile.tsx (adaptive pill: transparent at top, materializes
+                           on scroll, inverts against the section beneath),
                            nav-data.ts (shared links/contact), clock.tsx,
-                           state.ts (shared scroll store: hidden/scrolled/atTop)
+                           state.ts (shared scroll store: hidden/scrolled/atTop),
+                           theme.ts (section-aware pill theme: overLight)
     hero.tsx            — .hero-vh hero, Musemind-style blue-white light-ribbon SVG
                           background, rotating character-controlled headline,
                           Talk-to-us + 4.9 rating, meta bar
@@ -308,6 +310,33 @@ wordmark via potrace, IoU 0.997). Never redraw the logo.
     - Verified at 320/375/390/414 (pill states, hero rotation, menu overlay,
       footer, anchor glides, scroll-lock interplay) and 1024/1280/1440
       (pill, popover dropdown, glass states); no console errors.
+24. **Mobile adaptive pill + section-aware theming (client request: pill
+    materializes on scroll and inverts against the section beneath; super
+    smooth on any refresh-rate display; most effort on pill design).**
+    - **Sections opt in** via `data-header-theme="dark|light"` (hero dark,
+      capabilities light, footer dark).
+    - **New `header/theme.ts`** — ONE shared scroll listener resolves
+      whether the pill's viewport band (y 8..80) is majority-covered by a
+      light section (binary via useSyncExternalStore; resize + overscroll
+      safe).
+    - **Mobile pill v2 (`mobile.tsx`)**: first screen = NO shell (transparent
+      enlarged cluster, the approved look); on scroll the shell
+      materializes behind the cluster (spring 340/30 scale 0.9→1 + fade).
+      One spring value (useSpring on a motion-value source — number props
+      do NOT re-target in framer v12) drives every color crossfade
+      (stiffness 170 / damping 26): dark section → WHITE pill + NAVY
+      (#0c162c) logo + navy MENU pill w/ white text; light section → INK
+      (#12131a) pill + white contents. The MENU button is a pill and
+      inverts with the theme. Frame-rate independent by construction:
+      springs/physics only, zero duration-based loops — identical feel on
+      60/90/120Hz. prefers-reduced-motion: everything snaps.
+    - **Desktop pill polish**: scrolled state bumped `navy-deep/85` → `/95`
+      (the /85 glass read muddy over the light section).
+    - Verified: all four pill states at DOM level (top transparent / white
+      over dark / ink over light / white over footer), progressive color
+      morph sampled mid-flight (not an instant flip), menu overlay + scroll
+      lock + Lenis pause, 320px fit, reduced-motion static headline, no
+      console errors; PC view re-checked over dark + light sections.
 
 ---
 
