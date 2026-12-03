@@ -3,6 +3,7 @@ import type { ReactNode } from "react";
 import { Header } from "@/components/site/header";
 import { Footer } from "@/components/site/footer";
 import { INDUSTRY_ICONS } from "./icons";
+import { INDUSTRY_VISUALS } from "./visuals";
 import { INDUSTRIES, type Industry } from "./data";
 import { TrailArrow } from "../icons";
 
@@ -34,6 +35,7 @@ import { TrailArrow } from "../icons";
 
 function HeroSection({ industry }: { industry: Industry }) {
   const Icon = INDUSTRY_ICONS[industry.icon] ?? INDUSTRY_ICONS.PixelGrid;
+  const Visual = INDUSTRY_VISUALS[industry.slug];
   return (
     <section
       id="top"
@@ -127,9 +129,14 @@ function HeroSection({ industry }: { industry: Industry }) {
           </div>
         </div>
 
-        {/* hero panel — the industry photograph with an icon medallion */}
+        {/* hero panel — the industry artwork: AI thumbnail up top, the
+            hand-built SVG data scene below it (client request,
+            2026-12-03: "উন্নত svg ভিজ্যুয়াল সহ খুবই খুবই হাই
+            প্রোফেশনাল গ্রেড পেইজ"), stats woven between the two so the
+            panel reads as one instrument, not two stacked images */}
         <div className="relative mx-auto w-full max-w-[520px] md:mx-0 md:justify-self-end">
-          <div className="relative overflow-hidden rounded-3xl border border-white/10 shadow-[0_50px_120px_-40px_rgba(2,8,20,0.8)]">
+          <div className="overflow-hidden rounded-3xl border border-white/10 shadow-[0_50px_120px_-40px_rgba(2,8,20,0.8)]">
+            {/* thumbnail — the industry's visual identity */}
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
               src={`/industries/${industry.slug}-hero.jpg`}
@@ -137,13 +144,17 @@ function HeroSection({ industry }: { industry: Industry }) {
               className="aspect-[16/10] w-full select-none object-cover"
               draggable={false}
             />
-            <div
-              aria-hidden="true"
-              className="absolute inset-0 bg-gradient-to-t from-[#060d1c]/70 via-transparent to-transparent"
-            />
-            {/* stat strip over the photo — labels always visible; the
-                copy is short enough to hold two tidy lines at 320px */}
-            <div className="absolute inset-x-0 bottom-0 grid grid-cols-3 divide-x divide-white/10 border-t border-white/10 bg-[#060d1c]/70 backdrop-blur-md">
+            {/* SVG scene — that industry's story in miniature, drawn in
+                the brand language; sits on its own navy canvas so the
+                thumbnail and the scene read as one composed panel.
+                Guarded: an unknown slug simply omits the scene. */}
+            {Visual && (
+              <div className="border-t border-white/10 bg-navy-deep">
+                <Visual className="w-full" />
+              </div>
+            )}
+            {/* stat strip — the panel's footer instrument */}
+            <div className="grid grid-cols-3 divide-x divide-white/10 border-t border-white/10 bg-[#060d1c]">
               {industry.stats.map((s) => (
                 <div key={s.label} className="px-2.5 py-3 text-center md:px-5 md:py-3.5">
                   <p className="font-heading text-base font-bold text-white md:text-2xl">

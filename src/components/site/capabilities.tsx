@@ -55,9 +55,9 @@ const STATS = [
     icon: IconRetention,
   },
   {
-    value: "05",
+    value: "08",
     label: "Industries in focus",
-    note: "High-demand sectors with proven ROI",
+    note: "Sectors we serve with dedicated playbooks",
     icon: IconIndustries,
   },
   {

@@ -5,8 +5,13 @@ import { PixelGrid } from "../icons";
  * Industry icon family — extends the Intactic house icon style
  * (icons.tsx): 24px grid, 1.6 stroke, round caps, one filled "pixel"
  * accent per icon echoing the brand mark. Used on the industry detail
- * pages (client request, 2026-12-03: "high quality icons" for every
- * industry page) and on the home carousel cards.
+ * pages and the home carousel cards.
+ *
+ * 2026-12-03 (roster revision): the set now covers the eight industries
+ * we actually serve — EdTech, E-Commerce, Legal Tech, Pharma, Telecom,
+ * Retail, Software/ITES, Startups (client list). Healthcare, FinTech,
+ * Real Estate, Travel and Logistics pictograms were removed with their
+ * pages.
  *
  * INDUSTRY_ICONS maps the `icon` keys in industries/data.ts to
  * components; a missing key falls back to the pixel grid.
@@ -29,105 +34,8 @@ function Svg({ className, children }: IconProps & { children: React.ReactNode })
 
 /* ── Industry pictograms ──────────────────────────────────── */
 
-/** Healthcare — a clean vital-signs pulse with a pixel peak. */
-export function IconIndustryHealthcare(props: IconProps) {
-  return (
-    <Svg {...props}>
-      <path
-        d="M3.5 12h3.6l2-4.6 3.3 9.2 2.1-4.6h4"
-        stroke="currentColor"
-        strokeWidth="1.6"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
-      <rect x="18.4" y="10.9" width="2.2" height="2.2" rx="0.7" fill="currentColor" />
-    </Svg>
-  );
-}
-
-/** FinTech — a bank card with a wave and a status pixel. */
-export function IconIndustryFintech(props: IconProps) {
-  return (
-    <Svg {...props}>
-      <rect x="3.5" y="5.5" width="17" height="13" rx="2.6" stroke="currentColor" strokeWidth="1.6" />
-      <path d="M3.5 9.6h17" stroke="currentColor" strokeWidth="1.6" />
-      <path
-        d="M6.5 14.8c1-.9 1.9-.9 2.8 0 .9.9 1.9.9 2.8 0"
-        stroke="currentColor"
-        strokeWidth="1.5"
-        strokeLinecap="round"
-      />
-      <rect x="15.8" y="13.6" width="2.2" height="2.2" rx="0.7" fill="currentColor" />
-    </Svg>
-  );
-}
-
-/** Real estate — two towers, one window lit. */
-export function IconIndustryRealEstate(props: IconProps) {
-  return (
-    <Svg {...props}>
-      <rect x="4" y="8" width="7.4" height="12" rx="1.4" stroke="currentColor" strokeWidth="1.6" />
-      <rect x="12.6" y="4" width="7.4" height="16" rx="1.4" stroke="currentColor" strokeWidth="1.6" />
-      <path d="M6.6 11.4h2.2M6.6 14.6h2.2M15.2 7.4h2.2M15.2 10.6h2.2M15.2 13.8h2.2" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" opacity="0.5" />
-      <rect x="6.6" y="17" width="2.2" height="2.2" rx="0.7" fill="currentColor" />
-    </Svg>
-  );
-}
-
-/** Travel — a paper plane leaving a pixel contrail. */
-export function IconIndustryTravel(props: IconProps) {
-  return (
-    <Svg {...props}>
-      <path
-        d="M20.5 3.8 4 10.4l5.8 2.4 2.4 5.8L20.5 3.8Z"
-        stroke="currentColor"
-        strokeWidth="1.6"
-        strokeLinejoin="round"
-      />
-      <path d="M9.8 12.8 20.5 3.8" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" opacity="0.5" />
-      <rect x="3.6" y="17.8" width="2" height="2" rx="0.65" fill="currentColor" opacity="0.55" />
-      <rect x="6.6" y="19.4" width="1.7" height="1.7" rx="0.55" fill="currentColor" />
-    </Svg>
-  );
-}
-
-/** Logistics — a delivery truck with motion pixels. */
-export function IconIndustryLogistics(props: IconProps) {
-  return (
-    <Svg {...props}>
-      <rect x="3" y="6.5" width="10.6" height="8.2" rx="1.6" stroke="currentColor" strokeWidth="1.6" />
-      <path
-        d="M13.6 9h3.1l2.9 3v2.7h-6V9Z"
-        stroke="currentColor"
-        strokeWidth="1.6"
-        strokeLinejoin="round"
-      />
-      <circle cx="7.1" cy="17.6" r="1.9" stroke="currentColor" strokeWidth="1.6" />
-      <circle cx="17" cy="17.6" r="1.9" stroke="currentColor" strokeWidth="1.6" />
-      <rect x="5.2" y="9.6" width="2.1" height="2.1" rx="0.7" fill="currentColor" opacity="0.55" />
-      <path d="M4.2 19.6h9.6" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" opacity="0.4" />
-    </Svg>
-  );
-}
-
-/** E-commerce — a shopping bag with a pixel tag. */
-export function IconIndustryEcommerce(props: IconProps) {
-  return (
-    <Svg {...props}>
-      <path
-        d="M5.6 8.6h12.8l-1 11a1.4 1.4 0 0 1-1.4 1.3H8a1.4 1.4 0 0 1-1.4-1.3l-1-11Z"
-        stroke="currentColor"
-        strokeWidth="1.6"
-        strokeLinejoin="round"
-      />
-      <path d="M9 8.6V7.2a3 3 0 0 1 6 0v1.4" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
-      <rect x="10.95" y="12.4" width="2.1" height="2.1" rx="0.7" fill="currentColor" />
-    </Svg>
-  );
-}
-
-/** Education — a graduation cap with a tassel pixel. */
-export function IconIndustryEducation(props: IconProps) {
+/** EdTech — a graduation cap with a tassel pixel. */
+export function IconIndustryEdtech(props: IconProps) {
   return (
     <Svg {...props}>
       <path
@@ -148,6 +56,57 @@ export function IconIndustryEducation(props: IconProps) {
   );
 }
 
+/** E-Commerce — a shopping bag with a pixel tag. */
+export function IconIndustryEcommerce(props: IconProps) {
+  return (
+    <Svg {...props}>
+      <path
+        d="M5.6 8.6h12.8l-1 11a1.4 1.4 0 0 1-1.4 1.3H8a1.4 1.4 0 0 1-1.4-1.3l-1-11Z"
+        stroke="currentColor"
+        strokeWidth="1.6"
+        strokeLinejoin="round"
+      />
+      <path d="M9 8.6V7.2a3 3 0 0 1 6 0v1.4" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
+      <rect x="10.95" y="12.4" width="2.1" height="2.1" rx="0.7" fill="currentColor" />
+    </Svg>
+  );
+}
+
+/** Legal Tech — scales of justice with a pixel fulcrum. */
+export function IconIndustryLegaltech(props: IconProps) {
+  return (
+    <Svg {...props}>
+      <path d="M12 4.2v15.6" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
+      <path d="M7.4 19.8h9.2" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
+      <path d="M4.2 7.6h15.6" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
+      <path
+        d="M4.2 7.6 2 12.3a3.3 3.3 0 0 0 4.4 0L4.2 7.6ZM19.8 7.6l-2.2 4.7a3.3 3.3 0 0 0 4.4 0l-2.2-4.7Z"
+        stroke="currentColor"
+        strokeWidth="1.5"
+        strokeLinejoin="round"
+      />
+      <rect x="11.05" y="6.5" width="1.9" height="1.9" rx="0.62" fill="currentColor" />
+    </Svg>
+  );
+}
+
+/** Pharma — a molecular lattice with a pixel nucleus. */
+export function IconIndustryPharma(props: IconProps) {
+  return (
+    <Svg {...props}>
+      <path
+        d="M12 3.6v3.4M12 17v3.4M3.6 12h3.4M17 12h3.4M6 6l2.4 2.4M15.6 15.6 18 18M18 6l-2.4 2.4M8.4 15.6 6 18"
+        stroke="currentColor"
+        strokeWidth="1.5"
+        strokeLinecap="round"
+        opacity="0.5"
+      />
+      <circle cx="12" cy="12" r="3.6" stroke="currentColor" strokeWidth="1.6" />
+      <circle cx="12" cy="12" r="1.1" fill="currentColor" />
+    </Svg>
+  );
+}
+
 /** Telecom — a broadcast mast with signal arcs. */
 export function IconIndustryTelecom(props: IconProps) {
   return (
@@ -160,6 +119,75 @@ export function IconIndustryTelecom(props: IconProps) {
       />
       <path d="M12 16.6V20" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
       <circle cx="12" cy="16.4" r="1.7" fill="currentColor" />
+    </Svg>
+  );
+}
+
+/** Retail — a storefront with an awning and a lit window pixel. */
+export function IconIndustryRetail(props: IconProps) {
+  return (
+    <Svg {...props}>
+      <path
+        d="M4.4 9.2 5.6 5h12.8l1.2 4.2"
+        stroke="currentColor"
+        strokeWidth="1.6"
+        strokeLinejoin="round"
+      />
+      <path
+        d="M4.4 9.2a2 2 0 0 0 3.8.9 2 2 0 0 0 3.8 0 2 2 0 0 0 3.8 0 2 2 0 0 0 3.8-.9"
+        stroke="currentColor"
+        strokeWidth="1.5"
+        strokeLinecap="round"
+        opacity="0.55"
+      />
+      <path
+        d="M5.8 11.8v8.2h12.4v-8.2"
+        stroke="currentColor"
+        strokeWidth="1.6"
+        strokeLinejoin="round"
+      />
+      <path d="M10 20v-4.6h4V20" stroke="currentColor" strokeWidth="1.5" strokeLinejoin="round" opacity="0.55" />
+      <rect x="7.4" y="13.6" width="1.9" height="1.9" rx="0.62" fill="currentColor" />
+    </Svg>
+  );
+}
+
+/** Software & ITES — angle brackets around a cursor pixel. */
+export function IconIndustrySoftwareItes(props: IconProps) {
+  return (
+    <Svg {...props}>
+      <path
+        d="m8.6 8.4-4 3.6 4 3.6M15.4 8.4l4 3.6-4 3.6"
+        stroke="currentColor"
+        strokeWidth="1.6"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+      <path d="M13.4 6.4l-2.8 11.2" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" opacity="0.55" />
+      <rect x="11.05" y="11.05" width="1.9" height="1.9" rx="0.62" fill="currentColor" />
+    </Svg>
+  );
+}
+
+/** Startups — a rocket with a pixel thrust. */
+export function IconIndustryStartups(props: IconProps) {
+  return (
+    <Svg {...props}>
+      <path
+        d="M12 3.4c2.6 1.8 4 4.4 4 7.4 0 2.2-.8 4.1-2.2 5.6h-3.6C8.8 14.9 8 13 8 10.8c0-3 1.4-5.6 4-7.4Z"
+        stroke="currentColor"
+        strokeWidth="1.6"
+        strokeLinejoin="round"
+      />
+      <circle cx="12" cy="9.6" r="1.7" stroke="currentColor" strokeWidth="1.5" />
+      <path
+        d="M10.2 16.4 8.8 19l2.1-.7M13.8 16.4l1.4 2.6-2.1-.7"
+        stroke="currentColor"
+        strokeWidth="1.5"
+        strokeLinejoin="round"
+        opacity="0.55"
+      />
+      <rect x="11.05" y="9.05" width="1.9" height="1.9" rx="0.62" fill="currentColor" />
     </Svg>
   );
 }
@@ -286,14 +314,14 @@ export const INDUSTRY_ICONS: Record<
   string,
   React.ComponentType<{ className?: string }>
 > = {
-  healthcare: IconIndustryHealthcare,
-  fintech: IconIndustryFintech,
-  "real-estate": IconIndustryRealEstate,
-  travel: IconIndustryTravel,
-  logistics: IconIndustryLogistics,
+  edtech: IconIndustryEdtech,
   ecommerce: IconIndustryEcommerce,
-  education: IconIndustryEducation,
+  legaltech: IconIndustryLegaltech,
+  pharma: IconIndustryPharma,
   telecom: IconIndustryTelecom,
+  retail: IconIndustryRetail,
+  "software-ites": IconIndustrySoftwareItes,
+  startups: IconIndustryStartups,
   shield: IconShield,
   gauge: IconGauge,
   users: IconUsers,

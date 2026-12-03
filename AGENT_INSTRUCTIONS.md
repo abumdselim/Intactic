@@ -1438,6 +1438,54 @@ wordmark via potrace, IoU 0.997). Never redraw the logo.
       trigger, icons present; pill rhythm + anchor mapping verified;
       clean tsc + build (20 static pages incl. 8 industry routes).
 
+46. **Industry roster revision + AI thumbnail family + SVG hero scenes
+    (client request, 2026-12-03, Bengali brief).**
+    - **Roster (client list):** we work in EdTech, E-Commerce, Legal
+      Tech, Pharma, Telecom, Retail, Software/ITES, Startups — the
+      previous sectors NOT in that list (Healthcare, FinTech, Real
+      Estate, Travel, Logistics) were REMOVED (images deleted, pages
+      gone); Telecom/E-Commerce/EdTech copy carried over where the
+      substance held; Legal Tech, Pharma, Retail, Software/ITES,
+      Startups written fresh in the same corporate voice.
+    - **Thumbnails (client: "অনেক বেশি প্রফেশনাল, রিলেভেন্ট, ভিজ্যুয়ালি
+      সিমেট্রিকাল... কনট্রাস্টি"):** ONE shared art direction across
+      the set — deep navy #0c162c studio scene, warm amber rim light,
+      centered symmetrical subject, premium 3D-render look, NO
+      text/logos/watermarks (client: no floating credits on images).
+      Generated via z-ai image (1024×1024), every candidate VLM-inspected
+      (watermark/symmetry/quality) with auto-retry; the set then
+      VLM-reviewed as a contact sheet — ecommerce flagged as the rhythm
+      breaker and regenerated strictly centered until it passed. Each
+      winner post-processed to a 4:5 card (800×1000) + 16:9 hero
+      (1600×900) with a gentle contrast/saturation lift
+      (scripts/generate_industry_thumbs.py, verdicts in
+      scripts/industry_thumb_verdicts.json).
+    - **SVG hero scenes (client: "উন্নত svg ভিজ্যুয়াল সহ খুবই খুবই হাই
+      প্রোফেশনাল গ্রেড পেইজ"):** industries/visuals.tsx — one
+      hand-built scene per industry inside ONE shared shell (navy
+      gradient sky, faint grid, corner ticks, gradient ids namespaced
+      via useId): EdTech progress orbit, E-Commerce conversion funnel,
+      Legal Tech document timeline w/ audit seal, Pharma ALCOA range
+      graph w/ e-sign row, Telecom signal fan w/ pulsing rings, Retail
+      store↔app sync ledger (animated dash spine), Software/ITES commit
+      → deploy pipeline, Startups launch trajectory. All motion is
+      decorative SMIL/CSS (pulse/drift/flow), wrapped in a
+      prefers-reduced-motion guard; scenes render in the hero panel
+      under the thumbnail with the stat strip as the panel footer —
+      thumbnail + scene + stats read as one instrument.
+    - **Icons:** set revised to the new roster (edtech cap, ecommerce
+      bag, legaltech scales, pharma molecule, telecom broadcast, retail
+      storefront, software-ites brackets, startups rocket); challenge
+      pictograms unchanged.
+    - **Capabilities stat:** "Industries in focus" 05 → 08 (note now
+      "Sectors we serve with dedicated playbooks").
+    - **Verified:** all 8 pages (overflow 0 at 320/390/768/1024/1280/
+      1440, hero images load, 3 svg[role=img] per page — scene +
+      medallion + related), carousel shows the new 8 with correct
+      links, pill free→born→hide cycle intact on the new pages @390,
+      clean tsc + build (20 static pages, sitemap auto-updated to the
+      new slugs).
+
 ---
 
 ## 5. Roadmap — what the next agent must build (in order)

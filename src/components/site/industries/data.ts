@@ -1,17 +1,21 @@
 /**
  * Industry detail data — single source of truth for the eight
- * /industries/[slug] pages and the home carousel (client request,
- * 2026-12-03: "প্রত্যেকটা পেজের ডীটেলস পেজ... খুবই বিস্তারিত ভাবে
- * ইন্ড্রাস্ট্রির প্রত্যেকটা বীষয়কে আমরা যেভাবে সমাধান করছি এসব ডীটেলস
- * সহ"). Structure is musemind-inspired; every word is our own corporate
- * voice (client directive: "হুবুহু কপি করা যাবে না").
+ * /industries/[slug] pages and the home carousel.
+ *
+ * 2026-12-03 (client roster revision): the industries we actually work
+ * in are — EdTech, E-Commerce, Legal Tech, Pharma, Telecom, Retail,
+ * Software/ITES, Startups. The five previous sectors NOT in this list
+ * were removed; EdTech/E-Commerce/Telecom copy carries over from the
+ * approved v1 where the substance still holds; Legal Tech, Pharma,
+ * Retail, Software/ITES and Startups are new corporate copy written
+ * for this roster.
  *
  * Writing rules honored here:
- *   • honest claims only — no invented client counts or awards; the three
+ *   • honest claims only — no invented client counts or awards; the
  *     stats are the company's own published facts (4.9 rating, 98%
  *     returning clients, ~6-week first release, 100% in-house team)
- *   • compliance phrased as practices ("aligned to HIPAA principles"),
- *     never as certifications we do not hold
+ *   • compliance phrased as practices ("aligned to ALCOA/GDPR
+ *     principles"), never as certifications we do not hold
  *   • every challenge maps to a concrete way we solve it — no generic
  *     filler
  */
@@ -70,555 +74,127 @@ const TRUE_STATS = {
 
 export const INDUSTRIES: Industry[] = [
   {
-    slug: "healthcare",
-    name: "Healthcare",
-    icon: "healthcare",
+    slug: "edtech",
+    name: "EdTech",
+    icon: "edtech",
     cardBlurb:
-      "Patient and provider experiences built around clarity, trust and compliance.",
-    metaTitle: "Healthcare software & product design",
+      "Learning platforms that hold attention and prove their outcomes.",
+    metaTitle: "EdTech software & product design",
     metaDescription:
-      "Intactic designs and engineers healthcare software — patient portals, telehealth, clinical dashboards and provider tools — with privacy-by-design practices aligned to HIPAA and GDPR principles.",
+      "Intactic builds EdTech products — learning platforms, course delivery, assessments and institutional tools — that keep students engaged and administration light.",
     hero: {
       eyebrow: "Industry focus",
-      headline: "Healthcare software that",
-      accent: "earns trust.",
+      headline: "Learning products that",
+      accent: "hold attention.",
       intro:
-        "Patients decide within seconds whether a health product feels safe. Providers decide within minutes whether it saves them time. We build for both — calm interfaces, airtight data practices and clinical workflows that respect how care teams actually work.",
+        "Education software competes with everything else on the student's screen. Winning is not about gamified gimmicks — it is about progress that feels visible, content that feels alive and administrative weight that stays invisible. We build both sides: the learning experience and the institution beneath it.",
       chips: [
-        "Patient portals",
-        "Telehealth",
-        "Clinical dashboards",
-        "Provider tools",
+        "Learning platforms",
+        "Course delivery",
+        "Assessments",
+        "Institution tools",
       ],
     },
     stats: [
-      TRUE_STATS.inhouse,
-      TRUE_STATS.retention,
-      TRUE_STATS.weeks,
-    ],
-    challengesTitle: "What makes healthcare hard",
-    challengesIntro:
-      "Healthcare products carry a responsibility most software never faces: the data is intimate, the users are stressed, and the margin for error is thin. Four pressures shape every engagement we take in this sector.",
-    challenges: [
-      {
-        icon: "shield",
-        title: "Intimate data, non-negotiable privacy",
-        body: "Patient records are among the most sensitive data classes that exist. Every screen, every API call and every export path has to be designed against misuse, not merely patched after review. We treat privacy as an architecture decision made on day one, not a compliance layer bolted on at the end.",
-      },
-      {
-        icon: "users",
-        title: "Two very different audiences",
-        body: "Patients need plain language, reassurance and three-tap access to what matters. Clinicians need density, speed and zero ambiguity. One product usually serves both — so we design separate interaction models that share one trustworthy system underneath.",
-      },
-      {
-        icon: "alert",
-        title: "Errors carry clinical consequences",
-        body: "A confusing dosage display or a misread result state is not a UX inconvenience — it is a safety risk. We run task-based validation with real workflow scenarios before anything ships, and we design for interruption: nurses get pulled away mid-task constantly, and the interface has to survive that.",
-      },
-      {
-        icon: "plug",
-        title: "Legacy systems that cannot be replaced",
-        body: "Hospital IT runs on EHR integrations, HL7/FHIR pipelines and decades-old scheduling systems. Greenfield rewrites are rarely an option. We integrate alongside what exists, staging migration so care never depends on a big-bang cutover.",
-      },
-    ],
-    approachTitle: "How we solve it",
-    approachIntro:
-      "Our healthcare engagements follow one disciplined arc — from the realities of the ward to a system clinicians trust in production.",
-    approach: [
-      {
-        title: "Learn the workflow before touching the UI",
-        body: "We shadow the people who will use the product — patient journey maps, provider interviews, admin walkthroughs. The design brief comes from how care actually happens, not from how a requirements document imagines it.",
-      },
-      {
-        title: "Architect privacy in from the first diagram",
-        body: "Role-based access, audit trails, encrypted transport and retention rules are defined while the data model is still on the whiteboard. Alignment with HIPAA and GDPR principles is reviewed as a gate at every sprint, not an audit scramble before launch.",
-      },
-      {
-        title: "Design calm, validate with real scenarios",
-        body: "Healthcare interfaces earn trust by being legible under stress: high contrast, honest states, no decorative noise. We task-test with realistic clinical scenarios — including interruptions and edge cases — until the flow survives them.",
-      },
-      {
-        title: "Integrate, stage, then ship quietly",
-        body: "We connect to EHR and FHIR endpoints behind feature flags, run parallel sessions against live workflow data, and release to small user cohorts first. Go-live is a non-event — which is exactly the point.",
-      },
-    ],
-    deliverablesTitle: "What we ship",
-    deliverablesIntro:
-      "Every healthcare engagement closes with production software and the material around it — not slideware.",
-    deliverables: [
-      {
-        title: "Patient-facing portals",
-        body: "Appointment booking, results access, secure messaging and billing views — designed for first-time users on any phone.",
-      },
-      {
-        title: "Telehealth experiences",
-        body: "Video consultations wrapped in a calm, guided flow: check-in, consent, waiting room, visit summary and follow-up.",
-      },
-      {
-        title: "Clinical dashboards",
-        body: "Operational and patient-status views built for glanceability — the right metric at the right moment, nothing else competing for attention.",
-      },
-      {
-        title: "Provider & staff tools",
-        body: "Scheduling, referrals, documentation and case management that respect how fast care teams move.",
-      },
-      {
-        title: "Integration layer",
-        body: "HL7/FHIR connectivity, EHR interoperability and migration paths documented for your internal team.",
-      },
-      {
-        title: "Compliance-ready documentation",
-        body: "Access matrices, audit-trail specifications and data-flow records your reviewers can work from directly.",
-      },
-    ],
-    ctaTitle: "Building something patients will trust?",
-    ctaBody:
-      "Bring us the workflow that hurts most — we will show you what a calm, compliant version looks like.",
-  },
-
-  {
-    slug: "fintech",
-    name: "FinTech",
-    icon: "fintech",
-    cardBlurb:
-      "Secure platforms that connect people, money, data and operations.",
-    metaTitle: "FinTech software & product design",
-    metaDescription:
-      "Intactic builds fintech products — digital banking, payments, lending and investment platforms — with security-first architecture and interfaces that make complex money flows feel simple.",
-    hero: {
-      eyebrow: "Industry focus",
-      headline: "Money products where",
-      accent: "confidence is the feature.",
-      intro:
-        "In financial software, hesitation is churn: users abandon flows they do not understand and distrust platforms that feel uncertain. We design and engineer fintech products where every screen answers the user's quiet question — is my money safe, and do I understand what is happening to it?",
-      chips: [
-        "Digital banking",
-        "Payments",
-        "Lending platforms",
-        "Investment tools",
-      ],
-    },
-    stats: [
-      TRUE_STATS.weeks,
       TRUE_STATS.inhouse,
       TRUE_STATS.rating,
+      TRUE_STATS.weeks,
     ],
-    challengesTitle: "What makes fintech hard",
+    challengesTitle: "What makes EdTech hard",
     challengesIntro:
-      "Financial products sit at the crossing point of regulation, security engineering and raw human anxiety about money. Four forces define the work.",
+      "The product has to serve reluctant, distracted learners and overloaded administrators at the same time. Four realities shape the sector.",
     challenges: [
       {
+        icon: "users",
+        title: "Motivation is the scarce resource",
+        body: "Students open a learning app with the same attention they give everything else — and abandon it the moment progress feels unclear or effort feels wasted. We design motivation mechanics that are honest: visible streaks of real progress, achievable next steps and feedback that arrives fast enough to matter.",
+      },
+      {
+        icon: "gauge",
+        title: "One platform, many devices and connections",
+        body: "Students learn on hand-me-down phones and campus Wi-Fi that buckles at exam season. The platform has to degrade gracefully — offline lesson access, low-bandwidth video and progress that syncs when the signal returns.",
+      },
+      {
         icon: "shield",
-        title: "Security is the product",
-        body: "Fraud attempts, credential theft and API abuse are not edge cases in finance — they are the operating environment. Authentication, transaction integrity and anomaly handling have to be engineered as features users can feel, not policies they have to read.",
+        title: "Student data deserves adult protection",
+        body: "Minors' records, assessment integrity and institutional compliance intersect in education data. Access roles, retention limits and auditability are designed in from the start — aligned to the standards your institution answers to.",
       },
       {
         icon: "contract",
-        title: "Regulation shapes every flow",
-        body: "KYC, AML and jurisdiction-specific rules dictate steps a product must contain, regardless of how elegant a shortcut would feel. The craft is making mandated steps feel effortless — progress that is visible, requirements explained in one line, nothing unexplained.",
-      },
-      {
-        icon: "alert",
-        title: "One confusion costs the transaction",
-        body: "A fee shown too late, a confirmation screen without a clear summary, an error message that blames the user — each is a lost conversion and a support ticket. We obsess over the money moment: the exact screen where funds move must be the clearest screen in the entire product.",
-      },
-      {
-        icon: "gauge",
-        title: "Balances must be right, instantly",
-        body: "Ledgers, reversals, pending states and multi-currency handling put real load on engineering. The interface has to present all of it in real time without lying — showing a pending state honestly beats showing a wrong number quickly.",
+        title: "Faculty time is the hidden bottleneck",
+        body: "Tools that add preparation overhead get quietly ignored, no matter what the license says. We design instructor flows to give time back: reusable materials, bulk grading, and analytics that answer questions instead of posing them.",
       },
     ],
     approachTitle: "How we solve it",
     approachIntro:
-      "We treat a fintech build as a security program with a product attached — designed in that order, shipped together.",
+      "We start from the learner's emotional state and end with the registrar's reporting requirements — the full arc in one build.",
     approach: [
       {
-        title: "Map the money flow end to end",
-        body: "Before design begins, we chart every state funds can be in — pending, settled, reversed, disputed — and every actor who touches them. The interface is then drawn from that map, so no screen ever shows a state the system cannot honor.",
+        title: "Design the learning loop",
+        body: "Content → practice → feedback → visible progress. Every course experience we build reinforces this loop, because the moment a learner cannot feel progress, the product has already lost them.",
       },
       {
-        title: "Engineer the trust architecture first",
-        body: "Role-based access, device binding, step-up authentication, audit trails and idempotent transaction endpoints are built into the core service layer. Security reviews are sprint gates, not a pre-launch ceremony.",
+        title: "Build for the weakest device",
+        body: "Progressive loading, offline-first lessons, adaptive media quality — tested on low-end hardware and throttled connections, not just the design team's laptops.",
       },
       {
-        title: "Design for the anxious user",
-        body: "Plain-language summaries, visible progress through KYC, fee disclosure before commitment and errors that say what to do next. We user-test the hardest moments — failed payment, frozen account — because those screens decide retention, not the happy path.",
+        title: "Make assessment trustworthy on both sides",
+        body: "Integrity tooling that respects honest students, grading flows that respect instructors, and feedback that reaches learners while it still matters.",
       },
       {
-        title: "Instrument, then iterate on reality",
-        body: "Every flow ships with funnel analytics and fraud-signal hooks. We watch where real users hesitate, then iterate weekly — copy, order and friction tuned against live behavior, not opinions.",
+        title: "Instrument engagement honestly",
+        body: "Completion, drop-off and struggle points are measured from day one — so course design improves from evidence, not semester-end anecdotes.",
       },
     ],
     deliverablesTitle: "What we ship",
     deliverablesIntro:
-      "From wallets to wealth tools — production fintech systems with the operational muscle behind them.",
+      "Learner experiences and institutional systems — one platform that serves the classroom and the records office.",
     deliverables: [
       {
-        title: "Digital banking platforms",
-        body: "Accounts, cards, transfers and statements in one coherent experience across web and mobile.",
+        title: "Learning platforms",
+        body: "Course homes, structured lessons and progress tracking designed around the motivation loop.",
       },
       {
-        title: "Payment products",
-        body: "Checkout, peer-to-peer transfers, billing and reconciliation — built for conversion without gimmicks.",
+        title: "Course delivery & media",
+        body: "Video, reading and interactive content with adaptive quality and offline access.",
       },
       {
-        title: "Lending & credit journeys",
-        body: "Application, underwriting interfaces and repayment flows that make complex decisions transparent to the borrower.",
+        title: "Assessment & practice",
+        body: "Quizzes, assignments and feedback flows with integrity safeguards and bulk grading.",
       },
       {
-        title: "Investment & wealth tools",
-        body: "Portfolios, market views and goal tracking that keep dense data legible for non-professionals.",
+        title: "Institution dashboards",
+        body: "Enrollment, engagement and outcomes reporting that answers real administrative questions.",
       },
       {
-        title: "Admin & risk consoles",
-        body: "Internal tooling for support, compliance review and fraud operations — one source of truth for your team.",
+        title: "Faculty & admin tools",
+        body: "Course management, scheduling and communication tools that give instructors time back.",
       },
       {
-        title: "API & integration layer",
-        body: "Documented endpoints, provider integrations and webhooks your engineers and partners can rely on.",
+        title: "Parent & guardian views",
+        body: "Progress visibility and communication for the people investing in the learner's success.",
       },
     ],
-    ctaTitle: "Shipping a money product?",
+    ctaTitle: "Building for the next cohort?",
     ctaBody:
-      "We will map your money flow, pressure-test the trust moments and design the version users finish.",
-  },
-
-  {
-    slug: "real-estate",
-    name: "Real Estate",
-    icon: "real-estate",
-    cardBlurb:
-      "Digital products that simplify discovery, transactions and operations.",
-    metaTitle: "Real estate software & product design",
-    metaDescription:
-      "Intactic builds real estate products — listing platforms, virtual tours, CRM and transaction tools — that turn property discovery and deals into a fast, trustworthy experience.",
-    hero: {
-      eyebrow: "Industry focus",
-      headline: "Property products that",
-      accent: "close deals faster.",
-      intro:
-        "Real estate is a high-stakes, high-emotion market where buyers decide with their eyes and sellers judge you by lead speed. We build the platforms that connect the two — search experiences that feel effortless and back offices that move at the pace the front promises.",
-      chips: [
-        "Listing platforms",
-        "Agent CRM",
-        "Virtual tours",
-        "Deal management",
-      ],
-    },
-    stats: [
-      TRUE_STATS.retention,
-      TRUE_STATS.weeks,
-      TRUE_STATS.inhouse,
-    ],
-    challengesTitle: "What makes real estate hard",
-    challengesIntro:
-      "The product has to serve three masters at once — buyers hunting, agents selling and agencies operating. Four tensions shape the sector.",
-    challenges: [
-      {
-        icon: "gauge",
-        title: "Speed of response wins the lead",
-        body: "Buyers inquire across many platforms at once; the first meaningful reply usually wins the conversation. Products that add friction between inquiry and human contact quietly bleed the business. We design response speed into the system: instant routing, canned-but-personal follow-ups and mobile-first agent tooling.",
-      },
-      {
-        icon: "users",
-        title: "Search is emotional, filters are rational",
-        body: "People buy homes with feeling and justify with criteria — a listing experience built only on filters misses how decisions actually happen. We blend inspirational browsing with precise filtering, so users drift through possibilities while still cutting the market down to what fits.",
-      },
-      {
-        icon: "contract",
-        title: "Transactions drown in documents",
-        body: "Offers, contracts, disclosures and signatures pile up across email threads and paper folders. Deal status becomes tribal knowledge instead of a shared record. We centralize the transaction: every party, document and milestone visible in one auditable thread.",
-      },
-      {
-        icon: "plug",
-        title: "Listings live in many systems at once",
-        body: "Property data syndicates across portals, CRMs and MLS feeds — drifting out of sync within hours. We build synchronization and deduplication into the data layer so the platform is never showing a stale price on the listing that matters.",
-      },
-    ],
-    approachTitle: "How we solve it",
-    approachIntro:
-      "From first search to signed deal — one engagement arc that treats the buyer's emotion and the agency's operations as a single product.",
-    approach: [
-      {
-        title: "Design the inquiry-to-key journey",
-        body: "We map the full lifecycle — discovery, inquiry, viewing, offer, closing — and find the points where momentum dies. The product is architected around keeping that journey moving, for buyers and agents alike.",
-      },
-      {
-        title: "Build search around real decision behavior",
-        body: "Visual-first browsing, saved searches with alerts, neighborhood context and comparison views — layered over sharp filtering. We validate with task tests: 'find a 3-bedroom under budget near a school' must be a 90-second task, not a 15-minute one.",
-      },
-      {
-        title: "Give agents a cockpit, not a filing cabinet",
-        body: "Lead pipelines, viewing schedules, document checklists and client notes in one console that works one-handed on a phone between showings. Agent adoption is the success metric — a CRM nobody opens helps nobody.",
-      },
-      {
-        title: "Instrument the funnel, fix the leaks",
-        body: "Search-to-inquiry, inquiry-to-viewing, viewing-to-offer: each stage ships with analytics from day one. We review the funnel with you every iteration and rebuild the biggest leak first.",
-      },
-    ],
-    deliverablesTitle: "What we ship",
-    deliverablesIntro:
-      "Market-facing platforms and the operational systems behind them, delivered as one product.",
-    deliverables: [
-      {
-        title: "Listing & marketplace platforms",
-        body: "Search, detail pages, saved searches and alerts — fast, visual and honest about availability.",
-      },
-      {
-        title: "Virtual tour & media experiences",
-        body: "Immersive property walkthroughs, floor plans and galleries that let buyers shortlist remotely with confidence.",
-      },
-      {
-        title: "Agent CRM & lead routing",
-        body: "Inquiry capture, instant assignment, follow-up sequences and pipeline views — built for speed.",
-      },
-      {
-        title: "Transaction & document rooms",
-        body: "Offers, contracts, e-signatures and milestone tracking in one shared, auditable workspace.",
-      },
-      {
-        title: "Owner & tenant portals",
-        body: "Rent payments, maintenance requests and communication for managed portfolios.",
-      },
-      {
-        title: "Data sync & syndication layer",
-        body: "Feed ingestion, deduplication and cross-platform publishing that keeps every listing truthful.",
-      },
-    ],
-    ctaTitle: "Turning property browsers into buyers?",
-    ctaBody:
-      "Show us your funnel — we will find where deals stall and build the product that moves them.",
-  },
-
-  {
-    slug: "travel",
-    name: "Travel & Hospitality",
-    icon: "travel",
-    cardBlurb:
-      "Booking and guest experiences built around convenience, trust and service.",
-    metaTitle: "Travel & hospitality software & product design",
-    metaDescription:
-      "Intactic designs and builds travel and hospitality products — booking engines, guest apps and property management tools — that turn browsing into bookings and stays into loyalty.",
-    hero: {
-      eyebrow: "Industry focus",
-      headline: "Travel products that",
-      accent: "sell the trip twice.",
-      intro:
-        "A travel product has to sell the dream and then deliver the logistics — inspiration on one screen, baggage policy on the next. We build booking and guest experiences that keep both promises: emotionally rich where it counts, ruthlessly clear where it matters.",
-      chips: [
-        "Booking engines",
-        "Guest apps",
-        "Property management",
-        "Loyalty programs",
-      ],
-    },
-    stats: [
-      TRUE_STATS.rating,
-      TRUE_STATS.inhouse,
-      TRUE_STATS.weeks,
-    ],
-    challengesTitle: "What makes travel hard",
-    challengesIntro:
-      "Travel runs on seasonal peaks, third-party dependencies and users planning the same trip on four tabs at once. Four realities shape the work.",
-    challenges: [
-      {
-        icon: "users",
-        title: "Users compare across tabs, not screens",
-        body: "Nobody experiences your product in isolation — every price sits beside three competitors in adjacent tabs. Detail-hiding tactics and drip pricing backfire into distrust. We win the tab war with honest totals, fast pages and a booking flow that never makes the user re-enter what they already told you.",
-      },
-      {
-        icon: "alert",
-        title: "Disruption is a design requirement",
-        body: "Flights cancel, weather closes properties, plans change — a travel product is judged by how it behaves on the bad day, not the good one. We design rebooking, refunds and proactive notifications as first-class flows with the same polish as checkout.",
-      },
-      {
-        icon: "gauge",
-        title: "Peak season breaks slow systems",
-        body: "Holiday demand arrives as a wall. Inventory overbooking, payment timeouts and search latency during peaks convert directly into lost revenue and support overload. We engineer for the spike: cached availability, queue-safe payment retries and graceful degradation.",
-      },
-      {
-        icon: "plug",
-        title: "The ecosystem decides your inventory",
-        body: "GDS feeds, channel managers, payment providers and local tax rules — most travel products are orchestration layers over systems you do not control. We treat integrations as products too: monitored, retried and honestly surfaced when a partner hiccups.",
-      },
-    ],
-    approachTitle: "How we solve it",
-    approachIntro:
-      "One arc from wanderlust to confirmation screen to the front desk — built for the emotional high and the operational grind alike.",
-    approach: [
-      {
-        title: "Choreograph the booking journey",
-        body: "We map every step from dream to confirmation, then remove every step that does not add trust or progress. Fewer fields, clearer prices, instant validation — the funnel gets shorter and clearer at every iteration.",
-      },
-      {
-        title: "Make availability and price truthful",
-        body: "Real-time inventory, all-in pricing and honest scarcity messaging. The system prefers showing a slower truth over a fast lie — trust is the only loyalty program that compounds.",
-      },
-      {
-        title: "Design the disruption playbook",
-        body: "Proactive alerts, self-service rebooking and refund status that does not require a support call. When plans break, the product earns more loyalty than when they go right.",
-      },
-      {
-        title: "Load-test the peak before it happens",
-        body: "We rehearse the holiday wall with load testing on search, booking and payment paths, and ship the fixes before the season — not during the post-mortem.",
-      },
-    ],
-    deliverablesTitle: "What we ship",
-    deliverablesIntro:
-      "Guest-facing journeys and the property-side machinery, delivered as one dependable system.",
-    deliverables: [
-      {
-        title: "Booking engines",
-        body: "Search, availability, dynamic pricing display and checkout — optimized for conversion on every device.",
-      },
-      {
-        title: "Guest apps & web check-in",
-        body: "Itineraries, digital keys where supported, upsells and stay management in the guest's pocket.",
-      },
-      {
-        title: "Property management systems",
-        body: "Reservations, housekeeping, maintenance and reporting for properties running at full occupancy.",
-      },
-      {
-        title: "Channel & inventory sync",
-        body: "OTA connectivity and rate synchronization that prevents overbooking across every sales channel.",
-      },
-      {
-        title: "Loyalty & offers",
-        body: "Points, tiers and targeted offers that bring guests back without discount addiction.",
-      },
-      {
-        title: "Disruption & support flows",
-        body: "Self-service changes, proactive notifications and refund tracking — the bad-day experience done right.",
-      },
-    ],
-    ctaTitle: "Ready to turn lookers into bookers?",
-    ctaBody:
-      "Bring us your booking funnel — we will show you where travelers drop off and how the best version feels.",
-  },
-
-  {
-    slug: "logistics",
-    name: "Logistics",
-    icon: "logistics",
-    cardBlurb:
-      "Shipment, fleet and warehouse tools that keep goods moving on time.",
-    metaTitle: "Logistics software & product design",
-    metaDescription:
-      "Intactic builds logistics technology — shipment tracking, fleet management, warehouse operations and route planning tools — that gives operators control and customers visibility.",
-    hero: {
-      eyebrow: "Industry focus",
-      headline: "Logistics software that",
-      accent: "keeps its promises.",
-      intro:
-        "Every logistics promise — 'arriving Thursday', 'in transit', 'delivered' — is backed by a chain of people, vehicles and handoffs. We build the software that holds that chain together: operations tools that make teams faster and tracking experiences that make the promise visible.",
-      chips: [
-        "Shipment tracking",
-        "Fleet management",
-        "Warehouse ops",
-        "Route planning",
-      ],
-    },
-    stats: [
-      TRUE_STATS.inhouse,
-      TRUE_STATS.weeks,
-      TRUE_STATS.retention,
-    ],
-    challengesTitle: "What makes logistics hard",
-    challengesIntro:
-      "Logistics is a real-time coordination problem with physical consequences. Four pressures define every build.",
-    challenges: [
-      {
-        icon: "gauge",
-        title: "The operation never closes",
-        body: "Trucks move at 3 AM, warehouses run shifts, and a downed tool costs money by the minute. Logistics software has to be fast on bad connections, tolerant of interrupted workflows and recoverable without losing the scan someone just made in a loading bay.",
-      },
-      {
-        icon: "plug",
-        title: "Everyone in the chain, one version of truth",
-        body: "Shipper, carrier, driver, warehouse and end customer each hold a piece of the shipment's state — and they rarely agree. We build the event backbone that makes one timeline the shared truth, so customer service stops reconciling spreadsheets.",
-      },
-      {
-        icon: "alert",
-        title: "Exceptions are the job",
-        body: "Damaged pallets, customs holds, failed deliveries, reroutes — the plan is the easy part; the exceptions are the business. Our tools surface exceptions with priority and context, and give operators one-tap resolution paths instead of five screens of digging.",
-      },
-      {
-        icon: "users",
-        title: "Users are in motion, often gloved",
-        body: "Drivers dock-check on a phone in a cab; warehouse staff scan on rugged tablets between forklift runs. Interfaces must be glanceable, thumb-reachable and forgiving — big targets, offline patience and zero fine motor requirements.",
-      },
-    ],
-    approachTitle: "How we solve it",
-    approachIntro:
-      "We embed with the operation, build the event backbone first, and design for the loading bay — in that order.",
-    approach: [
-      {
-        title: "Study the operation where it happens",
-        body: "Dock walkthroughs, driver ride-alongs, dispatch shadowing. Logistics requirements written in offices are usually wrong by 20% — we spend the first weeks where the freight actually moves.",
-      },
-      {
-        title: "Build the event backbone",
-        body: "One append-only timeline of shipment events — scans, handoffs, exceptions, proofs — feeding every screen: ops dashboard, driver app and customer tracking alike. When the source of truth is singular, every interface inherits its honesty.",
-      },
-      {
-        title: "Design for gloves, glare and interruption",
-        body: "Field flows get oversized targets, offline queues, instant resume and barcode-first input. Back-office consoles get dense, keyboard-driven power. Same system, two interaction models — each right for its context.",
-      },
-      {
-        title: "Make the promise visible",
-        body: "Customer-facing tracking gets the same craft as internal tools: honest ETAs, proactive delay notifications, clean proof of delivery. Visibility turns a logistics chain into a trust asset.",
-      },
-    ],
-    deliverablesTitle: "What we ship",
-    deliverablesIntro:
-      "Operations platforms and tracking experiences — one system from warehouse door to doorstep.",
-    deliverables: [
-      {
-        title: "Shipment tracking platforms",
-        body: "Live timeline views, ETA honesty and proactive notifications for the people waiting on the freight.",
-      },
-      {
-        title: "Fleet & driver tools",
-        body: "Dispatch, assignments, navigation handoff, ePOD capture and driver checklists — built for the cab.",
-      },
-      {
-        title: "Warehouse operations",
-        body: "Inbound, putaway, picking and packing flows on scanner-friendly interfaces that keep pace with the shift.",
-      },
-      {
-        title: "Route planning & optimization",
-        body: "Plan, adjust and re-sequence in minutes when reality changes mid-route — not overnight.",
-      },
-      {
-        title: "Exception management",
-        body: "Prioritized exception queues with context and one-tap resolutions, so the day's problems get handled in order of cost.",
-      },
-      {
-        title: "Integrations & EDI/API layer",
-        body: "Carrier feeds, WMS/ERP connectivity and partner APIs — monitored, retried and reconciled.",
-      },
-    ],
-    ctaTitle: "Moving freight and information together?",
-    ctaBody:
-      "Bring us your messiest exception flow — we will show you what a calm version looks like on the dock.",
+      "Bring us your course flow — we will design the version students actually finish.",
   },
 
   {
     slug: "ecommerce",
-    name: "E-commerce & Retail",
+    name: "E-Commerce",
     icon: "ecommerce",
     cardBlurb:
-      "Storefronts and operations engineered for conversion and scale.",
-    metaTitle: "E-commerce & retail software & product design",
+      "Storefronts and commerce operations engineered to convert and scale.",
+    metaTitle: "E-commerce software & product design",
     metaDescription:
-      "Intactic builds e-commerce and retail products — storefronts, checkouts, inventory and omnichannel tools — engineered for conversion, speed and scale.",
+      "Intactic builds e-commerce products — storefronts, checkouts, inventory and omnichannel tools — engineered for conversion, speed and scale.",
     hero: {
       eyebrow: "Industry focus",
       headline: "Commerce built to",
       accent: "convert and scale.",
       intro:
-        "Online retail is a performance business wearing a visual one's clothes: every 100 milliseconds and every unclear label quietly tax revenue. We design and engineer storefronts and retail operations together — so the front converts and the back keeps up when it does.",
+        "Online retail is a performance business wearing a visual one's clothes: every 100 milliseconds and every unclear label quietly tax revenue. We design and engineer storefronts and commerce operations together — so the front converts and the back keeps up when it does.",
       chips: [
         "Storefronts",
         "Checkout",
@@ -712,110 +288,217 @@ export const INDUSTRIES: Industry[] = [
   },
 
   {
-    slug: "education",
-    name: "Education",
-    icon: "education",
+    slug: "legaltech",
+    name: "Legal Tech",
+    icon: "legaltech",
     cardBlurb:
-      "Learning platforms that engage students and empower institutions.",
-    metaTitle: "Education software & product design",
+      "Practice tools that turn document chaos into a defensible workflow.",
+    metaTitle: "Legal tech software & product design",
     metaDescription:
-      "Intactic builds education technology — learning platforms, course delivery, assessments and institutional tools — that keeps students engaged and administration light.",
+      "Intactic builds legal technology — matter management, contract automation, document intelligence and client portals — engineered for accuracy, auditability and confidentiality.",
     hero: {
       eyebrow: "Industry focus",
-      headline: "Learning platforms that",
-      accent: "hold attention.",
+      headline: "Legal software where",
+      accent: "accuracy is law.",
       intro:
-        "Education software competes with everything else on the student's screen. Winning is not about gamified gimmicks — it is about progress that feels visible, content that feels alive and administrative weight that stays invisible. We build both sides: the learning experience and the institution beneath it.",
+        "Legal work is judgment wrapped in procedure — and the software around it must never distort either. We build practice tools that respect the profession's constraints: absolute confidentiality, defensible audit trails and interfaces precise enough that a misclick can never change a fact.",
       chips: [
-        "Learning platforms",
-        "Course delivery",
-        "Assessments",
-        "Institution tools",
+        "Matter management",
+        "Contract automation",
+        "Document intelligence",
+        "Client portals",
       ],
     },
     stats: [
       TRUE_STATS.inhouse,
-      TRUE_STATS.rating,
       TRUE_STATS.weeks,
+      TRUE_STATS.retention,
     ],
-    challengesTitle: "What makes education hard",
+    challengesTitle: "What makes legal tech hard",
     challengesIntro:
-      "The product has to serve reluctant, distracted learners and overloaded administrators at the same time. Four realities shape the sector.",
+      "Legal software carries professional responsibility most products never face. Four constraints dominate every build.",
     challenges: [
       {
-        icon: "users",
-        title: "Motivation is the scarce resource",
-        body: "Students open a learning app with the same attention they give everything else — and abandon it the moment progress feels unclear or effort feels wasted. We design motivation mechanics that are honest: visible streaks of real progress, achievable next steps and feedback that arrives fast enough to matter.",
-      },
-      {
-        icon: "gauge",
-        title: "One platform, many devices and connections",
-        body: "Students learn on hand-me-down phones and campus Wi-Fi that buckles at exam season. The platform has to degrade gracefully — offline lesson access, low-bandwidth video and progress that syncs when the signal returns.",
-      },
-      {
         icon: "shield",
-        title: "Student data deserves adult protection",
-        body: "Minors' records, assessment integrity and institutional compliance intersect in education data. Access roles, retention limits and auditability are designed in from the start — aligned to the standards your institution answers to.",
+        title: "Confidentiality is absolute",
+        body: "Privileged material passes through these systems — one leak is a career-ending event for a firm and a catastrophe for a client. Role-based access, encrypted storage, matter-level isolation and audit trails are architected before the first screen is designed, and reviewed as sprint gates thereafter.",
       },
       {
         icon: "contract",
-        title: "Faculty time is the hidden bottleneck",
-        body: "Tools that add preparation overhead get quietly ignored, no matter what the license says. We design instructor flows to give time back: reusable materials, bulk grading, and analytics that answer questions instead of posing them.",
+        title: "Documents are the product",
+        body: "Contracts, filings and evidence arrive as decades of formats, versions and redline layers. Search, comparison and version integrity have to be exact — 'close enough' is malpractice. We build document pipelines that treat every clause as data without ever losing the original.",
+      },
+      {
+        icon: "alert",
+        title: "Errors are not recoverable",
+        body: "A missed limitation date or a wrong cross-reference is not a bug, it is a liability. We design for verification: dual-confirm on consequential actions, complete undo histories and states that always say exactly what will happen before it happens.",
+      },
+      {
+        icon: "clock",
+        title: "Billable time is the scarcest resource",
+        body: "Tools that slow a lawyer down get abandoned within a week, whatever the committee decided. Every flow is timed against real practice tasks — drafting, review, filing — and anything that adds minutes without removing more gets cut.",
       },
     ],
     approachTitle: "How we solve it",
     approachIntro:
-      "We start from the learner's emotional state and end with the registrar's reporting requirements — the full arc in one build.",
+      "We learn the practice first, engineer the security model second, and only then design the interface — in that order, every engagement.",
     approach: [
       {
-        title: "Design the learning loop",
-        body: "Content → practice → feedback → visible progress. Every course experience we build reinforces this loop, because the moment a learner cannot feel progress, the product has already lost them.",
+        title: "Map the practice, not just the process",
+        body: "We shadow attorneys and paralegals through matter lifecycles — intake, drafting, review, filing, billing. The brief comes from how the practice actually runs, including the informal workarounds nobody puts in the requirements.",
       },
       {
-        title: "Build for the weakest device",
-        body: "Progressive loading, offline-first lessons, adaptive media quality — tested on low-end hardware and throttled connections, not just the design team's laptops.",
+        title: "Architect the confidentiality model early",
+        body: "Matter isolation, role hierarchies, retention rules and audit logging are defined while the data model is still on the whiteboard. Every later feature inherits the model — security is never retrofitted.",
       },
       {
-        title: "Make assessment trustworthy on both sides",
-        body: "Integrity tooling that respects honest students, grading flows that respect instructors, and feedback that reaches learners while it still matters.",
+        title: "Design for verification, not speed alone",
+        body: "Consequential actions carry previews and dual confirms; document comparisons highlight exactly what changed; undo is complete and visible. Speed comes from removing steps, never from removing certainty.",
       },
       {
-        title: "Instrument engagement honestly",
-        body: "Completion, drop-off and struggle points are measured from day one — so course design improves from evidence, not semester-end anecdotes.",
+        title: "Automate the repetitive, respect the judgment",
+        body: "Templates, clause libraries and intake triage get automated because they are mechanical. Judgment stays with the attorney — the tool surfaces the precedent and the risk, never the decision.",
       },
     ],
     deliverablesTitle: "What we ship",
     deliverablesIntro:
-      "Learner experiences and institutional systems — one platform that serves the classroom and the records office.",
+      "Practice-facing systems and client-facing portals — built for accuracy, auditability and confidentiality.",
     deliverables: [
       {
-        title: "Learning platforms",
-        body: "Course homes, structured lessons and progress tracking designed around the motivation loop.",
+        title: "Matter & case management",
+        body: "Matter lifecycles, deadlines with limitation-date protection, task assignment and conflict checks in one system.",
       },
       {
-        title: "Course delivery & media",
-        body: "Video, reading and interactive content with adaptive quality and offline access.",
+        title: "Contract automation",
+        body: "Clause libraries, guided drafting, redlining and approval flows that compress turnaround from days to hours.",
       },
       {
-        title: "Assessment & practice",
-        body: "Quizzes, assignments and feedback flows with integrity safeguards and bulk grading.",
+        title: "Document intelligence",
+        body: "Search across entire matter histories, exact version comparison and extraction that turns archives into answers.",
       },
       {
-        title: "Institution dashboards",
-        body: "Enrollment, engagement and outcomes reporting that answers real administrative questions.",
+        title: "Client portals",
+        body: "Secure document exchange, matter status visibility and e-signature — transparency clients can see without a phone call.",
       },
       {
-        title: "Faculty & admin tools",
-        body: "Course management, scheduling and communication tools that give instructors time back.",
+        title: "Billing & time capture",
+        body: "Time tracking that reconstructs itself from activity, trust accounting views and clean, defensible invoices.",
       },
       {
-        title: "Parent & guardian views",
-        body: "Progress visibility and communication for the people investing in the learner's success.",
+        title: "Compliance & audit layer",
+        body: "Access matrices, immutable audit trails and data-governance records mapped to the rules your jurisdiction enforces.",
       },
     ],
-    ctaTitle: "Building for the next cohort?",
+    ctaTitle: "Practice moving faster than its tools?",
     ctaBody:
-      "Bring us your course flow — we will design the version students actually finish.",
+      "Bring us your heaviest document workflow — we will show you what a defensible, automated version looks like.",
+  },
+
+  {
+    slug: "pharma",
+    name: "Pharma",
+    icon: "pharma",
+    cardBlurb:
+      "Research and operations software built for traceability and rigor.",
+    metaTitle: "Pharma software & product design",
+    metaDescription:
+      "Intactic builds pharma software — research data systems, trial support tools, batch traceability and compliance-ready operations — with data integrity engineered in from day one.",
+    hero: {
+      eyebrow: "Industry focus",
+      headline: "Pharma systems where",
+      accent: "integrity is the product.",
+      intro:
+        "In pharmaceutical software, a data point is never just a data point — it is evidence. Regulators, auditors and patients all depend on the record being complete, attributable and unaltered. We build research and operations systems where data integrity is not a feature list; it is the architecture.",
+      chips: [
+        "Research data systems",
+        "Trial support tools",
+        "Batch traceability",
+        "Quality & compliance",
+      ],
+    },
+    stats: [
+      TRUE_STATS.inhouse,
+      TRUE_STATS.retention,
+      TRUE_STATS.weeks,
+    ],
+    challengesTitle: "What makes pharma hard",
+    challengesIntro:
+      "Pharma software sits under the heaviest regulatory microscope of any industry we serve. Four pressures define the work.",
+    challenges: [
+      {
+        icon: "shield",
+        title: "Data integrity is audited, not assumed",
+        body: "Every record must be attributable, legible, contemporaneous, original and accurate — the ALCOA principles regulators inspect for. We design audit trails as first-class data: who changed what, when and why, immutable by design, with electronic signatures where the process demands them.",
+      },
+      {
+        icon: "contract",
+        title: "Validation is a deliverable",
+        body: "A pharma system ships with its evidence: requirement traceability, test protocols and deviation records. We build the validation documentation alongside the software, not as an afterthought scramble before an inspection.",
+      },
+      {
+        icon: "alert",
+        title: "Errors carry patient consequences",
+        body: "A wrong concentration in a batch record or a lost stability alert is a safety event, not a support ticket. Critical values get redundant capture, range validation at entry and escalation paths that reach a human before the state becomes a decision.",
+      },
+      {
+        icon: "plug",
+        title: "Legacy instruments and systems persist",
+        body: "LIMS, ERP and lab instruments from different decades must interoperate — greenfield islands are not an option. We integrate around what exists, with interfaces that log every handoff so the audit trail survives the seams.",
+      },
+    ],
+    approachTitle: "How we solve it",
+    approachIntro:
+      "Our pharma engagements follow a compliance-first arc — the regulatory shape of the system is settled before a single screen is designed.",
+    approach: [
+      {
+        title: "Model the process to the regulatory standard",
+        body: "We map workflows against the rules that govern them — GxP principles for the process, ALCOA for the data. The model names every record, signature and retention rule explicitly, and the client's quality team reviews it before build.",
+      },
+      {
+        title: "Engineer the audit trail as the foundation",
+        body: "Immutable event logs, role-based access and electronic signatures are built into the data layer first. Screens come later and can only read and write through the governed path — there is no unlogged route to the data.",
+      },
+      {
+        title: "Design for the analyst and the auditor",
+        body: "Lab and operations users get glanceable, glove-friendly, error-proof entry flows. Auditors get reconstruction views that answer a question in minutes: the complete history of any record, presented as evidence.",
+      },
+      {
+        title: "Ship the validation evidence with the software",
+        body: "Traceability matrices, test protocols and deviation records are produced as we build, so validation is a by-product of development instead of a project after it.",
+      },
+    ],
+    deliverablesTitle: "What we ship",
+    deliverablesIntro:
+      "Research and operations systems with the compliance evidence built in — not bolted on.",
+    deliverables: [
+      {
+        title: "Research data systems",
+        body: "Structured capture for experiments and studies, with versioning, attribution and search across the full history.",
+      },
+      {
+        title: "Trial support tools",
+        body: "Participant scheduling, visit tracking and study documentation — aligned to the oversight your trial operates under.",
+      },
+      {
+        title: "Batch & inventory traceability",
+        body: "Genealogy from raw material to finished lot — every step, sign-off and exception recorded and retrievable.",
+      },
+      {
+        title: "Quality & deviation management",
+        body: "Deviations, CAPA workflows and change control with escalation paths that reach a human in time.",
+      },
+      {
+        title: "Instrument & LIMS integration",
+        body: "Interfaces to lab systems and instruments with logged, monitored handoffs — no silent gaps in the trail.",
+      },
+      {
+        title: "Audit & inspection views",
+        body: "Reconstruction of any record's full history in minutes — evidence presented, not assembled under pressure.",
+      },
+    ],
+    ctaTitle: "Building under the microscope?",
+    ctaBody:
+      "Bring us the process your auditors question most — we will design the version that answers before they ask.",
   },
 
   {
@@ -923,6 +606,327 @@ export const INDUSTRIES: Industry[] = [
     ctaTitle: "Ringing call volume down?",
     ctaBody:
       "Bring your top ten call drivers — we will design the self-service that retires them.",
+  },
+
+  {
+    slug: "retail",
+    name: "Retail",
+    icon: "retail",
+    cardBlurb:
+      "In-store and omnichannel tools that make every location feel flagship.",
+    metaTitle: "Retail software & product design",
+    metaDescription:
+      "Intactic builds retail technology — POS experiences, omnichannel inventory, store operations and staff tools — that make every location run like the flagship.",
+    hero: {
+      eyebrow: "Industry focus",
+      headline: "Retail technology that",
+      accent: "sells in store and online.",
+      intro:
+        "Retail software fails in the aisle, not in the boardroom: a queue that crawls, a price that does not match the app, a staff tablet that drops at the counter. We build in-store and omnichannel tools that survive the shop floor — fast on bad Wi-Fi, legible under warehouse lighting, honest about stock.",
+      chips: [
+        "Point of sale",
+        "Omnichannel inventory",
+        "Store operations",
+        "Staff tools",
+      ],
+    },
+    stats: [
+      TRUE_STATS.weeks,
+      TRUE_STATS.inhouse,
+      TRUE_STATS.rating,
+    ],
+    challengesTitle: "What makes retail hard",
+    challengesIntro:
+      "Retail runs on thin margins, seasonal staff and physical reality. Four pressures shape every build.",
+    challenges: [
+      {
+        icon: "gauge",
+        title: "The counter cannot wait",
+        body: "A POS that stutters during a Saturday rush costs more than it ever saved. Checkout flows are engineered for sub-second item adds, offline-first operation and receipt printing that survives a network drop — the sale completes no matter what the router is doing.",
+      },
+      {
+        icon: "plug",
+        title: "One truth across store and online",
+        body: "The shelf, the app and the marketplace must agree on price and availability — every mismatch is either a lost sale or an angry customer. We synchronize the stock ledger in near-real time and surface mismatch alerts before customers find them.",
+      },
+      {
+        icon: "users",
+        title: "Seasonal staff, five-minute training",
+        body: "High turnover means the interface must teach itself: large targets, obvious next steps, no jargon. New associates complete their first supervised sale within minutes — the interface carries the training load, not the manager.",
+      },
+      {
+        icon: "alert",
+        title: "Promotions change like weather",
+        body: "Prices, bundles and loyalty rules shift weekly across thousands of SKUs. We build the promotion engine so head office schedules changes and every till, shelf label and app updates together — one decision, propagated everywhere at once.",
+      },
+    ],
+    approachTitle: "How we solve it",
+    approachIntro:
+      "We start on the shop floor, build the stock ledger as the spine, and design for the busiest hour of the busiest day.",
+    approach: [
+      {
+        title: "Study the floor before drawing anything",
+        body: "We shadow associates through opening, rush and closing — at the flagship and at the smallest store. The design brief comes from the counter, the stockroom and the queue, not from head office alone.",
+      },
+      {
+        title: "Build the stock ledger first",
+        body: "One service records every movement — sale, return, transfer, shrinkage — and every surface reads from it. When the ledger is singular, the shelf label, the till and the app can never disagree for long.",
+      },
+      {
+        title: "Design for the worst hour",
+        body: "Rush-hour flows are load-tested with real hardware: sub-second scans, offline queues, and receipts that print when the network does not. Calm software at peak is the whole job.",
+      },
+      {
+        title: "Ship the head-office console with it",
+        body: "Promotions, pricing and store analytics live in one console, so the retail team moves at retail speed without filing engineering tickets.",
+      },
+    ],
+    deliverablesTitle: "What we ship",
+    deliverablesIntro:
+      "Store-floor systems and head-office consoles — one platform from counter to dashboard.",
+    deliverables: [
+      {
+        title: "Point of sale",
+        body: "Fast, offline-first checkout with returns, holds, split tenders and receipt flows built for rush hour.",
+      },
+      {
+        title: "Omnichannel inventory",
+        body: "Real-time stock across store, warehouse and online channels — click-and-collect and ship-from-store included.",
+      },
+      {
+        title: "Store operations",
+        body: "Opening/closing checklists, task management, shelf-label printing and transfer workflows for every location.",
+      },
+      {
+        title: "Staff & scheduling tools",
+        body: "Shift planning, role permissions and guided workflows that let new associates contribute from day one.",
+      },
+      {
+        title: "Promotions & pricing engine",
+        body: "Scheduled campaigns, bundle rules and loyalty pricing propagated to every channel simultaneously.",
+      },
+      {
+        title: "Retail analytics",
+        body: "Sales, basket and conversion dashboards per store and per associate — measured where it happens.",
+      },
+    ],
+    ctaTitle: "Making every store the flagship?",
+    ctaBody:
+      "Bring us your rush-hour bottleneck — we will build the version that stays calm at peak.",
+  },
+
+  {
+    slug: "software-ites",
+    name: "Software & ITES",
+    icon: "software-ites",
+    cardBlurb:
+      "Product engineering for teams that ship their own platforms.",
+    metaTitle: "Software & ITES engineering",
+    metaDescription:
+      "Intactic partners with software companies and ITES providers — product engineering, platform modernization, API systems and delivery acceleration under one senior team.",
+    hero: {
+      eyebrow: "Industry focus",
+      headline: "Engineering partners for",
+      accent: "teams that ship.",
+      intro:
+        "Software companies do not need another vendor — they need a team that can take a module, a migration or a whole product line and run with it at production standard. We embed with your engineers, speak your stack and hand back code your team is proud to inherit.",
+      chips: [
+        "Product engineering",
+        "Platform modernization",
+        "API & data systems",
+        "Delivery acceleration",
+      ],
+    },
+    stats: [
+      TRUE_STATS.inhouse,
+      TRUE_STATS.weeks,
+      TRUE_STATS.rating,
+    ],
+    challengesTitle: "What makes software & ITES hard",
+    challengesIntro:
+      "When the client is a technology company itself, the bar is different. Four expectations define the work.",
+    challenges: [
+      {
+        icon: "users",
+        title: "The client can judge the code",
+        body: "Our buyers review pull requests. Hand-wavy estimates and vague ownership do not survive contact with a client engineering team. Every engagement runs on named engineers, reviewable code and demonstrations on real environments — credibility is the entry ticket.",
+      },
+      {
+        icon: "gauge",
+        title: "Velocity without debt",
+        body: "Teams bring us in to go faster, but shortcuts that slow the product six months later are a bad trade. We hold the line on architecture: tests, typed contracts and documentation ship with the feature, so the speed we add compounds instead of decaying.",
+      },
+      {
+        icon: "plug",
+        title: "Their platform, their rules",
+        body: "Monoliths, microservices, legacy frameworks, internal CLIs — we work inside the client's stack and standards, not ours. The code we leave behind has to look like the codebase wants to look, or it will be rewritten the day we leave.",
+      },
+      {
+        icon: "clock",
+        title: "Roadmaps do not wait for hiring",
+        body: "The gap between an approved roadmap and an available team is where products stall. We plug that gap with a team that starts delivering in the first sprint — onboarding into the codebase, not into a six-week discovery theater.",
+      },
+    ],
+    approachTitle: "How we work",
+    approachIntro:
+      "The operating model for technology clients: senior engineers, client standards, production evidence from week one.",
+    approach: [
+      {
+        title: "Onboard into the codebase, fast",
+        body: "First sprint: run the platform locally, ship a small reviewed change, join the client's rituals. By week two we are taking tickets at the client's own definition of done — the ramp is measured in days, not months.",
+      },
+      {
+        title: "Hold the client's standards",
+        body: "Their review culture, their CI gates, their architecture decisions. We write code the client's seniors would merge without hesitation, and we document as we go so ownership transfers cleanly.",
+      },
+      {
+        title: "Own outcomes, not tickets",
+        body: "We take modules and metrics — checkout latency, migration completion, release cadence — and answer for the number, not the story. Weekly demonstrations on real environments, no status-report theater.",
+      },
+      {
+        title: "Leave the team stronger",
+        body: "Pairing, documentation and knowledge transfer are part of the engagement, not an exit formality. When we step away, your engineers own everything we built.",
+      },
+    ],
+    deliverablesTitle: "What we ship",
+    deliverablesIntro:
+      "Production modules, migrations and platforms — delivered inside your stack, to your standards.",
+    deliverables: [
+      {
+        title: "Product engineering",
+        body: "Feature modules, full products and UX rebuilds carried from design through production release.",
+      },
+      {
+        title: "Platform modernization",
+        body: "Incremental migrations off legacy frameworks — strangler patterns, zero big-bang cutovers, measurable checkpoints.",
+      },
+      {
+        title: "API & integration systems",
+        body: "Typed API design, event pipelines and third-party integrations with contract tests and monitoring.",
+      },
+      {
+        title: "Performance & scale work",
+        body: "Profiling, caching layers and database work that moves real metrics — latency, throughput, cost per request.",
+      },
+      {
+        title: "Delivery acceleration",
+        body: "Embedded squads that raise release cadence while holding quality gates — speed you can keep after we leave.",
+      },
+      {
+        title: "Technical handover",
+        body: "Documentation, pairing sessions and runbooks so the client team owns every line we touched.",
+      },
+    ],
+    ctaTitle: "Roadmap ahead of your hiring?",
+    ctaBody:
+      "Tell us the module you need shipped — we will show you what a senior embedded team delivers in the first sprint.",
+  },
+
+  {
+    slug: "startups",
+    name: "Startups",
+    icon: "startups",
+    cardBlurb:
+      "From first prototype to funded product — one team, zero hand-offs.",
+    metaTitle: "Startup software & product design",
+    metaDescription:
+      "Intactic builds with founders — MVPs, investor-ready prototypes and production platforms — with one senior team from first sketch to launch and beyond.",
+    hero: {
+      eyebrow: "Industry focus",
+      headline: "Startup products built",
+      accent: "to earn the next round.",
+      intro:
+        "A startup build is judged twice — by users who expect polish and by investors who expect traction. We build products that satisfy both: an MVP fast enough to reach the market this quarter, on foundations solid enough that the Series A due-diligence question 'can this scale?' answers itself.",
+      chips: [
+        "MVP builds",
+        "Investor-ready prototypes",
+        "Launch engineering",
+        "Founding-team augmentation",
+      ],
+    },
+    stats: [
+      TRUE_STATS.weeks,
+      TRUE_STATS.retention,
+      TRUE_STATS.inhouse,
+    ],
+    challengesTitle: "What makes startup builds hard",
+    challengesIntro:
+      "Startups carry constraints that would kill a corporate project — and advantages corporates would pay for. Four realities define the work.",
+    challenges: [
+      {
+        icon: "clock",
+        title: "Runway is the real deadline",
+        body: "The question is never 'when will it be perfect' but 'when will it be in users' hands with enough runway left to iterate'. We scope ruthlessly to the riskiest assumption — the version that tests the business, not the version that satisfies a checklist.",
+      },
+      {
+        icon: "users",
+        title: "Founders wear every hat",
+        body: "The CEO is also the product manager, the recruiter and the sales team. Product decisions stall when everything routes through one exhausted person. We bring a full product team — strategy, design, engineering — so the founder decides direction while we carry execution.",
+      },
+      {
+        icon: "alert",
+        title: "Pivot risk is built-in",
+        body: "Half of what a startup builds this quarter gets rewritten after the market speaks. We build for the pivot: clean modules, honest boundaries and no over-engineering — strong enough to launch on, loose enough to change without a rewrite.",
+      },
+      {
+        icon: "gauge",
+        title: "Demo day is a hard date",
+        body: "Investor demos and launch windows do not move because engineering is 'almost there'. We work backwards from the fixed date, cut scope — never quality — and ship a story-ready product on the day the room fills up.",
+      },
+    ],
+    approachTitle: "How we work with founders",
+    approachIntro:
+      "One senior team from first sketch to launch — the operating model built for zero-to-one.",
+    approach: [
+      {
+        title: "Pressure-test the idea before building it",
+        body: "Week one is a working session, not a kickoff deck: which assumption kills this business if it is wrong? The MVP scope is the smallest product that tests exactly that — everything else waits for evidence.",
+      },
+      {
+        title: "Design and build in one motion",
+        body: "Design, engineering and strategy sit in the same team and the same sprint. The prototype becomes the product — no agency-to-vendor relay, no re-translation loss, no 'the design is done, now find someone to build it'.",
+      },
+      {
+        title: "Ship a real foundation, not a throwaway",
+        body: "The MVP is fast, but it is not fake: typed code, real auth, real payments, real deployments. When traction arrives, the system scales with the story instead of becoming the cautionary tale in technical due diligence.",
+      },
+      {
+        title: "Stay past launch",
+        body: "Launch is the middle. We stay on through the iteration loop the market forces — measuring, cutting, adding — so the product keeps improving while the founder keeps raising, selling and hiring.",
+      },
+    ],
+    deliverablesTitle: "What we ship",
+    deliverablesIntro:
+      "From prototype to production platform — one team, everything a zero-to-one product needs.",
+    deliverables: [
+      {
+        title: "MVP products",
+        body: "The smallest product that tests the riskiest assumption — launched in weeks, built to iterate.",
+      },
+      {
+        title: "Investor-ready prototypes",
+        body: "Clickable, story-ready experiences that demonstrate the vision in the room, on the day it matters.",
+      },
+      {
+        title: "Production platforms",
+        body: "Typed stacks, real infrastructure and CI/CD — the foundation that scales past the raise.",
+      },
+      {
+        title: "Brand & product identity",
+        body: "Naming support, visual identity and the product's design system — one coherent face from pitch deck to app.",
+      },
+      {
+        title: "Launch analytics",
+        body: "The metrics loop wired from day one — activation, retention and the numbers the next round will ask about.",
+      },
+      {
+        title: "Founding-team augmentation",
+        body: "Senior design and engineering embedded with the founders until the first hires are ready to take over.",
+      },
+    ],
+    ctaTitle: "Building toward the next round?",
+    ctaBody:
+      "Bring us the idea and the deadline — we will scope the MVP that tests it and ship on the date.",
   },
 ];
 
