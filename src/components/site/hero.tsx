@@ -4,68 +4,146 @@ import { motion } from "framer-motion";
 import { Star } from "lucide-react";
 import { ChevronDown, PixelGrid, TrailArrow } from "./icons";
 
-function Aurora() {
+/**
+ * Hero background — Musemind-style flowing light ribbon.
+ * Layered S-curve strokes (deep blue glow → bright white core + fine
+ * fiber strands) cresting on the right, with a soft reflection below.
+ * Pure SVG + blur, animated with transform-only drift (60fps-safe).
+ */
+function LightRibbon() {
+  const mainPath =
+    "M -140 545 C 240 600, 520 665, 830 605 C 1070 558, 1190 415, 1560 395";
+
   return (
     <div className="absolute inset-0 overflow-hidden" aria-hidden="true">
       {/* deep blue undertone */}
       <div
         className="aurora-1 aurora-blob"
         style={{
-          width: "55vw",
-          height: "34vw",
-          left: "-8%",
-          top: "8%",
+          width: "60vw",
+          height: "36vw",
+          left: "-10%",
+          bottom: "-14%",
           background:
-            "radial-gradient(closest-side, rgba(43,84,166,0.65), rgba(12,22,44,0))",
+            "radial-gradient(closest-side, rgba(27,58,128,0.55), rgba(12,22,44,0))",
         }}
       />
-      {/* amber core */}
-      <div
-        className="aurora-2 aurora-blob"
-        style={{
-          width: "50vw",
-          height: "32vw",
-          right: "-6%",
-          top: "18%",
-          background:
-            "radial-gradient(closest-side, rgba(245,165,36,0.62), rgba(12,22,44,0))",
-        }}
-      />
-      {/* orange sweep */}
-      <div
-        className="aurora-3 aurora-blob"
-        style={{
-          width: "70vw",
-          height: "20vw",
-          left: "12%",
-          bottom: "2%",
-          background:
-            "radial-gradient(closest-side, rgba(255,122,41,0.45), rgba(12,22,44,0))",
-        }}
-      />
-      {/* faint horizon glow */}
-      <div
-        className="aurora-4 aurora-blob"
-        style={{
-          width: "34vw",
-          height: "12vw",
-          left: "34%",
-          top: "44%",
-          background:
-            "radial-gradient(closest-side, rgba(255,214,150,0.30), rgba(12,22,44,0))",
-        }}
-      />
-      {/* static light streak */}
-      <div
-        className="absolute left-1/2 top-[58%] h-px w-[120%] -translate-x-1/2 opacity-15"
-        style={{
-          background:
-            "linear-gradient(90deg, transparent, rgba(245,165,36,0.8), rgba(255,255,255,0.9), rgba(245,165,36,0.8), transparent)",
-        }}
-      />
+
+      {/* flowing light ribbon */}
+      <motion.div
+        className="absolute inset-0"
+        animate={{ y: [0, -12, 0], x: [0, 9, 0] }}
+        transition={{ repeat: Infinity, duration: 17, ease: "easeInOut" }}
+        style={{ willChange: "transform" }}
+      >
+        <svg
+          viewBox="0 0 1440 900"
+          preserveAspectRatio="none"
+          className="h-full w-full"
+        >
+          <defs>
+            <filter id="ribbon-blur-wide" x="-40%" y="-80%" width="180%" height="260%">
+              <feGaussianBlur stdDeviation="70" />
+            </filter>
+            <filter id="ribbon-blur-mid" x="-40%" y="-80%" width="180%" height="260%">
+              <feGaussianBlur stdDeviation="24" />
+            </filter>
+            <filter id="ribbon-blur-core" x="-40%" y="-80%" width="180%" height="260%">
+              <feGaussianBlur stdDeviation="5" />
+            </filter>
+            <filter id="ribbon-blur-hair" x="-40%" y="-80%" width="180%" height="260%">
+              <feGaussianBlur stdDeviation="0.7" />
+            </filter>
+            <radialGradient id="crest-bloom" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stopColor="#ffffff" stopOpacity="0.85" />
+              <stop offset="28%" stopColor="#9cc3ff" stopOpacity="0.5" />
+              <stop offset="62%" stopColor="#2b5fc4" stopOpacity="0.28" />
+              <stop offset="100%" stopColor="#2b5fc4" stopOpacity="0" />
+            </radialGradient>
+          </defs>
+
+          {/* reflection — faint mirrored wave below */}
+          <g transform="translate(0,760) scale(1,-0.55)" opacity="0.12">
+            <path
+              d={mainPath}
+              fill="none"
+              stroke="#6ea3ff"
+              strokeWidth="70"
+              filter="url(#ribbon-blur-mid)"
+            />
+          </g>
+
+          {/* wide deep-blue glow */}
+          <path
+            d={mainPath}
+            fill="none"
+            stroke="#2050b0"
+            strokeWidth="110"
+            opacity="0.42"
+            filter="url(#ribbon-blur-wide)"
+          />
+          {/* mid electric-blue glow */}
+          <path
+            d={mainPath}
+            fill="none"
+            stroke="#4d8bff"
+            strokeWidth="34"
+            opacity="0.55"
+            filter="url(#ribbon-blur-mid)"
+          />
+          {/* bright core */}
+          <path
+            d={mainPath}
+            fill="none"
+            stroke="#dcebff"
+            strokeWidth="7"
+            opacity="0.9"
+            filter="url(#ribbon-blur-core)"
+          />
+          {/* hot white filament */}
+          <path
+            d={mainPath}
+            fill="none"
+            stroke="#ffffff"
+            strokeWidth="2.4"
+            opacity="0.95"
+            filter="url(#ribbon-blur-hair)"
+          />
+          {/* fine parallel fiber strands */}
+          <path
+            d="M -140 565 C 240 618, 520 683, 830 624 C 1070 578, 1190 438, 1560 418"
+            fill="none"
+            stroke="#a9c9ff"
+            strokeWidth="1.3"
+            opacity="0.4"
+            filter="url(#ribbon-blur-hair)"
+          />
+          <path
+            d="M -140 522 C 240 578, 520 644, 830 585 C 1070 538, 1190 396, 1560 375"
+            fill="none"
+            stroke="#cfe2ff"
+            strokeWidth="1.1"
+            opacity="0.34"
+            filter="url(#ribbon-blur-hair)"
+          />
+          <path
+            d="M -140 585 C 240 640, 520 706, 830 648 C 1070 602, 1190 465, 1560 445"
+            fill="none"
+            stroke="#8ab2ff"
+            strokeWidth="1"
+            opacity="0.26"
+            filter="url(#ribbon-blur-hair)"
+          />
+
+          {/* bright bloom where the ribbon crests, right side */}
+          <ellipse cx="1215" cy="398" rx="330" ry="180" fill="url(#crest-bloom)" />
+          <ellipse cx="830" cy="608" rx="220" ry="110" fill="url(#crest-bloom)" opacity="0.35" />
+        </svg>
+      </motion.div>
+
       <div className="noise-overlay" />
       {/* vignette to keep text readable */}
-      <div className="absolute inset-0 bg-[radial-gradient(120%_90%_at_50%_0%,rgba(7,15,32,0.1)_0%,rgba(7,15,32,0.5)_78%,rgba(7,15,32,0.8)_100%)]" />
+      <div className="absolute inset-0 bg-[radial-gradient(120%_90%_at_50%_0%,rgba(7,15,32,0.15)_0%,rgba(7,15,32,0.5)_78%,rgba(7,15,32,0.82)_100%)]" />
     </div>
   );
 }
@@ -85,7 +163,7 @@ export function Hero() {
       id="top"
       className="hero-vh relative flex flex-col overflow-hidden bg-navy-deep text-white"
     >
-      <Aurora />
+      <LightRibbon />
 
       <div className="relative mx-auto flex w-full max-w-[1400px] min-h-0 flex-1 flex-col px-5 pb-4 pt-16 sm:pb-6 sm:pt-[68px] md:px-10 md:pb-8 md:pt-[72px]">
         {/* content group — vertically centered between header and bottom bar */}
@@ -95,30 +173,17 @@ export function Hero() {
             initial="hidden"
             animate="show"
             custom={0}
-            className="font-heading max-w-[13ch] text-[13.5vw] font-medium leading-[1.02] tracking-[-0.02em] sm:text-[11vw] lg:text-[6.6rem]"
+            className="font-heading max-w-[13ch] text-[13.5vw] font-medium leading-[1.04] tracking-[-0.02em] text-white sm:text-[11vw] lg:text-[7rem]"
           >
-            Software, crafted{" "}
-            <span className="text-gradient-brand">end to end.</span>
+            Software, crafted end to end.
           </motion.h1>
-
-          <motion.p
-            variants={fadeUp}
-            initial="hidden"
-            animate="show"
-            custom={1}
-            className="mt-4 max-w-[46ch] text-sm leading-relaxed text-white/70 sm:mt-6 sm:text-base md:text-lg"
-          >
-            Intactic is a design-led software company. We help ambitious teams
-            discover, design, engineer and scale digital products — from first
-            sketch to production and beyond.
-          </motion.p>
 
           <motion.div
             variants={fadeUp}
             initial="hidden"
             animate="show"
-            custom={2}
-            className="mt-7 flex flex-wrap items-center gap-x-6 gap-y-4 sm:mt-10"
+            custom={1}
+            className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-5 sm:mt-10 sm:gap-y-4"
           >
             <a
               href="#contact"

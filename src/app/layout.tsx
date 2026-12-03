@@ -1,9 +1,11 @@
 import type { Metadata } from "next";
-import { Space_Grotesk, Inter, Instrument_Serif } from "next/font/google";
+import { Inter_Tight, Inter, Instrument_Serif } from "next/font/google";
 import "./globals.css";
 import { Toaster } from "@/components/ui/toaster";
 
-const spaceGrotesk = Space_Grotesk({
+// Inter Tight — corporate neo-grotesk display face (PP Neue Montreal class),
+// used site-wide for headings/UI via --font-heading.
+const interTight = Inter_Tight({
   variable: "--font-heading",
   subsets: ["latin"],
   weight: ["400", "500", "600", "700"],
@@ -50,7 +52,7 @@ export default function RootLayout({
   return (
     <html lang="en" className="scroll-smooth">
       <body
-        className={`${spaceGrotesk.variable} ${inter.variable} ${instrumentSerif.variable} font-body antialiased`}
+        className={`${interTight.variable} ${inter.variable} ${instrumentSerif.variable} font-body antialiased`}
       >
         {children}
         <Toaster />

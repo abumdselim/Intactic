@@ -71,10 +71,12 @@ and more intentional** — not the one with more features.
    scroll indicator) sit exactly centered on mobile; bars spread only from
    `sm:` up. No decorative rules/lines where whitespace can do the job —
    "নিচের লাইন দরকার নাই" (the client removed a hairline for this reason).
-9. **Type hierarchy is fixed.** Space Grotesk (`font-heading`) for
-   headings/UI labels, Inter for body, Instrument Serif italic
-   (`font-serif-display`) ONLY for large stat numerals. Uppercase micro
-   labels use `tracking-[0.18em–0.22em]` at 10–12px.
+9. **Type hierarchy is fixed.** Inter Tight (`font-heading`) for
+   headings/UI labels — corporate neo-grotesk display face in the
+   PP Neue Montreal class (Musemind-style), swapped in at the client's
+   request — Inter for body, Instrument Serif italic (`font-serif-display`)
+   ONLY for large stat numerals. Uppercase micro labels use
+   `tracking-[0.18em–0.22em]` at 10–12px.
 10. **Approval flow.** The client approves section by section, with mobile
     and desktop screenshots. Build → screenshot → show → wait. Never batch
     unapproved sections into the live site.
@@ -141,7 +143,9 @@ src/
                            desktop.tsx (topbar + inline nav + mega dropdowns),
                            mobile.tsx (MENU pill + full-screen accordion menu),
                            nav-data.ts (shared links/contact), clock.tsx
-    hero.tsx            — aurora hero, .hero-vh, centered "Scroll down" + bouncing chevron
+    hero.tsx            — .hero-vh hero, Musemind-style blue-white light-ribbon SVG
+                          background, bright all-white heading, no body copy
+                          (client request), Talk-to-us + 4.9 rating, meta bar
     capabilities.tsx    — light section: heading, 4 capability rows, CSS dashboard mockup, 4 real stat cards
     footer.tsx          — brand + socials, Sitemap & Company columns (side-by-side on mobile),
                           icon-chip "Get in touch", credit line
@@ -231,6 +235,20 @@ luminance→alpha (`scripts/process_logo.py`). Never redraw the logo.
     - `nav-data.ts` single source of truth for links/contact; `clock.tsx`
       shared. Verified at 1440×900 (top/scroll/hover states) and
       390×844 / 375×667 (menu + submenu).
+21. **Hero v3 — Musemind-style (client request: remove the description
+    paragraph, bright heading, add a light visual like musemind.com's).**
+    - Description paragraph deleted; hero is now badge-free minimal:
+      heading → CTA + rating (confidence-through-restraint layout).
+    - Heading made fully bright white (gradient span removed), slightly
+      larger (`lg:text-[7rem]`).
+    - Heading font swapped Space Grotesk → **Inter Tight** site-wide
+      (corporate PP-Neue-Montreal-class grotesk; §2.1.9 updated).
+    - Old amber aurora blobs replaced by a **blue-white flowing light
+      ribbon**: layered SVG strokes on an S-curve (deep-blue wide glow →
+      electric-blue mid glow → bright core → hot white filament + 3 fine
+      parallel fiber strands), soft mirrored reflection below, radial
+      blooms at the right crest, slow transform-only drift, noise +
+      vignette kept. Verified at 1440×900 and 390×844.
 
 ---
 
