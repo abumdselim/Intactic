@@ -4,9 +4,9 @@ import { useSyncExternalStore } from "react";
 
 /**
  * Section-aware header theming, SHARED by both device trees (client
- * request): the pill inverts against whatever section floats beneath it —
- * over a DARK section the pill turns white with navy contents,
- * over a LIGHT section it turns ink with white contents.
+ * request): the pill inverts against whatever floats beneath it —
+ * over a DARK surface the pill turns white with navy contents,
+ * over a LIGHT surface it turns ink with white contents.
  *
  * Sections opt in via `data-header-theme="dark|light"` (hero dark,
  * capabilities light, footer dark). ONE shared scroll listener resolves
@@ -15,6 +15,15 @@ import { useSyncExternalStore } from "react";
  * majority-covered by a light section. The store reports a binary
  * value; each component smooths it into the color crossfade with a
  * spring (frame-rate independent — physics-based, safe on any Hz).
+ *
+ * 2026-12-03 (client report — "Big challenge? Bring it on." card):
+ * sections may carry DARK CARDS INSIDE a light section (the FAQ promo
+ * aside is navy on a light-blue section). The section-level test alone
+ * left the pill ink-colored over that navy card — invisible (client:
+ * "সাদা রঙ এ ইন্সট্যান্ট স্মুথলি চেইঞ্জ হয়ে যায় না, বরং ডার্কই থেকে
+ * যায়"). Fix: any element marked `data-header-theme="dark"` — section
+ * OR nested card — flips the band to dark, so the pill turns white the
+ * moment the navy card scrolls under it.
  */
 
 const BAND_TOP = 8;
@@ -24,6 +33,14 @@ const BAND_MID = (BAND_TOP + BAND_BOTTOM) / 2;
 let overLight = false;
 let listening = false;
 const listeners = new Set<() => void>();
+
+/** Does `el` cover the band's midpoint? (majority-overlap test) */
+function coversBand(el: HTMLElement): boolean {
+  const r = el.getBoundingClientRect();
+  const top = Math.max(BAND_TOP, r.top);
+  const bottom = Math.min(BAND_BOTTOM, r.bottom);
+  return bottom > BAND_MID && top < BAND_MID;
+}
 
 function compute() {
   // iOS elastic overscroll: negative scrollY counts as the dark hero
@@ -36,19 +53,18 @@ function compute() {
     return;
   }
 
+  // Dark wins: iterate every themed element (sections AND nested dark
+  // cards); if ANY dark surface covers the band, the pill goes white.
   let light = false;
   for (const el of document.querySelectorAll<HTMLElement>(
     "[data-header-theme]"
   )) {
-    if (el.dataset.headerTheme !== "light") continue;
-    const r = el.getBoundingClientRect();
-    // majority overlap of the pill band with the light section
-    const top = Math.max(BAND_TOP, r.top);
-    const bottom = Math.min(BAND_BOTTOM, r.bottom);
-    if (bottom > BAND_MID && top < BAND_MID) {
-      light = true;
+    if (!coversBand(el)) continue;
+    if (el.dataset.headerTheme === "dark") {
+      light = false;
       break;
     }
+    light = true; // a light section covers the band — candidate
   }
 
   if (light !== overLight) {

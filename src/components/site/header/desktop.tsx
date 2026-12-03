@@ -232,7 +232,7 @@ export function HeaderDesktop({ pinned = false }: { pinned?: boolean }) {
 
           <a
             href="/contact"
-            className="bg-gradient-brand relative z-10 inline-flex shrink-0 items-center gap-2.5 rounded-full px-5 py-2.5 text-sm font-normal text-white transition-transform duration-200 hover:scale-[1.03]"
+            className="bg-gradient-brand relative z-10 inline-flex shrink-0 items-center gap-2.5 rounded-full px-5 py-2.5 text-sm font-normal text-navy-deep transition-transform duration-200 hover:scale-[1.03]"
           >
             <TrailArrow className="h-3 w-[26px]" />
             Contact us

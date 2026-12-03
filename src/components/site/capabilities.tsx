@@ -310,7 +310,7 @@ export function Capabilities() {
             >
               <a
                 href="#services"
-                className="bg-gradient-brand inline-flex items-center gap-3 rounded-full px-7 py-3.5 text-[15px] font-semibold text-white transition-transform duration-200 hover:scale-[1.04]"
+                className="bg-gradient-brand inline-flex items-center gap-3 rounded-full px-7 py-3.5 text-[15px] font-semibold text-navy-deep transition-transform duration-200 hover:scale-[1.04]"
               >
                 <TrailArrow />
                 Explore our services

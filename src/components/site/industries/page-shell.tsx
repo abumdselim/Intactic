@@ -86,8 +86,12 @@ function HeroSection({ industry }: { industry: Industry }) {
             </ol>
           </nav>
 
+          {/* eyebrow — the industry's pictogram sits FREE (no box, no
+              border — client: premium icons live inside the pages,
+              standing independently) beside the gradient hairline */}
           <p className="flex items-center gap-2.5 text-[11px] font-medium uppercase tracking-[0.22em] text-white/60">
             <span className="bg-gradient-brand h-px w-4 shrink-0" aria-hidden="true" />
+            <Icon className="h-[18px] w-[18px] shrink-0 text-amber-brand" aria-hidden="true" />
             {industry.hero.eyebrow}
           </p>
 
@@ -115,7 +119,7 @@ function HeroSection({ industry }: { industry: Industry }) {
           <div className="mt-9 flex flex-col gap-3 sm:flex-row sm:items-center">
             <Link
               href="/contact"
-              className="bg-gradient-brand inline-flex w-fit items-center justify-center gap-3 rounded-full px-7 py-3.5 text-[15px] font-semibold text-white transition-transform duration-200 hover:scale-[1.03]"
+              className="bg-gradient-brand inline-flex w-fit items-center justify-center gap-3 rounded-full px-7 py-3.5 text-[15px] font-semibold text-navy-deep transition-transform duration-200 hover:scale-[1.03]"
             >
               <TrailArrow className="h-3 w-[24px]" />
               Talk to us
@@ -133,9 +137,11 @@ function HeroSection({ industry }: { industry: Industry }) {
             hand-built SVG data scene below it (client request,
             2026-12-03: "উন্নত svg ভিজ্যুয়াল সহ খুবই খুবই হাই
             প্রোফেশনাল গ্রেড পেইজ"), stats woven between the two so the
-            panel reads as one instrument, not two stacked images */}
+            panel reads as one instrument, not two stacked images.
+            Shadow-free (client: no shadows) — the panel separates from
+            the background by its hairline border alone. */}
         <div className="relative mx-auto w-full max-w-[520px] md:mx-0 md:justify-self-end">
-          <div className="overflow-hidden rounded-3xl border border-white/10 shadow-[0_50px_120px_-40px_rgba(2,8,20,0.8)]">
+          <div className="overflow-hidden rounded-3xl border border-white/10">
             {/* thumbnail — the industry's visual identity */}
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
@@ -166,11 +172,6 @@ function HeroSection({ industry }: { industry: Industry }) {
                 </div>
               ))}
             </div>
-          </div>
-
-          {/* floating icon medallion */}
-          <div className="absolute -top-5 -left-3 flex h-14 w-14 items-center justify-center rounded-2xl border border-white/12 bg-white text-navy shadow-[0_20px_50px_-15px_rgba(2,8,20,0.7)] md:-left-6 md:h-16 md:w-16">
-            <Icon className="h-7 w-7 md:h-8 md:w-8" />
           </div>
         </div>
       </div>
@@ -246,10 +247,12 @@ function ChallengesSection({ industry }: { industry: Industry }) {
             return (
               <article
                 key={c.title}
-                className="flex flex-col rounded-2xl border border-navy/10 bg-white/80 p-6 shadow-[0_18px_50px_-30px_rgba(12,22,44,0.18)] transition-transform duration-300 hover:-translate-y-1 md:p-7"
+                className="flex flex-col rounded-2xl border border-navy/10 bg-white/80 p-6 transition-transform duration-300 hover:-translate-y-1 md:p-7"
               >
-                <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-navy text-white">
-                  <Icon className="h-6 w-6" />
+                {/* pictogram — FREE, no box/border (client: icons stand
+                    independently inside the pages) */}
+                <span className="text-navy">
+                  <Icon className="h-8 w-8" />
                 </span>
                 <h3 className="font-heading mt-5 text-[1.15rem] font-semibold leading-snug text-ink">
                   {c.title}
@@ -334,7 +337,7 @@ function DeliverablesSection({ industry }: { industry: Industry }) {
           {industry.deliverables.map((d) => (
             <article
               key={d.title}
-              className="group relative overflow-hidden rounded-2xl border border-navy/10 bg-white/80 p-6 shadow-[0_18px_50px_-30px_rgba(12,22,44,0.18)] transition-transform duration-300 hover:-translate-y-1 md:p-7"
+              className="group relative overflow-hidden rounded-2xl border border-navy/10 bg-white/80 p-6 transition-transform duration-300 hover:-translate-y-1 md:p-7"
             >
               <span
                 aria-hidden="true"
@@ -364,7 +367,9 @@ function CtaSection({ industry }: { industry: Industry }) {
       className="relative overflow-hidden bg-navy-deep text-white"
     >
       <div className="relative mx-auto max-w-[1400px] px-5 py-20 md:px-10 md:py-28">
-        <div className="relative overflow-hidden rounded-3xl border border-white/10 bg-navy-soft p-8 shadow-[0_40px_120px_-50px_rgba(2,8,20,0.9)] md:p-14">
+        {/* shadow-free promo card — border + glow only (client: no
+            navy shadows anywhere on the industry surfaces) */}
+        <div className="relative overflow-hidden rounded-3xl border border-white/10 bg-navy-soft p-8 md:p-14">
           {/* brand glow */}
           <div
             aria-hidden="true"
@@ -415,7 +420,7 @@ function CtaSection({ industry }: { industry: Industry }) {
                   href={`/industries/${o.slug}`}
                   className="group inline-flex items-center gap-3 rounded-full border border-white/12 bg-white/[0.03] py-2.5 pl-3.5 pr-5 transition-all duration-200 hover:border-white/30 hover:bg-white/[0.07]"
                 >
-                  <span className="flex h-8 w-8 items-center justify-center rounded-full bg-white/10 text-white/70 transition-colors duration-200 group-hover:text-white">
+                  <span className="text-white/70 transition-colors duration-200 group-hover:text-white">
                     <Icon className="h-[18px] w-[18px]" />
                   </span>
                   <span className="text-sm font-medium text-white/80 transition-colors duration-200 group-hover:text-white">

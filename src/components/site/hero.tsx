@@ -318,7 +318,8 @@ function ExploreProducts() {
   return (
     <a
       href="/products"
-      className="bg-gradient-brand inline-flex items-center gap-3 rounded-full px-6 py-3 text-sm font-semibold text-white transition-transform duration-200 hover:scale-[1.04] sm:px-8 sm:py-4 sm:text-[15px]"
+      className="bg-gradient-brand inline-flex items-center gap-3 rounded-full px-6 py-3 text-sm font-semibold text-navy-deep transition-transform duration-200 hover:scale-[1.04] sm:px-8 sm:py-4 sm:text-[15px]"
+    >
     >
       <TrailArrow />
       Explore our products

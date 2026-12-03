@@ -1486,6 +1486,50 @@ wordmark via potrace, IoU 0.997). Never redraw the logo.
       clean tsc + build (20 static pages, sitemap auto-updated to the
       new slugs).
 
+47. **Industry section refinements + gradient/navy-shadow purge +
+    header pill nested-card fix (client request, 2026-12-03).**
+    - **HOME INDUSTRIES (client directives):** (a) NO shadows anywhere
+      in the section on ANY viewport — the only darkening allowed is
+      INSIDE the image box (a bottom gradient whose sole purpose is
+      making the white "Explore more" pill legible); (b) the scroll
+      progress hairline REMOVED; (c) MOBILE keeps the right-to-left
+      swipe slider + the two round buttons ("ডিজাইনটা চমৎকার"); (d)
+      DESKTOP (md+) is now a 4×2 GRID — all eight industries visible
+      at once, no slider; (e) the icon medallion on cards REMOVED
+      (premium icons are for the detail pages, not the home cards).
+      industries.tsx rewritten: mobile track (md:hidden) + desktop
+      `md:grid md:grid-cols-4` grid in one component.
+    - **GRADIENT PURGE (client: the marked mobile-menu "Contact us"
+      button and ALL amber/orange buttons must be navy-blue-free):**
+      root cause was `--grad-brand` STARTING at navy #16294d → read as
+      a blue shadow on the left edge. Now `#ffd28f → #f5a524 45% →
+      #ff7a29` (pure amber→orange, same as --grad-brand-soft family).
+      All gradient-button text switched white → navy-deep for contrast
+      (hero, capabilities CTA, header desktop+mobile CTAs, industry
+      detail "Talk to us"); TrailArrow inherits via currentColor.
+    - **DETAIL PAGES (client: shadow-free, icons FREE):** hero panel
+      shadow + floating white icon medallion REMOVED (panel separates
+      by hairline border only); challenge/deliverable card shadows
+      removed; challenge icons now free-standing amber-navy pictograms
+      (no navy tile); related-industry icons free (no circle tile);
+      CTA promo card shadow removed. The industry pictogram now lives
+      in the hero eyebrow (amber, boxless). Probe: 0 box-shadows and 0
+      boxed icons on all 8 pages.
+    - **HEADER PILL (client report: over the "Big challenge? Bring it
+      on." promo card the pill stayed dark):** root cause — the navy
+      promo aside sits INSIDE the light FAQ section, and the theme
+      engine only tested section-level markers. Fix in header/theme.ts:
+      the scan now treats ANY `data-header-theme` element (section OR
+      nested card) as a dark band ("dark wins" rule), and the FAQ
+      promo aside is marked data-header-theme="dark". Verified on
+      mobile: card scrolled into the pill band → white shell
+      (pixel-checked 60% white in the strip), smooth two-layer
+      crossfade unchanged.
+    - **Verified:** desktop grid 4×2 @1280/1440 (slider hidden, no
+      hairline/medallion), mobile slider + 2 buttons @390 with 0
+      overflow, all 8 detail pages shadow/box-free, mobile-menu CTA
+      gradient navy-free w/ navy text, clean tsc + production build.
+
 ---
 
 46. **Flagship product story #1 — Shamlai (client request, 2026-12-03:

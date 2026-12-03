@@ -71,11 +71,14 @@
   --orange-brand: #ff7a29;
   --cream: #f5f3ef;
   --ink: #12131a;
+  /* Brand gradient — PURE amber→orange (client request, 2026-12-03:
+     "হলুদ আম্বার এবং কমলা মিশ্রিত" buttons must carry NO navy-blue
+     tone anywhere — the old navy #16294d start read as a blue shadow
+     on the left edge of every gradient button). */
   --grad-brand: linear-gradient(
     93deg,
-    #16294d 0%,
-    #8a5a0f 34%,
-    #f5a524 68%,
+    #ffd28f 0%,
+    #f5a524 45%,
     #ff7a29 100%
   );
 

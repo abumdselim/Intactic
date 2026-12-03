@@ -166,12 +166,18 @@ export function FAQ() {
           </div>
 
           {/* promo card — musemind's conversion card, in the site's own
-              brand voice: navy canvas, gradient glow, white pill CTA */}
+              brand voice: navy canvas, gradient glow, white pill CTA.
+              Marked data-header-theme="dark" (client report,
+              2026-12-03): this navy card sits inside the light FAQ
+              section, and without the marker the header pill stayed
+              ink-dark while floating over it — unreadable. The theme
+              engine now treats any dark-marked surface as a dark band. */}
           <motion.aside
             initial={{ opacity: 0, y: 32 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: "-60px" }}
             transition={{ duration: 0.7, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
+            data-header-theme="dark"
             className="relative overflow-hidden rounded-2xl bg-navy-deep p-7 text-white md:p-8 lg:sticky lg:top-28"
           >
             {/* brand glow — the hero's aurora, miniaturized */}
