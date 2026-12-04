@@ -1906,7 +1906,15 @@ wordmark via potrace, IoU 0.997). Never redraw the logo.
       - `.github/workflows/deploy.yml` rewritten: npm ci → prisma
         generate → `npm run build:worker` (OpenNext) → `npx wrangler
         deploy` (same repo secrets as before). Local scripts:
-        `deploy:worker` / `preview:worker` / `cf-typegen`.
+        `deploy:worker` / `preview:worker` / `cf-typegen`. TWO CI fixes
+        after the first pushes failed: run #39 — npm 10.8.2 (Node 20)
+        rejected the npm-11-generated lock ("Missing: diff@9.0.0" —
+        auto-installed peer of the nested @opennextjs/aws) → runner on
+        **Node 24** (npm 11, in lockstep with the local toolchain that
+        generates the lock; Node 20 is runner-deprecated anyway); run
+        #40 — OpenNext picks the package manager from the repo
+        lockfiles (bun.lock present → `bun run build`) and the runner
+        had no bun → **oven-sh/setup-bun@v2** step added. Keep both.
       - Domain cutover: intactic.tech detached from the Pages project
         (old DNS CNAME removed) and attached as the Worker's custom
         domain; the old static site stays live at intactic.pages.dev as
