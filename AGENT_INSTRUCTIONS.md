@@ -1859,6 +1859,92 @@ wordmark via potrace, IoU 0.997). Never redraw the logo.
 
 ---
 
+53. **Production migration to Cloudflare Workers + the deploy-pipeline
+    repair (client report, 2026-12-04, Bengali: "ইন্ড্রাস্ট্রি সেকশনের
+    ডিজাইন লাইভ সাইটে দেখাচ্ছে না — সমস্যাটা খুবই প্রফেশনালি যাচাই করে
+    সমাধান করো").**
+    - **Diagnosis (evidence, not guesswork):** every industry-design
+      commit (1355821→3a36673, runs #27–#34) IS live — the live site
+      served commit 20e457b (run #37). What was NOT live: the SiteControl
+      commit 121ba87 — its Actions run **#38 failed** with
+      `ENOENT: scandir 'out'`: removing `output: "export"` (server mode,
+      work log 52) meant `next build` no longer produces the `out/`
+      folder the Pages workflow tried to deploy. Work log 52's "noted
+      deliberately" line never reached the CI file — the pipeline was
+      left pointing at a folder that no longer exists.
+    - **Fix (the architecture the client asked for, on their own
+      infrastructure):** the site now runs on **Cloudflare Workers** via
+      `@opennextjs/cloudflare` 1.20.20 (OpenNext; Next 16 fully
+      supported) — server hosting for the server architecture:
+      - `src/lib/db.ts` rewritten as `getDb()` (request-time factory,
+        the OpenNext howtos/db rule — never module-scope context): D1
+        binding `DB` + `@prisma/adapter-d1` in production, the classic
+        SQLite client in `next dev` — all 7 call-site files updated,
+        tsc clean (examples/ ignored as always).
+      - `prisma/schema.prisma` gains `previewFeatures =
+        ["driverAdapters"]` (keep the DEFAULT output path — OpenNext
+        patches the generated client; a custom path breaks it).
+      - `next.config.ts` adds `serverExternalPackages: ["@prisma/client",
+        ".prisma/client"]`; `images.unoptimized` already on.
+      - `wrangler.jsonc` (worker `intactic-site`): nodejs_compat, assets
+        `.open-next/assets`, D1 binding, WORKER_SELF_REFERENCE,
+        observability, `workers_dev: true` + custom-domain route
+        **intactic.tech**. `open-next.config.ts` = minimal (no R2
+        incremental cache — every public page is force-dynamic).
+      - D1 `intactic-site` (d7d7fb0c…): schema via `prisma migrate diff`
+        → `wrangler d1 execute` (prisma migrate dev can't talk to D1);
+        seeded the 9 approved ContentDoc rows byte-exact from the
+        committed runtime DB. SiteSetting deliberately NOT migrated —
+        the committed dev DB carried the stale audit-test value
+        `email=live-test@intactic.net` (the work-log-52 "reverted"
+        claim was wrong) plus 7 default-equal rows; production starts
+        from SETTINGS_DEFAULTS and the dev DB's table was cleaned to
+        match (footer now shows hello@intactic.net everywhere).
+      - Secrets ADMIN_PASSWORD + SESSION_SECRET set once as Worker
+        secrets (`wrangler secret put`) — they survive deploys, never
+        touch git.
+      - `.github/workflows/deploy.yml` rewritten: npm ci → prisma
+        generate → `npm run build:worker` (OpenNext) → `npx wrangler
+        deploy` (same repo secrets as before). Local scripts:
+        `deploy:worker` / `preview:worker` / `cf-typegen`.
+      - Domain cutover: intactic.tech detached from the Pages project
+        (old DNS CNAME removed) and attached as the Worker's custom
+        domain; the old static site stays live at intactic.pages.dev as
+        the rollback, and the workers.dev URL as the canary.
+    - **Bugs found & fixed in the live audit loop:**
+      1. **DateTime mixed-type column crash** — first admin write after
+         the seed threw `PrismaClientKnownRequestError: expected a
+         string in column 'updatedAt', found 1796312688153` and the
+         admin pages fell to the error boundary. Root cause: the local
+         SQLite engine stores DateTime as epoch-ms INTEGERs while the
+         D1 driver-adapter stack writes/reads ISO-8601 TEXT — the seed
+         had copied the engine's integers, the first toggle wrote TEXT,
+         and the mixed column broke every read. Fixed by normalizing
+         all 9 rows to ISO TEXT (scripts/d1_normalize_datetimes.py) and
+         teaching the seed generator the conversion. Admin pages render
+         clean again.
+      2. Stale audit-test setting (see above) — caught before it could
+         ship a wrong email to production.
+    - **Verified (live, on the worker, end-to-end):** home / industries
+      / products / contact / sitemap 200 with full content; /admin →
+      clean 307 to /admin/login with ZERO body (the log-52 PII fix
+      holds on Workers); real-browser login (password → HMAC cookie →
+      dashboard with live D1 counts: 1 lead / 8 industries / 1
+      product); lead POST → {"ok":true} → row in D1 → visible in the
+      inbox → two-step delete → D1 count 0; **instant live edit loop**
+      (the client's core promise): publish-toggle EdTech OFF → public
+      detail 404 + DB row published=0 → toggle ON → 200 + home grid
+      restored — all on the next request, zero git; zero console/page
+      errors after the fix; tsc clean; bundle 2.3 MiB gzipped; final
+      URLs: https://intactic.tech + intactic-site.standby-app.workers.dev
+      all 200 (custom domain + canary).
+    - **Sequencing note for future agents:** the dev preview (next dev,
+      port 3000) still runs the committed SQLite file — the preview
+      experience is unchanged; production-only concerns (D1 format,
+      secrets, wrangler) live behind the getDb() seam and CI.
+
+---
+
 ## 5. Roadmap — what the next agent must build (in order)
 
 Client-approved order. Build one section, screenshot, get approval, then
@@ -1893,18 +1979,48 @@ numbers (§2.1.3), no copied Musemind content.
 
 ## 7. Deployment & CI/CD
 
-- **Build:** `npm run build` produces a static export in `out/`
-  (`output: "export"`, `images.unoptimized: true` in next.config.ts — the
-  site has no server features; keep it that way unless truly needed).
-- **Hosting:** Cloudflare Pages project **`intactic`** (production branch
-  `main`, custom domain **intactic.tech**).
-- **CI/CD:** `.github/workflows/deploy.yml` — on push to `main`: install →
-  build → `wrangler pages deploy out --project-name=intactic`. Requires repo
-  secrets `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID`.
-- **Never commit secrets.** No tokens/keys in any repo file — CI reads them
-  from GitHub Actions secrets.
-- After deploy, verify: https://intactic.tech loads, hero fits, menu opens,
-  all anchors resolve.
+- **Runtime (2026-12-04, work log 53):** Cloudflare **Workers** via
+  `@opennextjs/cloudflare` (OpenNext adapter). The site is a Next.js
+  SERVER — the D1 database is the runtime source of truth and the
+  SiteControl admin panel cannot exist without a server — so `output:
+  "export"` stays REMOVED; a static export is structurally impossible
+  now. (The old Pages-static workflow was the root cause of the broken
+  deploy run #38.)
+- **Worker:** `intactic-site` (config in `wrangler.jsonc`) — serves
+  **intactic.tech** (Workers custom domain) AND
+  intactic-site.standby-app.workers.dev (canary/rollback URL);
+  bindings: D1 `DB`, `ASSETS`, `WORKER_SELF_REFERENCE`;
+  `nodejs_compat`; observability on; bundle ≈ 2.3 MiB gzipped (paid-plan
+  limit 10 MiB). Runtime secrets: `ADMIN_PASSWORD` and `SESSION_SECRET`
+  live as Cloudflare Worker secrets (`wrangler secret put`), set once —
+  they survive every deploy and never touch git.
+- **Database (production):** Cloudflare **D1** `intactic-site` (id in
+  wrangler.jsonc) — Lead / ContentDoc / SiteSetting, same Prisma schema
+  as local. Schema + seed SQL: `prisma/migrations/d1_init.sql` and
+  `d1_seed.sql`, applied via `wrangler d1 execute intactic-site
+  --remote --file …`. **D1 DateTime values are ISO-8601 TEXT** — never
+  copy the local engine's epoch-ms INTEGER timestamps into D1: a
+  mixed-type column breaks every adapter read of that table (work log
+  53 bug). Future schema changes: `prisma migrate diff` → SQL →
+  `wrangler d1 execute` (prisma migrate dev does NOT talk to D1).
+- **Local dev:** `next dev` + the committed SQLite file (db/custom.db) —
+  `src/lib/db.ts getDb()` picks the runtime automatically (D1 adapter on
+  Workers, SQLite engine locally), so the sandbox preview stays
+  byte-identical to the sessions the client already reviewed.
+- **CI/CD:** `.github/workflows/deploy.yml` — on push to `main`:
+  `npm ci` → `npx prisma generate` → `npm run build:worker` (OpenNext
+  build; also runnable locally) → `npx wrangler deploy`. Requires repo
+  secrets `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID` (unchanged
+  from the Pages era).
+- **Rollback:** the previous static site still serves at
+  **intactic.pages.dev** (Pages project `intactic`, last good deploy
+  20e457b); moving intactic.tech back to it is one domain re-attach.
+- **Never commit secrets.** No tokens/keys in any repo file — CI reads
+  them from GitHub Actions secrets; the admin password from the Cloudflare
+  Worker secret.
+- After deploy, verify: https://intactic.tech loads, /admin/login
+  renders, an industry detail page renders, POST /api/leads returns
+  {"ok":true} and the lead appears in the admin inbox.
 
 ## 8. House rules for future agents
 

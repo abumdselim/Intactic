@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { db } from "@/lib/db";
+import { getDb } from "@/lib/db";
 import { LeadActions } from "@/components/admin/lead-actions";
 
 export const dynamic = "force-dynamic";
@@ -24,6 +24,7 @@ export default async function AdminLeadsPage({
 }: {
   searchParams: Promise<{ tab?: string }>;
 }) {
+  const db = getDb();
   const { tab } = await searchParams;
   const active = TABS.includes(tab as (typeof TABS)[number]) ? tab : "all";
 

@@ -1,4 +1,4 @@
-import { db } from "@/lib/db";
+import { getDb } from "@/lib/db";
 import { INDUSTRIES, type Industry } from "@/components/site/industries/data";
 import { PRODUCTS_PAGE, type ProductsPageData } from "@/components/site/products/data";
 import { SHAMLAI_PRODUCT } from "@/components/site/products/shamlai-data";
@@ -20,6 +20,7 @@ import { CONTACT } from "@/components/site/header/nav-data";
 /* ── Industries ──────────────────────────────────────────────── */
 
 export async function getIndustries(): Promise<Industry[]> {
+  const db = getDb();
   try {
     const rows = await db.contentDoc.findMany({
       where: { key: { startsWith: "industry:" } },
@@ -61,6 +62,7 @@ export async function getIndustries(): Promise<Industry[]> {
 }
 
 export async function getIndustry(slug: string): Promise<Industry | null> {
+  const db = getDb();
   try {
     const row = await db.contentDoc.findUnique({
       where: { key: `industry:${slug}` },
@@ -82,6 +84,7 @@ export async function getIndustry(slug: string): Promise<Industry | null> {
 /* ── Products ────────────────────────────────────────────────── */
 
 export async function getProductsIndex(): Promise<ProductsPageData> {
+  const db = getDb();
   try {
     const row = await db.contentDoc.findUnique({
       where: { key: "products_index" },
@@ -94,6 +97,7 @@ export async function getProductsIndex(): Promise<ProductsPageData> {
 }
 
 export async function getShamlai() {
+  const db = getDb();
   try {
     const row = await db.contentDoc.findUnique({
       where: { key: "product:shamlai" },
@@ -132,6 +136,7 @@ export const SETTINGS_DEFAULTS: SiteSettings = {
 };
 
 export async function getSettings(): Promise<SiteSettings> {
+  const db = getDb();
   const out = { ...SETTINGS_DEFAULTS };
   try {
     const rows = await db.siteSetting.findMany();

@@ -2,7 +2,7 @@
 
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
-import { db } from "@/lib/db";
+import { getDb } from "@/lib/db";
 import {
   assertAdmin,
   checkPassword,
@@ -43,6 +43,7 @@ export async function logoutAction() {
 /* ── Content documents ──────────────────────────────────────────── */
 
 export async function saveDocAction(key: string, dataJson: string) {
+  const db = getDb();
   await assertAdmin();
   JSON.parse(dataJson); // throws with a clear message on invalid JSON
   await db.contentDoc.upsert({
@@ -55,6 +56,7 @@ export async function saveDocAction(key: string, dataJson: string) {
 }
 
 export async function toggleDocPublishedAction(key: string, published: boolean) {
+  const db = getDb();
   await assertAdmin();
   await db.contentDoc.upsert({
     where: { key },
@@ -67,6 +69,7 @@ export async function toggleDocPublishedAction(key: string, published: boolean) 
 
 /** Delete the DB doc → the site instantly falls back to the code data. */
 export async function resetDocAction(key: string) {
+  const db = getDb();
   await assertAdmin();
   await db.contentDoc.deleteMany({ where: { key } });
   LIVE();
@@ -76,6 +79,7 @@ export async function resetDocAction(key: string) {
 /* ── Leads ──────────────────────────────────────────────────────── */
 
 export async function setLeadStatusAction(id: string, status: string) {
+  const db = getDb();
   await assertAdmin();
   await db.lead.update({ where: { id }, data: { status } });
   LIVE();
@@ -83,6 +87,7 @@ export async function setLeadStatusAction(id: string, status: string) {
 }
 
 export async function deleteLeadAction(id: string) {
+  const db = getDb();
   await assertAdmin();
   await db.lead.delete({ where: { id } });
   LIVE();
@@ -92,6 +97,7 @@ export async function deleteLeadAction(id: string) {
 /* ── Settings ───────────────────────────────────────────────────── */
 
 export async function saveSettingsAction(values: Record<string, string>) {
+  const db = getDb();
   await assertAdmin();
   for (const [key, value] of Object.entries(values)) {
     await db.siteSetting.upsert({

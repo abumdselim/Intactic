@@ -1,6 +1,7 @@
 // SiteControl admin panel — the site's own runtime content database
 // (2026-12-03, client request: admin edits go LIVE instantly, no git in
-// the loop). SQLite via Prisma.
+// the loop). SQLite via Prisma — production runs on Cloudflare D1
+// (work log 53), local dev on the committed SQLite file.
 //
 //  Lead        — contact-form submissions (admin triages them)
 //  ContentDoc  — one full page-data document per key, stored as JSON:
@@ -14,6 +15,12 @@
 
 generator client {
   provider = "prisma-client-js"
+  // driverAdapters: lets the same generated client run on Cloudflare D1
+  // in production (via @prisma/adapter-d1 in src/lib/db.ts getDb()) while
+  // local `next dev` keeps the classic SQLite engine path. OpenNext
+  // patches the generated client for the workerd runtime during its
+  // build (do NOT add a custom output path — that breaks the patching).
+  previewFeatures = ["driverAdapters"]
 }
 
 datasource db {

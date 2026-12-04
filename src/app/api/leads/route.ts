@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { db } from "@/lib/db";
+import { getDb } from "@/lib/db";
 
 /**
  * Public lead capture — the contact form's backend. Every submission is
@@ -7,8 +7,9 @@ import { db } from "@/lib/db";
  * mirrors the client form; the response never leaks internals.
  */
 export async function POST(req: Request) {
+  const db = getDb();
   try {
-    const body = await req.json();
+    const body = (await req.json()) as Record<string, unknown> | null;
     const name = String(body?.name ?? "").trim();
     const email = String(body?.email ?? "").trim();
     const service = String(body?.service ?? "").trim();

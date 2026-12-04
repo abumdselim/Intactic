@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { ArrowRight, ExternalLink } from "lucide-react";
-import { db } from "@/lib/db";
+import { getDb } from "@/lib/db";
 import { INDUSTRIES } from "@/components/site/industries/data";
 import { PublishToggle } from "@/components/admin/publish-toggle";
 
@@ -12,6 +12,7 @@ export const dynamic = "force-dynamic";
  * hides a page from the public site instantly.
  */
 export default async function AdminIndustriesPage() {
+  const db = getDb();
   const docs = await db.contentDoc.findMany({
     where: { key: { startsWith: "industry:" } },
   });

@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { ArrowRight, ExternalLink } from "lucide-react";
-import { db } from "@/lib/db";
+import { getDb } from "@/lib/db";
 import { PublishToggle } from "@/components/admin/publish-toggle";
 
 export const dynamic = "force-dynamic";
@@ -11,6 +11,7 @@ export const dynamic = "force-dynamic";
  *   products_index    → the /products overview page
  */
 export default async function AdminProductsPage() {
+  const db = getDb();
   const [shamlai, index] = await Promise.all([
     db.contentDoc.findUnique({ where: { key: "product:shamlai" } }),
     db.contentDoc.findUnique({ where: { key: "products_index" } }),

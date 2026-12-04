@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { ArrowRight, Building2, Inbox, Package } from "lucide-react";
-import { db } from "@/lib/db";
+import { getDb } from "@/lib/db";
 import { getIndustries } from "@/lib/content";
 
 export const dynamic = "force-dynamic";
@@ -55,6 +55,7 @@ function StatCard({
 }
 
 export default async function AdminDashboard() {
+  const db = getDb();
   const [leadsTotal, leadsNew, leadsReplied, industries, recentLeads] =
     await Promise.all([
       db.lead.count(),
