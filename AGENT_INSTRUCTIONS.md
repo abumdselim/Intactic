@@ -2160,6 +2160,35 @@ wordmark via potrace, IoU 0.997). Never redraw the logo.
       experience is unchanged; production-only concerns (D1 format,
       secrets, wrangler) live behind the getDb() seam and CI.
 
+58. **Rebase onto the Workers main + "why isn't the design live?" (client,
+    2026-12-04: "Intactic.tech মানে লাইভ সাইটে আমি ঠিক এই ডীজাইন টা দেখছিনা
+    কেনো ইন্ড্রাস্ট্রি সেকশনে??"):** Root cause of the live gap — the
+    industries redesign branches were NEVER pushed to GitHub (standing
+    rule: push/PR only on the client's explicit go; the saved
+    PR_DESCRIPTION recorded "awaiting client's go: push + PR"). GitHub
+    `main` — which auto-deploys to Cloudflare Workers via Actions since
+    the entry-53 migration — still carries the pre-redesign industry
+    section; live HTML confirmed: 8 titles + "Explore more" CTAs but
+    zero `/images/industries/` WebPs. (Entry 53's run-#38 CI failure was
+    about the OLD design's commits; the new illustration design has
+    never been in main at all.) The sandbox had also been recycled (empty
+    working tree), so the branch was restored from
+    `download/intactic-industries-final-2026-12-03.bundle` and rebased
+    onto `origin/main` d7229f6 — clean, zero conflicts; the only
+    overlapping file was this work log (auto-merged; NOTE the duplicate
+    "53." numbers below: the industries entries 53–57 and the Workers
+    entry 53 both descend from the log-52 base — same lineage pattern as
+    the older 46/51 precedent, left as-is deliberately). Re-verified on
+    the rebased branch: `npm ci` clean; eslint 0 errors (the 2 warnings
+    are main's generated `cloudflare-env.d.ts`, pre-existing);
+    `next build` green; runtime smoke test via `next start`: home
+    renders all 8 card WebPs + 8 Explore-more pills, `/industries/edtech`
+    renders the v2 hero WebP. The `examples/websocket` TS2307s are also
+    pre-existing on main (socket.io was never a dependency). Branch
+    `industries-final` is ship-ready: push + PR + merge → auto-deploy to
+    intactic.tech via the Workers CI — STILL awaiting the client's
+    explicit go per the standing rule.
+
 ---
 
 ## 5. Roadmap — what the next agent must build (in order)
