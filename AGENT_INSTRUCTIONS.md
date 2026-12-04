@@ -2189,6 +2189,37 @@ wordmark via potrace, IoU 0.997). Never redraw the logo.
     intactic.tech via the Workers CI — STILL awaiting the client's
     explicit go per the standing rule.
 
+59. **SHIPPED — the industries redesign is LIVE on intactic.tech (client
+    go, 2026-12-04: "পুশ করবে এবং আমার সাইডে যেসব লাইভ সাইট দেখে
+    যাচাইয়ের কথা ছিলো সেসব আমার হয়ে তোমাকেই যাচাই করে দেখার জন্যে
+    অনুরোধ করছি"):** `industries-final` pushed, PR
+    [#1](https://github.com/1drr/i/pull/1) opened with the saved
+    PR_DESCRIPTION.md as its body, and merged into `main` (`f0e4b3f`)
+    — Actions run #43 built via OpenNext/bun and deployed to the
+    Cloudflare Workers (custom domain + `intactic-site.standby-app.
+    workers.dev` canary). Full live audit on the client's behalf —
+    everything green: **HTTP sweep** — home 200 with 8 industry cards,
+    all 8 card WebPs referenced + served (`image/webp`, edtech 29.8
+    KB), 8 Explore-more pills; detail pages 200 with the 16:10 heroes
+    (natural 1600×1000); `/products` + `/contact` untouched; canary
+    matches prod. **Compiled-CSS refinements** (client refinements 1–2
+    live): card `background-color:#050a18; border:1px solid #fff` with
+    NO box-shadow and the old accent glow (`0 20px 60px`) gone from the
+    entire bundle; pill hover wipe `linear-gradient(93deg,#fff,#fff)`
+    growing to `100% 100%` with text+arrow `var(--navy)` (#0c162c);
+    blurb `font-normal` bright white. **Real-browser probes
+    (agent-browser)** — grid columns 4/2/2/1 at 1440/1024/768/390
+    (measured `grid-template-columns`: 4×312 / 462px×2 / 334px×2 /
+    350px×1), card aspect 1.250 = 4/5, hover: card translateY(-5px) +
+    img scale(1.04) + pill wipe 100% solid white + navy rgb(12,22,44)
+    text while the border stays white; lazy loading 0/8 → 8/8 on
+    scroll; 0px horizontal overflow at every width; zero console/page
+    errors. Client-facing evidence: 5 screenshots in the sandbox
+    `download/industries-live/` (home 1440 + hover + 390, edtech
+    detail 1440 + 390). Re-run any time after a future deploy:
+    `python3 scripts/verify_live_industries.py` (35/35 PASS against
+    prod + canary; standard-library-only, no deps).
+
 ---
 
 ## 5. Roadmap — what the next agent must build (in order)
