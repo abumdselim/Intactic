@@ -1857,6 +1857,215 @@ wordmark via potrace, IoU 0.997). Never redraw the logo.
       shamlai/v2/verify-*.png). AI usage on other pages untouched; no
       invented claims added ("among the first" carries the client's hedge).
 
+53. **Industries section redesign — the premium enterprise card family
+    (client brief, 2026-12-03: upgrade "Personalized for every industry"
+    to an enterprise-grade look with the new illustration set; keep the
+    copy, links and section heading, touch nothing else):** ART — the 8
+    new abstract illustrations ship under public/images/industries/
+    (kebab-case: edtech, ecommerce, legaltech, pharma, telecom, retail,
+    software-ites, startups) as pre-optimized WebP + SVG; the framework
+    optimizer is OFF (next.config images.unoptimized) so the 1200×1500
+    PNGs were converted offline to 22–40 KB WebPs (sharp-family tooling,
+    pixels untouched, no crop — artwork top ~60%, navy fade below), SVGs
+    placed alongside for future use but NEVER as card images; LAYOUT —
+    the mobile swipe slider + round buttons RETIRED (superseded by the
+    brief's explicit 1/2/4 column grid): ONE responsive grid — 1 column
+    on phones (≤420px card, centered via justify-items-center), 2 columns
+    md+, 4 columns from 1200px (min-[1200px]:), 20/24px gaps, every card
+    aspect-4/5 rounded-3xl (24px) on bg #050a18 with 1px white/8 hairline
+    + inner top light, 56–72px breathing room under the unchanged header
+    (copy, hrefs, data-header-theme, section shell byte-identical);
+    CARDS — one reusable IndustryCard driven by the items array (the
+    DB-first pipeline is untouched: home still passes getIndustries();
+    unknown admin-created slugs keep the accent rhythm by position and
+    fall back to the previous photo set + empty alt); per-card accent
+    pair --card-accent-from/--card-accent-to set inline (warm
+    #ff7a18→#ffc857 / cool #22d3ee→#3b82f6 — the illustration set's own
+    checkerboard, verified against each artwork's dominant gradient)
+    drives the hover lift (5px), accent border (~45%), soft glow
+    (0 20px 60px -20px, ~35%), focus-visible ring and the Explore-more
+    pill's gradient fill (left-to-right background-size wipe, dark-navy
+    #050a18 text, TrailArrow slides 4px); glass icon chip top-left (40px
+    rounded square, white/8 + backdrop-blur + white/14 border) carrying
+    the HOUSE pictograms from industries/icons.tsx with the stroke in
+    the card's accent (§2.1.6 held — no lucide imports); artwork never
+    crops (object-cover object-top, intrinsic 1200×1500 attrs, lazy,
+    light #050a18/80 bottom veil only — the illustrations already fade);
+    names 21px/600 tracking-tight, blurbs 13px/400 white/68 line-clamp-2,
+    pills 13px/600 border-white/35 (FONT_SYSTEM industries note amended:
+    card-name step 500→600 with the premium card family); MOTION —
+    entrance fade + 16px rise, 70ms stagger, once on scroll-in, fully
+    disabled under prefers-reduced-motion (hook-guarded initial state +
+    CSS guards for lift/zoom/slide); DEAD CSS — .frost-panel and
+    .no-scrollbar (both orphaned by this redesign) removed from
+    globals.css; TAILWIND v4 CASCADE LESSON (worth remembering) — BOTH
+    arbitrary `min-[1200px]:` variants AND custom `--breakpoint-*` theme
+    tokens sort BEFORE the named breakpoints in v4.1 (verified in the
+    generated CSS and in an isolated @tailwindcss/postcss compile,
+    scripts/tw_test_breakpoint.mjs), so a 1200px utility silently loses
+    the cascade to `md:grid-cols-2`; the ≥1200px refinement therefore
+    lives as an UNLAYERED `.industries-grid` media rule in globals.css
+    (unlayered CSS outranks the layered Tailwind utilities — the
+    deterministic override); note Turbopack dev can serve a stale CSS
+    chunk after globals.css/@theme edits — `rm -rf .next` + restart
+    before trusting a dev-CSS probe; VERIFIED — tsc clean, eslint clean
+    (the one remaining warning is pre-existing in page-shell.tsx, not
+    this change), production build clean (color-mix hover states compile
+    with @supports fallbacks); DOM-probed at 1440/1024/768/390: 4/2/2/1
+    columns, 20→24px gaps, header→grid 56/72px, card ratio 0.800,
+    0px horizontal overflow at every width, ≤420px cards centered on
+    phones (350px @390, 20/20 margins); accent checkerboard probed per
+    card — warm/cool/warm/cool · cool/warm/cool/warm, exactly the brief;
+    hover probe: translateY(-5px), accent border at 45%, glow
+    0 20px 60px -20px at 35%, image scale 1.04, pill gradient fill
+    100%×100%, text rgb(5,10,24), arrow translateX(4px); focus-visible:
+    2px accent outline; all 8 imgs lazy + meaningful alt, all 8 WebPs
+    HTTP 200; zero console/page errors; screenshots at 1440/1024/768/390
+    + hover in download/screenshots/industries-redesign/. Preserved as
+    branch `industries-redesign` (local commit f213a01 + a full git
+    bundle in the workspace) — NOT pushed, per client instruction.
+
+54. **Art pack v2 — the "Isometric Platform" set on both surfaces
+    (client, 2026-12-03: new zip with cards for the home grid AND 16:10
+    heroes for the detail pages; use them, show, client picks):** ART —
+    public/images/industries/ now carries the approved v2 set: the 8
+    isometric card WebPs REPLACE the v1 abstract cards (same paths,
+    26–46 KB, 1200×1500, budget ≤90 KB met) + the 8 hero WebPs
+    (1600×1000, 25–39 KB) + SVG sources for both; home grid unchanged
+    structurally (same IndustryCard, same 1/2/4 grid, same copy/links);
+    ACCENT DECISION — v2 is navy + brand amber/orange ONLY (verified in
+    source/gen2.py + the SVG gradients), so the ONE accent pair is now
+    the brand gradient #f5a524→#ff7a29 for ALL eight cards (the v1
+    warm/cool checkerboard is retired on this branch — cyan accents
+    clash with amber-only art; the v2 pack's own rhythm is its
+    alternating ambient-light direction, built into the artwork);
+    card canvas + veil + pill text aligned to the art's navy #070f20;
+    alt texts rewritten per v2 scenes (cap on books, parcel + payment
+    card, courthouse, vials + molecule, lattice tower, storefront
+    awning, stacked glass layers + code glyph, rocket on pad — read off
+    the SVG sources); DETAIL PAGES — the hero panel thumbnail
+    (page-shell.tsx) now renders /images/industries/{slug}-hero.webp
+    (aspect-[16/10] panel, exact fit, explicit 1600×1000 attrs, eager —
+    above the fold, honest per-scene alt, unknown slugs keep the old
+    photo); OG metadata per industry now derives from the hero art —
+    JPEG 1600×1000 (webp OG is unreliable on social platforms),
+    /images/industries/{slug}-hero-og.jpg, old photo path kept as the
+    unknown-slug fallback; the hand-built SVG scenes in visuals.tsx
+    STAY (v2 ships no replacements for them — one signature element
+    per section preserved); old photoreal files kept until approval
+    (deleted only after the client fixes a variant); NOT PUSHED —
+    branch `industries-redesign-v2` (v1 preserved on branch
+    `industries-redesign`), both local + bundled, client picks.
+    VERIFIED — tsc clean, eslint fully clean (the pre-existing
+    page-shell.tsx warning died with the stale eslint-disable the hero
+    rewrite removed), production build clean; DOM-probed at
+    1440/1024/768/390: 4/2/2/1 columns, 20→24px gaps, ratio 0.800,
+    accent #F5A524 on ALL 8 cards (accentAll probe), 0px horizontal
+    overflow at every width; 8/8 card WebPs lazy + v2-scene alt;
+    hover probe: translateY(-5px), amber border at 45%, glow at 35%,
+    image scale 1.04, pill fill 100%×100%, text rgb(7,15,32), arrow
+    translateX(4px); detail pages probed at 1440 + 390: hero WebP
+    1600×1000 loaded, aspect 1.600 in the 16/10 panel, no lazy
+    attribute (eager, above the fold), SVG scene + stat strip intact,
+    0px overflow; all 24 new assets HTTP 200; zero console/page
+    errors; screenshots in download/screenshots/industries-redesign-v2/
+    (home 1440/1024/768/390 + hover, edtech detail 1440+390, telecom
+    detail 1440).
+
+55. **FINAL MERGE — the client's pick (2026-12-03): home = v1, detail
+    pages = v2's professional configs ("হোমপেজে আমি v1 মানে আগের
+    ডীজাইনটাই বেশি উপভোগ করেছি... ব্রান্ডকে শুধু কর্পোরেট দেখালেই
+    হবেনা এটাকে জীবন্তও মনে হতে হবে... ভি২ থেকে যেসব কনফিগারেশন
+    খুব প্রফেশনাল মানের হয়েছে সেইসব নিয়ে ভি১ এর সাথে কোলাব"):** branch
+    `industries-final` (from industries-redesign-v2). The HOME restores
+    v1 exactly — industries.tsx + globals.css + the v1 abstract card
+    WebPs/SVGs checked out verbatim from branch industries-redesign
+    (warm/cool checkerboard #FF7A18→#FFC857 / #22D3EE→#3B82F6,
+    #050A18 canvas/veil/pill text, v1-scene alts; diff vs v1 branch is
+    empty — verified). KEPT from v2 — every config that proved out on
+    the detail pages: the isometric 16:10 hero art in the hero panel
+    (/images/industries/{slug}-hero.webp, 1600×1000, eager, explicit
+    dims, honest per-scene alts, unknown-slug photo fallback), the OG
+    JPEGs derived per industry ({slug}-hero-og.jpg), and the fully
+    clean lint (the stale eslint-disable stays removed — it died in
+    v2's page-shell hero rewrite, which this branch keeps). KNOWN
+    TRADE-OFF, documented for the client: home speaks v1's abstract
+    gradient language, detail heroes speak v2's isometric language —
+    the client's explicit pick; both share the navy canvas and the
+    brand's warmth, and each surface stays internally consistent
+    (home: one abstract family + checkerboard rhythm; detail: one
+    isometric family + brand amber). Old photoreal files kept until
+    push approval. NOT PUSHED — awaiting the client's word on
+    `industries-final`. VERIFIED — tsc clean, eslint fully clean,
+    production build clean; diff vs industries-redesign EMPTY for
+    industries.tsx + globals.css (home restored verbatim); diff vs
+    industries-redesign-v2 EMPTY for page-shell.tsx + [slug]/page.tsx
+    (detail configs kept verbatim); DOM-probed at 1440/1024/768/390:
+    4/2/2/1 columns, 20→24px gaps, ratio 0.800, checkerboard EXACTLY
+    v1 (FF7A18·22D3EE·FF7A18·22D3EE · 22D3EE·FF7A18·22D3EE·FF7A18),
+    0px overflow at every width; 8/8 v1 card WebPs loaded (1200×1500,
+    lazy, v1-scene alts); hover: translateY(-5px), warm #FF7A18 border
+    45%, glow 35%, image scale 1.04, pill fill 100%×100%, text
+    rgb(5,10,24), arrow translateX(4px); detail pages at 1440+390:
+    v2 hero WebPs 1600×1000 loaded, aspect 1.600, SVG scene + stat
+    strip intact, 0px overflow; zero console/page errors; screenshots
+    in download/screenshots/industries-final/ (home 1440/1024/768/390 +
+    hover, edtech detail 1440+390, telecom detail 1440).
+
+56. **Industry cards — client refinement (2026-12-03: "প্রত্যেকটা কার্ড
+    থেকে এই মার্ক করে দেয়া আইকন বাদ দেয়া হোক এবং শ্যাডো না দেখাক।
+    বরং প্রত্যেকটা কার্ড এর বর্ডার করা হোক সাদা। শ্যাডোবিহীন"):
+    on branch `industries-final` — the glass icon chip (top-left
+    pictogram) is removed from every card (the artwork alone carries
+    the subject; industries.tsx drops the INDUSTRY_ICONS/PixelGrid
+    import and the Icon lookup), and the card surface follows the same
+    SHADOW-FREE rule as the detail-page panels: solid WHITE 1px border
+    (was the white/8 hairline), ZERO box-shadow anywhere (the base
+    inset top light and the hover accent glow are both gone — the
+    card separates by its border alone), hover = lift + image zoom +
+    pill gradient fill only, white border stays on hover; the
+    keyboard focus ring keeps the card's own accent (an outline, not
+    a shadow). Checkerboard rhythm unchanged (pill fill + focus ring +
+    the artwork itself). VERIFIED — tsc clean, eslint clean,
+    production build clean; DOM-probed at 1440/1024/768/390: 4/2/2/1
+    columns, ratio 0.800, checkerboard EXACTLY v1, borderWhite true on
+    all 8 cards (rgb(255,255,255)), shadowNone true at every width,
+    0px overflow; iconChipsGone true + oneSvgPerCard true (only the
+    pill's TrailArrow remains); 8/8 v1 WebPs loaded (1200×1500, lazy,
+    v1 alts); hover: translateY(-5px), border stays white, boxShadow
+    none, image scale 1.04, pill fill 100%×100%, text rgb(5,10,24),
+    arrow translateX(4px); detail pages untouched and re-probed green;
+    zero console/page errors; screenshots refreshed in
+    download/screenshots/industries-final/.
+
+57. **Industry cards — client refinement 2 (2026-12-03: "প্রত্যেকটা
+    Explore more বাটনে হোভার আসবে সাদা। হলুদ অথবা নীল নয়। সাদার মধ্যে
+    ভেতরের টেক্সট এর এরো টা আমাদের ব্রান্ড কালার ডার্ক নেভিব্লু তে হবে।
+    আর প্রতিটা কার্ডের শিরোনামের নিচে যে দু লাইনের ছোট্ট ডেস্ক্রিপশন
+    সেগুলোর ফন্ট আরো একটু থিন হবে এবং উজ্জ্বল সাদা হবে। থিন মানে
+    রেগুলার ওয়েটে হলেই হয়"):** on branch `industries-final` — the
+    Explore-more pill's hover wipe is now SOLID WHITE (was the card's
+    warm/cool gradient — client: never yellow or blue), and inside the
+    white the text + TrailArrow flip to the brand's dark navy
+    --navy #0c162c (the token from :root, not the old #050a18 canvas
+    tone; the arrow is currentColor so it follows the text
+    automatically); the pill's accent vars now power nothing on hover
+    — the card's own accent drives ONLY the keyboard focus ring. The
+    two-line blurb under each card title locks to explicit font-normal
+    (regular 400 — it already computed 400, now pinned) and bright
+    full white (text-white, was white/68). Rest state unchanged
+    (white/35 border, white semibold label). VERIFIED — tsc clean,
+    eslint clean, production build clean; DOM-probed at
+    1440/1024/768/390: 4/2/2/1 columns, checkerboard exactly v1,
+    borderWhite + shadowNone true at every width, 0px overflow;
+    blurbRegular true + blurbWhite true on all 8 cards; hover:
+    translateY(-5px), border stays white, boxShadow none, image scale
+    1.04, pill wipe = linear-gradient(93deg, rgb(255,255,255),
+    rgb(255,255,255)) at 100%×100%, pill text rgb(12,22,44) + arrow
+    color rgb(12,22,44), arrow translateX(4px); detail pages untouched
+    and re-probed green; zero console/page errors; screenshots
+    refreshed in download/screenshots/industries-final/.
+
 ---
 
 53. **Production migration to Cloudflare Workers + the deploy-pipeline
@@ -1950,6 +2159,35 @@ wordmark via potrace, IoU 0.997). Never redraw the logo.
       port 3000) still runs the committed SQLite file — the preview
       experience is unchanged; production-only concerns (D1 format,
       secrets, wrangler) live behind the getDb() seam and CI.
+
+58. **Rebase onto the Workers main + "why isn't the design live?" (client,
+    2026-12-04: "Intactic.tech মানে লাইভ সাইটে আমি ঠিক এই ডীজাইন টা দেখছিনা
+    কেনো ইন্ড্রাস্ট্রি সেকশনে??"):** Root cause of the live gap — the
+    industries redesign branches were NEVER pushed to GitHub (standing
+    rule: push/PR only on the client's explicit go; the saved
+    PR_DESCRIPTION recorded "awaiting client's go: push + PR"). GitHub
+    `main` — which auto-deploys to Cloudflare Workers via Actions since
+    the entry-53 migration — still carries the pre-redesign industry
+    section; live HTML confirmed: 8 titles + "Explore more" CTAs but
+    zero `/images/industries/` WebPs. (Entry 53's run-#38 CI failure was
+    about the OLD design's commits; the new illustration design has
+    never been in main at all.) The sandbox had also been recycled (empty
+    working tree), so the branch was restored from
+    `download/intactic-industries-final-2026-12-03.bundle` and rebased
+    onto `origin/main` d7229f6 — clean, zero conflicts; the only
+    overlapping file was this work log (auto-merged; NOTE the duplicate
+    "53." numbers below: the industries entries 53–57 and the Workers
+    entry 53 both descend from the log-52 base — same lineage pattern as
+    the older 46/51 precedent, left as-is deliberately). Re-verified on
+    the rebased branch: `npm ci` clean; eslint 0 errors (the 2 warnings
+    are main's generated `cloudflare-env.d.ts`, pre-existing);
+    `next build` green; runtime smoke test via `next start`: home
+    renders all 8 card WebPs + 8 Explore-more pills, `/industries/edtech`
+    renders the v2 hero WebP. The `examples/websocket` TS2307s are also
+    pre-existing on main (socket.io was never a dependency). Branch
+    `industries-final` is ship-ready: push + PR + merge → auto-deploy to
+    intactic.tech via the Workers CI — STILL awaiting the client's
+    explicit go per the standing rule.
 
 ---
 

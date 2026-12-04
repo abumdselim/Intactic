@@ -195,16 +195,20 @@ exactly one step:
   inline links; the privacy caption under the submit row is 12px/400.
   All map to existing ladder steps — no new weights introduced.
 - **Industries + FAQ sections (2026-12-03, work log 44 — musemind-
-  inspired home sections):** both section h2s reuse the standard ramp
-  (600, 4xl/6xl, tracking-tight) with the site's two-tone second line
-  (text-ink/45 · text-white/50). Industry card names are 500
-  (card-title step 2, 1.45–1.55rem); card blurbs 13px/400; "Explore
-  more" chips 600 (chip step 3). FAQ questions are 500 (17–18px —
-  data-value step 2); answers 15px/400; the FAQ intro line 400. The
-  promo card headline is 700 (display step 4) with the ONE accent
-  word "Bring it on." via `.font-accent` (800); its CTA is the
-  standard 600 chip step. No new weights, no sizes outside the
-  approved ramp language.
+  inspired home sections; industries cards amended 2026-12-03, log 53):**
+  both section h2s reuse the standard ramp (600, 4xl/6xl,
+  tracking-tight) with the site's two-tone second line (text-ink/45 ·
+  text-white/50). Industry card names are **600** (chip/CTA step 3, 21px,
+  tracking-tight — amended with the premium card family, log 53: the
+  name is the primary action label of a fully-linked card, so it joins
+  the pill on the CTA step; the earlier 500 at 1.45–1.55rem belonged to
+  the retired photo-card design); card blurbs 13px/400 at white/68
+  (2-line clamp); "Explore more" pills 13px/600 (chip step 3). FAQ
+  questions are 500 (17–18px — data-value step 2); answers 15px/400;
+  the FAQ intro line 400. The promo card headline is 700 (display step
+  4) with the ONE accent word "Bring it on." via `.font-accent` (800);
+  its CTA is the standard 600 chip step. No new weights, no sizes
+  outside the approved ramp language.
 
 ---
 
