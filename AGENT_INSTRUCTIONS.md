@@ -2499,7 +2499,67 @@ wordmark via potrace, IoU 0.997). Never redraw the logo.
       chunks and faked a veil bug — always confirm the served chunk
       hash matches the fresh build before debugging phantom state.
 
+
 ---
+
+## Work log 65 — Bangladeshi team photo · industries motion · pill-birth panel · chevrons · DEVICE SPLIT 640 (client request, 2026-12-08)
+
+Five client asks, five separate commits (0789ef7 → 6324eb1), all shipped together:
+
+1. **How-we-work-together visual is now BANGLADESHI** ("প্রধানত আমরা বাংলাদেশী
+   কোম্পানি, তাই বাংলাদেশী চেহারা এখানে থাকা আবশ্যক") — regenerated
+   work-together.webp at the same 1344×768 frame: candid Bengali engineering
+   team (kurtas + business-casual, warm skin tones, two women two men) around
+   a code screen in a bright Dhaka office. WebP q84, CLS contract untouched,
+   alt text names the cast. The old generic-East-Asian cast retired.
+2. **Industries: light corporate motion** ("হালকা কিন্তু কর্পোরেট গ্রেড,
+   মডার্ন এন্ড সিম্পল মোশন") — four quiet hover moves, geometry never moves:
+   artwork zoom deepens to 0.7s + brightness(1.06) breath; copy block
+   (.industry-copy) lifts 4px on the butter curve; arrow slide unchanged; and
+   the four "+" shelf marks around the pointed cell WARM to brand orange via
+   `@supports selector(:has(*))` bridging from the new .industry-slot wrapper
+   (marks sit outside the cell's overflow clip by design). reduced-motion:
+   everything snaps, and the block now targets the LIVE classes — the retired
+   .industry-card selectors were dead rules.
+3. **Mega panel: BIRTH-FROM-PILL** ("পিলের ভেতর থেকে বের হচ্ছে, খুবই স্মুথ") —
+   clip-path mask starts as a pill-shaped sliver (round 999px, tucked -1.5%
+   under the pill's bottom edge to bridge the 6px gap) and unfolds to full on
+   the header butter glide 0.45s; END state uses NEGATIVE insets (-8%/-25%)
+   so the card's soft shadow stays painted once the mask settles (0%-inset
+   would amputate it forever); exit retracts back INTO the pill (ease-in
+   0.3s). Content undistorted — the mask reveals, never squashes.
+4. **Chevron affordance** ("যেসব লিংক থেকে কার্ড বের হয়… পাশে একটা এরো") —
+   thin ChevronDown after every preview-bearing trigger (drawer's own glyph);
+   8px compact / 10px xl, 60% opacity, currentColor (rides the inversion),
+   rotates 180° while open. Home stays bare.
+5. **DEVICE SPLIT 640** ("মোবাইলের চেয়ে বড় হলেই পিসি ভিউ") — desktop
+   `hidden sm:block` / mobile `sm:hidden`; the drawer exists only under
+   640px. 640–1023 = compact tier: logo + ONE "Menu" trigger + CTA (the
+   brainstation pattern) whose trigger opens the SAME mega panel through a
+   synthetic menu entry (all 7 sections as icon rows + the process featured
+   card) — hover on pointer devices, tap toggle on touch. ≥1024 keeps the
+   full row with a new 1024–1279 sub-tier (12.5px/px-1.5/8px chevrons, CTA
+   14px) so the row stays SINGLE-LINE with the chevrons added (measured 558px
+   nav, 0px overflow at 1024/1100/1200/1279); ≥1280 full tier. Panel rails
+   responsive: left rail lg+, featured md+. Hero CTA clusters re-split at sm;
+   the tablet-band locations line retired with the band. All section grids
+   lg→md so tablets get PC multi-column (work-together, capabilities, FAQ,
+   contact, availability, both page shells, Shamlai ×6). use-mobile.ts
+   768→640. New IconHome in menu-icons.tsx for the Menu panel's Home row.
+   BREAKPOINT HISTORY: md→lg (audit 2026-12-03) → lg→sm (this log).
+
+QA (prod build + fresh next start, Chromium): 390/640/768/1024/1100/1200/
+1279/1280/1440 all 0px horizontal overflow; drawer at 390; Menu pill +
+aggregate panel at 640/768 (rows-only at 640, rows+featured at 768); full
+nav + 3-rail panel at 1024/1440; chevrons verified in nav zoom crops; panel
+birth verified live; compiled CSS carries the :has() shelf rules; zero
+console/page errors; tsc + eslint clean.
+
+TRAP (hit again, now documented twice): `next start` survives pkill -f
+"next start" — the real listener is `next-server (v1)` whose cmdline does
+NOT match; it kept serving the OLD build and faked "chevrons missing from
+SSR". Kill `next-server` by name too, and curl the served HTML for a
+new-build marker (e.g. text-[12.5px]) before debugging phantom state.
 
 ---
 
