@@ -4,7 +4,7 @@ import { cn } from "@/lib/utils";
 /**
  * Industry hero visuals (client request, 2026-12-03: "উন্নত svg ভিজ্যুয়াল
  * সহ খুবই খুবই হাই প্রোফেশনাল গ্রেড পেইজ") — one hand-built SVG scene per
- * industry, drawn in the brand language (navy canvas, amber accent,
+ * industry, drawn in the brand language (navy canvas, brand-orange accent,
  * white data strokes, pixel motifs echoing the house icon set).
  *
  * Design contract:

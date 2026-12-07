@@ -44,7 +44,7 @@ export default function AdminLoginPage() {
             autoFocus
             autoComplete="current-password"
             required
-            className="mt-2 w-full rounded-xl border border-white/15 bg-navy-deep/60 px-4 py-3 text-[15px] text-white outline-none transition-colors placeholder:text-white/30 focus:border-amber-brand/60"
+            className="mt-2 w-full rounded-xl border border-white/15 bg-navy-deep/60 px-4 py-3 text-[15px] text-white outline-none transition-colors placeholder:text-white/30 focus:border-orange-brand/60"
             placeholder="••••••••••••"
           />
           {state?.error && (
@@ -55,7 +55,7 @@ export default function AdminLoginPage() {
           <button
             type="submit"
             disabled={pending}
-            className="mt-5 w-full rounded-xl bg-amber-brand py-3 text-[14px] font-bold text-navy transition-opacity hover:opacity-90 disabled:opacity-60"
+            className="mt-5 w-full rounded-xl bg-orange-brand py-3 text-[14px] font-bold text-navy transition-opacity hover:opacity-90 disabled:opacity-60"
           >
             {pending ? "Signing in…" : "Sign in"}
           </button>

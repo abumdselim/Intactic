@@ -23,7 +23,7 @@ import { Eyebrow } from "../official/page-shell";
  * so the recommended window reads like human working hours. The chip
  * icon shows what that window IS at OUR side — sunrise, midday sun,
  * sunset or night — the day-part pictograms are original house-style
- * SVGs in the brand amber.
+ * SVGs in the brand orange.
  *
  * All times render client-side only (SSR shows the base window) — no
  * hydration mismatch, and the numbers are always right for the visitor.
@@ -209,11 +209,11 @@ export function AvailabilityWorldwide() {
           return (
             <div
               key={c.city}
-              className="rounded-2xl border border-navy/10 bg-white/70 p-5 shadow-[0_18px_50px_-30px_rgba(12,22,44,0.18)] transition-colors duration-200 hover:border-amber-brand/50"
+              className="rounded-2xl border border-navy/10 bg-white/70 p-5 shadow-[0_18px_50px_-30px_rgba(12,22,44,0.18)] transition-colors duration-200 hover:border-orange-brand/50"
             >
               <div className="flex items-start gap-4">
                 <span
-                  className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-amber-brand/40 bg-white text-orange-brand"
+                  className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-orange-brand/40 bg-white text-orange-brand"
                   aria-label={meta.label}
                 >
                   <Icon className="h-[22px] w-[22px]" />
@@ -222,7 +222,7 @@ export function AvailabilityWorldwide() {
                   <p className="font-heading text-lg font-medium text-ink">
                     {c.city}
                     {c.hq && (
-                      <span className="ml-2 rounded-full border border-amber-brand/50 bg-amber-brand/[0.08] px-2 py-0.5 align-middle text-[9px] font-semibold uppercase tracking-[0.16em] text-navy">
+                      <span className="ml-2 rounded-full border border-orange-brand/50 bg-orange-brand/[0.08] px-2 py-0.5 align-middle text-[9px] font-semibold uppercase tracking-[0.16em] text-navy">
                         HQ
                       </span>
                     )}
@@ -264,7 +264,7 @@ export function AvailabilityWorldwide() {
               Email reaches us around the clock —{" "}
               <a
                 href={`mailto:${CONTACT.email}`}
-                className="text-navy underline decoration-navy/30 underline-offset-[3px] transition-colors hover:decoration-amber-brand"
+                className="text-navy underline decoration-navy/30 underline-offset-[3px] transition-colors hover:decoration-orange-brand"
               >
                 {CONTACT.email}
               </a>

@@ -175,7 +175,7 @@ function SectionHeading({
           dark ? "text-white/55" : "text-navy"
         }`}
       >
-        <span className="bg-gradient-brand h-px w-4 shrink-0" aria-hidden="true" />
+        <span className="bg-orange-brand h-px w-4 shrink-0" aria-hidden="true" />
         {eyebrow}
       </p>
       <h2
@@ -252,7 +252,7 @@ function HeroSection({ p }: { p: ShamlaiProductData }) {
 
           <p className="flex items-center gap-2.5 text-[11px] font-medium uppercase tracking-[0.22em] text-white/60">
             <span
-              className="bg-gradient-brand h-px w-4 shrink-0"
+              className="bg-orange-brand h-px w-4 shrink-0"
               aria-hidden="true"
             />
             {p.hero.eyebrow}
@@ -260,7 +260,7 @@ function HeroSection({ p }: { p: ShamlaiProductData }) {
 
           <h1 className="font-heading mt-4 max-w-[16ch] text-[2.7rem] font-bold leading-[1.05] tracking-tight text-white sm:text-6xl md:text-[4.2rem]">
             {p.hero.headline}{" "}
-            <span className="text-gradient-brand">{p.hero.accent}</span>
+            <span className="text-orange-brand">{p.hero.accent}</span>
           </h1>
 
           <p className="mt-6 max-w-[52ch] leading-relaxed text-white/70 md:text-lg">
@@ -272,7 +272,7 @@ function HeroSection({ p }: { p: ShamlaiProductData }) {
               href={p.liveUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="bg-gradient-brand inline-flex w-fit items-center justify-center gap-3 rounded-full px-7 py-3.5 text-[15px] font-semibold text-white transition-transform duration-200 hover:scale-[1.03]"
+              className="bg-orange-brand inline-flex w-fit items-center justify-center gap-3 rounded-full px-8 py-4 text-[17px] font-bold text-black transition-transform duration-200 hover:scale-[1.03]"
             >
               <TrailArrow className="h-3 w-[24px]" />
               {p.ctaLive}
@@ -301,7 +301,7 @@ function HeroSection({ p }: { p: ShamlaiProductData }) {
           <span className="absolute -bottom-4 left-4 inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-navy px-4 py-1.5 text-[11px] font-medium tracking-wide text-white/85 shadow-[0_16px_40px_-18px_rgba(2,8,20,0.9)] md:left-6">
             <span
               aria-hidden="true"
-              className="h-1.5 w-1.5 rounded-full bg-amber-brand"
+              className="h-1.5 w-1.5 rounded-full bg-orange-brand"
             />
             {p.status}
           </span>
@@ -320,7 +320,7 @@ function FeaturePoints({ points, dark = false }: { points: readonly string[]; da
         <li key={pt} className="flex items-start gap-3">
           <span
             aria-hidden="true"
-            className="bg-gradient-brand mt-[7px] h-1.5 w-1.5 shrink-0 rounded-full"
+            className="bg-orange-brand mt-[7px] h-1.5 w-1.5 shrink-0 rounded-full"
           />
           <span
             className={`text-[13.5px] leading-relaxed ${
@@ -447,7 +447,7 @@ function AiSection({ p }: { p: ShamlaiProductData }) {
               <li key={step.title} className="relative flex gap-5 md:gap-7">
                 <span
                   aria-hidden="true"
-                  className="font-heading z-10 flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-white/15 bg-navy-soft text-sm font-semibold text-amber-brand md:h-12 md:w-12 md:text-base"
+                  className="font-heading z-10 flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-white/15 bg-navy-soft text-sm font-semibold text-orange-brand md:h-12 md:w-12 md:text-base"
                 >
                   {String(i + 1).padStart(2, "0")}
                 </span>
@@ -513,7 +513,7 @@ function MobileFirstSection({ p }: { p: ShamlaiProductData }) {
             <li key={b} className="flex items-start gap-3 sm:items-center">
               <span
                 aria-hidden="true"
-                className="bg-gradient-brand mt-[7px] h-1.5 w-1.5 shrink-0 rounded-full sm:mt-0"
+                className="bg-orange-brand mt-[7px] h-1.5 w-1.5 shrink-0 rounded-full sm:mt-0"
               />
               <span className="text-[13.5px] font-medium leading-relaxed text-ink/75">
                 {b}
@@ -676,7 +676,7 @@ function CtaSection({ p }: { p: ShamlaiProductData }) {
                 href={p.liveUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="bg-gradient-brand inline-flex w-full items-center justify-center gap-3 rounded-full px-8 py-4 text-[15px] font-semibold text-white transition-transform duration-200 hover:scale-[1.03] sm:w-fit"
+                className="bg-orange-brand inline-flex w-full items-center justify-center gap-3 rounded-full px-8 py-4 text-[17px] font-bold text-black transition-transform duration-200 hover:scale-[1.03] sm:w-fit"
               >
                 <TrailArrow className="h-3 w-[24px]" />
                 shamlai.app

@@ -63,7 +63,7 @@ function labelFor(key: string): string {
 /* ── primitives ────────────────────────────────────────────────── */
 
 const INPUT =
-  "w-full rounded-lg border border-navy/15 bg-white px-3 py-2 text-[13.5px] text-ink outline-none transition-colors placeholder:text-ink/35 focus:border-amber-brand/60";
+  "w-full rounded-lg border border-navy/15 bg-white px-3 py-2 text-[13.5px] text-ink outline-none transition-colors placeholder:text-ink/35 focus:border-orange-brand/60";
 
 function FieldLabel({ text, hint }: { text: string; hint?: string }) {
   return (
@@ -144,7 +144,7 @@ function ValueNode({
           type="checkbox"
           checked={value}
           onChange={(e) => onChange(e.target.checked)}
-          className="h-4 w-4 rounded border-navy/25 accent-[#f5a524]"
+          className="h-4 w-4 rounded border-navy/25 accent-[#ff7a29]"
         />
         <span className="text-[12.5px] font-medium text-ink/75">
           {labelFor(name)}
@@ -186,7 +186,7 @@ function ValueNode({
           <button
             type="button"
             onClick={() => onChange([...list, ""])}
-            className="mt-1 inline-flex items-center gap-1.5 rounded-lg border border-dashed border-navy/25 px-3 py-1.5 text-[12px] font-semibold text-ink/60 transition-colors hover:border-amber-brand/60 hover:text-navy"
+            className="mt-1 inline-flex items-center gap-1.5 rounded-lg border border-dashed border-navy/25 px-3 py-1.5 text-[12px] font-semibold text-ink/60 transition-colors hover:border-orange-brand/60 hover:text-navy"
           >
             <Plus className="h-3 w-3" /> Add item
           </button>
@@ -222,7 +222,7 @@ function ValueNode({
         <button
           type="button"
           onClick={() => onChange([{ placeholder: "" }])}
-          className="inline-flex items-center gap-1.5 rounded-lg border border-dashed border-navy/25 px-3 py-1.5 text-[12px] font-semibold text-ink/60 transition-colors hover:border-amber-brand/60 hover:text-navy"
+          className="inline-flex items-center gap-1.5 rounded-lg border border-dashed border-navy/25 px-3 py-1.5 text-[12px] font-semibold text-ink/60 transition-colors hover:border-orange-brand/60 hover:text-navy"
         >
           <Plus className="h-3 w-3" /> Start the list with one row
         </button>
@@ -370,7 +370,7 @@ function RowList({
           onChange(next);
           setOpenIdx(next.length - 1);
         }}
-        className="inline-flex w-fit items-center gap-1.5 rounded-lg border border-dashed border-navy/25 px-3 py-1.5 text-[12px] font-semibold text-ink/60 transition-colors hover:border-amber-brand/60 hover:text-navy"
+        className="inline-flex w-fit items-center gap-1.5 rounded-lg border border-dashed border-navy/25 px-3 py-1.5 text-[12px] font-semibold text-ink/60 transition-colors hover:border-orange-brand/60 hover:text-navy"
       >
         <Plus className="h-3 w-3" /> Add row
       </button>
@@ -455,7 +455,7 @@ export function DocEditor({
               href={previewHref}
               target="_blank"
               rel="noreferrer"
-              className="inline-flex items-center gap-1.5 rounded-xl border border-navy/15 bg-white px-3.5 py-2 text-[12.5px] font-semibold text-navy transition-colors hover:border-amber-brand/60"
+              className="inline-flex items-center gap-1.5 rounded-xl border border-navy/15 bg-white px-3.5 py-2 text-[12.5px] font-semibold text-navy transition-colors hover:border-orange-brand/60"
             >
               <ExternalLink className="h-3.5 w-3.5" /> View live
             </a>

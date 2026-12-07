@@ -115,7 +115,7 @@ function ProductMockup() {
                 >
                   <span
                     className={`h-1.5 w-1.5 rounded-full ${
-                      i === 0 ? "bg-amber-brand" : "bg-white/25"
+                      i === 0 ? "bg-orange-brand" : "bg-white/25"
                     }`}
                   />
                   {item}
@@ -142,7 +142,7 @@ function ProductMockup() {
                   <p className="font-heading mt-1 text-lg font-semibold text-white">
                     {s.v}
                   </p>
-                  <p className="text-[10px] text-amber-brand">{s.d}</p>
+                  <p className="text-[10px] text-orange-brand">{s.d}</p>
                 </div>
               ))}
             </div>
@@ -157,7 +157,7 @@ function ProductMockup() {
                       key={t}
                       className={`rounded-full px-2.5 py-0.5 text-[10px] ${
                         i === 1
-                          ? "bg-gradient-brand-soft text-navy-deep"
+                          ? "bg-orange-brand font-bold text-black"
                           : "text-white/35"
                       }`}
                     >
@@ -194,7 +194,7 @@ function ProductMockup() {
 
             <div className="flex gap-3">
               <div className="h-2 flex-1 rounded-full bg-white/8">
-                <div className="bg-gradient-brand-soft h-2 w-2/3 rounded-full" />
+                <div className="bg-orange-brand-soft h-2 w-2/3 rounded-full" />
               </div>
               <div className="h-2 flex-1 rounded-full bg-white/8">
                 <div className="h-2 w-1/3 rounded-full bg-white/25" />
@@ -215,7 +215,7 @@ function ProductMockup() {
         <p className="text-[10px] uppercase tracking-wider text-white/45">
           Sprint velocity
         </p>
-        <p className="font-accent text-2xl text-amber-brand">+38%</p>
+        <p className="font-accent text-2xl text-orange-brand">+38%</p>
       </motion.div>
       <motion.div
         initial={{ opacity: 0, y: 20 }}
@@ -310,7 +310,7 @@ export function Capabilities() {
             >
               <a
                 href="#services"
-                className="bg-gradient-brand inline-flex items-center gap-3 rounded-full px-7 py-3.5 text-[15px] font-semibold text-navy-deep transition-transform duration-200 hover:scale-[1.04]"
+                className="bg-orange-brand inline-flex items-center gap-3 rounded-full px-8 py-4 text-[17px] font-bold text-black transition-transform duration-200 hover:scale-[1.04]"
               >
                 <TrailArrow />
                 Explore our services
@@ -336,7 +336,7 @@ export function Capabilities() {
               {/* gradient accent hairline, revealed on hover */}
               <span
                 aria-hidden="true"
-                className="bg-gradient-brand absolute inset-x-0 top-0 h-[3px] opacity-0 transition-opacity duration-300 group-hover:opacity-100"
+                className="bg-orange-brand absolute inset-x-0 top-0 h-[3px] opacity-0 transition-opacity duration-300 group-hover:opacity-100"
               />
               <span
                 className="block transition-colors duration-300"
@@ -349,7 +349,7 @@ export function Capabilities() {
               </p>
               <span
                 aria-hidden="true"
-                className="bg-gradient-brand mt-4 block h-px w-10 opacity-60"
+                className="bg-orange-brand mt-4 block h-px w-10 opacity-60"
               />
               <p className="mt-3 text-sm font-semibold tracking-tight text-ink">
                 {stat.label}

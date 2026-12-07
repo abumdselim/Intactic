@@ -37,7 +37,7 @@ export default function AboutPage() {
         <ul className="mt-2 grid gap-2 sm:grid-cols-2">
           {services.map((s) => (
             <li key={s.label} className="flex items-start gap-3">
-              <span className="bg-gradient-brand mt-2 h-px w-4 shrink-0" aria-hidden="true" />
+              <span className="bg-orange-brand mt-2 h-px w-4 shrink-0" aria-hidden="true" />
               <span>
                 <span className="font-medium text-ink">{s.label}</span>
                 <span className="block text-sm text-ink/60">
@@ -53,7 +53,7 @@ export default function AboutPage() {
         <ul className="flex flex-col gap-2">
           {capabilities.map((c) => (
             <li key={c.label} className="flex items-start gap-3">
-              <span className="bg-gradient-brand mt-2 h-px w-4 shrink-0" aria-hidden="true" />
+              <span className="bg-orange-brand mt-2 h-px w-4 shrink-0" aria-hidden="true" />
               <span>
                 <span className="font-medium text-ink">{c.label}</span>
                 <span className="block text-sm text-ink/60">
@@ -84,7 +84,7 @@ export default function AboutPage() {
         <p>
           If your business needs a product designed, engineered or scaled —
           start with the{" "}
-          <a href="/contact" className="text-navy underline decoration-navy/30 underline-offset-[3px] transition-colors hover:decoration-amber-brand">
+          <a href="/contact" className="text-navy underline decoration-navy/30 underline-offset-[3px] transition-colors hover:decoration-orange-brand">
             contact page
           </a>
           . One form or one email is enough; we take it from there.

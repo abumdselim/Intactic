@@ -68,11 +68,11 @@ export default function CookiesPage() {
         <p>
           How we handle the data you share through the contact form is covered
           in the{" "}
-          <a href="/privacy" className="text-navy underline decoration-navy/30 underline-offset-[3px] transition-colors hover:decoration-amber-brand">
+          <a href="/privacy" className="text-navy underline decoration-navy/30 underline-offset-[3px] transition-colors hover:decoration-orange-brand">
             Privacy Policy
           </a>
           . The ground rules for using this website are in the{" "}
-          <a href="/terms" className="text-navy underline decoration-navy/30 underline-offset-[3px] transition-colors hover:decoration-amber-brand">
+          <a href="/terms" className="text-navy underline decoration-navy/30 underline-offset-[3px] transition-colors hover:decoration-orange-brand">
             Terms &amp; Conditions
           </a>
           .

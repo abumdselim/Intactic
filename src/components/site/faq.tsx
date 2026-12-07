@@ -203,7 +203,7 @@ export function FAQ() {
               <h3 className="font-heading mt-7 text-[1.9rem] font-bold leading-[1.12] tracking-tight text-white md:text-[2.1rem]">
                 Big challenge?
                 <br />
-                <span className="font-accent text-amber-brand">Bring it on.</span>
+                <span className="font-accent text-orange-brand">Bring it on.</span>
               </h3>
 
               <p className="mt-4 max-w-[34ch] text-[15px] leading-relaxed text-white/70">
@@ -223,7 +223,7 @@ export function FAQ() {
                 <p className="text-[13px] text-white/55">Prefer to email?</p>
                 <a
                   href="mailto:hello@intactic.net"
-                  className="mt-1 inline-block text-[15px] font-medium text-white transition-colors hover:text-amber-brand"
+                  className="mt-1 inline-block text-[15px] font-medium text-white transition-colors hover:text-orange-brand"
                 >
                   hello@intactic.net
                 </a>

@@ -100,7 +100,7 @@ function ContactCell({
       </p>
       <a
         href={href}
-        className="mt-2.5 inline-block font-heading text-[15px] font-medium leading-snug text-white transition-colors hover:text-amber-brand"
+        className="mt-2.5 inline-block font-heading text-[15px] font-medium leading-snug text-white transition-colors hover:text-orange-brand"
       >
         {children}
       </a>
@@ -170,16 +170,16 @@ export function Footer() {
 
             {/* company profile — client request, 2026-12-08 (this turn):
                 the neon-yellow disc is retired; the download disc now
-                carries the brand AMBER (--amber-brand #f5a524 — the same
-                token the link hovers and the industry Explore accents
-                use), navy-deep glyph. Still h-11 ≈ 44px, still flat and
+                carries the ONE brand orange (--orange-brand #ff7a29 —
+                the token every accent and CTA on the site uses),
+                navy-deep glyph. Still h-11 ≈ 44px, still flat and
                 shadow-free at every state. */}
             <a
               href="/company-profile.pdf"
               download
               className="group mt-8 inline-flex items-center gap-4"
             >
-              <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-amber-brand text-navy-deep shadow-none transition-transform duration-200 group-hover:scale-[1.05] group-active:scale-[0.97]">
+              <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-orange-brand text-navy-deep shadow-none transition-transform duration-200 group-hover:scale-[1.05] group-active:scale-[0.97]">
                 <IconDownload className="h-[18px] w-[18px]" />
               </span>
               <span className="leading-tight">
@@ -202,7 +202,7 @@ export function Footer() {
                   <li key={link.label}>
                     <a
                       href={at(link.href)}
-                      className="text-sm text-white transition-colors hover:text-amber-brand"
+                      className="text-sm text-white transition-colors hover:text-orange-brand"
                     >
                       {link.label}
                     </a>
@@ -218,7 +218,7 @@ export function Footer() {
                   <li key={link.label}>
                     <a
                       href={link.href}
-                      className="text-sm text-white transition-colors hover:text-amber-brand"
+                      className="text-sm text-white transition-colors hover:text-orange-brand"
                     >
                       {link.label}
                     </a>
@@ -253,7 +253,7 @@ export function Footer() {
               <div className="border-t border-white/10 pt-6">
                 <a
                   href="/contact"
-                  className="group font-heading inline-flex items-center gap-2.5 text-[15px] font-semibold text-white transition-colors hover:text-amber-brand"
+                  className="group font-heading inline-flex items-center gap-2.5 text-[15px] font-semibold text-white transition-colors hover:text-orange-brand"
                 >
                   Start a conversation
                   <TrailArrow className="h-2.5 w-[20px] transition-transform duration-200 group-hover:translate-x-1" />
@@ -264,7 +264,7 @@ export function Footer() {
 
         <div className="mt-14 flex flex-wrap items-center justify-between gap-4 border-t border-white/10 pb-2 pt-6 text-xs text-white/85">
           <p>© Intactic Group 2026. All rights reserved.</p>
-          <a href={at("#top")} className="transition-colors hover:text-amber-brand">
+          <a href={at("#top")} className="transition-colors hover:text-orange-brand">
             Back to top ↑
           </a>
         </div>

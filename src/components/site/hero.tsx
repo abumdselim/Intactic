@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { Fragment, useEffect, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { ChevronDownBold, TrailArrow } from "./icons";
 
@@ -159,26 +159,42 @@ const fadeUp = {
 
 /**
  * Rotating hero headline (client request): the same heading slot cycles
- * through short, same-size phrases — character-controlled, one phrase at a
- * time, at a fixed interval. The heading block's height is RESERVED
- * (`min-h` = 3 lines below sm, 2 lines from sm up — a real-render probe
- * verified every phrase wraps to exactly 3 lines <640px and exactly 2 lines
- * ≥640px across 320–1920, so the reserve never leaves a dead hole) and each
- * phrase is stacked absolutely, so nothing around it ever shifts by a hair;
- * phrases crossfade IN SYNC (outgoing drifts up while the incoming rises) —
- * no dead frame, buttery on PC and mobile alike. Client directive (2026-12):
- * the rotation is the hero's ONE living element and must run on EVERY device
- * — it no longer freezes under `prefers-reduced-motion` (that OS-level
- * setting was silently freezing the headline on the client's PC while mobile
- * kept rotating). Every other reduced-motion behavior on the site is
- * untouched.
+ * through short, same-size phrases — one phrase at a time, at a fixed
+ * interval. The heading block's height is RESERVED (`min-h` = 3 lines
+ * below sm, 2 lines from sm up — a real-render probe verified every
+ * phrase wraps to exactly 3 lines <640px and exactly 2 lines ≥640px
+ * across 320–1920, so the reserve never leaves a dead hole) and each
+ * phrase is stacked absolutely, so nothing around it ever shifts by a
+ * hair.
  *
- * Plus Jakarta Sans metrics note (FONT_SYSTEM.md): the PJS 600 ramp is tuned
- * so the wrap zones stay EXACTLY on the breakpoints — sm:text-[10.3vw] and
- * md:text-[9.6vw] keep the 2-line structure with ~6–8% safety margin, and
- * xl:text-[7rem] restores the approved large-screen size (it fits the 13ch
- * measure from 1280 up). If the phrases or the font ever change, re-run the
- * line-count probe at 320/640/768/1024/1280 before shipping.
+ * 2026-12-08 (log 62 — client: "ট্রাঞ্জেকশনটাকে আরো বেশি বেশি স্মুথ এবং
+ * আরো বেশি প্রফেশনাল"): the per-CHARACTER cascade is retired — letter-
+ * by-letter assembly read busy and fragmented at display sizes. Each
+ * phrase is now ONE motion unit that performs a true cinematic
+ * crossfade: the outgoing phrase drifts up and dissolves (opacity + a
+ * soft blur) WHILE the incoming rises into focus from below on the
+ * house butter curve — the two phrases share the whole transition
+ * window, so there is no dead frame, no pop, no staggered chatter; a
+ * single continuous, professional morph. A light blur on both phases
+ * is what makes the swap read as a focus pull rather than a cut. DOM
+ * per phrase dropped from ~150 nodes (per-char spans) to ~6 (word
+ * spans), which also makes the animation cheaper on phones.
+ *
+ * Client directive (2026-12): the rotation is the hero's ONE living
+ * element and must run on EVERY device — it no longer freezes under
+ * `prefers-reduced-motion` (that OS-level setting was silently freezing
+ * the headline on the client's PC while mobile kept rotating). Every
+ * other reduced-motion behavior on the site is untouched.
+ *
+ * Plus Jakarta Sans metrics note (FONT_SYSTEM.md): the PJS 600 ramp is
+ * tuned so the wrap zones stay EXACTLY on the breakpoints — sm:text-
+ * [10.3vw] and md:text-[9.6vw] keep the 2-line structure with ~6–8%
+ * safety margin, and xl:text-[7rem] restores the approved large-screen
+ * size (it fits the 13ch measure from 1280 up). Words render as
+ * inline-block spans joined by real spaces — the wrap opportunities are
+ * identical to plain text, so the line-count probe holds. If the
+ * phrases or the font ever change, re-run the line-count probe at
+ * 320/640/768/1024/1280 before shipping.
  *
  * 2026-12-03 (log 42): a FIFTH phrase joined — "Partners, trusted from
  * day one." — replica-probed at 10 widths (320–1920): exactly 3 lines
@@ -194,26 +210,38 @@ const PHRASES = [
 ] as const;
 const PHRASE_HOLD_MS = 4000;
 
-const charVariants = {
-  hidden: { opacity: 0, y: "0.55em" },
-  show: (i: number) => ({
+/** Whole-phrase morph — the smooth professional swap (log 62). The
+ *  incoming phrase starts slightly low and blurred, then rises into
+ *  crisp focus on the butter curve (0.9s); the outgoing leaves upward
+ *  into a softer blur a touch faster (0.55s). Both run simultaneously
+ *  (AnimatePresence keeps the old phrase mounted while it exits — the
+ *  stacked absolute spans make it a true overlapping crossfade), so the
+ *  eye reads ONE continuous motion, never a cut. Blur values are kept
+ *  modest so the filter stays cheap on phones. */
+const phraseVariants = {
+  hidden: {
+    opacity: 0,
+    y: "0.45em",
+    filter: "blur(10px)",
+  },
+  show: {
     opacity: 1,
     y: "0em",
+    filter: "blur(0px)",
     transition: {
-      delay: 0.05 + i * 0.02,
-      duration: 0.68,
+      duration: 0.9,
       ease: [0.22, 1, 0.36, 1] as const,
     },
-  }),
-  out: (i: number) => ({
+  },
+  out: {
     opacity: 0,
-    y: "-0.55em",
+    y: "-0.3em",
+    filter: "blur(8px)",
     transition: {
-      delay: i * 0.006,
-      duration: 0.42,
-      ease: [0.32, 0.72, 0, 1] as const,
+      duration: 0.55,
+      ease: [0.4, 0, 0.2, 1] as const,
     },
-  }),
+  },
 };
 
 function RotatingHeadline() {
@@ -234,57 +262,29 @@ function RotatingHeadline() {
       aria-label={phrase}
       className="font-heading relative min-h-[3.12em] max-w-[13ch] text-[13.5vw] font-semibold leading-[1.04] tracking-[-0.02em] text-white sm:min-h-[2.08em] sm:text-[10.3vw] md:text-[9.6vw] lg:text-[6.3rem] xl:text-[7rem]"
     >
-      {/* SYNC crossfade (client request: "very smooth on PC too"): the
-          outgoing and incoming phrases are stacked absolutely, so the old
-          line drifts up-and-out WHILE the new one rises in — no dead frame
-          between phrases, and the reserved min-h keeps every element
-          around the heading perfectly still. */}
+      {/* SYNC whole-phrase crossfade (client request, log 62: "খুবই খুবই
+          স্মুথ"): the outgoing and incoming phrases are stacked absolutely
+          and morph TOGETHER — the old line rises-and-dissolves while the
+          new one focuses in, and the reserved min-h keeps every element
+          around the heading perfectly still. Words are inline-block spans
+          with real spaces between them, so wrapping is identical to plain
+          text and the line-count reserve stays exact. */}
       <AnimatePresence initial>
         <motion.span
           key={phrase}
           className="absolute inset-0 block"
           aria-hidden="true"
+          variants={phraseVariants}
+          initial="hidden"
+          animate="show"
+          exit="out"
+          style={{ willChange: "transform, opacity, filter" }}
         >
-          {phrase.split(" ").map((word, wi, words) => (
-            <span key={wi} className="inline-block whitespace-nowrap">
-              {[...word].map((ch, ci) => {
-                // running char index across the whole phrase → the stagger
-                // flows across word boundaries like one continuous line
-                const before = words
-                  .slice(0, wi)
-                  .reduce((n, w) => n + w.length + 1, 0);
-                const i = before + ci;
-                return (
-                  <motion.span
-                    key={ci}
-                    className="inline-block"
-                    style={{ willChange: "transform, opacity" }}
-                    variants={charVariants}
-                    initial="hidden"
-                    animate="show"
-                    exit="out"
-                    custom={i}
-                  >
-                    {ch}
-                  </motion.span>
-                );
-              })}
-              {wi < words.length - 1 && (
-                <motion.span
-                  className="inline-block"
-                  style={{ willChange: "transform, opacity" }}
-                  variants={charVariants}
-                  initial="hidden"
-                  animate="show"
-                  exit="out"
-                  custom={
-                    words.slice(0, wi + 1).reduce((n, w) => n + w.length + 1, 0) - 1
-                  }
-                >
-                  &nbsp;
-                </motion.span>
-              )}
-            </span>
+          {phrase.split(" ").map((word, wi) => (
+            <Fragment key={wi}>
+              {wi > 0 && " "}
+              <span className="inline-block whitespace-nowrap">{word}</span>
+            </Fragment>
           ))}
         </motion.span>
       </AnimatePresence>
@@ -347,13 +347,16 @@ function ExploreProducts() {
  *  CSS transform (compositor-only — zero main-thread work, butter on
  *  every refresh rate); each item carries its own right margin, so the
  *  -50% loop lands EXACTLY one set wide — a seamless right-to-left
- *  drift with even spacing, never a jump. The amber pixel diamond
- *  between items echoes the brand mark. Like the rotating headline
- *  (client directive, 2026-12), the marquee is a LIVING element of the
- *  hero and runs on every device — it does not freeze under
- *  prefers-reduced-motion (the client's own PC runs with that setting
- *  on). Screen readers get the six claims as a quiet list instead of
- *  the moving track.
+ *  drift with even spacing, never a jump.
+ *  2026-12-08 refinement (log 62): the amber pixel diamond is retired
+ *  for the brand's own mark (intactic-mark.webp, white on transparency,
+ *  15px), inter-item spacing tightened (56→30px) and the labels stepped
+ *  up to 13px (client: স্পেস কমাতে + নিজস্ব আইকন + লেখা বড় করতে).
+ *  Like the rotating headline (client directive, 2026-12), the marquee
+ *  is a LIVING element of the hero and runs on every device — it does
+ *  not freeze under prefers-reduced-motion (the client's own PC runs
+ *  with that setting on). Screen readers get the six claims as a quiet
+ *  list instead of the moving track.
  */
 const MARQUEE_ITEMS = [
   "100% Satisfaction Guarantee",
@@ -375,7 +378,18 @@ function HeroMarquee() {
       <div className="hero-marquee-track" aria-hidden="true">
         {[...MARQUEE_ITEMS, ...MARQUEE_ITEMS].map((item, i) => (
           <span key={i} className="hero-marquee-item">
-            <span className="hero-marquee-dot" />
+            {/* the brand's own small mark replaces the yellow diamond
+                (client request, 2026-12-08) */}
+            <img
+              src="/images/intactic-mark.webp"
+              alt=""
+              width={15}
+              height={17}
+              loading="eager"
+              decoding="async"
+              draggable={false}
+              className="hero-marquee-icon"
+            />
             {item}
           </span>
         ))}
@@ -456,7 +470,7 @@ export function Hero() {
           <a
             href="#capabilities"
             aria-label="Scroll to capabilities"
-            className="group flex items-center justify-center text-[#fffc00] transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-0.5"
+            className="group flex items-center justify-center text-orange-brand transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-0.5"
           >
             {/* gentle up-down bounce on the bold glyph */}
             <motion.span

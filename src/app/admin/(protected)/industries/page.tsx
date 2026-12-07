@@ -66,7 +66,7 @@ export default async function AdminIndustriesPage() {
                   target="_blank"
                   rel="noreferrer"
                   aria-label={`View ${ind.name} live`}
-                  className="flex h-9 w-9 items-center justify-center rounded-xl border border-navy/15 text-ink/55 transition-colors hover:border-amber-brand/60 hover:text-navy"
+                  className="flex h-9 w-9 items-center justify-center rounded-xl border border-navy/15 text-ink/55 transition-colors hover:border-orange-brand/60 hover:text-navy"
                 >
                   <ExternalLink className="h-4 w-4" />
                 </a>

@@ -11,7 +11,7 @@ export const dynamic = "force-dynamic";
  */
 
 const STATUS_STYLE: Record<string, string> = {
-  new: "bg-amber-brand/15 text-[#8a5a00] border-amber-brand/40",
+  new: "bg-orange-brand/15 text-[#8a5a00] border-orange-brand/40",
   read: "bg-blue-500/10 text-blue-700 border-blue-500/30",
   replied: "bg-emerald-500/10 text-emerald-700 border-emerald-500/30",
   archived: "bg-navy/5 text-ink/50 border-navy/15",
@@ -33,13 +33,13 @@ function StatCard({
   return (
     <Link
       href={href}
-      className="group rounded-2xl border border-navy/10 bg-white p-5 transition-colors hover:border-amber-brand/50"
+      className="group rounded-2xl border border-navy/10 bg-white p-5 transition-colors hover:border-orange-brand/50"
     >
       <div className="flex items-center justify-between">
         <span className="text-[10px] font-semibold uppercase tracking-[0.18em] text-ink/50">
           {label}
         </span>
-        <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-navy/[0.04] text-navy/60 transition-colors group-hover:bg-amber-brand/15 group-hover:text-[#8a5a00]">
+        <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-navy/[0.04] text-navy/60 transition-colors group-hover:bg-orange-brand/15 group-hover:text-[#8a5a00]">
           <Icon className="h-4 w-4" />
         </span>
       </div>

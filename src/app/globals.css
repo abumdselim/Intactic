@@ -53,7 +53,6 @@
   --color-navy-deep: var(--navy-deep);
   --color-navy-soft: var(--navy-soft);
   --color-navy-line: var(--navy-line);
-  --color-amber-brand: var(--amber-brand);
   --color-orange-brand: var(--orange-brand);
   --color-cream: var(--cream);
   --color-ink: var(--ink);
@@ -67,20 +66,15 @@
   --navy-deep: #070f20;
   --navy-soft: #16233f;
   --navy-line: rgba(255, 255, 255, 0.14);
-  --amber-brand: #f5a524;
+  /* Brand accent — ONE orange, ZERO gradient (client request, 2026-12-08:
+     "হলুদের বদলে আমাদের সাইটে অন্য একটা কালার ব্যবহৃত হচ্ছে কমলা বর্ণের সেটা
+     ইউজ করবে CTA সহ প্রতিটা ক্ষেত্রে, তবে গ্রেডীয়ান্ট হবে না"). The former amber
+     #f5a524 and the old amber→orange gradient are retired — every accent,
+     indicator and CTA on the site now carries the single brand orange
+     #ff7a29 as a SOLID color. --orange-brand is the only accent token. */
   --orange-brand: #ff7a29;
   --cream: #f5f3ef;
   --ink: #12131a;
-  /* Brand gradient — PURE amber→orange (client request, 2026-12-03:
-     "হলুদ আম্বার এবং কমলা মিশ্রিত" buttons must carry NO navy-blue
-     tone anywhere — the old navy #16294d start read as a blue shadow
-     on the left edge of every gradient button). */
-  --grad-brand: linear-gradient(
-    93deg,
-    #ffd28f 0%,
-    #f5a524 45%,
-    #ff7a29 100%
-  );
 
   --background: oklch(1 0 0);
   --foreground: oklch(0.145 0 0);
@@ -187,42 +181,6 @@
   letter-spacing: -0.01em;
 }
 
-.text-gradient-brand {
-  background: linear-gradient(95deg, #ffd28f 0%, #f5a524 45%, #ff7a29 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-}
-
-.bg-gradient-brand {
-  background-image: var(--grad-brand);
-}
-
-.bg-gradient-brand-soft {
-  background-image: linear-gradient(
-    93deg,
-    #f5a524 0%,
-    #ff9a42 55%,
-    #ff7a29 100%
-  );
-}
-
-.ring-gradient-brand {
-  position: relative;
-  border: 1px solid transparent;
-  background:
-    linear-gradient(var(--navy), var(--navy)) padding-box,
-    var(--grad-brand) border-box;
-}
-
-.ring-gradient-brand-light {
-  position: relative;
-  border: 1px solid transparent;
-  background:
-    linear-gradient(var(--navy-deep), var(--navy-deep)) padding-box,
-    linear-gradient(120deg, rgba(245, 165, 36, 0.75), rgba(255, 122, 41, 0.55), rgba(255, 255, 255, 0.15)) border-box;
-}
-
 /* Film-grain noise overlay */
 .noise-overlay {
   position: absolute;
@@ -322,77 +280,93 @@
   border-bottom: 1px dotted rgba(12, 22, 44, 0.22);
 }
 
-/* ── Industries grid — the ≥1200px desktop refinement (2026-12-03) ── */
-/* The client-specified desktop floor for the 4-column card grid is
-   1200px, between Tailwind's lg (1024) and xl (1280). Tailwind v4 sorts
-   custom/arbitrary breakpoints (min-[1200px]:, --breakpoint-* tokens)
-   BEFORE the named ones, so a `desktop:` utility silently loses the
-   cascade to `md:grid-cols-2`. This unlayered rule is the deterministic
-   home for the 1200px refinement (unlayered CSS outranks the layered
-   Tailwind utilities); the mobile/tablet column counts and the ≤420px
-   centered cards stay in Tailwind (industries.tsx). */
+/* ≥1200px — the client's 4-column PC floor (unchanged, 2026-12-03):
+   4 columns + the outer-edge line trim (3rd/7th vertical lines dropped,
+   bottom lines dropped on the 2nd row) */
 @media (min-width: 1200px) {
   .industries-grid {
     grid-template-columns: repeat(4, minmax(0, 1fr));
-    column-gap: 24px;
-    row-gap: 24px;
+  }
+  .industries-grid .industry-cell:nth-child(4n) {
+    border-right: 0;
+  }
+  .industries-grid .industry-cell:nth-child(n + 5) {
+    border-bottom: 0;
   }
 }
 
-/* ── Industry cards — accent-driven interaction system (2026-12-03) ── */
-/* Each card exposes its own accent pair inline (--card-accent-from /
-   --card-accent-to: warm #ff7a18→#ffc857 or cool #22d3ee→#3b82f6 — the
-   illustration set's checkerboard rhythm). The card's own accent now
-   powers ONLY the keyboard focus ring. Client refinements (2026-12-03):
-   every card wears a solid WHITE 1px border and casts NO shadow at all
-   — the card separates from the background by its border alone, the
-   same shadow-free rule the detail-page panels follow — and the
-   Explore-more pill wipes solid WHITE on hover with its text + arrow
-   in the brand's dark navy (--navy), never the per-card warm/cool
-   fill; hover = lift + image zoom + pill wipe. Geometry and
-   typography stay in Tailwind (industries.tsx); this block is the
-   interaction system only. */
-.industry-card {
-  /* #050a18 behind the artwork (the illustrations' own fade color) +
-     the client's solid white border — shadow-free, no glow, no inset */
+/* ── Industries grid — LINE-SEPARATED system (client redesign, 2026-12-08:
+   "বক্স ডীজাইন বাদ দিয়ে আমার দেয়া ছবির মত করে লাইন টেনে এমন ডীজাইনে সেপারেট
+   করে করে দেখানো হোক। লাইন গুলো হবে অবশ্যই উজ্জ্বল সাদা") ──
+   The boxed card family is retired: NO cell borders, NO radius, NO gaps —
+   cells sit edge-to-edge and are separated ONLY by thin internal hairlines
+   in bright solid white (#ffffff), the client's "丰" sketch: one vertical
+   line crossed by the horizontal ones (mobile 2-col = 1 vertical + 3
+   horizontal internal lines; PC 4-col = 3 vertical + 1). Cells carry
+   right+bottom lines and nth-child trims the grid's outer edges, so the
+   section stays frameless — lines exist ONLY between cells. Tailwind v4
+   sorts custom breakpoints BEFORE the named ones, so these unlayered
+   rules are the deterministic home for both the 1200px 4-column floor
+   AND the per-breakpoint edge trimming (unlayered CSS outranks the
+   layered Tailwind utilities); the column counts stay in Tailwind. */
+.industries-grid {
+  gap: 0;
+}
+.industry-cell {
+  border-right: 1px solid #ffffff;
+  border-bottom: 1px solid #ffffff;
+}
+/* ≤1199px — 2 columns on every phone/tablet: even cells lose the right
+   line, the last row (items 7–8) loses the bottom line */
+@media (max-width: 1199.98px) {
+  .industries-grid .industry-cell:nth-child(2n) {
+    border-right: 0;
+  }
+  .industries-grid .industry-cell:nth-child(n + 7) {
+    border-bottom: 0;
+  }
+}
+
+/* ── Industry cells — line-grid interaction system (2026-12-08) ──
+   With the boxes gone, a cell separates from the background by the
+   artwork alone; the white hairlines belong to the GRID (rules above),
+   not to the cell. Hover keeps the approved image zoom (the subject
+   never crops — object-cover stays top-anchored in the markup) but the
+   5px translateY lift is retired: a lifted cell would drag its
+   hairlines off the grid and tear the line pattern. Nothing casts a
+   shadow, as everywhere on the site. Keyboard focus = a solid orange
+   ring INSIDE the cell (offset −3px) so it never crosses the white
+   lines. Geometry and typography stay in Tailwind (industries.tsx). */
+.industry-cell {
+  /* #050a18 behind the artwork (the illustrations' own fade color) */
   background-color: #050a18;
-  border: 1px solid #ffffff;
-  transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
 }
-.industry-card:hover,
-.industry-card:focus-visible {
-  /* the premium lift — 5px, butter ease-out; the white border stays,
-     nothing casts a shadow */
-  transform: translateY(-5px);
-}
-.industry-card:focus-visible {
-  /* clear keyboard ring in the card's own accent */
-  outline: 2px solid var(--card-accent-from);
-  outline-offset: 3px;
+.industry-cell:focus-visible {
+  outline: 2px solid var(--orange-brand);
+  outline-offset: -3px;
 }
 
 /* Artwork zoom — the subject never crops (object-cover stays
-   top-anchored in the markup); the zoom breathes within the card */
-.industry-card img {
+   top-anchored in the markup); the zoom breathes within the cell */
+.industry-cell img {
   transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
 }
-.industry-card:hover img,
-.industry-card:focus-visible img {
+.industry-cell:hover img,
+.industry-cell:focus-visible img {
   transform: scale(1.04);
 }
 
-/* Explore link — client refinement (2026-12-08: "এক্সপ্লোর বাটন টা বক্স
-   ছাড়া কমলা বা আম্বার কালারে থাকবে"): the outlined pill box and its
-   solid-white wipe are RETIRED — the affordance is a bare amber
-   text+arrow link (color lives in industries.tsx, text-amber-brand =
-   --amber-brand #f5a524, the same token as the footer link hovers and
-   the Company Profile disc). The only motion left is the house quiet
-   one: the TrailArrow's 4px slide when the card is hovered/focused. */
-.industry-card .explore-pill svg {
+/* Explore link — the affordance is a bare orange text+arrow link
+   (color lives in industries.tsx, text-orange-brand = --orange-brand
+   #ff7a29, the brand's ONE solid accent — client request, 2026-12-08:
+   the amber/yellow family is retired site-wide). The only motion is
+   the house quiet one: the TrailArrow's 4px slide when the cell is
+   hovered/focused. */
+.industry-cell .explore-pill svg {
   transition: transform 0.25s ease;
 }
-.industry-card:hover .explore-pill svg,
-.industry-card:focus-visible .explore-pill svg {
+.industry-cell:hover .explore-pill svg,
+.industry-cell:focus-visible .explore-pill svg {
   transform: translateX(4px);
 }
 
@@ -477,28 +451,33 @@
     transform: translate3d(-50%, 0, 0);
   }
 }
-/* one ticker item — tracked uppercase micro-label (FONT_SYSTEM.md), the
-   amber pixel diamond leading each entry; margin-right (not gap) keeps
+/* one ticker item — tracked uppercase micro-label (FONT_SYSTEM.md);
+   the brand's own mark (public/images/intactic-mark.webp — the white
+   Intactic icon on transparency) leads each entry, replacing the amber
+   pixel diamond (client request, 2026-12-08: "যে হলুদ ইন্ডীকেটর সাইন
+   ব্যবহার করেছ সেটার পরিবর্তে আমাদের নিজস্ব আইকনকেই সে অনুযায়ী ছোট করে
+   ব্যবহার করবে" + "লেখা গুলো একটু বড় করতে পারো সাইজে"). Spacing tightened
+   in the same breath ("মধ্যকার স্পেস আরো কমাতে হবে"): inter-item margin
+   56→30px, icon gap 14→10px, label 12→13px. margin-right (not gap) keeps
    the loop math exact and the rhythm even across the wrap seam */
 .hero-marquee-item {
   display: inline-flex;
   align-items: center;
-  gap: 14px;
-  margin-right: 56px;
+  gap: 10px;
+  margin-right: 30px;
   font-family: var(--font-heading);
-  font-size: 12px;
+  font-size: 13px;
   font-weight: 600;
-  letter-spacing: 0.18em;
+  letter-spacing: 0.16em;
   text-transform: uppercase;
   white-space: nowrap;
   color: rgba(255, 255, 255, 0.88);
 }
-.hero-marquee-dot {
-  width: 5px;
-  height: 5px;
+.hero-marquee-icon {
+  width: 15px;
+  height: 17px;
   flex: none;
-  transform: rotate(45deg);
-  background-color: var(--amber-brand);
+  user-select: none;
 }
 
 /* prefers-reduced-motion — no lift, no zoom, no pill slide (the accent

@@ -18,10 +18,11 @@ export const metadata: Metadata = {
     "Talk to Intactic about design, engineering and scaling your product. One team across time zones — reachable 10:00 AM to 12:00 AM GMT+6, every day.",
 };
 
-/** Light link on the #d9eaf3 canvas — navy + underline, amber hover
-    decoration (amber TEXT measures only 1.66:1 on this surface). */
+/** Light link on the #d9eaf3 canvas — navy + underline, brand-orange hover
+    decoration (orange TEXT measures low contrast on this surface, so it is
+    decoration-only). */
 const lightLink =
-  "text-navy underline decoration-navy/30 underline-offset-[3px] transition-colors hover:decoration-amber-brand";
+  "text-navy underline decoration-navy/30 underline-offset-[3px] transition-colors hover:decoration-orange-brand";
 
 /**
  * Contact page (client request, 2026-12-03) — musemind-inspired structure
@@ -77,7 +78,7 @@ export default async function ContactPage() {
 
               <a
                 href={`mailto:${settings.email}`}
-                className="group rounded-2xl border border-navy/10 bg-white/70 p-5 shadow-[0_18px_50px_-30px_rgba(12,22,44,0.18)] transition-colors duration-200 hover:border-amber-brand/50"
+                className="group rounded-2xl border border-navy/10 bg-white/70 p-5 shadow-[0_18px_50px_-30px_rgba(12,22,44,0.18)] transition-colors duration-200 hover:border-orange-brand/50"
               >
                 <p className="text-[10px] font-medium uppercase tracking-[0.2em] text-ink/60">
                   Email
@@ -153,11 +154,12 @@ export default async function ContactPage() {
               Book no slots, fill no funnels — a single email starts the
               project conversation.
             </p>
-            {/* Client request (2026-12-03): official-page buttons are
-                #fffc00 with DEEP NAVY inner elements (text + arrow). */}
+            {/* Client request (2026-12-08): CTA = the ONE brand orange,
+                SOLID (no gradient), bigger bright-black bold label for
+                maximum contrast on the light canvas. */}
             <a
               href={`mailto:${settings.email}?subject=${encodeURIComponent("Project inquiry")}`}
-              className="relative mt-7 inline-flex items-center gap-2.5 rounded-full bg-[#fffc00] px-8 py-4 text-sm font-semibold text-navy-deep transition-transform duration-200 hover:scale-[1.03] active:scale-[0.98]"
+              className="relative mt-7 inline-flex items-center gap-2.5 rounded-full bg-orange-brand px-8 py-4 text-[16px] font-bold text-black transition-transform duration-200 hover:scale-[1.03] active:scale-[0.98]"
             >
               Write to {settings.email}
             </a>

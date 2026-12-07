@@ -2275,6 +2275,102 @@ wordmark via potrace, IoU 0.997). Never redraw the logo.
       deliberate, professional — no defects". LOCAL ONLY — push/PR
       awaits the client's explicit go per the standing rule.
 
+61. **Footer professional rework + hero fold cue + trust marquee +
+    industry name-only cards + header smoothness audit** (client
+    request, 2026-12-08; shipped in commit 424c349 — summarized here
+    for the living memory): footer rebuilt "Call us"/"Email us" side
+    by side with hotline 096 7879 1213 and the Company Profile disc in
+    the brand accent; hero fold cue reduced to a BOLD centered chevron
+    (the "Scroll down" text retired); the 4.9 rating block retired for
+    an auto-scrolling TRUST MARQUEE at the fold — six client trust
+    points, right-to-left, two identical sets on one transform-only
+    track, trailing margins so the -50% loop is seamless, edge mask,
+    runs on every device (hero = living element directive);
+    industry cards name-only (blurbs retired, titles 17→26px) with a
+    bare accent Explore text+arrow; section copy thinned to bright
+    white; header audit — intent threshold 2px→1px, inversion
+    fill-leads/contents-follow stagger (killed the mid-gray contrast
+    dip), synchronous scroll handlers verified.
+
+62. **Line-grid industries + solid-orange CTA system + marquee
+    refinement + cinematic headline morph + "How we work together"
+    section** (client request, 2026-12-08, four directives in one
+    pass; this work log):
+    - **Industries: boxes → bright-white LINE grid** ("বক্স ডীজাইন বাদ
+      দিয়ে… লাইন টেনে এমন ডীজাইনে সেপারেট করে দেখানো হোক। লাইন গুলো হবে
+      অবশ্যই উজ্জ্বল সাদা") — the boxed card family (white border,
+      rounded-[6px], gaps, hover lift) is RETIRED. Cells sit
+      edge-to-edge (`.industries-grid` gap 0) and are separated ONLY
+      by 1px internal hairlines in solid #ffffff (`.industry-cell`
+      right+bottom borders; nth-child trims outer edges per breakpoint
+      — mobile 2-col = the client's "丰" sketch: 1 vertical + 3
+      horizontal internal lines; PC 4-col = 3 vertical + 1). The 5px
+      hover lift is retired (a lifted cell tears the line pattern);
+      the image zoom stays; focus = 2px orange ring INSIDE the cell
+      (offset −3px). Verified live-rendered at 320–1920: columns 2/2/2/4
+      by breakpoint, 0px overflow, lines only between cells.
+    - **CTA system: ONE solid orange, ZERO gradient** ("কমলা/এম্বার CTA…
+      কোনো রকম গ্রেডীয়ান্ট হবে না… লেখার ফন্ট আরো বড় এবং উজ্জ্বল ব্লাক…
+      যেকোনো স্থানে খুবই কনট্রাস্টি") — `--grad-brand` and the
+      `.bg-gradient-brand` / `.bg-gradient-brand-soft` /
+      `.text-gradient-brand` / `.ring-gradient-brand(-light)` utilities
+      are DELETED from globals.css. Every CTA is now solid
+      `bg-orange-brand` (#ff7a29) with a BIGGER bright-black bold label:
+      header pills text-sm→15px/14px bold, drawer 16px, inner-page
+      CTAs (products, shamlai, industries detail, capabilities)
+      15px→17px bold with px-8/py-4, contact submit + contact-page
+      mailto 16px bold (`#fffc00` retired). Hero primary/secondary
+      pair unchanged (the approved white/ghost corporate pairing).
+      Site-wide sweep: every `amber-brand` utility → `orange-brand`
+      (explore links, footer hovers, FAQ accent, dots, chips,
+      availability/contact decorations, nav underline, accent bars);
+      `--amber-brand` token + `--color-amber-brand` mapping removed —
+      `--orange-brand` is the ONLY accent token. HTTP sweep: 0
+      `bg-gradient-brand`, 0 `#fffc00` on /, /products, /products/
+      shamlai, /industries/edtech, /contact; `industries/visuals.tsx`
+      SVG artwork gradients kept (approved illustration art, not UI).
+    - **Hero marquee refinement** ("মধ্যকার স্পেস আরো কমাতে হবে… হলুদ
+      ইন্ডীকেটরের বদলে নিজস্ব আইকন ছোট করে… লেখা একটু বড়") — the amber
+      pixel diamond retired for the brand's own mark
+      (client-supplied Cloudinary Intactic_2.png → self-hosted
+      `public/images/intactic-mark.webp`, white on transparency,
+      15×17px); inter-item margin 56→30px, icon gap 14→10px, labels
+      12→13px; loop math preserved (margin-per-item).
+    - **Rotating headline: cinematic whole-phrase morph** ("ট্রাঞ্জেকশন
+      আরো বেশি স্মুথ এবং প্রফেশনাল") — the per-CHARACTER cascade is
+      retired (busy/fragmented at display sizes); each phrase is ONE
+      motion unit: incoming rises out of a soft blur on the butter
+      curve (0.9s) while the outgoing drifts up into a softer blur
+      (0.55s), AnimatePresence overlapping both = one continuous
+      focus-pull, no dead frame. DOM per phrase ~150→6 nodes. Re-probed
+      the wrap contract after the DOM change (words are inline-block
+      spans with real spaces): exactly 3 lines <640 and exactly 2 lines
+      ≥640 at 320/390/639/641/768/1024/1440/1920; #top height ===
+      innerHeight everywhere.
+    - **NEW "How we work together" section** (`#how-we-work`,
+      work-together.tsx, after Industries before FAQ; client: Cefalo-
+      style numbered steps, own tone, same subject, all devices) —
+      grid lg:grid-cols-[1fr_1.1fr]: left = eyebrow + display heading
+      + house-voice intro + commissioned isometric visual
+      (`public/images/work-together.webp`, generated in the site's
+      artwork language: navy canvas, amber bloom, glow); right = FOUR
+      cream step cards (01–04, ghost navy numbers, hover → brand
+      orange) with the reference's four-step subject matter rewritten
+      in Intactic's voice (map needs → bring the right people → strong
+      start → long-run collaboration). Stacked on phones (intro →
+      visual → steps, the mobile reference's order), `lg:sticky` left
+      column; staggered whileInView reveals, reduced-motion-safe; NO
+      shadows (site rule).
+    - **Verification** — tsc clean (examples/websocket errors
+      pre-exist), eslint 0 errors, `next build` green; agent-browser
+      probes: 0px overflow at every width, zero console/page errors,
+      layout IDENTICAL across headline phrases (reserve holds);
+      screenshots reviewed at 1440/390 (hero, industries line grid,
+      work section, products/contact CTAs). `scripts/
+      verify_live_redesign.py` added — run against prod + canary after
+      every future deploy. Pushed + deployed via CI on the client's
+      explicit go (this request).
+
 ---
 
 ## 5. Roadmap — what the next agent must build (in order)

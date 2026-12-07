@@ -68,7 +68,7 @@ export function SettingsForm({
                 setValues((v) => ({ ...v, [f.key]: e.target.value }));
                 setSaved(false);
               }}
-              className="w-full rounded-lg border border-navy/15 bg-white px-3 py-2 text-[13.5px] text-ink outline-none transition-colors focus:border-amber-brand/60"
+              className="w-full rounded-lg border border-navy/15 bg-white px-3 py-2 text-[13.5px] text-ink outline-none transition-colors focus:border-orange-brand/60"
             />
           </label>
         ))}

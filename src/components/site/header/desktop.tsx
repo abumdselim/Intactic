@@ -244,7 +244,7 @@ export function HeaderDesktop({ pinned = false }: { pinned?: boolean }) {
                     <span
                       aria-hidden
                       className={cn(
-                        "bg-gradient-brand absolute inset-x-4 bottom-[7px] h-[2px] origin-left rounded-full transition-transform duration-300",
+                        "bg-orange-brand absolute inset-x-4 bottom-[7px] h-[2px] origin-left rounded-full transition-transform duration-300",
                         active === link.label ? "scale-x-100" : "scale-x-0 group-hover:scale-x-100"
                       )}
                     />
@@ -256,7 +256,7 @@ export function HeaderDesktop({ pinned = false }: { pinned?: boolean }) {
 
           <a
             href="/contact"
-            className="bg-gradient-brand relative z-10 inline-flex shrink-0 items-center gap-2.5 rounded-full px-5 py-2.5 text-sm font-normal text-navy-deep transition-transform duration-200 hover:scale-[1.03]"
+            className="bg-orange-brand relative z-10 inline-flex shrink-0 items-center gap-2.5 rounded-full px-6 py-3 text-[15px] font-bold text-black transition-transform duration-200 hover:scale-[1.03]"
           >
             <TrailArrow className="h-3 w-[26px]" />
             Contact us
@@ -300,13 +300,13 @@ export function HeaderDesktop({ pinned = false }: { pinned?: boolean }) {
                             onClick={() => setActive(null)}
                             className="group/item flex items-start gap-4 rounded-xl border-b border-ink/[0.07] px-3 py-3 transition-colors duration-200 last:border-0 hover:bg-ink/[0.04]"
                           >
-                            <span className="mt-0.5 shrink-0 text-ink/40 transition-colors duration-200 group-hover/item:text-amber-brand">
+                            <span className="mt-0.5 shrink-0 text-ink/40 transition-colors duration-200 group-hover/item:text-orange-brand">
                               <Icon className="h-5 w-5" />
                             </span>
                             <span className="min-w-0 flex-1">
                               <span className="flex items-center gap-2.5 text-sm font-medium text-ink">
                                 {child.label}
-                                <TrailArrow className="h-2.5 w-[20px] shrink-0 text-ink/35 transition-colors duration-200 group-hover/item:text-amber-brand" />
+                                <TrailArrow className="h-2.5 w-[20px] shrink-0 text-ink/35 transition-colors duration-200 group-hover/item:text-orange-brand" />
                               </span>
                               <span className="mt-1 block text-[13px] leading-snug text-ink/55">
                                 {child.tagline}

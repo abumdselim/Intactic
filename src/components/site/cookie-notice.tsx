@@ -76,7 +76,7 @@ export function CookieNotice() {
                 This website uses <span className="font-semibold">Cookies</span>.{" "}
                 <Link
                   href="/cookies"
-                  className="pointer-events-auto font-medium text-ink underline decoration-ink/30 underline-offset-[3px] transition-colors hover:decoration-amber-brand"
+                  className="pointer-events-auto font-medium text-ink underline decoration-ink/30 underline-offset-[3px] transition-colors hover:decoration-orange-brand"
                 >
                   Cookies Policy
                 </Link>

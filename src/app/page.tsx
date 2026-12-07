@@ -2,6 +2,7 @@ import { Header } from "@/components/site/header";
 import { Hero } from "@/components/site/hero";
 import { Capabilities } from "@/components/site/capabilities";
 import { Industries } from "@/components/site/industries";
+import { WorkTogether } from "@/components/site/work-together";
 import { FAQ } from "@/components/site/faq";
 import { Footer } from "@/components/site/footer";
 import { getIndustries } from "@/lib/content";
@@ -20,6 +21,7 @@ export default async function Home() {
         <Hero />
         <Capabilities />
         <Industries items={industries} />
+        <WorkTogether />
         <FAQ />
       </main>
       <Footer />

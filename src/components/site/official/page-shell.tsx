@@ -5,7 +5,7 @@ import { Footer } from "@/components/site/footer";
 /**
  * Shared shell for the official pages (/about, /privacy, /cookies, /terms):
  * LIGHT #d9eaf3 canvas (client request, 2026-12-03 — same surface as the
- * Capabilities section), soft amber bloom under the title, consistent type
+ * Capabilities section), soft brand-orange bloom under the title, consistent type
  * ramp, and the pinned header + footer. The header pill is the SCROLLED
  * pill — ink, white contents — born at first paint and FROZEN (no free
  * state, no hide/show, no inversion; handled by both header views via the
@@ -69,7 +69,7 @@ export function OfficialPage({
 export function Eyebrow({ children }: { children: ReactNode }) {
   return (
     <p className="flex items-center gap-2.5 text-[11px] font-medium uppercase tracking-[0.22em] text-navy">
-      <span className="bg-gradient-brand h-px w-4 shrink-0" aria-hidden="true" />
+      <span className="bg-orange-brand h-px w-4 shrink-0" aria-hidden="true" />
       {children}
     </p>
   );

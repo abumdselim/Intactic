@@ -13,7 +13,7 @@ export const dynamic = "force-dynamic";
 const TABS = ["all", "new", "read", "replied", "archived"] as const;
 
 const STATUS_STYLE: Record<string, string> = {
-  new: "bg-amber-brand/15 text-[#8a5a00] border-amber-brand/40",
+  new: "bg-orange-brand/15 text-[#8a5a00] border-orange-brand/40",
   read: "bg-blue-500/10 text-blue-700 border-blue-500/30",
   replied: "bg-emerald-500/10 text-emerald-700 border-emerald-500/30",
   archived: "bg-navy/5 text-ink/50 border-navy/15",

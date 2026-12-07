@@ -88,13 +88,13 @@ function HeroSection({ page }: { page: ProductsPageData }) {
           </nav>
 
           <p className="flex items-center gap-2.5 text-[11px] font-medium uppercase tracking-[0.22em] text-white/60">
-            <span className="bg-gradient-brand h-px w-4 shrink-0" aria-hidden="true" />
+            <span className="bg-orange-brand h-px w-4 shrink-0" aria-hidden="true" />
             {page.hero.eyebrow}
           </p>
 
           <h1 className="font-heading mt-4 max-w-[20ch] text-[2.7rem] font-bold leading-[1.05] tracking-tight text-white sm:text-6xl md:text-[4.2rem]">
             {page.hero.headline}{" "}
-            <span className="text-gradient-brand">{page.hero.accent}</span>
+            <span className="text-orange-brand">{page.hero.accent}</span>
           </h1>
 
           <p className="mt-6 max-w-[58ch] leading-relaxed text-white/70 md:text-lg">
@@ -116,7 +116,7 @@ function HeroSection({ page }: { page: ProductsPageData }) {
           <div className="mt-9 flex flex-col gap-3 sm:flex-row sm:items-center">
             <Link
               href="/contact"
-              className="bg-gradient-brand inline-flex w-fit items-center justify-center gap-3 rounded-full px-7 py-3.5 text-[15px] font-semibold text-white transition-transform duration-200 hover:scale-[1.03]"
+              className="bg-orange-brand inline-flex w-fit items-center justify-center gap-3 rounded-full px-8 py-4 text-[17px] font-bold text-black transition-transform duration-200 hover:scale-[1.03]"
             >
               <TrailArrow className="h-3 w-[24px]" />
               Talk to us
@@ -165,7 +165,7 @@ function HeroSection({ page }: { page: ProductsPageData }) {
                     <span className="inline-flex shrink-0 items-center gap-1.5 rounded-full border border-white/15 bg-white/[0.05] px-2.5 py-1 text-[10px] font-medium tracking-wide text-white/80">
                       <span
                         aria-hidden="true"
-                        className="h-1.5 w-1.5 rounded-full bg-amber-brand"
+                        className="h-1.5 w-1.5 rounded-full bg-orange-brand"
                       />
                       Live
                     </span>
@@ -237,7 +237,7 @@ function SectionHeading({
           dark ? "text-white/55" : "text-navy"
         }`}
       >
-        <span className="bg-gradient-brand h-px w-4 shrink-0" aria-hidden="true" />
+        <span className="bg-orange-brand h-px w-4 shrink-0" aria-hidden="true" />
         {eyebrow}
       </p>
       <h2
@@ -302,7 +302,7 @@ function PortfolioSection({ page }: { page: ProductsPageData }) {
                   <span className="inline-flex items-center gap-1.5 rounded-full border border-navy/15 bg-[#d9eaf3] px-2.5 py-1 text-[10px] font-medium tracking-wide text-navy">
                     <span
                       aria-hidden="true"
-                      className="h-1.5 w-1.5 rounded-full bg-amber-brand"
+                      className="h-1.5 w-1.5 rounded-full bg-orange-brand"
                     />
                     {p.status}
                   </span>
@@ -318,7 +318,7 @@ function PortfolioSection({ page }: { page: ProductsPageData }) {
                       Own product — 100% in-house
                     </span>
                     {hasStory ? (
-                      <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-navy transition-colors duration-200 group-hover:text-amber-brand">
+                      <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-navy transition-colors duration-200 group-hover:text-orange-brand">
                         Explore the story
                         <TrailArrow className="h-2.5 w-[14px]" />
                       </span>
@@ -381,7 +381,7 @@ function RunSection({ page }: { page: ProductsPageData }) {
             <li key={step.title} className="relative flex gap-5 md:gap-7">
               <span
                 aria-hidden="true"
-                className="font-heading z-10 flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-white/15 bg-navy-soft text-sm font-semibold text-amber-brand md:h-12 md:w-12 md:text-base"
+                className="font-heading z-10 flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-white/15 bg-navy-soft text-sm font-semibold text-orange-brand md:h-12 md:w-12 md:text-base"
               >
                 {String(i + 1).padStart(2, "0")}
               </span>

@@ -45,7 +45,7 @@ function NavLinks({ onNavigate }: { onNavigate?: () => void }) {
             onClick={onNavigate}
             className={`flex items-center gap-3 rounded-xl px-3.5 py-2.5 text-[13.5px] font-medium transition-colors ${
               active
-                ? "bg-amber-brand text-navy"
+                ? "bg-orange-brand text-navy"
                 : "text-white/70 hover:bg-white/[0.06] hover:text-white"
             }`}
           >

@@ -13,7 +13,7 @@ import { PixelGrid } from "../icons";
  *   • SECONDARY element at ~50% opacity (context, motion, detail)
  *   • the pixel accent, always exactly one, at full fill
  * The set stays monochrome (currentColor) so it inherits navy on
- * light cards, amber in the dark hero eyebrow and white in the
+ * light cards, brand orange in the dark hero eyebrow and white in the
  * related-industry chips — one family, three surfaces.
  */
 

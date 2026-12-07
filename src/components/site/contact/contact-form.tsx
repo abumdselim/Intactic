@@ -17,7 +17,7 @@ import { cn } from "@/lib/utils";
  *
  * 2026-12-03 professional refinement (client request, log 43): grouped
  * fieldsets with hairline rhythm + step numbers; company marked optional;
- * amber focus RINGS (3px) on every control; invalid controls carry
+ * brand-orange focus RINGS (3px) on every control; invalid controls carry
  * destructive borders + aria-invalid + aria-describedby, messages are
  * role="alert" and the FIRST invalid control receives focus on a failed
  * submit; CTA full-width on phones; honest privacy microcopy under the
@@ -43,7 +43,7 @@ const BUDGETS = [
 ];
 
 const FIELD =
-  "w-full rounded-xl border border-navy/15 bg-white/80 px-4 py-3.5 text-[15px] text-ink placeholder:text-ink/40 outline-none transition-[border-color,background-color,box-shadow] duration-200 focus:border-amber-brand/70 focus:bg-white focus:ring-[3px] focus:ring-amber-brand/25";
+  "w-full rounded-xl border border-navy/15 bg-white/80 px-4 py-3.5 text-[15px] text-ink placeholder:text-ink/40 outline-none transition-[border-color,background-color,box-shadow] duration-200 focus:border-orange-brand/70 focus:bg-white focus:ring-[3px] focus:ring-orange-brand/25";
 const FIELD_INVALID =
   "border-destructive/60 bg-white focus:border-destructive/70 focus:ring-destructive/15";
 const LABEL =
@@ -319,11 +319,13 @@ export function ContactForm() {
       {/* Submit row — hairline break, CTA full-width on phones. */}
       <div className="mt-7 border-t border-navy/10 pt-6">
         <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-          {/* Client request (2026-12-03): official-page buttons are #fffc00
-              with DEEP NAVY inner elements (text + TrailArrow). */}
+          {/* Client request (2026-12-08): CTAs are the ONE brand orange,
+              SOLID — no gradient anywhere — with bigger bright-black bold
+              labels so the button is maximally contrasty. The retired
+              #fffc00 yellow and the old navy-text styling are gone. */}
           <button
             type="submit"
-            className="inline-flex w-full items-center justify-center gap-2.5 rounded-full bg-[#fffc00] px-7 py-3.5 text-sm font-semibold text-navy-deep transition-transform duration-200 hover:scale-[1.03] active:scale-[0.98] sm:w-auto"
+            className="inline-flex w-full items-center justify-center gap-2.5 rounded-full bg-orange-brand px-8 py-4 text-[16px] font-bold text-black transition-transform duration-200 hover:scale-[1.03] active:scale-[0.98] sm:w-auto"
           >
             <TrailArrow className="h-3 w-[24px]" />
             {sent ? "Open the email draft" : "Send the inquiry"}
@@ -333,7 +335,7 @@ export function ContactForm() {
             Prefer email? Write to{" "}
             <a
               href={`mailto:${CONTACT.email}`}
-              className="text-navy underline decoration-navy/30 underline-offset-[3px] transition-colors hover:decoration-amber-brand"
+              className="text-navy underline decoration-navy/30 underline-offset-[3px] transition-colors hover:decoration-orange-brand"
             >
               {CONTACT.email}
             </a>
@@ -353,9 +355,9 @@ export function ContactForm() {
             initial={{ opacity: 0, y: 6 }}
             animate={{ opacity: 1, y: 0 }}
             role="status"
-            className="mt-5 flex items-start gap-3 rounded-xl border border-amber-brand/45 bg-amber-brand/[0.10] p-4"
+            className="mt-5 flex items-start gap-3 rounded-xl border border-orange-brand/45 bg-orange-brand/[0.10] p-4"
           >
-            <span className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full border border-amber-brand/50 bg-amber-brand/15 text-navy">
+            <span className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full border border-orange-brand/50 bg-orange-brand/15 text-navy">
               <IconCheck className="h-3.5 w-3.5" />
             </span>
             <div className="min-w-0 leading-relaxed">
@@ -367,7 +369,7 @@ export function ContactForm() {
                 app. If it didn&apos;t open, press the button again, or{" "}
                 <a
                   href={`mailto:${CONTACT.email}`}
-                  className="text-navy underline decoration-navy/30 underline-offset-[3px] transition-colors hover:decoration-amber-brand"
+                  className="text-navy underline decoration-navy/30 underline-offset-[3px] transition-colors hover:decoration-orange-brand"
                 >
                   write to us directly
                 </a>

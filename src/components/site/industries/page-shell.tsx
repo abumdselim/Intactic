@@ -35,7 +35,7 @@ import { TrailArrow } from "../icons";
 
 /** Hero art + honest alt text for the approved isometric illustration
  *  set (art pack v2, 2026-12-03: one glass pedestal, one hero object,
- *  navy + brand amber only — 1600×1000, 16:10). Slugs without shipped
+ *  navy + brand orange only — 1600×1000, 16:10). Slugs without shipped
  *  artwork keep the previous photo set; admin-created industries have
  *  neither, same as before. */
 const HERO_ART: Record<string, string> = {
@@ -106,14 +106,14 @@ function HeroSection({ industry }: { industry: Industry }) {
               border — client: premium icons live inside the pages,
               standing independently) beside the gradient hairline */}
           <p className="flex items-center gap-2.5 text-[11px] font-medium uppercase tracking-[0.22em] text-white/60">
-            <span className="bg-gradient-brand h-px w-4 shrink-0" aria-hidden="true" />
-            <Icon className="h-[18px] w-[18px] shrink-0 text-amber-brand" aria-hidden="true" />
+            <span className="bg-orange-brand h-px w-4 shrink-0" aria-hidden="true" />
+            <Icon className="h-[18px] w-[18px] shrink-0 text-orange-brand" aria-hidden="true" />
             {industry.hero.eyebrow}
           </p>
 
           <h1 className="font-heading mt-4 max-w-[20ch] text-[2.7rem] font-bold leading-[1.05] tracking-tight text-white sm:text-6xl md:text-[4.2rem]">
             {industry.hero.headline}{" "}
-            <span className="text-gradient-brand">{industry.hero.accent}</span>
+            <span className="text-orange-brand">{industry.hero.accent}</span>
           </h1>
 
           <p className="mt-6 max-w-[58ch] leading-relaxed text-white/70 md:text-lg">
@@ -135,7 +135,7 @@ function HeroSection({ industry }: { industry: Industry }) {
           <div className="mt-9 flex flex-col gap-3 sm:flex-row sm:items-center">
             <Link
               href="/contact"
-              className="bg-gradient-brand inline-flex w-fit items-center justify-center gap-3 rounded-full px-7 py-3.5 text-[15px] font-semibold text-navy-deep transition-transform duration-200 hover:scale-[1.03]"
+              className="bg-orange-brand inline-flex w-fit items-center justify-center gap-3 rounded-full px-8 py-4 text-[17px] font-bold text-black transition-transform duration-200 hover:scale-[1.03]"
             >
               <TrailArrow className="h-3 w-[24px]" />
               Talk to us
@@ -151,7 +151,7 @@ function HeroSection({ industry }: { industry: Industry }) {
 
         {/* hero panel — the industry artwork: the approved isometric hero
             illustration up top (art pack v2, 2026-12-03: one glass
-            pedestal, one hero object, navy + brand amber — replaces the
+            pedestal, one hero object, navy + brand orange — replaces the
             retired photoreal set), the hand-built SVG data scene below it,
             stats woven between the two so the panel reads as one
             instrument, not two stacked images. Shadow-free (client: no
@@ -229,7 +229,7 @@ function SectionHeading({
           dark ? "text-white/55" : "text-navy"
         }`}
       >
-        <span className="bg-gradient-brand h-px w-4 shrink-0" aria-hidden="true" />
+        <span className="bg-orange-brand h-px w-4 shrink-0" aria-hidden="true" />
         {eyebrow}
       </p>
       <h2
@@ -324,7 +324,7 @@ function ApproachSection({ industry }: { industry: Industry }) {
             <li key={step.title} className="relative flex gap-5 md:gap-7">
               <span
                 aria-hidden="true"
-                className="font-heading z-10 flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-white/15 bg-navy-soft text-sm font-semibold text-amber-brand md:h-12 md:w-12 md:text-base"
+                className="font-heading z-10 flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-white/15 bg-navy-soft text-sm font-semibold text-orange-brand md:h-12 md:w-12 md:text-base"
               >
                 {String(i + 1).padStart(2, "0")}
               </span>
@@ -369,7 +369,7 @@ function DeliverablesSection({ industry }: { industry: Industry }) {
             >
               <span
                 aria-hidden="true"
-                className="bg-gradient-brand absolute left-0 top-0 h-full w-1 origin-top scale-y-0 transition-transform duration-300 group-hover:scale-y-100"
+                className="bg-orange-brand absolute left-0 top-0 h-full w-1 origin-top scale-y-0 transition-transform duration-300 group-hover:scale-y-100"
               />
               <h3 className="font-heading flex items-start gap-3 text-[1.15rem] font-semibold leading-snug text-ink">
                 {d.title}

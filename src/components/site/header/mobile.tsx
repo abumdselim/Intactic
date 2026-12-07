@@ -300,7 +300,7 @@ export function HeaderMobile({ pinned = false }: { pinned?: boolean }) {
             >
               <a
                 href="/contact"
-                className="bg-gradient-brand hidden items-center gap-2 rounded-full px-4 py-2 text-[13px] font-semibold text-navy-deep transition-transform duration-200 hover:scale-[1.03] sm:inline-flex"
+                className="bg-orange-brand hidden items-center gap-2 rounded-full px-5 py-2.5 text-[14px] font-bold text-black transition-transform duration-200 hover:scale-[1.03] sm:inline-flex"
               >
                 <TrailArrow className="h-2.5 w-[22px]" />
                 Contact us
@@ -448,7 +448,7 @@ export function HeaderMobile({ pinned = false }: { pinned?: boolean }) {
                               <a
                                 href={at(link.href)}
                                 onClick={close}
-                                className="font-heading flex-1 text-[1.5rem] font-medium leading-tight text-ink transition-all duration-200 hover:text-amber-brand active:opacity-70 sm:text-3xl"
+                                className="font-heading flex-1 text-[1.5rem] font-medium leading-tight text-ink transition-all duration-200 hover:text-orange-brand active:opacity-70 sm:text-3xl"
                               >
                                 {link.label}
                               </a>
@@ -507,13 +507,13 @@ export function HeaderMobile({ pinned = false }: { pinned?: boolean }) {
                                             onClick={close}
                                             className="group/item flex items-start gap-4 rounded-xl border-b border-ink/[0.07] px-3 py-3 transition-colors last:border-0 hover:bg-ink/[0.04]"
                                           >
-                                            <span className="mt-0.5 shrink-0 text-ink/40 transition-colors duration-200 group-hover/item:text-amber-brand">
+                                            <span className="mt-0.5 shrink-0 text-ink/40 transition-colors duration-200 group-hover/item:text-orange-brand">
                                               <Icon className="h-5 w-5" />
                                             </span>
                                             <span className="min-w-0 flex-1">
                                               <span className="flex items-center gap-2.5 text-[15px] font-medium text-ink">
                                                 {child.label}
-                                                <TrailArrow className="h-2.5 w-[20px] shrink-0 text-ink/35 transition-colors duration-200 group-hover/item:text-amber-brand" />
+                                                <TrailArrow className="h-2.5 w-[20px] shrink-0 text-ink/35 transition-colors duration-200 group-hover/item:text-orange-brand" />
                                               </span>
                                               <span className="mt-1 block text-[13px] leading-snug text-ink/55">
                                                 {child.tagline}
@@ -542,7 +542,7 @@ export function HeaderMobile({ pinned = false }: { pinned?: boolean }) {
                     <a
                       href="/contact"
                       onClick={close}
-                      className="bg-gradient-brand inline-flex w-full items-center justify-center gap-2.5 rounded-full px-5 py-4 text-[15px] font-semibold text-navy-deep transition-transform duration-200 hover:scale-[1.02] active:scale-[0.99]"
+                      className="bg-orange-brand inline-flex w-full items-center justify-center gap-2.5 rounded-full px-5 py-4 text-[16px] font-bold text-black transition-transform duration-200 hover:scale-[1.02] active:scale-[0.99]"
                     >
                       <TrailArrow className="h-3 w-[24px]" />
                       Contact us
