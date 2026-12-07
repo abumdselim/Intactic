@@ -2656,3 +2656,45 @@ numbers (§2.1.3), no copied Musemind content.
 7. Keep this file updated (append to §4) after every accepted change —
    it is the living memory of the project. When typography was touched,
    update FONT_SYSTEM.md in the SAME commit.
+
+## Work log 66 — Industries: ONE-PAGE SHELF on PC (client request, 2026-12-08)
+
+Client ask: "পিসি ভিউতে এই সসেকশনটা যেন এক পেজেই দেখা যায়" — in PC view the
+whole "Personalized for every industry" section must be visible on ONE page
+(heading + intro + all 8 cells inside one screen, no intra-section scroll).
+
+Implementation — everything ≥1200px (the client's own 4-column PC floor,
+unchanged) lives in ONE unlayered media block in globals.css so the values
+beat the layered Tailwind utilities deterministically:
+
+1. **Shell = 100svh flex column** (`.industries-shell`, new class on the
+   section's inner container alongside `flex flex-col`): `height: 100svh`
+   (browsers without svh keep the old auto flow) capped `max-height: 1200px`
+   so very tall monitors get proportioned cells instead of stretched ones;
+   `padding-top: 92px` clears the floating pill header (fixed h-16 = 64px +
+   breathing room — the heading is never tucked under it when the section
+   top aligns to the viewport top) and `padding-bottom: 40px` closes the
+   bottom. Old paddings (py-24/md:py-32) keep serving <1200px untouched.
+2. **Grid absorbs the leftover viewport height**: `flex: 1 1 0%` +
+   `min-height: 0` + `grid-template-rows: repeat(2, minmax(0, 1fr))` +
+   `margin-top: 40px` — the shelf always fills the screen edge-to-edge at
+   ANY desktop window height (minmax(0,1fr) rows shrink, so nothing can
+   ever overflow the fixed shell; content-driven growth is impossible).
+3. **Cells drop the 4/5 portrait aspect for h-full** (`.industry-cell:
+   aspect-ratio: auto; height: 100%`) — artwork (object-cover, top-anchored,
+   subject never crops), veil and copy reflow to the row height. Names /
+   Explore / paddings keep the approved Tailwind ramp; the "+" lattice,
+   hover motion and entrance choreography are untouched.
+
+Below 1200px NOTHING changed (verified: 390 = 4 rows py-24, 768/1024 = 4
+rows md:py-32, same cell sizes as before this log).
+
+QA (dev server, Chromium probe scripts/probe_industries_onepage.py — kept
+out of the repo on purpose, the repo verifier is verify_live_redesign.py):
+1280×800 / 1366×768 / 1440×900 / 1920×1080 all measure section height ==
+viewport height exactly, last copy block bottom ≤ viewport bottom, 8 cells,
+0px horizontal overflow, zero console/page errors; 2560×1440 caps at 1200px
+≤ viewport. Screenshots reviewed at 1366/1440/2560 — the 2×4 shelf reads
+exactly like the client's reference image at every height. tsc clean (only
+the pre-existing examples/websocket scaffold errors), eslint clean, next
+build green.

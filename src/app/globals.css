@@ -290,6 +290,47 @@
   }
 }
 
+/* ── ONE-PAGE SHELF — ≥1200px (client request, 2026-12-08: "পিসি ভিউতে
+   এই সসেকশনটা যেন এক পেজেই দেখা যায়" — in PC view this whole section
+   must be visible on ONE page) ──
+   At the 4-column PC floor the section stops being a tall scrolling
+   canvas and becomes ONE viewport:
+   1. The shell (.industries-shell) is a flex column pinned to the
+      viewport height (100svh; browsers without svh keep the old
+      auto-height flow) and capped at 1200px so very tall monitors get
+      proportioned cells instead of stretched ones. padding-top: 92px
+      clears the floating pill header (fixed, h-16 → 64px + breathing
+      room) so the heading is never tucked under it when the section
+      top aligns to the viewport top; 40px closes the bottom.
+   2. The grid takes ALL leftover height (flex: 1, min-height: 0) and
+      splits it as two fr rows — the shelf always fills the screen
+      edge-to-edge, at any window height.
+   3. Cells drop their 4/5 portrait aspect for h-full: artwork
+      (object-cover, top-anchored — the subject never crops), veil and
+      copy reflow to the row height. Names/Explore/paddings stay the
+      approved Tailwind ramp.
+   Everything ≥1200 lives in ONE unlayered block so the values beat
+   the layered Tailwind utilities deterministically (same pattern as
+   the 4-column rule above). Below 1200px the section is untouched. */
+@media (min-width: 1200px) {
+  .industries-shell {
+    height: 100svh;
+    max-height: 1200px;
+    padding-top: 92px;
+    padding-bottom: 40px;
+  }
+  .industries-shell .industries-grid {
+    margin-top: 40px;
+    flex: 1 1 0%;
+    min-height: 0;
+    grid-template-rows: repeat(2, minmax(0, 1fr));
+  }
+  .industries-shell .industry-cell {
+    aspect-ratio: auto;
+    height: 100%;
+  }
+}
+
 /* ── Industries grid — "+" SHELF-LATTICE system (client redesign,
    2026-12-08, refinement of the line pass: "বক্স ডীজাইনের বদলে… + চিহ্নের
    অনুকরণে শেলফ স্ট্র্যাকচার ডীজাইন জাস্ট সিম্পল + এর মত করে এর চার দিকে

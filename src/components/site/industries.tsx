@@ -46,6 +46,17 @@ import { INDUSTRIES, type Industry } from "./industries/data";
  *     shadows — geometry stays put, only light and 4px of travel.
  *   • entrance: fade + 16px rise per cell, 70ms stagger, once on
  *     scroll into view — fully disabled under prefers-reduced-motion.
+ *   • ONE-PAGE SHELF (client request, 2026-12-08: "পিসি ভিউতে এই
+ *     সসেকশনটা যেন এক পেজেই দেখা যায়" — in PC view the whole section
+ *     must be seen on ONE page): from the 1200px 4-column floor the
+ *     shell (.industries-shell) is a 100svh flex column — capped on
+ *     very tall monitors, padding-top clearing the floating pill
+ *     header — and the grid absorbs the leftover viewport height as
+ *     two fr rows while the cells drop their 4/5 aspect for h-full
+ *     (globals.css owns every ≥1200 value, unlayered, so the fit is
+ *     guaranteed at ANY desktop window height: heading, intro copy and
+ *     all 8 industries inside one screen, no intra-section scroll).
+ *     Below 1200px nothing changes.
  */
 
 /** Reveal ease — the site-wide butter curve (§2.1.4). */
@@ -182,7 +193,7 @@ export function Industries({ items = INDUSTRIES }: { items?: Industry[] }) {
       data-header-theme="dark"
       className="relative overflow-hidden bg-[#070b1a] text-white"
     >
-      <div className="relative mx-auto max-w-[1400px] px-5 py-24 md:px-10 md:py-32">
+      <div className="industries-shell relative mx-auto flex max-w-[1400px] flex-col px-5 py-24 md:px-10 md:py-32">
         {/* header block — display heading left, editorial copy right
             (unchanged copy and structure) */}
         <div className="grid items-end gap-8 md:grid-cols-[1.35fr_1fr] md:gap-12 lg:gap-16">
