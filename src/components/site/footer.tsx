@@ -71,32 +71,39 @@ function ColumnHeading({ children }: { children: string }) {
 }
 
 /**
- * One structured contact row of the corporate-grade "Get in touch" block
- * (client request, 2026-12-03): bare icon freed from its chip, quiet
- * tracked micro-label, bright value, hairline separators between rows.
+ * "Get in touch" block (client request, 2026-12-08: "মোবাইল এর সাথে
+ * ইমেইলের অংশটা নিয়ে যাবে অর্থাৎ দুটো থাকবে পাশাপাশি"): the
+ * phone and email rows sit SIDE BY SIDE as one two-column strip —
+ * tracked micro-label over a bright font-heading value, the pair split
+ * by a hairline vertical rule, closed by the /contact CTA under a
+ * hairline. Same corporate grammar as the rest of the block: bare icon
+ * beside the label, shadow-free, color-only hovers.
  */
-function ContactRow({
+function ContactCell({
   label,
   Icon,
+  href,
   children,
-  first = false,
+  divider = false,
 }: {
   label: string;
   Icon: (props: { className?: string }) => React.ReactNode;
+  href: string;
   children: React.ReactNode;
-  first?: boolean;
+  divider?: boolean;
 }) {
   return (
-    <div
-      className={
-        first ? "pb-5" : "border-t border-white/10 py-5"
-      }
-    >
+    <div className={divider ? "border-l border-white/10 pl-6 sm:pl-8" : "pr-6 sm:pr-8"}>
       <p className="flex items-center gap-2 text-[11px] font-medium uppercase tracking-[0.2em] text-white/85">
         <Icon className="h-3.5 w-3.5" />
         {label}
       </p>
-      <div className="mt-1.5">{children}</div>
+      <a
+        href={href}
+        className="mt-2.5 inline-block font-heading text-[15px] font-medium leading-snug text-white transition-colors hover:text-amber-brand"
+      >
+        {children}
+      </a>
     </div>
   );
 }
@@ -108,8 +115,8 @@ export function Footer() {
   // were live before the panel existed if the context is ever absent.
   const ctx = useSettings();
   const email = ctx?.email ?? "hello@intactic.net";
-  const phoneFooter = ctx?.phoneFooter ?? "+880 1410 788786";
-  const phoneFooterHref = ctx?.phoneFooterHref ?? "tel:+8801410788786";
+  const phoneFooter = ctx?.phoneFooter ?? "096 7879 1213";
+  const phoneFooterHref = ctx?.phoneFooterHref ?? "tel:09678791213";
   // socials list: the email entry follows the admin setting
   const socials = SOCIALS.map((s) =>
     s.href.startsWith("mailto:")
@@ -161,16 +168,18 @@ export function Footer() {
               ))}
             </div>
 
-            {/* company profile — client request, 2026-12-03 (this turn):
-                the neon yellow disc goes SMALLER (h-11 ≈ 44px, icon 18px,
-                down from h-14 ≈ 56px) and carries NO shadow at any state
-                — flat brand-yellow circle, hairline of nothing else. */}
+            {/* company profile — client request, 2026-12-08 (this turn):
+                the neon-yellow disc is retired; the download disc now
+                carries the brand AMBER (--amber-brand #f5a524 — the same
+                token the link hovers and the industry Explore accents
+                use), navy-deep glyph. Still h-11 ≈ 44px, still flat and
+                shadow-free at every state. */}
             <a
               href="/company-profile.pdf"
               download
               className="group mt-8 inline-flex items-center gap-4"
             >
-              <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-[#fffc00] text-navy-deep shadow-none transition-transform duration-200 group-hover:scale-[1.05] group-active:scale-[0.97]">
+              <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-amber-brand text-navy-deep shadow-none transition-transform duration-200 group-hover:scale-[1.05] group-active:scale-[0.97]">
                 <IconDownload className="h-[18px] w-[18px]" />
               </span>
               <span className="leading-tight">
@@ -219,36 +228,29 @@ export function Footer() {
             </div>
           </div>
 
-          {/* contact — corporate grade (client request, 2026-12-03):
-              chip boxes removed, icons bare next to tracked micro-labels,
-              hairline-separated rows, closing with the /contact CTA.
-              Update (client request, 2026-12-03, log 41→44): the hotline
-              moves BACK UNDER the "Get in touch" heading — as the FIRST
-              structured row of the block ("Call us", mirroring the
-              approved "Email us" row spec: bare icon, tracked micro-label,
-              bright value, hairline separators). */}
+          {/* contact — corporate grade (client request, 2026-12-08):
+              phone + email SIDE BY SIDE under the heading (two-column
+              strip split by a hairline vertical rule), closing with the
+              /contact CTA under a hairline. The hotline reads in the
+              client's local display format — "096 7879 1213". */}
           <div>
             <ColumnHeading>Get in touch</ColumnHeading>
-            <div className="mt-6 flex flex-col">
-              <ContactRow label="Call us" Icon={IconPhone} first>
-                <a
-                  href={phoneFooterHref}
-                  className="tabular-clock font-heading block text-[15px] font-medium text-white transition-colors hover:text-amber-brand"
-                >
-                  {phoneFooter}
-                </a>
-              </ContactRow>
-              <ContactRow label="Email us" Icon={IconMail}>
-                <a
-                  href={`mailto:${email}`}
-                  className="font-heading block text-[15px] font-medium text-white transition-colors hover:text-amber-brand"
-                >
-                  {email}
-                </a>
-              </ContactRow>
+            <div className="mt-7 grid grid-cols-2 border-t border-white/10 pt-6">
+              <ContactCell label="Call us" Icon={IconPhone} href={phoneFooterHref}>
+                <span className="tabular-clock">{phoneFooter}</span>
+              </ContactCell>
+              <ContactCell
+                label="Email us"
+                Icon={IconMail}
+                href={`mailto:${email}`}
+                divider
+              >
+                {email}
+              </ContactCell>
+            </div>
 
               {/* corporate conversion path — the one action of the block */}
-              <div className="border-t border-white/10 pt-5">
+              <div className="border-t border-white/10 pt-6">
                 <a
                   href="/contact"
                   className="group font-heading inline-flex items-center gap-2.5 text-[15px] font-semibold text-white transition-colors hover:text-amber-brand"
@@ -257,7 +259,6 @@ export function Footer() {
                   <TrailArrow className="h-2.5 w-[20px] transition-transform duration-200 group-hover:translate-x-1" />
                 </a>
               </div>
-            </div>
           </div>
         </div>
 

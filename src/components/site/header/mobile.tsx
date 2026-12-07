@@ -47,7 +47,11 @@ const HIDE_SPRING = { type: "spring", stiffness: 320, damping: 34, mass: 0.9 } a
    3. FILL LEADS, CONTENTS FOLLOW on birth (fill materializes with the
       crisp 0.2s expo-out; contents flip after a 0.05s head start so they
       stay max-contrast white until the fill is arriving). All tweens are
-      monotonic — no spring asymptote, no lingering semi-state. */
+      monotonic — no spring asymptote, no lingering semi-state.
+   4. Same rule on INVERSION (smoothness audit, 2026-12-08): the fill
+      crossfades 0.22s expo-out while the contents trail by 50ms — the
+      old simultaneous inversion crossed at mid-gray-on-mid-gray (~100ms
+      contrast dip exactly when the eye watches the pill recolor). */
 const EXPO_OUT = [0.22, 1, 0.36, 1] as const;
 /** birth: fill materializes crisp (the approved "no latency" snap) */
 const SHELL_BIRTH = { duration: 0.2, ease: EXPO_OUT } as const;
@@ -58,8 +62,11 @@ const SHELL_DEATH = { duration: 0.22, ease: [0.4, 0, 0.2, 1] as const };
 const CONTENTS_DEATH = { duration: 0.14, ease: EXPO_OUT } as const;
 /** contents colors on birth (free → pill): let the fill arrive first */
 const CONTENTS_BIRTH = { duration: 0.14, ease: EXPO_OUT, delay: 0.05 } as const;
-/** contents colors on inversion (ink pill ↔ white pill, opaque↔opaque) */
+/** contents colors on inversion (ink pill ↔ white pill, opaque↔opaque) —
+    fill leads, contents follow (mirrored from desktop.tsx, audit
+    2026-12-08): no mid-inversion contrast dip */
 const CONTENTS_INVERT = { duration: 0.22, ease: EXPO_OUT } as const;
+const CONTENTS_INVERT_FOLLOW = { duration: 0.17, ease: EXPO_OUT, delay: 0.05 } as const;
 
 /**
  * Mobile header — the adaptive pill (client request, 2026-12):
@@ -131,7 +138,7 @@ export function HeaderMobile({ pinned = false }: { pinned?: boolean }) {
         ? CONTENTS_DEATH // pill → free: contents lead the dissolving fill
         : from === 0
           ? CONTENTS_BIRTH // free → pill: fill arrives, then colors flip
-          : CONTENTS_INVERT; // ink ↔ white while scrolled
+          : CONTENTS_INVERT_FOLLOW; // ink ↔ white: fill leads, contents follow
     const controls = animate(mood, moodTarget, t);
     return () => controls.stop();
   }, [moodTarget, reduced, mood]);

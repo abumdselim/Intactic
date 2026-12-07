@@ -130,8 +130,8 @@ export const SETTINGS_DEFAULTS: SiteSettings = {
   phonePrimaryHref: CONTACT.phonePrimaryHref,
   phoneSecondary: CONTACT.phoneSecondary,
   phoneSecondaryHref: CONTACT.phoneSecondaryHref,
-  phoneFooter: "+880 1410 788786",
-  phoneFooterHref: "tel:+8801410788786",
+  phoneFooter: "096 7879 1213",
+  phoneFooterHref: "tel:09678791213",
   locations: CONTACT.locations,
 };
 

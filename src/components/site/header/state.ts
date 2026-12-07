@@ -58,9 +58,21 @@ function onScroll() {
   } else if (y <= 104) {
     // never hide while the pill is still being born / near the fold
     nextHidden = false;
-  } else if (dy > 2) {
+  } else if (dy > 1) {
+    // Smoothness audit (client request, 2026-12-08: "এতো বেশি সেন্সিটিভ
+    // হবে এটা যেনো আলতো স্ক্রল আপ ডাউনেই... ট্রাঞ্জেকশন খুব স্মুথলি
+    // চেইঞ্জ করে নেয়"): the intent threshold drops 2px → 1px per event.
+    // Scroll events are frame-coalesced by the browser (and Lenis fires
+    // exactly one per frame), so `dy` IS the per-frame travel — the
+    // lightest real flick (≈1.5px/frame) now registers as intent, while
+    // sub-pixel jitter (dy < 1) still can't fire a false hide/show.
+    // The handler stays SYNCHRONOUS on purpose: scroll events are
+    // dispatched after rAF callbacks in the frame lifecycle, so a rAF
+    // deferral would push every decision a full frame late (and rAF can
+    // be suspended during iOS momentum scroll — the hide/show would
+    // freeze until the coast ends).
     nextHidden = true;
-  } else if (dy < -2) {
+  } else if (dy < -1) {
     nextHidden = false;
   }
 

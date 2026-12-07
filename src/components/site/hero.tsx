@@ -2,8 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import { ChevronDown, IconRatingBadge, IconStarPremium, TrailArrow } from "./icons";
-import { cn } from "@/lib/utils";
+import { ChevronDownBold, TrailArrow } from "./icons";
 
 /**
  * Hero background — Musemind-style flowing light ribbon.
@@ -337,35 +336,51 @@ function ExploreProducts() {
   );
 }
 
-/** 4.9 client-rating block — inline next to the CTA on sm+, pinned above
- *  the meta bar on phones (client request), and the PC cluster directly
- *  under the headline at md+ (client-marked arrangement, 2026-12).
- *  2026-12-03 restyle (client request): professional medallion icon +
- *  premium star glyphs in the client's neon #fffc00; the caption sits in
- *  the regular body font. */
-function RatingBlock({ className }: { className?: string }) {
+/** Trust marquee (client request, 2026-12-08: "হিরোতে যেখানে 4.9 দিয়ে
+ *  রিভিউ দেখানো হচ্ছে সেটা এভাবে না করে সেখানে একটা অটো স্লাইড
+ *  টাইপ স্ক্রলার থাকবে"): the 4.9 rating block is retired — a
+ *  continuously auto-scrolling ticker strip of the client's six trust
+ *  points takes its seat at the fold (the slot the phone rating was
+ *  pinned to, now on EVERY device). Spelling per client copy, corrected:
+ *  "SATUSFSCTION GURRENTY" → "Satisfaction Guarantee".
+ *  Mechanics: two identical sets ride one flex track animated by a pure
+ *  CSS transform (compositor-only — zero main-thread work, butter on
+ *  every refresh rate); each item carries its own right margin, so the
+ *  -50% loop lands EXACTLY one set wide — a seamless right-to-left
+ *  drift with even spacing, never a jump. The amber pixel diamond
+ *  between items echoes the brand mark. Like the rotating headline
+ *  (client directive, 2026-12), the marquee is a LIVING element of the
+ *  hero and runs on every device — it does not freeze under
+ *  prefers-reduced-motion (the client's own PC runs with that setting
+ *  on). Screen readers get the six claims as a quiet list instead of
+ *  the moving track.
+ */
+const MARQUEE_ITEMS = [
+  "100% Satisfaction Guarantee",
+  "AI-Driven Faster Development",
+  "Top 1% Talent in the Team",
+  "4 Live Products in Production",
+  "8 Industries Focus",
+  "Covering Almost Every Stack",
+] as const;
+
+function HeroMarquee() {
   return (
-    <a
-      href="#work"
-      className={cn("group items-center gap-3", className)}
-    >
-      <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-white/20 transition-colors group-hover:border-[#fffc00]/60">
-        <IconRatingBadge className="h-5 w-5 text-[#fffc00]" />
-      </span>
-      <span className="text-left leading-tight">
-        <span className="flex items-center gap-1.5 font-heading text-lg font-semibold">
-          4.9
-          <span className="flex gap-0.5 text-[#fffc00]" aria-label="4.9 out of 5 stars">
-            {Array.from({ length: 5 }).map((_, i) => (
-              <IconStarPremium key={i} className="h-3.5 w-3.5" />
-            ))}
+    <div className="hero-marquee" aria-label="Why teams choose Intactic">
+      <ul className="sr-only">
+        {MARQUEE_ITEMS.map((item) => (
+          <li key={item}>{item}</li>
+        ))}
+      </ul>
+      <div className="hero-marquee-track" aria-hidden="true">
+        {[...MARQUEE_ITEMS, ...MARQUEE_ITEMS].map((item, i) => (
+          <span key={i} className="hero-marquee-item">
+            <span className="hero-marquee-dot" />
+            {item}
           </span>
-        </span>
-        <span className="text-xs text-white/75">
-          Average client rating, 2024–2026
-        </span>
-      </span>
-    </a>
+        ))}
+      </div>
+    </div>
   );
 }
 
@@ -382,14 +397,15 @@ export function Hero() {
         {/* content group — vertically centered between header and bottom
             stack. Client request (2026-12-03): on MOBILE the group sits a
             touch higher (a light -24px lift, + the taller CTA stack already
-            re-centers it upward); PC geometry is untouched. */}
+            re-centers it upward); PC geometry is untouched. 2026-12-08: the
+            4.9 rating left both clusters — the CTAs stand alone under the
+            headline and the trust marquee owns the fold below. */}
         <div className="my-auto flex -translate-y-6 flex-col md:translate-y-0">
           <RotatingHeadline />
 
-          {/* PC cluster (client-marked, 2026-12): rating + CTA sit directly
+          {/* PC cluster (client-marked, 2026-12): the CTA pair sits directly
               under the headline, left-aligned in the same column. PC-only
-              (`md:flex`) — the mobile rhythm below is untouched by this
-              move. 2026-12-03: "Explore our products" joins BESIDE
+              (`md:flex`). 2026-12-03: "Explore our products" joins BESIDE
               "Talk to us" (client request) as the gradient sibling. */}
           <motion.div
             variants={fadeUp}
@@ -398,15 +414,13 @@ export function Hero() {
             custom={2}
             className="hidden items-center gap-x-8 md:mt-10 md:flex"
           >
-            <RatingBlock className="flex" />
             <TalkToUs />
             <ExploreProducts />
           </motion.div>
 
-          {/* CTA row — phones & tablets only (md:hidden): Talk to us under
-              the headline (rating beside it from sm up), and "Explore our
-              products" directly UNDER Talk to us (client request,
-              2026-12-03). */}
+          {/* CTA stack — phones & tablets only (md:hidden): Talk to us
+              under the headline, "Explore our products" directly UNDER it
+              (client request, 2026-12-03). */}
           <motion.div
             variants={fadeUp}
             initial="hidden"
@@ -414,44 +428,43 @@ export function Hero() {
             custom={1}
             className="mt-8 flex flex-col items-start gap-5 sm:mt-10 md:hidden"
           >
-            <div className="flex flex-wrap items-center gap-x-6 gap-y-5 sm:gap-y-4">
-              <TalkToUs />
-              <RatingBlock className="hidden sm:flex" />
-            </div>
+            <TalkToUs />
             <ExploreProducts />
           </motion.div>
         </div>
 
-        {/* rating pinned just above the meta bar on phones (client request) */}
+        {/* trust marquee — pinned just above the fold bar (the old
+            phone-rating slot, now on EVERY device); the 4.9 review block
+            it replaces lived in the PC CTA cluster / above this bar on
+            phones (client request, 2026-12-08) */}
         <motion.div
           variants={fadeUp}
           initial="hidden"
           animate="show"
           custom={2}
-          className="flex justify-center pb-1 sm:hidden"
+          className="pb-1"
         >
-          <RatingBlock className="flex" />
+          <HeroMarquee />
         </motion.div>
 
-        {/* bottom meta bar — pinned to the fold; centered on mobile, spread
-            on larger screens. PC (client-marked, 2026-12): Scroll down lives
-            on the RIGHT. 2026-12-03 (client request): the "Globally based"
-            line is REMOVED on PC (md+) — it now lives only in the
-            tablet band (sm–md); phones never showed it. */}
-        <div className="flex items-center justify-center gap-2.5 pb-5 pt-6 sm:justify-between md:flex-row-reverse md:pt-10">
+        {/* bottom fold bar — the scroll cue: a BOLD chevron only, dead
+            center on every device (client request, 2026-12-08: the
+            "Scroll down" text is retired); the tablet-band locations line
+            sits centered UNDER it. The click still rides the butter
+            anchor-glide to #capabilities. */}
+        <div className="flex flex-col items-center gap-4 pb-5 pt-6 md:pt-10">
           <a
             href="#capabilities"
-            className="group flex items-center gap-2.5 font-heading text-sm text-white transition-colors hover:text-[#fffc00] md:text-[15px]"
+            aria-label="Scroll to capabilities"
+            className="group flex items-center justify-center text-[#fffc00] transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-0.5"
           >
-            Scroll down
-            {/* gentle up-down bounce on the dropdown glyph */}
+            {/* gentle up-down bounce on the bold glyph */}
             <motion.span
               aria-hidden="true"
               animate={{ y: [0, 5, 0] }}
               transition={{ repeat: Infinity, duration: 1.5, ease: "easeInOut" }}
-              className="text-[#fffc00]"
             >
-              <ChevronDown className="h-4 w-4 md:h-[18px] md:w-[18px]" />
+              <ChevronDownBold className="h-[22px] w-[22px] md:h-6 md:w-6" />
             </motion.span>
           </a>
           <span className="hidden text-[11px] font-medium uppercase tracking-[0.18em] text-white/90 sm:inline md:hidden">

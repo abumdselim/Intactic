@@ -350,6 +350,25 @@ export function ChevronDown({ className }: IconProps) {
   );
 }
 
+/** Chevron down, BOLD — the hero fold cue (client request, 2026-12-08:
+ *  "শুধু ডাউন এরো থাকবে তবে আরো বোল্ড হয়ে একদম ঠিক মাঝখানে"). The same
+ *  24-box geometry as ChevronDown at a heavy 2.6 stroke — one confident
+ *  mark that reads instantly at the exact center of the hero's bottom
+ *  bar, with no text beside it. */
+export function ChevronDownBold({ className }: IconProps) {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true" className={cn("h-[22px] w-[22px]", className)}>
+      <path
+        d="m5.5 9 6.5 6 6.5-6"
+        stroke="currentColor"
+        strokeWidth="2.6"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </svg>
+  );
+}
+
 /** Phone — handset device with a pixel home key. */
 export function IconPhone({ className }: IconProps) {
   return (

@@ -381,29 +381,13 @@
   transform: scale(1.04);
 }
 
-/* Explore-more pill — outlined at rest; on hover/focus it wipes solid
-   WHITE left-to-right (via background-size) and the text + TrailArrow
-   flip to the brand's dark navy --navy (the arrow is currentColor, so
-   it follows the text); client refinement (2026-12-03: "প্রত্যেকটা
-   Explore more বাটনে হোভার আসবে সাদা... ভেতরের টেক্সট এর এরো টা
-   আমাদের ব্রান্ড কালার ডার্ক নেভিব্লু তে হবে") — no per-card
-   warm/cool fill anymore; the arrow also slides 4px */
-.industry-card .explore-pill {
-  background-image: linear-gradient(93deg, #ffffff, #ffffff);
-  background-repeat: no-repeat;
-  background-position: left;
-  background-size: 0% 100%;
-  transition:
-    background-size 0.3s cubic-bezier(0.22, 1, 0.36, 1),
-    border-color 0.25s ease,
-    color 0.25s ease;
-}
-.industry-card:hover .explore-pill,
-.industry-card:focus-visible .explore-pill {
-  background-size: 100% 100%;
-  border-color: transparent;
-  color: var(--navy);
-}
+/* Explore link — client refinement (2026-12-08: "এক্সপ্লোর বাটন টা বক্স
+   ছাড়া কমলা বা আম্বার কালারে থাকবে"): the outlined pill box and its
+   solid-white wipe are RETIRED — the affordance is a bare amber
+   text+arrow link (color lives in industries.tsx, text-amber-brand =
+   --amber-brand #f5a524, the same token as the footer link hovers and
+   the Company Profile disc). The only motion left is the house quiet
+   one: the TrailArrow's 4px slide when the card is hovered/focused. */
 .industry-card .explore-pill svg {
   transition: transform 0.25s ease;
 }
@@ -445,6 +429,76 @@
 .hero-ghost-pill:hover svg,
 .hero-ghost-pill:focus-visible svg {
   transform: translateX(4px);
+}
+
+/* ── Hero trust marquee (client request, 2026-12-08: the 4.9 rating is
+   retired for an auto-scrolling ticker of trust points, right-to-left)
+   ────────────────────────────────────────────────────────────────────
+   One flex track carries TWO identical sets; a pure CSS transform
+   animation translates it -50% on an infinite linear loop — compositor
+   only, zero main-thread work per frame, butter at any refresh rate.
+   Spacing discipline: each item owns its trailing margin (not a track
+   gap), so one set + its margins is EXACTLY half the track and the
+   -50% wrap lands perfectly seamless with even spacing. The strip fades
+   out at both edges (mask), never clipping an item mid-glyph in the
+   visible center. Per the client's standing hero directive (2026-12),
+   this is a LIVING hero element and runs on every device — it does NOT
+   pause under prefers-reduced-motion (the client's own PC runs with
+   that OS setting on and every hero animation must keep moving). */
+.hero-marquee {
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(
+    90deg,
+    transparent 0%,
+    #000 9%,
+    #000 91%,
+    transparent 100%
+  );
+  mask-image: linear-gradient(
+    90deg,
+    transparent 0%,
+    #000 9%,
+    #000 91%,
+    transparent 100%
+  );
+}
+.hero-marquee-track {
+  display: flex;
+  width: max-content;
+  animation: hero-marquee-scroll 42s linear infinite;
+  will-change: transform;
+  backface-visibility: hidden;
+}
+@keyframes hero-marquee-scroll {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+/* one ticker item — tracked uppercase micro-label (FONT_SYSTEM.md), the
+   amber pixel diamond leading each entry; margin-right (not gap) keeps
+   the loop math exact and the rhythm even across the wrap seam */
+.hero-marquee-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  margin-right: 56px;
+  font-family: var(--font-heading);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: rgba(255, 255, 255, 0.88);
+}
+.hero-marquee-dot {
+  width: 5px;
+  height: 5px;
+  flex: none;
+  transform: rotate(45deg);
+  background-color: var(--amber-brand);
 }
 
 /* prefers-reduced-motion — no lift, no zoom, no pill slide (the accent

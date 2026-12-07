@@ -40,7 +40,9 @@ const HIDE_SPRING = { type: "spring", stiffness: 320, damping: 34, mass: 0.9 } a
    3. FILL LEADS, CONTENTS FOLLOW on birth: the fill materializes crisp
       (0.2s expo-out) and the contents flip 0.05s later, staying
       max-contrast white until the fill is arriving. Inversions (ink ↔
-      white, opaque ↔ opaque) ride a plain 0.22s expo-out crossfade. */
+      white, opaque ↔ opaque) follow the SAME rule (audit 2026-12-08):
+      the fill crossfades 0.22s expo-out while the contents trail it by
+      50ms — no mid-gray-on-mid-gray dip mid-inversion. */
 const EXPO_OUT = [0.22, 1, 0.36, 1] as const;
 /** birth: fill materializes crisp (the approved "no latency" snap) */
 const SHELL_BIRTH = { duration: 0.2, ease: EXPO_OUT } as const;
@@ -51,8 +53,18 @@ const SHELL_DEATH = { duration: 0.22, ease: [0.4, 0, 0.2, 1] as const };
 const CONTENTS_DEATH = { duration: 0.14, ease: EXPO_OUT } as const;
 /** contents colors on birth (free → pill): let the fill arrive first */
 const CONTENTS_BIRTH = { duration: 0.14, ease: EXPO_OUT, delay: 0.05 } as const;
-/** contents colors on inversion (ink pill ↔ white pill, opaque↔opaque) */
+/** contents colors on inversion (ink pill ↔ white pill, opaque↔opaque) —
+    smoothness audit, 2026-12-08 (client: "কালার চেইঞ্জিং ফিচারটার
+    স্মুথনেস নিয়ে কোনো রকম আপোষ করা চলবে না"): the contents now
+    FOLLOW the fill by 50ms (the birth rule, applied to inversions).
+    Simultaneous tweens crossed at mid-gray-on-mid-gray — a ~100ms
+    contrast dip right when the eye is watching the pill change color.
+    With the stagger the contents hold their OLD color while the fill
+    is already arriving, then flip fast (0.17s) onto the near-settled
+    fill — near-max contrast at every point of the inversion, and the
+    perceived motion reads as one continuous hand-off, not a cross. */
 const CONTENTS_INVERT = { duration: 0.22, ease: EXPO_OUT } as const;
+const CONTENTS_INVERT_FOLLOW = { duration: 0.17, ease: EXPO_OUT, delay: 0.05 } as const;
 
 /**
  * PC header — the adaptive pill, same system as mobile (client request):
@@ -132,7 +144,7 @@ export function HeaderDesktop({ pinned = false }: { pinned?: boolean }) {
         ? CONTENTS_DEATH // pill → free: contents lead the dissolving fill
         : from === 0
           ? CONTENTS_BIRTH // free → pill: fill arrives, then colors flip
-          : CONTENTS_INVERT; // ink ↔ white while scrolled
+          : CONTENTS_INVERT_FOLLOW; // ink ↔ white: fill leads, contents follow
     const controls = animate(mood, moodTarget, t);
     return () => controls.stop();
   }, [moodTarget, reduced, mood]);

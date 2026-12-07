@@ -74,6 +74,15 @@ function compute() {
 }
 
 function onScroll() {
+  // Smoothness audit (2026-12-08): this handler stays SYNCHRONOUS on
+  // purpose. Scroll events are frame-coalesced by the browser (and Lenis
+  // dispatches exactly one per rAF), so the band test below already runs
+  // at most once per frame — a rAF deferral would only push the pill's
+  // theme decision a full frame LATE (scroll events fire after rAF
+  // callbacks in the frame lifecycle), and rAF can be suspended during
+  // iOS momentum scroll, which would freeze the color inversion until
+  // the coast ends. The ~15 getBoundingClientRect reads are the honest
+  // once-per-frame cost of a correct, always-fresh inversion.
   compute();
 }
 

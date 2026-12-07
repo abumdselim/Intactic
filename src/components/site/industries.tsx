@@ -44,6 +44,12 @@ import { INDUSTRIES, type Industry } from "./industries/data";
  *     the text + arrow in the brand's dark navy (--navy); the
  *     two-line blurb locks to regular weight in bright full white
  *     (text-white, not /68)
+ *   • 2026-12-08 refinement (client: "শুধু ইন্ডাস্ট্রি গুলোর নাম
+ *     দেখাবে আরো বড় করে"): the two-line blurb is RETIRED — the
+ *     industry name alone carries the card, set a step larger
+ *     (17→26px across the ramp); the Explore affordance becomes a
+ *     BARE amber text+arrow (no box, no wipe) — the brand's
+ *     quiet-link grammar, with the 4px arrow slide on card hover
  *   • entrance: fade + 16px rise per card, 70ms stagger, once on
  *     scroll into view — fully disabled under prefers-reduced-motion
  */
@@ -165,18 +171,14 @@ function IndustryCard({ ind, index }: { ind: Industry; index: number }) {
           className="absolute inset-x-0 bottom-0 h-[62%] bg-gradient-to-t from-[#050A18]/95 via-[#050A18]/55 to-[#050A18]/20 md:h-[44%] md:from-[#050A18]/80 md:via-transparent md:to-transparent"
         />
 
-        {/* copy — pinned to the card's navy fade zone; scales down in
-            lock-step with the narrow 2-up phone cards (15px title /
-            11px blurb / compact pill + padding) and returns to the
-            approved PC sizes from md up (≥1200 = the 4-up grid) */}
+        {/* copy — pinned to the card's navy fade zone; NAME ONLY
+            (client request, 2026-12-08: the blurb is gone, the title is a
+            step larger) over the bare amber Explore link */}
         <div className="absolute inset-x-0 bottom-0 z-10 p-3.5 md:p-5 xl:p-6">
-          <h3 className="font-heading text-[15px] font-semibold leading-tight tracking-tight text-white md:text-[19px] xl:text-[21px]">
+          <h3 className="font-heading text-[17px] font-semibold leading-tight tracking-tight text-white md:text-[21px] xl:text-[26px]">
             {ind.name}
           </h3>
-          <p className="mt-1.5 line-clamp-2 max-w-[30ch] text-[11px] font-normal leading-[1.5] text-white md:mt-2 md:text-[13px]">
-            {ind.cardBlurb}
-          </p>
-          <span className="explore-pill mt-2.5 inline-flex w-fit items-center gap-2 rounded-full border border-white/35 px-3 py-1 text-[11px] font-semibold tracking-wide text-white md:mt-4 md:px-4 md:py-1.5 md:text-[13px]">
+          <span className="explore-pill mt-3 inline-flex w-fit items-center gap-2 text-[11px] font-semibold tracking-wide text-amber-brand md:mt-4 md:text-[13px]">
             Explore more
             <TrailArrow className="h-2 w-3 md:h-2.5 md:w-[18px]" />
           </span>
@@ -219,7 +221,7 @@ export function Industries({ items = INDUSTRIES }: { items?: Industry[] }) {
             whileInView="show"
             viewport={{ once: true, margin: "-80px" }}
             custom={1}
-            className="max-w-[46ch] leading-relaxed text-white/65"
+            className="max-w-[46ch] font-light leading-relaxed text-white"
           >
             Different industries bring different users, workflows,
             regulations and business models. Our approach adapts to your
