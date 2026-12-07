@@ -120,6 +120,19 @@ const CONTENTS_INVERT_FOLLOW = { duration: 0.17, ease: EXPO_OUT, delay: 0.05 } a
  *   rhythm) — it reads as the pill birthing a panel, not a foreign
  *   overlay. Constant content height (min-h) so switching between
  *   3-row and 4-row menus never jumps.
+ * - BIRTH FROM THE PILL (client request, 2026-12-08: "ডিজাইনটা এমন হবে
+ *   যেন লিংকে হোভার গেলে ডিটেইল প্যানেলটা পিলের ভেতর থেকে বের হচ্ছে —
+ *   খুবই স্মুথ ফ্লোতে"): the panel no longer slides up from below — it
+ *   UNFOLDS out of the pill itself. A clip-path mask starts as a
+ *   pill-shaped sliver the size of the header bar itself (full card
+ *   width, ~16% tall, round 999px — the pill's own silhouette, tucked
+ *   1.5% under the pill's bottom edge to bridge the 6px air gap) and
+ *   expands on the header's butter glide to the full panel (the end
+ *   state's insets sit NEGATIVE so the card's soft shadow stays fully
+ *   painted once the mask settles — a 0%-inset clip would amputate it
+ *   forever). Content stays undistorted — the mask reveals, it never
+ *   squashes. Exit runs the same path in reverse (ease-in), so the
+ *   panel visibly retracts back INTO the pill. Reduced motion snaps.
  * - Childless entries (Home) hover to an underline only — no panel.
  * - a11y: triggers carry aria-haspopup/aria-expanded, the panel is a
  *   labelled region, Escape always closes, focus opens (keyboard users
@@ -404,12 +417,34 @@ export function HeaderDesktop({ pinned = false }: { pinned?: boolean }) {
           {activeLink && activeLink.children.length > 0 && (
             <motion.div
               key="mega-panel"
-              initial={{ opacity: 0, y: 10 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: 6 }}
-              transition={reduced ? { duration: 0 } : { duration: 0.28, ease: EASE }}
+              initial={{
+                clipPath: "inset(-1.5% 0% 84% 0% round 999px)",
+                opacity: 0,
+              }}
+              animate={{
+                clipPath: "inset(-8% -8% -25% -8% round 40px)",
+                opacity: 1,
+              }}
+              exit={{
+                clipPath: "inset(-1.5% 0% 84% 0% round 999px)",
+                opacity: 0,
+                transition: reduced
+                  ? { duration: 0 }
+                  : {
+                      clipPath: { duration: 0.3, ease: [0.4, 0, 1, 1] },
+                      opacity: { duration: 0.2, ease: "easeIn", delay: 0.05 },
+                    },
+              }}
+              transition={
+                reduced
+                  ? { duration: 0 }
+                  : {
+                      clipPath: { duration: 0.45, ease: EASE },
+                      opacity: { duration: 0.2, ease: "easeOut" },
+                    }
+              }
               className="absolute inset-x-0 top-full pt-1.5"
-              style={{ willChange: "transform, opacity" }}
+              style={{ willChange: "clip-path, opacity" }}
             >
               <div className="mx-auto max-w-[1400px] px-4 lg:px-6">
                 <div
