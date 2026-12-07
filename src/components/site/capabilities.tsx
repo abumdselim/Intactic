@@ -84,7 +84,7 @@ const reveal = {
 /* Stylized product mockup built purely with CSS — represents a client dashboard */
 function ProductMockup() {
   return (
-    <div className="relative hidden lg:block" aria-hidden="true">
+    <div className="relative hidden md:block" aria-hidden="true">
       <motion.div
         initial={{ opacity: 0, y: 40 }}
         whileInView={{ opacity: 1, y: 0 }}
@@ -244,7 +244,7 @@ export function Capabilities() {
     >
       <div className="noise-overlay" />
       <div className="relative mx-auto max-w-[1400px] px-5 py-24 md:px-10 md:py-32">
-        <div className="grid items-center gap-16 lg:grid-cols-2">
+        <div className="grid items-center gap-16 md:grid-cols-2">
           <div>
             <motion.h2
               variants={reveal}
@@ -322,7 +322,7 @@ export function Capabilities() {
         </div>
 
         {/* stats */}
-        <div className="mt-24 grid grid-cols-2 gap-4 md:mt-32 md:gap-5 lg:grid-cols-4">
+        <div className="mt-24 grid grid-cols-2 gap-4 md:mt-32 md:grid-cols-4 md:gap-5">
           {STATS.map((stat, i) => (
             <motion.div
               key={stat.label}

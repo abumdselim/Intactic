@@ -419,28 +419,30 @@ export function Hero() {
 
           {/* PC cluster (client-marked, 2026-12): the CTA pair sits directly
               under the headline, left-aligned in the same column. PC-only
-              (`md:flex`). 2026-12-03: "Explore our products" joins BESIDE
-              "Talk to us" (client request) as the gradient sibling. */}
+              — the device split is 640px (`sm`), client request
+              2026-12-08: "মোবাইলের চেয়ে বড় স্ক্রিনে পিসি ভিউ".
+              2026-12-03: "Explore our products" joins BESIDE "Talk to us"
+              (client request) as the sibling pill. */}
           <motion.div
             variants={fadeUp}
             initial="hidden"
             animate="show"
             custom={2}
-            className="hidden items-center gap-x-8 md:mt-10 md:flex"
+            className="mt-10 hidden items-center gap-x-8 sm:flex"
           >
             <TalkToUs />
             <ExploreProducts />
           </motion.div>
 
-          {/* CTA stack — phones & tablets only (md:hidden): Talk to us
-              under the headline, "Explore our products" directly UNDER it
-              (client request, 2026-12-03). */}
+          {/* CTA stack — phones only (sm:hidden): Talk to us under the
+              headline, "Explore our products" directly UNDER it (client
+              request, 2026-12-03). */}
           <motion.div
             variants={fadeUp}
             initial="hidden"
             animate="show"
             custom={1}
-            className="mt-8 flex flex-col items-start gap-5 sm:mt-10 md:hidden"
+            className="mt-8 flex flex-col items-start gap-5 sm:hidden"
           >
             <TalkToUs />
             <ExploreProducts />
@@ -463,9 +465,10 @@ export function Hero() {
 
         {/* bottom fold bar — the scroll cue: a BOLD chevron only, dead
             center on every device (client request, 2026-12-08: the
-            "Scroll down" text is retired); the tablet-band locations line
-            sits centered UNDER it. The click still rides the butter
-            anchor-glide to #capabilities. */}
+            "Scroll down" text is retired). The click still rides the
+            butter anchor-glide to #capabilities. The old tablet-band
+            locations line is retired with the band itself — the device
+            split moved to 640px, so the band no longer exists. */}
         <div className="flex flex-col items-center gap-4 pb-5 pt-6 md:pt-10">
           <a
             href="#capabilities"
@@ -481,9 +484,6 @@ export function Hero() {
               <ChevronDownBold className="h-[22px] w-[22px] md:h-6 md:w-6" />
             </motion.span>
           </a>
-          <span className="hidden text-[11px] font-medium uppercase tracking-[0.18em] text-white/90 sm:inline md:hidden">
-            Globally based — Dhaka · Singapore
-          </span>
         </div>
       </div>
     </section>

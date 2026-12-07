@@ -269,7 +269,7 @@ function ChallengesSection({ industry }: { industry: Industry }) {
           intro={industry.challengesIntro}
         />
 
-        <div className="mt-12 grid gap-5 sm:grid-cols-2 md:mt-16 lg:grid-cols-4 lg:gap-6">
+        <div className="mt-12 grid gap-5 sm:grid-cols-2 md:mt-16 md:grid-cols-4 md:gap-6">
           {industry.challenges.map((c) => {
             const Icon = INDUSTRY_ICONS[c.icon] ?? INDUSTRY_ICONS.PixelGrid;
             return (
@@ -361,7 +361,7 @@ function DeliverablesSection({ industry }: { industry: Industry }) {
           intro={industry.deliverablesIntro}
         />
 
-        <div className="mt-12 grid gap-5 sm:grid-cols-2 md:mt-16 lg:grid-cols-3 lg:gap-6">
+        <div className="mt-12 grid gap-5 sm:grid-cols-2 md:mt-16 md:grid-cols-3 md:gap-6">
           {industry.deliverables.map((d) => (
             <article
               key={d.title}
@@ -407,7 +407,7 @@ function CtaSection({ industry }: { industry: Industry }) {
                 "radial-gradient(closest-side, rgba(245,165,36,0.55), rgba(22,35,63,0))",
             }}
           />
-          <div className="relative grid items-center gap-10 lg:grid-cols-[1.4fr_1fr]">
+          <div className="relative grid items-center gap-10 md:grid-cols-[1.4fr_1fr]">
             <div>
               <h2 className="font-heading text-3xl font-semibold leading-[1.1] tracking-tight text-white md:text-[2.6rem]">
                 {industry.ctaTitle}

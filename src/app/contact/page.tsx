@@ -70,7 +70,7 @@ export default async function ContactPage() {
 
         {/* inquiry form + direct lines */}
         <section className="relative mx-auto max-w-[1200px] px-5 pb-20 md:px-10">
-          <div className="grid gap-8 lg:grid-cols-[1.55fr_1fr]">
+          <div className="grid gap-8 md:grid-cols-[1.55fr_1fr]">
             <ContactForm />
 
             <aside className="flex flex-col gap-4">

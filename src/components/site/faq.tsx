@@ -68,7 +68,7 @@ export function FAQ() {
     >
       <div className="noise-overlay" />
       <div className="relative mx-auto max-w-[1400px] px-5 py-24 md:px-10 md:py-32">
-        <div className="grid items-start gap-14 lg:grid-cols-[1.5fr_1fr] lg:gap-20">
+        <div className="grid items-start gap-14 md:grid-cols-[1.5fr_1fr] md:gap-14 lg:gap-20">
           {/* accordion column */}
           <div>
             <motion.h2
@@ -178,7 +178,7 @@ export function FAQ() {
             viewport={{ once: true, margin: "-60px" }}
             transition={{ duration: 0.7, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
             data-header-theme="dark"
-            className="relative overflow-hidden rounded-2xl bg-navy-deep p-7 text-white md:p-8 lg:sticky lg:top-28"
+            className="relative overflow-hidden rounded-2xl bg-navy-deep p-7 text-white md:p-8 md:sticky md:top-28"
           >
             {/* brand glow — the hero's aurora, miniaturized */}
             <div

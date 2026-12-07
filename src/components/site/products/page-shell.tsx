@@ -425,7 +425,7 @@ function ProofSection({ page }: { page: ProductsPageData }) {
           intro={page.proofIntro}
         />
 
-        <div className="mt-12 grid gap-5 sm:grid-cols-2 md:mt-16 lg:grid-cols-4 lg:gap-6">
+        <div className="mt-12 grid gap-5 sm:grid-cols-2 md:mt-16 md:grid-cols-4 md:gap-6">
           {page.proofs.map((c) => {
             const Icon = PROOF_ICONS[c.icon] ?? PixelGrid;
             return (
@@ -477,7 +477,7 @@ function CtaSection({ page }: { page: ProductsPageData }) {
                 "radial-gradient(closest-side, rgba(245,165,36,0.55), rgba(22,35,63,0))",
             }}
           />
-          <div className="relative grid items-center gap-10 lg:grid-cols-[1.4fr_1fr]">
+          <div className="relative grid items-center gap-10 md:grid-cols-[1.4fr_1fr]">
             <div>
               <h2 className="font-heading text-3xl font-semibold leading-[1.1] tracking-tight text-white md:text-[2.6rem]">
                 {page.ctaTitle}

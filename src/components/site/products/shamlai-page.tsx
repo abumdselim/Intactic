@@ -343,7 +343,7 @@ function FeatureBlock({
   flip: boolean;
 }) {
   return (
-    <article className="grid items-start gap-10 lg:grid-cols-[0.82fr_1.18fr] lg:gap-14">
+    <article className="grid items-start gap-10 md:grid-cols-[0.82fr_1.18fr] md:gap-10 lg:gap-14">
       {/* text column */}
       <div className={flip ? "lg:order-2" : ""}>
         <div className="flex items-baseline gap-4">
@@ -436,7 +436,7 @@ function AiSection({ p }: { p: ShamlaiProductData }) {
           dark
         />
 
-        <div className="mt-12 grid items-start gap-12 md:mt-16 lg:grid-cols-[1.05fr_0.95fr] lg:gap-14">
+        <div className="mt-12 grid items-start gap-12 md:mt-16 md:grid-cols-[1.05fr_0.95fr] lg:gap-14">
           <ol className="relative flex flex-col gap-10 md:gap-12">
             {/* hairline spine on the left of the steps */}
             <span
@@ -464,7 +464,7 @@ function AiSection({ p }: { p: ShamlaiProductData }) {
           </ol>
 
           {/* the real assistant — desktop window + phone, sticky beside the steps */}
-          <div className="lg:sticky lg:top-24">
+          <div className="md:sticky md:top-24">
             <div className="flex flex-col items-center gap-6 sm:flex-row sm:items-start">
               <WindowShot
                 src={p.aiShot.src}
@@ -523,7 +523,7 @@ function MobileFirstSection({ p }: { p: ShamlaiProductData }) {
         </ul>
 
         {/* six real mobile screens in phone chrome */}
-        <div className="mt-14 grid grid-cols-2 gap-x-5 gap-y-10 sm:grid-cols-3 lg:grid-cols-6 lg:gap-x-4">
+        <div className="mt-14 grid grid-cols-2 gap-x-5 gap-y-10 sm:grid-cols-3 md:grid-cols-6 md:gap-x-4">
           {p.mobileShots.map((s) => (
             <div key={s.src} className="mx-auto w-full max-w-[210px]">
               <PhoneShot src={s.src} alt={s.alt} caption={s.caption} />
@@ -548,7 +548,7 @@ function ToolkitSection({ p }: { p: ShamlaiProductData }) {
         <p className="text-[11px] font-medium uppercase tracking-[0.22em] text-navy">
           {p.kitTitle} <span className="text-navy/45">{p.kitAccent}</span>
         </p>
-        <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="mt-8 grid gap-5 sm:grid-cols-2 md:grid-cols-4">
           {p.kitItems.map((k) => (
             <figure
               key={k.src}
@@ -662,7 +662,7 @@ function CtaSection({ p }: { p: ShamlaiProductData }) {
                 "radial-gradient(closest-side, rgba(245,165,36,0.55), rgba(22,35,63,0))",
             }}
           />
-          <div className="relative grid items-center gap-10 lg:grid-cols-[1.4fr_1fr]">
+          <div className="relative grid items-center gap-10 md:grid-cols-[1.4fr_1fr]">
             <div>
               <h2 className="font-heading text-3xl font-semibold leading-[1.1] tracking-tight text-white md:text-[2.6rem]">
                 {p.ctaTitle}

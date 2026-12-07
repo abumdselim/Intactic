@@ -161,6 +161,42 @@ export function HeaderDesktop({ pinned = false }: { pinned?: boolean }) {
   const activeLink = NAV_LINKS.find((l) => l.label === active) ?? null;
   const pillAlive = scrolled || pinned;
 
+  /* ── Compact-tier synthetic menu (640–1023px) ──
+     Below 1024 the seven labels + logo + CTA physically cannot share the
+     pill (audit 2026-12-03), so the compact tier swaps the whole link row
+     for ONE "Menu" trigger — the brainstation-23 pattern the client
+     pointed at. The trigger opens the SAME mega panel (same birth-from-
+     pill mask, same veil, same anatomy) with every top-level section as
+     a row: a synthetic NavLinks-shaped entry built right here so the
+     panel body needs zero special cases. */
+  const MENU_PARENT_ICONS: Record<string, string> = {
+    Home: "home",
+    Capabilities: "discover",
+    Services: "web",
+    Products: "grid",
+    "Tech Stack": "server",
+    "Case Studies": "trend",
+    Insights: "doc",
+  };
+  const capabilitiesMenu = NAV_LINKS.find((l) => l.label === "Capabilities");
+  const menuLink =
+    active === "Menu"
+      ? {
+          label: "Menu",
+          note: "The whole map",
+          intro:
+            "Every section of Intactic on one surface — strategy, design, engineering, our own products and the teams behind them.",
+          href: "/",
+          children: NAV_LINKS.map((l) => ({
+            label: l.label,
+            tagline: l.note,
+            icon: MENU_PARENT_ICONS[l.label] ?? "grid",
+            href: l.href,
+          })),
+          featured: capabilitiesMenu?.featured,
+        }
+      : activeLink;
+
   /* ── open/close engine ──
      openMenu   — cancels any pending close, then opens instantly.
      scheduleClose — the grace window (140ms): pointer paths that leave
@@ -299,7 +335,7 @@ export function HeaderDesktop({ pinned = false }: { pinned?: boolean }) {
           hovering it means the pointer has left the header band, which
           the grace-delayed header mouseleave already handles. */}
       <AnimatePresence>
-        {activeLink && activeLink.children.length > 0 && (
+        {menuLink && menuLink.children.length > 0 && (
           <motion.div
             key="mega-veil"
             aria-hidden="true"
@@ -317,18 +353,18 @@ export function HeaderDesktop({ pinned = false }: { pinned?: boolean }) {
       <motion.header
         initial={false}
         animate={{
-          y: hidden && !pinned && !activeLink ? "-140%" : "0%",
-          opacity: hidden && !pinned && !activeLink ? 0 : 1,
-          scale: hidden && !pinned && !activeLink ? 0.97 : 1,
+          y: hidden && !pinned && !menuLink ? "-140%" : "0%",
+          opacity: hidden && !pinned && !menuLink ? 0 : 1,
+          scale: hidden && !pinned && !menuLink ? 0.97 : 1,
         }}
         transition={reduced ? { duration: 0 } : HIDE_SPRING}
         style={{ willChange: "transform, opacity" }}
         onMouseEnter={cancelClose}
         onMouseLeave={() => scheduleClose()}
-        className="fixed inset-x-0 top-0 z-50 hidden lg:block"
+        className="fixed inset-x-0 top-0 z-50 hidden sm:block"
       >
         <div className="px-4 pt-3 lg:px-6 xl:pt-3.5">
-          <div className="relative mx-auto flex h-16 max-w-[1400px] items-center justify-between gap-6 px-6 lg:px-8">
+          <div className="relative mx-auto flex h-16 max-w-[1400px] items-center justify-between gap-4 px-6 lg:px-8 xl:gap-6">
             {/* pill shell — born the moment scrolling starts (12px), behind
                 the free-floating cluster; NO shadow, solid fill only.
                 Birth: crisp expo-out. Death: contents colors LEAD while
@@ -368,7 +404,15 @@ export function HeaderDesktop({ pinned = false }: { pinned?: boolean }) {
             </LogoLink>
 
             <nav aria-label="Primary" className="relative z-10">
-              <ul className="flex items-center">
+              {/* full link row — ≥1024 only. Below it the compact tier
+                  swaps the seven labels for one Menu trigger: seven
+                  labels + logo + CTA physically cannot share the pill
+                  under 1024px (audit 2026-12-03), and squeezing them
+                  into 10px type would break the header's own craft
+                  rules. The trigger opens the SAME mega panel — the PC
+                  view, with the PC view's preview, on every screen
+                  bigger than a phone. */}
+              <ul className="hidden items-center lg:flex">
                 {NAV_LINKS.map((link) => (
                   <li
                     key={link.label}
@@ -384,7 +428,7 @@ export function HeaderDesktop({ pinned = false }: { pinned?: boolean }) {
                           ? active === link.label
                           : undefined
                       }
-                      className="group relative inline-flex items-center px-4 py-2.5 text-sm font-normal"
+                      className="group relative inline-flex items-center whitespace-nowrap px-1.5 py-2.5 text-[12.5px] font-normal xl:px-4 xl:text-sm"
                     >
                       {link.label}
                       {/* preview affordance — the same thin chevron the
@@ -404,7 +448,7 @@ export function HeaderDesktop({ pinned = false }: { pinned?: boolean }) {
                       <span
                         aria-hidden
                         className={cn(
-                          "bg-orange-brand absolute inset-x-4 bottom-[7px] h-[2px] origin-left rounded-full transition-transform duration-300",
+                          "bg-orange-brand absolute inset-x-1.5 bottom-[7px] h-[2px] origin-left rounded-full transition-transform duration-300 xl:inset-x-4",
                           active === link.label ? "scale-x-100" : "scale-x-0 group-hover:scale-x-100"
                         )}
                       />
@@ -412,11 +456,38 @@ export function HeaderDesktop({ pinned = false }: { pinned?: boolean }) {
                   </li>
                 ))}
               </ul>
+
+              {/* compact tier (640–1023): the Menu trigger — the pill's
+                  own typography and colors, a thin chevron mirroring the
+                  full row's affordance, rotating while its panel is out.
+                  Hover opens (pointer devices); tap toggles (touch); the
+                  panel is the identical mega surface. */}
+              <motion.button
+                type="button"
+                onMouseEnter={() => openMenu("Menu")}
+                onFocus={() => openMenu("Menu")}
+                onClick={() => (active === "Menu" ? closeNow() : openMenu("Menu"))}
+                aria-haspopup="true"
+                aria-expanded={active === "Menu"}
+                style={{ color: fg }}
+                className="inline-flex items-center gap-1.5 px-3.5 py-2.5 text-sm font-normal lg:hidden"
+              >
+                Menu
+                <span
+                  aria-hidden="true"
+                  className={cn(
+                    "inline-flex opacity-60 transition-transform duration-300 ease-[cubic-bezier(0.32,0.72,0,1)]",
+                    active === "Menu" && "rotate-180",
+                  )}
+                >
+                  <ChevronDown className="h-2.5 w-2.5" />
+                </span>
+              </motion.button>
             </nav>
 
             <a
               href="/contact"
-              className="bg-orange-brand relative z-10 inline-flex shrink-0 items-center gap-2.5 rounded-full px-6 py-3 text-[15px] font-bold text-black transition-transform duration-200 hover:scale-[1.03]"
+              className="bg-orange-brand relative z-10 inline-flex shrink-0 items-center gap-2.5 rounded-full px-5 py-3 text-[14px] font-bold text-black transition-transform duration-200 hover:scale-[1.03] xl:px-6 xl:text-[15px]"
             >
               <TrailArrow className="h-3 w-[26px]" />
               Contact us
@@ -436,7 +507,7 @@ export function HeaderDesktop({ pinned = false }: { pinned?: boolean }) {
             on it; with padding the pointer rides a descendant the whole
             way). */}
         <AnimatePresence>
-          {activeLink && activeLink.children.length > 0 && (
+          {menuLink && menuLink.children.length > 0 && (
             <motion.div
               key="mega-panel"
               initial={{
@@ -470,11 +541,11 @@ export function HeaderDesktop({ pinned = false }: { pinned?: boolean }) {
             >
               <div className="mx-auto max-w-[1400px] px-4 lg:px-6">
                 <div
-                  aria-label={`${activeLink.label} menu`}
+                  aria-label={`${menuLink.label === "Menu" ? "Site" : menuLink.label} menu`}
                   className="overflow-hidden rounded-[28px] bg-white shadow-[0_50px_120px_-40px_rgba(2,8,20,0.45)] ring-1 ring-ink/[0.06]"
                 >
                   <motion.div
-                    key={activeLink.label}
+                    key={menuLink.label}
                     initial={reduced ? false : { opacity: 0, y: 8 }}
                     animate={{ opacity: 1, y: 0 }}
                     transition={reduced ? { duration: 0 } : { duration: 0.2, ease: EXPO_OUT }}
@@ -482,28 +553,30 @@ export function HeaderDesktop({ pinned = false }: { pinned?: boolean }) {
                   >
                     {/* ── left rail: eyebrow + menu title + intro lead +
                         the explore action (the reference's per-menu
-                        header column, in the site's own voice) ── */}
-                    <div className="flex w-[270px] shrink-0 flex-col border-r border-ink/[0.06] p-7 pr-6">
+                        header column, in the site's own voice).
+                        ≥1024 only — the compact tier's narrower panel
+                        runs on rows (+ featured from md) alone. ── */}
+                    <div className="hidden w-[270px] shrink-0 flex-col border-r border-ink/[0.06] p-7 pr-6 lg:flex">
                       <p className="text-[10px] uppercase tracking-[0.2em] text-ink/45">
-                        {activeLink.note}
+                        {menuLink.note}
                       </p>
                       <h3 className="font-heading mt-2 text-[26px] font-semibold leading-[1.15] tracking-tight text-ink">
-                        {activeLink.label}
+                        {menuLink.label}
                       </h3>
                       <p className="mt-3 text-[13px] leading-relaxed text-ink/60">
-                        {activeLink.intro}
+                        {menuLink.intro}
                       </p>
                       <div className="mt-auto pt-5">
                         <a
                           href={
-                            activeLink.children[0]?.href
-                              ? at(activeLink.children[0].href)
-                              : at(activeLink.href)
+                            menuLink.children[0]?.href
+                              ? at(menuLink.children[0].href)
+                              : at(menuLink.href)
                           }
                           onClick={closeNow}
                           className="group/explore inline-flex items-center gap-2.5 text-[13px] font-semibold text-ink"
                         >
-                          Explore {activeLink.label.toLowerCase()}
+                          Explore {menuLink.label.toLowerCase()}
                           <TrailArrow className="text-orange-brand h-2.5 w-[20px] transition-transform duration-200 group-hover/explore:translate-x-1" />
                         </a>
                       </div>
@@ -516,12 +589,12 @@ export function HeaderDesktop({ pinned = false }: { pinned?: boolean }) {
                         Icon disc = the footer's hairline-disc language;
                         the icon warms brand-orange on hover. ── */}
                     <div className="flex min-w-0 flex-1 flex-col p-3">
-                      {activeLink.children.map((child) => {
+                      {menuLink.children.map((child) => {
                         const Icon = MENU_ICONS[child.icon] ?? PixelGrid;
                         return (
                           <a
                             key={child.label}
-                            href={child.href ?? at(activeLink.href)}
+                            href={child.href ?? at(menuLink.href)}
                             onClick={closeNow}
                             className="group/item flex flex-1 items-center gap-4 rounded-xl border-b border-ink/[0.06] px-4 transition-colors duration-200 last:border-0 hover:bg-ink/[0.04]"
                           >
@@ -546,16 +619,18 @@ export function HeaderDesktop({ pinned = false }: { pinned?: boolean }) {
                         (case study / testimonial) rebuilt as the site's
                         own navy evidence card — solid fill, hairline
                         ring, brand-orange trail, zero gradients. ── */}
-                    {activeLink.featured && (
-                      <div className="w-[300px] shrink-0 p-4 pl-1">
+                    {menuLink.featured && (
+                      <div className="hidden w-[300px] shrink-0 p-4 pl-1 md:block">
                         <a
-                          href={activeLink.featured.href}
+                          href={menuLink.featured.href}
                           onClick={closeNow}
                           className="group/feat flex h-full flex-col rounded-2xl bg-[#0c162c] p-6 text-white ring-1 ring-white/[0.08] transition-colors duration-200 hover:bg-[#0e1a31]"
                         >
                           {(() => {
+                            const f = menuLink.featured;
+                            if (!f) return null;
                             const FeatIcon =
-                              MENU_ICONS[activeLink.featured.icon] ?? PixelGrid;
+                              MENU_ICONS[f.icon] ?? PixelGrid;
                             return (
                               <span className="flex h-10 w-10 items-center justify-center rounded-lg bg-white/[0.07] text-white/70 transition-colors duration-200 group-hover/feat:text-orange-brand">
                                 <FeatIcon className="h-5 w-5" />
@@ -563,16 +638,16 @@ export function HeaderDesktop({ pinned = false }: { pinned?: boolean }) {
                             );
                           })()}
                           <p className="mt-4 text-[10px] uppercase tracking-[0.2em] text-white/45">
-                            {activeLink.featured.eyebrow}
+                            {menuLink.featured.eyebrow}
                           </p>
                           <h4 className="font-heading mt-1.5 text-[19px] font-semibold leading-snug text-white">
-                            {activeLink.featured.title}
+                            {menuLink.featured.title}
                           </h4>
                           <p className="mt-2 text-[13px] leading-relaxed text-white/60">
-                            {activeLink.featured.tagline}
+                            {menuLink.featured.tagline}
                           </p>
                           <span className="mt-auto inline-flex items-center gap-2.5 pt-5 text-[13px] font-semibold text-white">
-                            {activeLink.featured.cta}
+                            {menuLink.featured.cta}
                             <TrailArrow className="text-orange-brand h-2.5 w-[20px] transition-transform duration-200 group-hover/feat:translate-x-1" />
                           </span>
                         </a>

@@ -240,6 +240,27 @@ export function IconNote(props: IconProps) {
   );
 }
 
+/** Home — the door back to the start (compact-tier Menu panel rows). */
+export function IconHome(props: IconProps) {
+  return (
+    <Svg {...props}>
+      <path
+        d="M4 10.6 12 4l8 6.6V19a1.6 1.6 0 0 1-1.6 1.6H5.6A1.6 1.6 0 0 1 4 19v-8.4Z"
+        stroke="currentColor"
+        strokeWidth="1.6"
+        strokeLinejoin="round"
+      />
+      <path
+        d="M9.4 20.4v-6.2h5.2v6.2"
+        stroke="currentColor"
+        strokeWidth="1.6"
+        strokeLinejoin="round"
+      />
+      <rect x="14.2" y="7.2" width="2.1" height="2.1" rx="0.6" fill="currentColor" />
+    </Svg>
+  );
+}
+
 /** Registry — icon key → component (nav-data.ts is the source of keys). */
 export const MENU_ICONS: Record<
   string,
@@ -266,4 +287,5 @@ export const MENU_ICONS: Record<
   doc: IconDoc,
   book: IconBook,
   note: IconNote,
+  home: IconHome,
 };

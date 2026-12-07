@@ -1,6 +1,10 @@
 import * as React from "react"
 
-const MOBILE_BREAKPOINT = 768
+// Site-wide device breakpoint (client request, 2026-12-08): anything
+// bigger than a phone renders the PC view — 640px, the same `sm` the
+// header's device split uses. (Only the admin sidebar consumes this
+// hook today; kept aligned so the constant stays the source of truth.)
+const MOBILE_BREAKPOINT = 640
 
 export function useIsMobile() {
   const [isMobile, setIsMobile] = React.useState<boolean | undefined>(undefined)

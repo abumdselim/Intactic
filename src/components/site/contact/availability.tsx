@@ -201,7 +201,7 @@ export function AvailabilityWorldwide() {
         </p>
       </div>
 
-      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      <div className="grid gap-4 sm:grid-cols-2 md:grid-cols-3">
         {cities.map((c) => {
           const w = windows?.[c.city];
           const meta = PART_META[w?.part ?? "sunmoon"];

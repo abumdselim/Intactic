@@ -16,9 +16,10 @@ import { motion, useReducedMotion } from "framer-motion";
  *     industries — dark → white → FAQ's light blue rhythm.
  *   • NO eyebrow — the subtitle is retired; the heading opens the
  *     column directly.
- *   • Layout — one grid: stacked on phones/tablets (heading → intro →
- *     photo → steps, the mobile reference's order), two columns from lg
- *     (intro + photo left, steps right). The left column is `lg:sticky`
+ *   • Layout — one grid: stacked on phones (heading → intro → photo →
+ *     steps, the mobile reference's order), two columns from md — the
+ *     device split is 640px, so tablets get the PC two-column layout
+ *     (client request, 2026-12-08). The left column is `md:sticky`
  *     so the intro holds while the four steps scroll — disabled under
  *     prefers-reduced-motion (framer handles only the reveals here).
  *   • Step cards — the reference's light-gray cards on the white
@@ -88,7 +89,7 @@ export function WorkTogether() {
       className="relative overflow-hidden bg-white text-navy-deep"
     >
       <div className="relative mx-auto max-w-[1400px] px-5 py-24 md:px-10 md:py-32">
-        <div className="grid gap-14 lg:grid-cols-[1fr_1.1fr] lg:gap-20">
+        <div className="grid gap-14 md:grid-cols-[1fr_1.1fr] md:gap-16 lg:gap-20">
           {/* left column — display heading, editorial intro and the
               photorealistic visual; sticky on PC so the intro holds while
               the steps scroll (static under reduced motion) */}
@@ -98,7 +99,7 @@ export function WorkTogether() {
             whileInView="show"
             viewport={{ once: true, margin: "-80px" }}
             custom={0}
-            className="lg:sticky lg:top-32 lg:self-start"
+            className="md:sticky md:top-32 md:self-start"
           >
             <h2 className="font-heading text-4xl font-semibold leading-[1.08] tracking-tight text-navy-deep md:text-6xl">
               How we work{" "}

@@ -216,7 +216,7 @@ export function HeaderMobile({ pinned = false }: { pinned?: boolean }) {
   }, [open]);
 
   return (
-    <div className="lg:hidden">
+    <div className="sm:hidden">
       <motion.header
         initial={false}
         animate={{
