@@ -11,7 +11,7 @@ import {
   useTransform,
 } from "framer-motion";
 import { Logo, LogoLink } from "../logo";
-import { PixelGrid, TrailArrow } from "../icons";
+import { ChevronDown, PixelGrid, TrailArrow } from "../icons";
 import { cn } from "@/lib/utils";
 import { NAV_LINKS } from "./nav-data";
 import { MENU_ICONS } from "./menu-icons";
@@ -134,6 +134,14 @@ const CONTENTS_INVERT_FOLLOW = { duration: 0.17, ease: EXPO_OUT, delay: 0.05 } a
  *   squashes. Exit runs the same path in reverse (ease-in), so the
  *   panel visibly retracts back INTO the pill. Reduced motion snaps.
  * - Childless entries (Home) hover to an underline only — no panel.
+ * - CHEVRON AFFORDANCE (client request, 2026-12-08: "যেসব লিংক থেকে এই
+ *   ভাবে কার্ড বের হয়ে দেখাবে সেগুলোর পাশে একটা এরো দেয়া যায়"): every
+ *   preview-bearing trigger carries a thin ChevronDown after the label
+ *   — the same glyph the mobile drawer's accordions already use, at
+ *   10px PC / 8px compact, 60% opacity so it stays subordinate to the
+ *   label. It rides the link's color crossfade (stroke: currentColor)
+ *   and rotates 180° while that menu is open — pointing down at rest,
+ *   up when its panel is out.
  * - a11y: triggers carry aria-haspopup/aria-expanded, the panel is a
  *   labelled region, Escape always closes, focus opens (keyboard users
  *   tab into the rows), and everything snaps under reduced motion.
@@ -379,6 +387,20 @@ export function HeaderDesktop({ pinned = false }: { pinned?: boolean }) {
                       className="group relative inline-flex items-center px-4 py-2.5 text-sm font-normal"
                     >
                       {link.label}
+                      {/* preview affordance — the same thin chevron the
+                          drawer's accordions use; rotates while the panel
+                          is open, rides the pill's color crossfade */}
+                      {link.children.length > 0 && (
+                        <span
+                          aria-hidden="true"
+                          className={cn(
+                            "ml-1 inline-flex opacity-60 transition-transform duration-300 ease-[cubic-bezier(0.32,0.72,0,1)] xl:ml-1.5",
+                            active === link.label && "rotate-180",
+                          )}
+                        >
+                          <ChevronDown className="h-2 w-2 xl:h-2.5 xl:w-2.5" />
+                        </span>
+                      )}
                       <span
                         aria-hidden
                         className={cn(
