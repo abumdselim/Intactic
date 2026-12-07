@@ -2220,6 +2220,61 @@ wordmark via potrace, IoU 0.997). Never redraw the logo.
     `python3 scripts/verify_live_industries.py` (35/35 PASS against
     prod + canary; standard-library-only, no deps).
 
+60. **Hero CTA corporate polish + industry card grid/radius + footer
+    social icons (client request, 2026-12-08: "হিরো সেকশনের CTA গুলোকে
+    আরো বেশি কর্পোরেট পলিশড করতে হবে… Personalized for every industry
+    কার্ডের রেডীয়াস একদম কমিয়ে ফেলতে হবে, মোবাইলে ২/সারি, পিসিতে
+    ৪/সারি × ২ সারি… ফুটারের সোশ্যাল আইকন আরো প্রফেশনাল"):**
+    - **Hero CTAs** — the generic `hover:scale-[1.04]` is retired on both
+      pills. "Talk to us" (primary) keeps its solid-white authority and
+      gains the house motion language: quiet 3px lift on the butter
+      curve + TrailArrow nudge (footer "Start a conversation" pattern),
+      `border border-transparent` so it stays height-identical to the
+      ghost sibling (measured 55.42px = 55.42px), focus-visible ring.
+      "Explore our products" (secondary) retires the gradient fill for
+      the classic corporate pairing — hairline `border-white/40` +
+      `bg-white/[0.04]` ghost that wipes SOLID WHITE left-to-right on
+      hover while text+arrow flip to `--navy-deep` + 3px lift: the
+      industry Explore-more wipe verbatim (`.hero-ghost-pill` in
+      globals.css OWNS all its transitions — no Tailwind transition
+      utilities on that element; reduced-motion: transitions off,
+      states instant, matching the industry-card block).
+    - **Industry cards** — radius `rounded-3xl` (24px) → `rounded-[6px]`
+      (arbitrary on purpose: the shadcn scale `--radius: 0.625rem`
+      resolves `rounded-md` to 8px). Grid `grid-cols-1 → grid-cols-2`
+      base (`gap-3 md:gap-5`), 4-up from 1200px unchanged → the 8
+      industries read 2×4 on PC (measured cols 4/2/2 at 1440/1024/390,
+      8 cards, 0px overflow everywhere). Mobile 2-up copy scales down
+      in lock-step: title 15→19→21px, blurb 11→13px (line-clamp-2,
+      bright white — client-locked), pill px-3/py-1/11px, padding
+      p-3.5→p-5→p-6; the legibility veil deepens on phones (h-62%,
+      from-/95 via-/55 to-/20 vs md's h-44% /80→transparent) because
+      the compact copy block rides ~15% higher and a to-transparent
+      gradient fades to nothing exactly at the title line (VLM-flagged
+      glow bleed; fixed and re-verified — mobile titles pass, PC
+      unchanged/clean).
+    - **Footer socials** — the brand-color chips (Facebook #1877F2,
+      LinkedIn #0A66C2, white+amber email) are retired for uniform
+      monochrome corporate chips: `h-10 w-10 rounded-[8px]`
+      hairline `border-white/15` + `bg-white/[0.03]`, white glyph,
+      hover fills solid white with `text-navy-deep` glyph (the same
+      white-fill language), quiet color-only transitions, focus ring.
+      `cn` import dropped from footer.tsx (unused).
+    - **Verification** — eslint 0 errors (full src/), `next build`
+      green, dev server healthy post-build; agent-browser probes at
+      1440/1024/390: pill heights equal, radius exactly 6px, grid
+      4/2/2, pills fit inside every card, 0px overflow, zero
+      console/page errors; `.hero-ghost-pill:hover` measured live
+      (wipe 100% 100%, color rgb(7,15,32), translateY(-3)); Tailwind
+      `hover:`/`group-hover:` utilities verified in compiled CSS
+      (NOTE: the headless test env reports `(hover: none)`, so
+      media-gated Tailwind hovers never fire there — verify those via
+      compiled-CSS rule text, plain-CSS hovers live). VLM screenshot
+      reviews: hero pair "textbook professional primary/secondary",
+      mobile card text legible post-scrim-fix, footer chips "uniform,
+      deliberate, professional — no defects". LOCAL ONLY — push/PR
+      awaits the client's explicit go per the standing rule.
+
 ---
 
 ## 5. Roadmap — what the next agent must build (in order)

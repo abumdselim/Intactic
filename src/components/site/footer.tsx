@@ -1,7 +1,6 @@
 "use client";
 
 import { usePathname } from "next/navigation";
-import { cn } from "@/lib/utils";
 import { Logo, LogoLink } from "./logo";
 import { useSettings } from "./settings-context";
 import {
@@ -30,34 +29,31 @@ const COMPANY = [
   { label: "Terms & Conditions", href: "/terms" },
 ];
 
-/**
- * Original-brand social chips (client request, 2026-12-03): the
- * AUTHENTIC platform glyphs in their ORIGINAL brand colors, sitting on
- * light-radius square boxes — Facebook blue with the white "f",
- * LinkedIn blue with the white "in". ONLY the email chip inverts: a
- * WHITE box carrying the brand-amber envelope.
- */
+/** Corporate monochrome social chips (client request, 2026-12-08:
+ * "সাইটের ওভার অল ডীজাইনের সাথে মিলিয়ে আরো বেশি প্রফেশনাল আইকনে
+ * রিপ্লেস করতে হবে"): the loud platform-brand fills (Facebook blue,
+ * LinkedIn blue, white/amber) are retired. Every chip is now the SAME
+ * quiet surface — hairline white/15 border on a near-invisible white
+ * wash, white glyph — and on hover it fills SOLID WHITE with the dark
+ * navy glyph: the exact white-wipe interaction language of the hero
+ * ghost pill and the industry Explore-more pill. Shadow-free, quiet
+ * color-only transitions (the footer's own "Start a conversation"
+ * rhythm — no lift, no scale). */
 const SOCIALS = [
   {
     label: "Facebook — @getintactic",
     href: "https://www.facebook.com/getintactic",
     Icon: IconFacebookF,
-    chip: "bg-[#1877F2]",
-    glyph: "text-white",
   },
   {
     label: "LinkedIn — Intactic Group",
     href: "https://www.linkedin.com/company/intacticgroup",
     Icon: IconLinkedInIn,
-    chip: "bg-[#0A66C2]",
-    glyph: "text-white",
   },
   {
     label: "Email — hello@intactic.net",
     href: "mailto:hello@intactic.net",
     Icon: IconMail,
-    chip: "bg-white",
-    glyph: "text-amber-brand",
   },
 ];
 
@@ -151,19 +147,16 @@ export function Footer() {
               products — from first sketch to production and beyond.
             </p>
             <div className="mt-7 flex gap-3">
-              {socials.map(({ label, href, Icon, chip, glyph }) => (
+              {socials.map(({ label, href, Icon }) => (
                 <a
                   key={label}
                   href={href}
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label={label}
-                  className={cn(
-                    "flex h-10 w-10 items-center justify-center rounded-[8px] transition-all duration-200 hover:-translate-y-1 hover:brightness-110",
-                    chip
-                  )}
+                  className="flex h-10 w-10 items-center justify-center rounded-[8px] border border-white/15 bg-white/[0.03] text-white transition-colors duration-200 hover:border-white hover:bg-white hover:text-navy-deep focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/70"
                 >
-                  <Icon className={cn("h-[18px] w-auto", glyph)} />
+                  <Icon className="h-[18px] w-auto" />
                 </a>
               ))}
             </div>

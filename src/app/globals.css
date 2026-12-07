@@ -412,19 +412,60 @@
   transform: translateX(4px);
 }
 
+/* ── Hero CTA pair — corporate polish pass (client request, 2026-12-08) ── */
+/* The secondary hero pill ("Explore our products") borrows the industry
+   Explore-more wipe VERBATIM: outlined white/35 at rest, wipes solid
+   WHITE left-to-right on hover/focus while text + TrailArrow flip to
+   the brand's dark navy (--navy-deep), and the whole pill takes the
+   same quiet 3px lift on the butter curve. This block owns ALL of the
+   element's transitions — no Tailwind transition utilities on the pill
+   (a transition-property utility here would override this shorthand).
+   Shadow-free, exactly like every interactive surface on the site. */
+.hero-ghost-pill {
+  background-image: linear-gradient(93deg, #ffffff, #ffffff);
+  background-repeat: no-repeat;
+  background-position: left;
+  background-size: 0% 100%;
+  transition:
+    background-size 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.25s ease,
+    color 0.25s ease,
+    transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.hero-ghost-pill:hover,
+.hero-ghost-pill:focus-visible {
+  background-size: 100% 100%;
+  border-color: transparent;
+  color: var(--navy-deep);
+  transform: translateY(-3px);
+}
+.hero-ghost-pill svg {
+  transition: transform 0.25s ease;
+}
+.hero-ghost-pill:hover svg,
+.hero-ghost-pill:focus-visible svg {
+  transform: translateX(4px);
+}
+
 /* prefers-reduced-motion — no lift, no zoom, no pill slide (the accent
    states themselves still apply, instantly) */
 @media (prefers-reduced-motion: reduce) {
   .industry-card,
   .industry-card img,
   .industry-card .explore-pill,
-  .industry-card .explore-pill svg {
+  .industry-card .explore-pill svg,
+  .hero-ghost-pill,
+  .hero-ghost-pill svg {
     transition: none;
   }
   .industry-card:hover,
   .industry-card:focus-visible,
   .industry-card:hover img,
-  .industry-card:focus-visible img {
+  .industry-card:focus-visible img,
+  .hero-ghost-pill:hover,
+  .hero-ghost-pill:focus-visible,
+  .hero-ghost-pill:hover svg,
+  .hero-ghost-pill:focus-visible svg {
     transform: none;
   }
 }

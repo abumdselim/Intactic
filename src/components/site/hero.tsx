@@ -295,30 +295,41 @@ function RotatingHeadline() {
 
 /** "Talk to us" CTA — one definition, used by BOTH device views (mobile
  *  CTA row under the headline, PC cluster under the headline) so they stay
- *  identical. */
+ *  identical.
+ *  Corporate polish pass (client request, 2026-12-08): same approved
+ *  pill geometry, but the hover swaps the generic scale-up for the
+ *  house's refined motion language — a quiet 3px lift on the butter
+ *  curve + the TrailArrow nudge (the footer "Start a conversation"
+ *  pattern). Shadow-free, as everywhere on the site. */
 function TalkToUs() {
   return (
     <a
       href="/contact"
-      className="inline-flex items-center gap-3 rounded-full bg-white px-6 py-3 text-sm font-semibold text-ink transition-transform duration-200 hover:scale-[1.04] sm:px-8 sm:py-4 sm:text-[15px]"
+      className="group inline-flex items-center gap-3 rounded-full border border-transparent bg-white px-6 py-3 text-sm font-semibold text-ink transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-[3px] focus-visible:ring-2 focus-visible:ring-white/80 focus-visible:ring-offset-2 focus-visible:ring-offset-navy-deep active:translate-y-0 sm:px-8 sm:py-4 sm:text-[15px]"
     >
-      <TrailArrow className="text-ink" />
+      <TrailArrow className="text-ink transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-x-1" />
       Talk to us
     </a>
   );
 }
 
-/** "Explore our products" — the secondary hero CTA (client request,
- *  2026-12-03): the home "Explore" gradient-pill language (same ramp and
- *  interaction as "Explore our services"), sized EXACTLY like Talk to us
- *  so the two pills sit as equal-height siblings — BESIDE it on PC,
- *  directly UNDER it on mobile. Links to the /products page (log 46 —
- *  the portfolio is a real route, not a home anchor). */
+/** "Explore our products" — the secondary hero CTA. Links to the
+ *  /products page (log 46 — the portfolio is a real route, not a home
+ *  anchor); sized EXACTLY like Talk to us so the two pills sit as
+ *  equal-height siblings — BESIDE it on PC, directly UNDER it on
+ *  mobile.
+ *  Corporate polish pass (client request, 2026-12-08): the gradient
+ *  fill is retired in favor of the classic corporate primary/secondary
+ *  pairing — a hairline WHITE/35 ghost that wipes SOLID WHITE
+ *  left-to-right on hover while text + TrailArrow flip to the brand's
+ *  dark navy, the exact interaction system of the industry
+ *  Explore-more pill (.hero-ghost-pill in globals.css owns ALL its
+ *  transitions — no Tailwind transition utilities on this element). */
 function ExploreProducts() {
   return (
     <a
       href="/products"
-      className="bg-gradient-brand inline-flex items-center gap-3 rounded-full px-6 py-3 text-sm font-semibold text-navy-deep transition-transform duration-200 hover:scale-[1.04] sm:px-8 sm:py-4 sm:text-[15px]"
+      className="hero-ghost-pill group inline-flex items-center gap-3 rounded-full border border-white/40 bg-white/[0.04] px-6 py-3 text-sm font-semibold text-white focus-visible:ring-2 focus-visible:ring-white/80 focus-visible:ring-offset-2 focus-visible:ring-offset-navy-deep sm:px-8 sm:py-4 sm:text-[15px]"
     >
       <TrailArrow />
       Explore our products

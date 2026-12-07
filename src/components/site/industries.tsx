@@ -11,11 +11,20 @@ import { INDUSTRIES, type Industry } from "./industries/data";
  * family (client brief, 2026-12-03: new abstract illustration set +
  * per-card warm/cool accent rhythm; copy, links and the section shell
  * unchanged):
- *   • ONE reusable IndustryCard driven by the items array (DB-first via
- *     the home route, code data as the safety net)
- *   • ONE responsive grid — 1 column on phones (≤420px card, centered),
- *     2 columns md+, 4 columns from 1200px; the mobile swipe slider
- *     and its round buttons are retired (superseded by this layout)
+ *   • ONE responsive grid — 2 columns on EVERY phone (client request,
+ *     2026-12-08: "মোবাইলে এক সারিতে ২ টা করে আর পিসি ভিউতে এক সারিতে
+ *     ৪ টা করে দুই সারিতে মোট ৮ টা"), 4 columns from 1200px — the
+ *     8 shipped industries read as exactly 2×4 on PC; the mobile swipe
+ *     slider and its round buttons are retired (superseded by this
+ *     layout)
+ *   • radius discipline (client request, 2026-12-08: "রেডীয়াস একদম
+ *     কমিয়ে ফেলতে হবে"): rounded-[6px] — the sharp corporate edge
+ *     (arbitrary value on purpose: the project's shadcn radius scale
+ *     resolves rounded-md to 8px, too round for this directive);
+ *     the copy block scales down in lock-step on the narrow 2-up phone
+ *     cards (title 15→21px, blurb 11→13px, compact pill + padding) and
+ *     the legibility veil deepens to 54% on phones so the copy always
+ *     sits on the navy fade
  *   • per-card accent pair --card-accent-from/--card-accent-to (warm
  *     #ff7a18→#ffc857 or cool #22d3ee→#3b82f6) keyed by slug — the
  *     illustration set's own checkerboard rhythm; it powers ONLY the
@@ -114,7 +123,7 @@ function IndustryCard({ ind, index }: { ind: Industry; index: number }) {
       whileInView="show"
       viewport={{ once: true, margin: "-40px" }}
       custom={index}
-      className="w-full max-w-[420px] md:max-w-none"
+      className="w-full"
     >
       <Link
         href={`/industries/${ind.slug}`}
@@ -124,7 +133,7 @@ function IndustryCard({ ind, index }: { ind: Industry; index: number }) {
             "--card-accent-to": accent.to,
           } as CSSProperties
         }
-        className="industry-card group relative block aspect-[4/5] overflow-hidden rounded-3xl"
+        className="industry-card group relative block aspect-[4/5] overflow-hidden rounded-[6px]"
       >
         {/* artwork — absolute, fills the card, anchored top center so the
             subject (top ~60%) is never cropped; intrinsic attributes +
@@ -144,24 +153,32 @@ function IndustryCard({ ind, index }: { ind: Industry; index: number }) {
           className="absolute inset-0 h-full w-full select-none object-cover object-top"
         />
 
-        {/* legibility veil — deliberately light: the illustrations already
-            fade to the card navy in their lower zone */}
+        {/* legibility veil — deliberately light on PC (the illustrations
+            already fade to the card navy in their lower zone); on phones
+            the compact 2-up copy block rides ~15% higher up the card, so
+            the veil deepens (62% vs 44%) and carries mid/top opacity
+            stops — without them a to-transparent linear gradient fades
+            to nothing exactly where the title lands (VLM-flagged glow
+            bleed behind the copy, 2026-12-08) */}
         <div
           aria-hidden="true"
-          className="absolute inset-x-0 bottom-0 h-[44%] bg-gradient-to-t from-[#050A18]/80 to-transparent"
+          className="absolute inset-x-0 bottom-0 h-[62%] bg-gradient-to-t from-[#050A18]/95 via-[#050A18]/55 to-[#050A18]/20 md:h-[44%] md:from-[#050A18]/80 md:via-transparent md:to-transparent"
         />
 
-        {/* copy — pinned to the card's navy fade zone */}
-        <div className="absolute inset-x-0 bottom-0 z-10 p-5 lg:p-6">
-          <h3 className="font-heading text-[21px] font-semibold leading-tight tracking-tight text-white">
+        {/* copy — pinned to the card's navy fade zone; scales down in
+            lock-step with the narrow 2-up phone cards (15px title /
+            11px blurb / compact pill + padding) and returns to the
+            approved PC sizes from md up (≥1200 = the 4-up grid) */}
+        <div className="absolute inset-x-0 bottom-0 z-10 p-3.5 md:p-5 xl:p-6">
+          <h3 className="font-heading text-[15px] font-semibold leading-tight tracking-tight text-white md:text-[19px] xl:text-[21px]">
             {ind.name}
           </h3>
-          <p className="mt-2 line-clamp-2 max-w-[30ch] text-[13px] font-normal leading-[1.5] text-white">
+          <p className="mt-1.5 line-clamp-2 max-w-[30ch] text-[11px] font-normal leading-[1.5] text-white md:mt-2 md:text-[13px]">
             {ind.cardBlurb}
           </p>
-          <span className="explore-pill mt-4 inline-flex w-fit items-center gap-2 rounded-full border border-white/35 px-4 py-1.5 text-[13px] font-semibold tracking-wide text-white">
+          <span className="explore-pill mt-2.5 inline-flex w-fit items-center gap-2 rounded-full border border-white/35 px-3 py-1 text-[11px] font-semibold tracking-wide text-white md:mt-4 md:px-4 md:py-1.5 md:text-[13px]">
             Explore more
-            <TrailArrow className="h-2.5 w-[18px]" />
+            <TrailArrow className="h-2 w-3 md:h-2.5 md:w-[18px]" />
           </span>
         </div>
       </Link>
@@ -210,11 +227,13 @@ export function Industries({ items = INDUSTRIES }: { items?: Industry[] }) {
           </motion.p>
         </div>
 
-        {/* the card family — one responsive grid: ≤420px cards centered on
-            phones, 2 columns md+, 4 columns from 1200px (the ≥1200px
-            refinement lives in globals.css: .industries-grid); 56–72px of
-            breathing room between header and grid */}
-        <div className="industries-grid mt-[56px] grid grid-cols-1 justify-items-center gap-5 md:mt-[72px] md:grid-cols-2 md:justify-items-stretch">
+        {/* the card family — one responsive grid: 2 columns on every
+            device (phones included, client request 2026-12-08), 4 columns
+            from 1200px (the ≥1200px refinement lives in globals.css:
+            .industries-grid) — the 8 shipped industries read as exactly
+            two rows of four on PC; 56–72px of breathing room between
+            header and grid */}
+        <div className="industries-grid mt-[56px] grid grid-cols-2 gap-3 md:mt-[72px] md:gap-5">
           {items.map((ind, i) => (
             <IndustryCard key={ind.slug} ind={ind} index={i} />
           ))}
