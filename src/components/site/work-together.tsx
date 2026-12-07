@@ -29,10 +29,13 @@ import { motion, useReducedMotion } from "framer-motion";
  *     we carry the employment, HR and the local follow-up"), NOT copied
  *     from the reference; the four-step subject matter is identical.
  *   • Visual — a commissioned PHOTOREALISTIC piece (public/images/
- *     work-together.webp): a real-looking engineering team collaborating
- *     around a screen in a bright office — premium corporate
- *     photography, the client's "অনেক বেশি বাস্তব" bar. Lazy, intrinsic
- *     size = zero layout shift, hairline navy frame, 6px radius.
+ *     work-together.webp): a real-looking BANGLADESHI engineering team
+ *     collaborating around a code screen in a bright Dhaka office —
+ *     Bengali faces, business-casual kurtas and shirts, premium
+ *     corporate photography. Client request, 2026-12-08: "প্রধানত আমরা
+ *     বাংলাদেশী কোম্পানি, তাই বাংলাদেশী চেহারা এখানে থাকা আবশ্যক" —
+ *     the previous generic-Asian cast is retired. Lazy, intrinsic size
+ *     = zero layout shift, hairline navy frame, 6px radius.
  *   • entrance: fade + rise per block, staggered, once on scroll into
  *     view — fully disabled under prefers-reduced-motion.
  */
@@ -114,7 +117,7 @@ export function WorkTogether() {
                 hairline navy frame, no shadow */}
             <img
               src="/images/work-together.webp"
-              alt="Photograph of an Intactic engineering team collaborating around a screen in a bright modern office."
+              alt="Photograph of Intactic's Bangladeshi engineering team collaborating around a code screen in a bright modern Dhaka office."
               width={1344}
               height={768}
               loading="lazy"
