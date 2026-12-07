@@ -2431,6 +2431,74 @@ wordmark via potrace, IoU 0.997). Never redraw the logo.
       footer ghost pill, plus-mark CSS wiring). Pushed + deployed via CI
       on the client's standing go for this session.
 
+64. **PC mega menu — brainstation-23-inspired full-width panel (client
+    request, 2026-12-08: "পিসি ভিউতে হেডারের লিংকের উপর ক্লিক/হোভারে
+    যে ড্রপডাউন আসে সেটা brainstation-23.com এর হেডার লিংকের
+    ফাংশনালিটি অনুপ্রাণিত আরো উন্নত করতে হবে — আমাদের pill হেডারের
+    ডীজাইনের সাথে খুবই প্রফেশনালি সামঞ্জস্য রেখে").** The old
+    right-aligned 380px card grew into a FULL-WIDTH mega panel — the
+    reference site's mega-menu model rebuilt in the site's own design
+    language (white musemind surface, hairlines, icon discs, navy
+    evidence card; zero gradients, zero shadows on the pill itself):
+    - **nav-data.ts** — new optional fields consumed by desktop.tsx
+      ONLY (mobile drawer unchanged, grep-verified): `intro` (the left
+      rail's one-paragraph lead, own voice) + `featured {eyebrow,
+      title, tagline, href, icon, cta}` (the reference's featured
+      case-study/testimonial column rebuilt as the site's navy card).
+      Every child gained a REAL href where a destination exists
+      (/#capabilities, /products, /products/shamlai, /#industries,
+      /#how-we-work, /about) — the old fallback-to-parent rule stays
+      for everything else. Home stays childless (no panel — 2026-12-03
+      directive).
+    - **desktop.tsx** — panel anatomy: left rail (eyebrow + menu title
+      + intro + "Explore {label} →" pointing at the first child's real
+      href) · middle link rows (musemind icon-card language scaled up:
+      44px hairline icon disc, 15px title, 13px tagline, hairline
+      separators, TrailArrow warms on hover) · right navy #0c162c
+      featured card (whole card is a link, ring-white/8, brand-orange
+      trail). Panel width = the pill's own container rhythm
+      (max-w-[1400px], same px wrapper) — it reads as the pill
+      birthing a panel. Constant content height (min-h-[336px], rows
+      flex-1) so 3-row and 4-row menus share ONE silhouette — no
+      jumping when sweeping across the nav.
+    - **Behavior (the reference's interaction model):** opens
+      INSTANTLY on hover/focus (no open delay — the zero-latency
+      doctrine); switching top items NEVER closes the panel — the
+      shell stays mounted (keyed "mega-panel") and only the CONTENT
+      swaps (keyed by label, 0.2s expo-out rise, no exit) = one
+      continuous surface; closes on Escape, veil click, pointer
+      leaving the header band (140ms grace timer, cancelled by
+      re-entry — diagonal mouse paths survive), any scroll, and route
+      change (reset-during-render pattern, the React-endorsed one —
+      no cascading effect). Childless Home hover = underline only.
+    - **Page veil** — a fixed navy dim (`#070b1a`/45, z-40 BELOW the
+      z-50 header) fades in behind the panel: the page recedes, the
+      panel floats, the header stays fully interactive above it. The
+      veil is a SIBLING of motion.header, not a child — position:fixed
+      inside a transformed ancestor would resolve against the header
+      box, not the viewport (caught in QA). Veil renders only for
+      child-bearing menus (first pass leaked it on childless Home —
+      caught + fixed in QA).
+    - **a11y** — triggers carry aria-haspopup/aria-expanded (live on
+      hover AND focus), the panel is a labelled region, Escape always
+      closes, keyboard focus opens and tabs into the rows, everything
+      snaps under reduced motion.
+    - **QA log (agent-browser, prod server):** panel opens at
+      1024/1280/1440/1920 with 0px horizontal overflow; content swap
+      Products→Tech Stack continuous (shell persists); Escape /
+      scroll / veil-click / mouse-leave closes all verified; Home
+      hover opens nothing; row + featured card click navigate and
+      close (/products/shamlai reached); mobile 390 drawer +
+      accordion + white icon card UNCHANGED (regression pass); zero
+      console/page errors. NOTE for future QA: headless Chromium
+      reports `(hover:none)` — Tailwind v4 wraps hover/group-hover
+      variants in `@media (hover:hover)`, so hover STYLES are inert
+      in headless screenshots by design (a11y + behavior unaffected);
+      verify hover visuals on a real pointer or with `(hover:hover)`
+      emulated. Also: a stale dev server on :3000 once served OLD
+      chunks and faked a veil bug — always confirm the served chunk
+      hash matches the fresh build before debugging phantom state.
+
 ---
 
 ---

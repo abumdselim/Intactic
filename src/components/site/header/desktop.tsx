@@ -81,10 +81,49 @@ const CONTENTS_INVERT_FOLLOW = { duration: 0.17, ease: EXPO_OUT, delay: 0.05 } a
  *   gray — always full-brightness fg, dark or light.
  * - ONE spring value ("mood": 0 first screen · 1 ink pill · 2 white
  *   pill) drives every color crossfade. Hide/show: shared store
- *   (state.ts) + buttery hide spring with opacity/scale fade. The mega
- *   dropdown is the musemind white icon-card (client request, 2026-12):
- *   eyebrow + [pictogram] Title → + tagline rows — the same language as
- *   the mobile menu, hovering over both header moods.
+ *   (state.ts) + buttery hide spring with opacity/scale fade.
+ *
+ * ── Mega menu (client request, 2026-12-08: "PC ভিউতে হেডারের লিংকের
+ *    ড্রপডাউন brainstation-23.com-এর মতো ফাংশনালিটি নিয়ে উন্নত করতে
+ *    হবে — আমাদের pill হেডারের ডীজাইনের সাথে সামঞ্জস্য রেখে") ──
+ * The old right-aligned 380px card grew into a FULL-WIDTH mega panel —
+ * the reference site's mega-menu functionality rebuilt in the site's own
+ * design language (white musemind surface, hairlines, icon discs, navy
+ * evidence card):
+ *
+ *   ┌ left rail ───────┬ link rows ────────────┬ featured card ┐
+ *   │ eyebrow          │ [disc] Title  →       │ navy #0c162c  │
+ *   │ menu title       │        tagline        │ eyebrow/title │
+ *   │ intro paragraph  │ [disc] Title  →       │ + tagline +   │
+ *   │ …                │        tagline        │ TrailArrow    │
+ *   │ Explore … →      │ [disc] Title  →       │ (whole card   │
+ *   │                  │        tagline        │  is a link)   │
+ *   └──────────────────┴───────────────────────┴───────────────┘
+ *
+ * Behavior (the reference's interaction model, client doctrine layered
+ * on top):
+ * - OPENS INSTANTLY on hover/focus (zero perceived latency — the same
+ *   doctrine as the pill itself; no open delay).
+ * - SWITCHING top items never closes the panel: the shell stays mounted
+ *   and only the CONTENT swaps (keyed, 0.2s rise-in) — moving across the
+ *   nav reads as one continuous surface, exactly like the reference.
+ * - CLOSES on: Escape · click on the page veil · pointer leaving the
+ *   header band (140ms grace so diagonal mouse paths survive) · any
+ *   scroll (a menu glued to a scrolling page is a bug, not a feature).
+ * - PAGE VEIL: a fixed navy dim (z-40, BELOW the z-50 header) fades in
+ *   behind the panel so the page recedes and the panel floats — the
+ *   header (pill, nav, CTA) stays fully interactive above it. The veil
+ *   lives OUTSIDE the header element: position:fixed inside a
+ *   transformed (motion) ancestor would resolve against the header box,
+ *   not the viewport.
+ * - Panel width = the pill's own container (max-w-[1400px], same px
+ *   rhythm) — it reads as the pill birthing a panel, not a foreign
+ *   overlay. Constant content height (min-h) so switching between
+ *   3-row and 4-row menus never jumps.
+ * - Childless entries (Home) hover to an underline only — no panel.
+ * - a11y: triggers carry aria-haspopup/aria-expanded, the panel is a
+ *   labelled region, Escape always closes, focus opens (keyboard users
+ *   tab into the rows), and everything snaps under reduced motion.
  */
 export function HeaderDesktop({ pinned = false }: { pinned?: boolean }) {
   const { hidden, scrolled } = useHeaderState();
@@ -101,17 +140,69 @@ export function HeaderDesktop({ pinned = false }: { pinned?: boolean }) {
   const activeLink = NAV_LINKS.find((l) => l.label === active) ?? null;
   const pillAlive = scrolled || pinned;
 
+  /* ── open/close engine ──
+     openMenu   — cancels any pending close, then opens instantly.
+     scheduleClose — the grace window (140ms): pointer paths that leave
+                    the header band for the page close the menu, but a
+                    140ms stay of execution absorbs diagonal flicks and
+                    veil-edge brushes without a flicker.
+     cancelClose — re-entering the header (or hovering another item)
+                   revokes the execution. */
+  const closeTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const cancelClose = () => {
+    if (closeTimer.current) {
+      clearTimeout(closeTimer.current);
+      closeTimer.current = null;
+    }
+  };
+  const scheduleClose = (delay = 140) => {
+    cancelClose();
+    closeTimer.current = setTimeout(() => setActive(null), delay);
+  };
+  const openMenu = (label: string) => {
+    cancelClose();
+    setActive(label);
+  };
+  const closeNow = () => {
+    cancelClose();
+    setActive(null);
+  };
+  useEffect(() => cancelClose, []);
+
   // Audit fix (2026-12-03): Escape closes the mega dropdown — the standard
   // keyboard escape hatch for a hover/focus-opened menu (the card only
   // cleared on mouse-leave before, so keyboard users were trapped).
   useEffect(() => {
     if (!active) return;
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") setActive(null);
+      if (e.key === "Escape") closeNow();
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
   }, [active]);
+
+  // Any scroll closes the mega menu (reference behavior): a full-width
+  // panel glued over scrolling content reads as a rendering bug. The
+  // header's own hide/show takes over again the moment the menu closes.
+  useEffect(() => {
+    if (!active) return;
+    const onScroll = () => setActive(null);
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, [active]);
+
+  // Navigating closes — a panel must never survive a route change (the
+  // row links close it themselves; this guards back/forward and any
+  // programmatic navigation). Reset-during-render (the React-endorsed
+  // "adjust state when a prop changes" pattern — no cascading effect).
+  const [prevPath, setPrevPath] = useState(pathname);
+  if (pathname !== prevPath) {
+    setPrevPath(pathname);
+    // Plain setActive here (no closeNow — refs must not be touched during
+    // render): a pending grace timer firing afterwards would only call
+    // setActive(null) again, which is exactly where we already are.
+    setActive(null);
+  }
 
   // header "mood" — drives the CONTENTS colors (logo, nav links, CTA text):
   //   0 = FIRST SCREEN: no shell, plain white cluster over the dark hero
@@ -178,151 +269,265 @@ export function HeaderDesktop({ pinned = false }: { pinned?: boolean }) {
   const whiteLayerOpacity = useTransform(fillSel, [1, 2], [0, 1]);
 
   return (
-    <motion.header
-      initial={false}
-      animate={{
-        y: hidden && !pinned && !activeLink ? "-140%" : "0%",
-        opacity: hidden && !pinned && !activeLink ? 0 : 1,
-        scale: hidden && !pinned && !activeLink ? 0.97 : 1,
-      }}
-      transition={reduced ? { duration: 0 } : HIDE_SPRING}
-      style={{ willChange: "transform, opacity" }}
-      onMouseLeave={() => setActive(null)}
-      className="fixed inset-x-0 top-0 z-50 hidden lg:block"
-    >
-      <div className="px-4 pt-3 lg:px-6 xl:pt-3.5">
-        <div className="relative mx-auto flex h-16 max-w-[1400px] items-center justify-between gap-6 px-6 lg:px-8">
-          {/* pill shell — born the moment scrolling starts (12px), behind
-              the free-floating cluster; NO shadow, solid fill only.
-              Birth: crisp expo-out. Death: contents colors LEAD while
-              this fill dissolves with a slow start — flash-free merge
-              back into the free hero state (mirrored from mobile). */}
-          <motion.div
-            aria-hidden="true"
-            initial={false}
-            animate={{
-              opacity: pillAlive ? 1 : 0,
-              scale: pillAlive ? 1 : 0.97,
-            }}
-            transition={
-              reduced
-                ? { duration: 0 }
-                : pillAlive
-                  ? SHELL_BIRTH
-                  : SHELL_DEATH
-            }
-            style={{ willChange: "transform, opacity" }}
-            className="absolute inset-0 rounded-full"
-          >
-            <motion.div
-              style={{ opacity: inkLayerOpacity }}
-              className="absolute inset-0 rounded-full border border-white/[0.12] bg-[#12131a]"
-            />
-            <motion.div
-              style={{ opacity: whiteLayerOpacity }}
-              className="absolute inset-0 rounded-full border border-[rgba(12,22,44,0.10)] bg-white"
-            />
-          </motion.div>
-
-          <LogoLink className="relative z-10 shrink-0">
-            <motion.span className="inline-flex" style={{ color: fg }}>
-              <Logo className="text-current" />
-            </motion.span>
-          </LogoLink>
-
-          <nav aria-label="Primary" className="relative z-10">
-            <ul className="flex items-center">
-              {NAV_LINKS.map((link) => (
-                <li key={link.label} onMouseEnter={() => setActive(link.label)}>
-                  <motion.a
-                    href={at(link.href)}
-                    onFocus={() => setActive(link.label)}
-                    style={{ color: fg }}
-                    className="group relative inline-flex items-center px-4 py-2.5 text-sm font-normal"
-                  >
-                    {link.label}
-                    <span
-                      aria-hidden
-                      className={cn(
-                        "bg-orange-brand absolute inset-x-4 bottom-[7px] h-[2px] origin-left rounded-full transition-transform duration-300",
-                        active === link.label ? "scale-x-100" : "scale-x-0 group-hover:scale-x-100"
-                      )}
-                    />
-                  </motion.a>
-                </li>
-              ))}
-            </ul>
-          </nav>
-
-          <a
-            href="/contact"
-            className="bg-orange-brand relative z-10 inline-flex shrink-0 items-center gap-2.5 rounded-full px-6 py-3 text-[15px] font-bold text-black transition-transform duration-200 hover:scale-[1.03]"
-          >
-            <TrailArrow className="h-3 w-[26px]" />
-            Contact us
-          </a>
-        </div>
-      </div>
-
-      {/* mega dropdown — musemind white icon-card floating below the pill:
-          eyebrow + [pictogram] Title → + tagline rows, hairline separators.
-          Childless nav entries (Home) hover to an underline only — no card.
-          Audit fix (2026-12-03): the 6px air gap is BRIDGED by the
-          wrapper's own padding (pt-1.5, not mt-1.5) — with a margin the
-          strip below the header belonged to no element, so any real-mouse
-          path from a nav item to the card crossed dead space, fired the
-          header's mouseleave and closed the card before the pointer could
-          land on it (the dropdown was literally unreachable by mouse).
-          With padding, the pointer rides a descendant the whole way. */}
+    <>
+      {/* Page veil — the reference site dims the page behind its mega
+          menus; here the same idea in the site's own navy. Rendered as a
+          SIBLING of the header (z-40 under the header's z-50): inside a
+          transformed ancestor, position:fixed would resolve against the
+          header's box instead of the viewport. Clicking the veil closes;
+          hovering it means the pointer has left the header band, which
+          the grace-delayed header mouseleave already handles. */}
       <AnimatePresence>
         {activeLink && activeLink.children.length > 0 && (
           <motion.div
-            key={activeLink.label}
-            initial={{ opacity: 0, y: 8 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: 5 }}
-            transition={{ duration: 0.26, ease: EASE }}
-            className="absolute inset-x-0 top-full pt-1.5"
-          >
-            <div className="mx-auto max-w-[1400px] px-4 lg:px-6">
-              <div className="ml-auto mr-2 w-fit">
-                <div className="w-[380px] rounded-2xl bg-white p-2 shadow-[0_40px_90px_-30px_rgba(2,8,20,0.35)] ring-1 ring-ink/5">
-                  <p className="px-4 pb-1 pt-3 text-[10px] uppercase tracking-[0.2em] text-ink/45">
-                    {activeLink.note}
-                  </p>
-                  <ul>
-                    {activeLink.children.map((child) => {
-                      const Icon = MENU_ICONS[child.icon] ?? PixelGrid;
-                      return (
-                        <li key={child.label}>
+            key="mega-veil"
+            aria-hidden="true"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={reduced ? { duration: 0 } : { duration: 0.3, ease: "easeOut" }}
+            onClick={closeNow}
+            className="fixed inset-0 z-40 bg-[#070b1a]/45"
+            style={{ willChange: "opacity" }}
+          />
+        )}
+      </AnimatePresence>
+
+      <motion.header
+        initial={false}
+        animate={{
+          y: hidden && !pinned && !activeLink ? "-140%" : "0%",
+          opacity: hidden && !pinned && !activeLink ? 0 : 1,
+          scale: hidden && !pinned && !activeLink ? 0.97 : 1,
+        }}
+        transition={reduced ? { duration: 0 } : HIDE_SPRING}
+        style={{ willChange: "transform, opacity" }}
+        onMouseEnter={cancelClose}
+        onMouseLeave={() => scheduleClose()}
+        className="fixed inset-x-0 top-0 z-50 hidden lg:block"
+      >
+        <div className="px-4 pt-3 lg:px-6 xl:pt-3.5">
+          <div className="relative mx-auto flex h-16 max-w-[1400px] items-center justify-between gap-6 px-6 lg:px-8">
+            {/* pill shell — born the moment scrolling starts (12px), behind
+                the free-floating cluster; NO shadow, solid fill only.
+                Birth: crisp expo-out. Death: contents colors LEAD while
+                this fill dissolves with a slow start — flash-free merge
+                back into the free hero state (mirrored from mobile). */}
+            <motion.div
+              aria-hidden="true"
+              initial={false}
+              animate={{
+                opacity: pillAlive ? 1 : 0,
+                scale: pillAlive ? 1 : 0.97,
+              }}
+              transition={
+                reduced
+                  ? { duration: 0 }
+                  : pillAlive
+                    ? SHELL_BIRTH
+                    : SHELL_DEATH
+              }
+              style={{ willChange: "transform, opacity" }}
+              className="absolute inset-0 rounded-full"
+            >
+              <motion.div
+                style={{ opacity: inkLayerOpacity }}
+                className="absolute inset-0 rounded-full border border-white/[0.12] bg-[#12131a]"
+              />
+              <motion.div
+                style={{ opacity: whiteLayerOpacity }}
+                className="absolute inset-0 rounded-full border border-[rgba(12,22,44,0.10)] bg-white"
+              />
+            </motion.div>
+
+            <LogoLink className="relative z-10 shrink-0">
+              <motion.span className="inline-flex" style={{ color: fg }}>
+                <Logo className="text-current" />
+              </motion.span>
+            </LogoLink>
+
+            <nav aria-label="Primary" className="relative z-10">
+              <ul className="flex items-center">
+                {NAV_LINKS.map((link) => (
+                  <li
+                    key={link.label}
+                    onMouseEnter={() => openMenu(link.label)}
+                  >
+                    <motion.a
+                      href={at(link.href)}
+                      onFocus={() => openMenu(link.label)}
+                      style={{ color: fg }}
+                      aria-haspopup={link.children.length > 0 || undefined}
+                      aria-expanded={
+                        link.children.length > 0
+                          ? active === link.label
+                          : undefined
+                      }
+                      className="group relative inline-flex items-center px-4 py-2.5 text-sm font-normal"
+                    >
+                      {link.label}
+                      <span
+                        aria-hidden
+                        className={cn(
+                          "bg-orange-brand absolute inset-x-4 bottom-[7px] h-[2px] origin-left rounded-full transition-transform duration-300",
+                          active === link.label ? "scale-x-100" : "scale-x-0 group-hover:scale-x-100"
+                        )}
+                      />
+                    </motion.a>
+                  </li>
+                ))}
+              </ul>
+            </nav>
+
+            <a
+              href="/contact"
+              className="bg-orange-brand relative z-10 inline-flex shrink-0 items-center gap-2.5 rounded-full px-6 py-3 text-[15px] font-bold text-black transition-transform duration-200 hover:scale-[1.03]"
+            >
+              <TrailArrow className="h-3 w-[26px]" />
+              Contact us
+            </a>
+          </div>
+        </div>
+
+        {/* mega panel — full-width, the pill's own container rhythm.
+            The SHELL stays mounted while the pointer sweeps across the
+            nav (keyed "mega", not by label) and only the CONTENT swaps
+            (keyed by label, 0.2s rise-in, no exit) — one continuous
+            surface, the reference site's mega behavior. The 6px air gap
+            below the header is BRIDGED by the wrapper's own padding
+            (pt-1.5, not mt-1.5 — audit fix 2026-12-03: with a margin the
+            strip belonged to no element and real-mouse paths crossed
+            dead space, closing the panel before the pointer could land
+            on it; with padding the pointer rides a descendant the whole
+            way). */}
+        <AnimatePresence>
+          {activeLink && activeLink.children.length > 0 && (
+            <motion.div
+              key="mega-panel"
+              initial={{ opacity: 0, y: 10 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: 6 }}
+              transition={reduced ? { duration: 0 } : { duration: 0.28, ease: EASE }}
+              className="absolute inset-x-0 top-full pt-1.5"
+              style={{ willChange: "transform, opacity" }}
+            >
+              <div className="mx-auto max-w-[1400px] px-4 lg:px-6">
+                <div
+                  aria-label={`${activeLink.label} menu`}
+                  className="overflow-hidden rounded-[28px] bg-white shadow-[0_50px_120px_-40px_rgba(2,8,20,0.45)] ring-1 ring-ink/[0.06]"
+                >
+                  <motion.div
+                    key={activeLink.label}
+                    initial={reduced ? false : { opacity: 0, y: 8 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={reduced ? { duration: 0 } : { duration: 0.2, ease: EXPO_OUT }}
+                    className="flex min-h-[336px]"
+                  >
+                    {/* ── left rail: eyebrow + menu title + intro lead +
+                        the explore action (the reference's per-menu
+                        header column, in the site's own voice) ── */}
+                    <div className="flex w-[270px] shrink-0 flex-col border-r border-ink/[0.06] p-7 pr-6">
+                      <p className="text-[10px] uppercase tracking-[0.2em] text-ink/45">
+                        {activeLink.note}
+                      </p>
+                      <h3 className="font-heading mt-2 text-[26px] font-semibold leading-[1.15] tracking-tight text-ink">
+                        {activeLink.label}
+                      </h3>
+                      <p className="mt-3 text-[13px] leading-relaxed text-ink/60">
+                        {activeLink.intro}
+                      </p>
+                      <div className="mt-auto pt-5">
+                        <a
+                          href={
+                            activeLink.children[0]?.href
+                              ? at(activeLink.children[0].href)
+                              : at(activeLink.href)
+                          }
+                          onClick={closeNow}
+                          className="group/explore inline-flex items-center gap-2.5 text-[13px] font-semibold text-ink"
+                        >
+                          Explore {activeLink.label.toLowerCase()}
+                          <TrailArrow className="text-orange-brand h-2.5 w-[20px] transition-transform duration-200 group-hover/explore:translate-x-1" />
+                        </a>
+                      </div>
+                    </div>
+
+                    {/* ── link rows: the musemind icon-card language the
+                        client approved, scaled up. Rows share the panel
+                        height (flex-1) so 3-row and 4-row menus render
+                        the SAME panel silhouette — no jumping on switch.
+                        Icon disc = the footer's hairline-disc language;
+                        the icon warms brand-orange on hover. ── */}
+                    <div className="flex min-w-0 flex-1 flex-col p-3">
+                      {activeLink.children.map((child) => {
+                        const Icon = MENU_ICONS[child.icon] ?? PixelGrid;
+                        return (
                           <a
+                            key={child.label}
                             href={child.href ?? at(activeLink.href)}
-                            onClick={() => setActive(null)}
-                            className="group/item flex items-start gap-4 rounded-xl border-b border-ink/[0.07] px-3 py-3 transition-colors duration-200 last:border-0 hover:bg-ink/[0.04]"
+                            onClick={closeNow}
+                            className="group/item flex flex-1 items-center gap-4 rounded-xl border-b border-ink/[0.06] px-4 transition-colors duration-200 last:border-0 hover:bg-ink/[0.04]"
                           >
-                            <span className="mt-0.5 shrink-0 text-ink/40 transition-colors duration-200 group-hover/item:text-orange-brand">
+                            <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-ink/10 bg-ink/[0.03] text-ink/50 transition-colors duration-200 group-hover/item:border-orange-brand/40 group-hover/item:text-orange-brand">
                               <Icon className="h-5 w-5" />
                             </span>
                             <span className="min-w-0 flex-1">
-                              <span className="flex items-center gap-2.5 text-sm font-medium text-ink">
+                              <span className="flex items-center gap-2.5 text-[15px] font-medium text-ink">
                                 {child.label}
-                                <TrailArrow className="h-2.5 w-[20px] shrink-0 text-ink/35 transition-colors duration-200 group-hover/item:text-orange-brand" />
+                                <TrailArrow className="h-2.5 w-[20px] shrink-0 text-ink/35 opacity-0 transition-all duration-200 group-hover/item:text-orange-brand group-hover/item:opacity-100" />
                               </span>
-                              <span className="mt-1 block text-[13px] leading-snug text-ink/55">
+                              <span className="mt-0.5 block text-[13px] leading-snug text-ink/55">
                                 {child.tagline}
                               </span>
                             </span>
                           </a>
-                        </li>
-                      );
-                    })}
-                  </ul>
+                        );
+                      })}
+                    </div>
+
+                    {/* ── featured card: the reference's featured column
+                        (case study / testimonial) rebuilt as the site's
+                        own navy evidence card — solid fill, hairline
+                        ring, brand-orange trail, zero gradients. ── */}
+                    {activeLink.featured && (
+                      <div className="w-[300px] shrink-0 p-4 pl-1">
+                        <a
+                          href={activeLink.featured.href}
+                          onClick={closeNow}
+                          className="group/feat flex h-full flex-col rounded-2xl bg-[#0c162c] p-6 text-white ring-1 ring-white/[0.08] transition-colors duration-200 hover:bg-[#0e1a31]"
+                        >
+                          {(() => {
+                            const FeatIcon =
+                              MENU_ICONS[activeLink.featured.icon] ?? PixelGrid;
+                            return (
+                              <span className="flex h-10 w-10 items-center justify-center rounded-lg bg-white/[0.07] text-white/70 transition-colors duration-200 group-hover/feat:text-orange-brand">
+                                <FeatIcon className="h-5 w-5" />
+                              </span>
+                            );
+                          })()}
+                          <p className="mt-4 text-[10px] uppercase tracking-[0.2em] text-white/45">
+                            {activeLink.featured.eyebrow}
+                          </p>
+                          <h4 className="font-heading mt-1.5 text-[19px] font-semibold leading-snug text-white">
+                            {activeLink.featured.title}
+                          </h4>
+                          <p className="mt-2 text-[13px] leading-relaxed text-white/60">
+                            {activeLink.featured.tagline}
+                          </p>
+                          <span className="mt-auto inline-flex items-center gap-2.5 pt-5 text-[13px] font-semibold text-white">
+                            {activeLink.featured.cta}
+                            <TrailArrow className="text-orange-brand h-2.5 w-[20px] transition-transform duration-200 group-hover/feat:translate-x-1" />
+                          </span>
+                        </a>
+                      </div>
+                    )}
+                  </motion.div>
                 </div>
               </div>
-            </div>
-          </motion.div>
-        )}
-      </AnimatePresence>
-    </motion.header>
+            </motion.div>
+          )}
+        </AnimatePresence>
+      </motion.header>
+    </>
   );
 }
