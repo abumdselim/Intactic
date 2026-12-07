@@ -71,40 +71,46 @@ function ColumnHeading({ children }: { children: string }) {
 }
 
 /**
- * "Get in touch" block (client request, 2026-12-08: "মোবাইল এর সাথে
- * ইমেইলের অংশটা নিয়ে যাবে অর্থাৎ দুটো থাকবে পাশাপাশি"): the
- * phone and email rows sit SIDE BY SIDE as one two-column strip —
- * tracked micro-label over a bright font-heading value, the pair split
- * by a hairline vertical rule, closed by the /contact CTA under a
- * hairline. Same corporate grammar as the rest of the block: bare icon
- * beside the label, shadow-free, color-only hovers.
+ * "Get in touch" block (client request, 2026-12-08, second pass: the
+ * cramped micro-strip "এখনো প্রফেশনাল হোলোনা" — rebuilt as corporate
+ * contact ROWS): each channel is one full-width row — a hairline icon
+ * disc (the same 10px-radius chip language as the socials above), a
+ * tracked micro-label over a BIG confident value, and the house
+ * TrailArrow that warms orange and slides on hover; hairlines between
+ * the rows; the block closes with the /contact action as a ghost pill
+ * (the hero-ghost-pill language verbatim — outlined at rest, wipes
+ * solid white on hover with navy contents). Shadow-free, color-only
+ * transitions, tap-friendly rows on mobile.
  */
-function ContactCell({
+function ContactRow({
   label,
   Icon,
   href,
   children,
-  divider = false,
 }: {
   label: string;
   Icon: (props: { className?: string }) => React.ReactNode;
   href: string;
   children: React.ReactNode;
-  divider?: boolean;
 }) {
   return (
-    <div className={divider ? "border-l border-white/10 pl-6 sm:pl-8" : "pr-6 sm:pr-8"}>
-      <p className="flex items-center gap-2 text-[11px] font-medium uppercase tracking-[0.2em] text-white/85">
-        <Icon className="h-3.5 w-3.5" />
-        {label}
-      </p>
-      <a
-        href={href}
-        className="mt-2.5 inline-block font-heading text-[15px] font-medium leading-snug text-white transition-colors hover:text-orange-brand"
-      >
-        {children}
-      </a>
-    </div>
+    <a
+      href={href}
+      className="group -mx-2 flex items-center gap-4 rounded-[10px] px-2 py-4 transition-colors duration-200 hover:bg-white/[0.04] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/60"
+    >
+      <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-white/15 bg-white/[0.03] text-white transition-colors duration-200 group-hover:border-white group-hover:bg-white group-hover:text-navy-deep">
+        <Icon className="h-4 w-4" />
+      </span>
+      <span className="min-w-0 flex-1">
+        <span className="block text-[10.5px] font-medium uppercase tracking-[0.2em] text-white/55">
+          {label}
+        </span>
+        <span className="font-heading mt-1 block truncate text-[17px] font-semibold leading-tight text-white transition-colors duration-200 group-hover:text-orange-brand sm:text-[18px]">
+          {children}
+        </span>
+      </span>
+      <TrailArrow className="h-2.5 w-[20px] shrink-0 text-white/40 transition-all duration-200 group-hover:translate-x-1 group-hover:text-orange-brand" />
+    </a>
   );
 }
 
@@ -228,37 +234,36 @@ export function Footer() {
             </div>
           </div>
 
-          {/* contact — corporate grade (client request, 2026-12-08):
-              phone + email SIDE BY SIDE under the heading (two-column
-              strip split by a hairline vertical rule), closing with the
-              /contact CTA under a hairline. The hotline reads in the
-              client's local display format — "096 7879 1213". */}
+          {/* contact — corporate grade, second pass (client request,
+              2026-12-08: the two-column micro strip "এখনো প্রফেশনাল
+              হোলোনা"): full-width contact ROWS — hairline icon disc +
+              tracked micro-label over a big value + sliding TrailArrow,
+              hairline-separated — closing with the /contact action as
+              the hero-ghost pill. The hotline reads in the client's
+              local display format — "096 7879 1213". */}
           <div>
             <ColumnHeading>Get in touch</ColumnHeading>
-            <div className="mt-7 grid grid-cols-2 border-t border-white/10 pt-6">
-              <ContactCell label="Call us" Icon={IconPhone} href={phoneFooterHref}>
+            <div className="mt-5 border-t border-white/10">
+              <ContactRow label="Call us" Icon={IconPhone} href={phoneFooterHref}>
                 <span className="tabular-clock">{phoneFooter}</span>
-              </ContactCell>
-              <ContactCell
-                label="Email us"
-                Icon={IconMail}
-                href={`mailto:${email}`}
-                divider
-              >
-                {email}
-              </ContactCell>
+              </ContactRow>
+              <div className="border-t border-white/10">
+                <ContactRow label="Email us" Icon={IconMail} href={`mailto:${email}`}>
+                  {email}
+                </ContactRow>
+              </div>
             </div>
 
-              {/* corporate conversion path — the one action of the block */}
-              <div className="border-t border-white/10 pt-6">
-                <a
-                  href="/contact"
-                  className="group font-heading inline-flex items-center gap-2.5 text-[15px] font-semibold text-white transition-colors hover:text-orange-brand"
-                >
-                  Start a conversation
-                  <TrailArrow className="h-2.5 w-[20px] transition-transform duration-200 group-hover:translate-x-1" />
-                </a>
-              </div>
+            {/* corporate conversion path — the one action of the block,
+                the hero-ghost-pill language (outlined at rest, wipes
+                solid white on hover with navy contents) */}
+            <a
+              href="/contact"
+              className="hero-ghost-pill group mt-4 inline-flex items-center gap-2.5 rounded-full border border-white/40 bg-white/[0.04] px-5 py-3 text-[14px] font-semibold text-white"
+            >
+              Start a conversation
+              <TrailArrow className="h-2.5 w-[20px]" />
+            </a>
           </div>
         </div>
 

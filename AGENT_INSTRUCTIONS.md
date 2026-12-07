@@ -2387,6 +2387,52 @@ wordmark via potrace, IoU 0.997). Never redraw the logo.
       fetches — the verifier sends full browser headers; Next serves
       SEVERAL CSS chunks — the CSS checks run on the concatenation.
 
+63. **"+" shelf lattice industries + WHITE work-together section +
+    photorealistic visual + footer contact redesign** (client request,
+    2026-12-08, three directives; this work log):
+    - **Industries: + SHELF LATTICE** ("বক্স ডীজাইনের বদলে + চিহ্নের
+      অনুকরণে শেলফ স্ট্র্যাকচার ডীজাইন জাস্ট সিম্পল + এর মত করে এর চার
+      দিকে চার টা" + "সেকশনটার ব্যকগ্রাউন্ড প্রতিটা কার্ডের ব্যকগ্রাউন্ডেই
+      করবে… আইকন গুলো শুন্যে ভাসছে মনে হবে") — the line pass is refined:
+      NO continuous lines. The section canvas is painted the artwork's
+      OWN navy **#070b1a** (sampled off the illustration corners) and
+      cells sit transparent, so every glowing subject floats
+      backgroundless. Separation = a lattice of simple bright-white "+"
+      marks at EVERY grid point (two crossing 1px CSS bars each —
+      `.ind-plus` in globals.css; each cell renders 4 corner spans,
+      nth-child rules show each point EXACTLY once: tl always, tr on the
+      last column, bl on the last row, br on the final cell; PC 4×2 =
+      5×3 = 15 marks, mobile 2×4 = 3×5 = 15). Marks live OUTSIDE the
+      Link (the zoom's overflow-hidden would clip edge marks). Names a
+      step BIGGER again: 17/21/26 → **19/25/32px**. Veil recolored to
+      fade into #070b1a. Verified 1440/390: lattice renders, cells
+      invisible, 0px overflow.
+    - **Work-together: WHITE independent section** ("পুরো সেকশনটাই সাদা
+      বাকগ্রাউন্ডের উপরে… আলাদা একটা স্বাধীন সেকশন… উপশিরোনাম দেখানোর
+      দরকার নাই") — `bg-white`, `data-header-theme="light"` (the pill
+      inverts to ink over it), navy heading + muted "together.", NO
+      eyebrow; cream step cards keep the reference's light-gray-on-white
+      contrast. The visual is REGENERATED PHOTOREALISTICALLY ("আরো
+      প্রফেশনাল… অনেক বেশি বাস্তব"): a candid engineering team around a
+      code screen in a bright office, natural window light, 35mm look
+      (public/images/work-together.webp replaced in place — same path).
+    - **Footer "Get in touch" second pass** ("ডীজাইনটা এখনো প্রফেশনাল
+      হোলোনা") — the cramped two-column micro strip is rebuilt as
+      full-width contact ROWS: hairline icon disc (10px chip language) +
+      tracked micro-label (CALL US / EMAIL US) over a big 17/18px
+      semibold value + TrailArrow warming orange on hover, hairline
+      separated, quiet white-wash row hover; the block closes with the
+      /contact action as the hero-ghost PILL (outlined → wipes solid
+      white, navy contents — the site-wide interaction system).
+    - **Verification** — tsc clean, eslint 0, next build green;
+      screenshots 1440/390 reviewed (lattice, white section, footer
+      rows); 0px overflow; verifier updated for the new system
+      (32 corner spans, #070b1a canvas, white section + eyebrow-retired,
+      footer ghost pill, plus-mark CSS wiring). Pushed + deployed via CI
+      on the client's standing go for this session.
+
+---
+
 ---
 
 ## 5. Roadmap — what the next agent must build (in order)

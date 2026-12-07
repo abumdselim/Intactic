@@ -4,29 +4,35 @@ import { motion, useReducedMotion } from "framer-motion";
 
 /**
  * "How we work together" — the engagement-model section (client request,
- * 2026-12-08: "ইন্ড্রাস্ট্রি সেকশনের পরে একটা নতুন সেকশন ডিজাইন করতে হবে…
- * মোবাইল পিসি এবং সকল ডীভাইসের জন্যে রেস্পন্সিভ", the Cefalo-style
- * numbered-steps layout: intro + visual LEFT, four numbered step cards
- * RIGHT; copy written in Intactic's own tone, subject matter unchanged).
+ * 2026-12-08; refined same day: "এই পুরো সেকশনটাকেই হতে হবে সাদা
+ * বাকগ্রাউন্ডের উপরে… ইন্ড্রাস্ট্রি সেকশনের পরে আলাদা একটা স্বাধীন
+ * সেকশন… উপশিরোনাম Our engagement model দেখানোর দরকার নাই… মধ্যের ছবিটা
+ * আরো প্রফেশনাল এবং অনেক বেশি বাস্তব হতে হবে"):
  *
- *   • Layout — one grid: stacked on phones/tablets (intro → visual →
- *     steps, the mobile reference's order), two columns from lg (intro +
- *     visual left, steps right, the PC reference's order). The left
- *     column is `lg:sticky` so the intro stays in view while the four
- *     steps scroll — a quiet corporate touch, disabled under
+ *   • WHITE CANVAS — the WHOLE section sits on solid white (the Cefalo
+ *     reference's light surface): navy display heading, ink-gray body,
+ *     `data-header-theme="light"` so the floating pill inverts to ink
+ *     while this section is under it. An independent section AFTER
+ *     industries — dark → white → FAQ's light blue rhythm.
+ *   • NO eyebrow — the subtitle is retired; the heading opens the
+ *     column directly.
+ *   • Layout — one grid: stacked on phones/tablets (heading → intro →
+ *     photo → steps, the mobile reference's order), two columns from lg
+ *     (intro + photo left, steps right). The left column is `lg:sticky`
+ *     so the intro holds while the four steps scroll — disabled under
  *     prefers-reduced-motion (framer handles only the reveals here).
- *   • Step cards — the reference's light-card-on-dark-canvas contrast:
- *     cream (#f5f3ef) surfaces with navy copy, big ghost number on the
- *     left (the mobile reference's gray numerals), sharp corporate
- *     6px radius, NO shadow (the site's standing rule). On hover the
- *     ghost number warms to the brand orange — the ONE accent, solid.
+ *   • Step cards — the reference's light-gray cards on the white
+ *     surface: cream (#f5f3ef) surfaces with navy copy, big ghost number
+ *     on the left, sharp corporate 6px radius, NO shadow (site rule).
+ *     On hover the ghost number warms to the brand orange.
  *   • Copy — rewritten in the house voice ("you direct the day-to-day,
  *     we carry the employment, HR and the local follow-up"), NOT copied
  *     from the reference; the four-step subject matter is identical.
- *   • Visual — the isometric brand-artwork set's language (navy canvas,
- *     amber bloom, glow): a generated collaboration piece commissioned
- *     for this section (public/images/work-together.webp), lazy WebP
- *     with intrinsic size = zero layout shift.
+ *   • Visual — a commissioned PHOTOREALISTIC piece (public/images/
+ *     work-together.webp): a real-looking engineering team collaborating
+ *     around a screen in a bright office — premium corporate
+ *     photography, the client's "অনেক বেশি বাস্তব" bar. Lazy, intrinsic
+ *     size = zero layout shift, hairline navy frame, 6px radius.
  *   • entrance: fade + rise per block, staggered, once on scroll into
  *     view — fully disabled under prefers-reduced-motion.
  */
@@ -44,8 +50,8 @@ const blockReveal = {
 };
 
 /** The four steps — subject matter per the client's reference (clarify
- *  needs → find the right people → help you get started → ongoing
- *  collaboration), written in Intactic's own voice. */
+ * needs → find the right people → help you get started → ongoing
+ * collaboration), written in Intactic's own voice. */
 const STEPS = [
   {
     n: "01",
@@ -75,14 +81,14 @@ export function WorkTogether() {
   return (
     <section
       id="how-we-work"
-      data-header-theme="dark"
-      className="relative overflow-hidden bg-navy-deep text-white"
+      data-header-theme="light"
+      className="relative overflow-hidden bg-white text-navy-deep"
     >
       <div className="relative mx-auto max-w-[1400px] px-5 py-24 md:px-10 md:py-32">
         <div className="grid gap-14 lg:grid-cols-[1fr_1.1fr] lg:gap-20">
-          {/* left column — eyebrow, display heading, editorial intro and
-              the commissioned isometric visual; sticky on PC so the intro
-              holds while the steps scroll (static under reduced motion) */}
+          {/* left column — display heading, editorial intro and the
+              photorealistic visual; sticky on PC so the intro holds while
+              the steps scroll (static under reduced motion) */}
           <motion.div
             variants={blockReveal}
             initial={reduce ? "show" : "hidden"}
@@ -91,40 +97,35 @@ export function WorkTogether() {
             custom={0}
             className="lg:sticky lg:top-32 lg:self-start"
           >
-            <p className="flex items-center gap-3 text-[11px] font-semibold uppercase tracking-[0.18em] text-white/60">
-              <span aria-hidden="true" className="bg-orange-brand h-px w-4 shrink-0" />
-              Our engagement model
-            </p>
-
-            <h2 className="font-heading mt-5 text-4xl font-semibold leading-[1.08] tracking-tight text-white md:text-6xl">
+            <h2 className="font-heading text-4xl font-semibold leading-[1.08] tracking-tight text-navy-deep md:text-6xl">
               How we work{" "}
-              <span className="text-white/50">together.</span>
+              <span className="text-navy/40">together.</span>
             </h2>
 
-            <p className="mt-6 max-w-[52ch] font-light leading-relaxed text-white/85">
+            <p className="mt-6 max-w-[52ch] font-light leading-relaxed text-navy/75">
               Intactic developers join your team as your own — you direct
               the day-to-day, while we carry the recruiting, employment, HR
               and the local follow-up. One clear process, from the first
               conversation to a team that keeps growing with you.
             </p>
 
-            {/* the commissioned piece — the site's isometric brand-artwork
-                language (navy canvas, amber bloom, glow); sharp 6px edge,
-                hairline frame, no shadow */}
+            {/* the commissioned piece — photorealistic corporate
+                photography (the client's realism bar); sharp 6px edge,
+                hairline navy frame, no shadow */}
             <img
               src="/images/work-together.webp"
-              alt="Isometric illustration of two partners shaking hands on a glass platform in front of a glowing product screen — Intactic joining a client's team."
+              alt="Photograph of an Intactic engineering team collaborating around a screen in a bright modern office."
               width={1344}
               height={768}
               loading="lazy"
               decoding="async"
               draggable={false}
-              className="mt-10 w-full max-w-[560px] select-none rounded-[6px] border border-white/10 object-cover"
+              className="mt-10 w-full max-w-[560px] select-none rounded-[6px] border border-navy/10 object-cover"
             />
           </motion.div>
 
           {/* right column — the four numbered step cards, the reference's
-              light-card-on-dark-canvas contrast; reveal staggered top to
+              light-gray-on-white contrast; reveal staggered top to
               bottom */}
           <ol className="flex flex-col gap-4 md:gap-5">
             {STEPS.map((step, i) => (

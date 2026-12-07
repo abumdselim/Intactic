@@ -71,18 +71,23 @@ def verify(base_name, base):
     check(f"[{base_name}] solid-orange CTA classes present", "bg-orange-brand" in html and "text-orange-brand" in html)
     check(f"[{base_name}] header CTA bold black label", re.search(r'bg-orange-brand[^"]*text-black', html) is not None)
 
-    # industry LINE grid
+    # industry "+" shelf lattice (backgroundless cells + corner marks)
     cells = len(re.findall(r'class="industry-cell ', html))
-    check(f"[{base_name}] 8 industry line-cells", cells == 8, f"found={cells}")
+    check(f"[{base_name}] 8 industry cells", cells == 8, f"found={cells}")
+    plus = html.count("ind-plus ind-plus-")
+    check(f"[{base_name}] 32 corner-mark spans (4 per cell)", plus == 32, f"found={plus}")
+    check(f"[{base_name}] section canvas = artwork navy #070b1a", "bg-[#070b1a]" in html)
     explores = html.count("Explore more")
     check(f"[{base_name}] 8 Explore-more links", explores == 8, f"found={explores}")
 
-    # the new section
+    # the new WHITE independent section (no eyebrow)
     check(f"[{base_name}] #how-we-work section present", 'id="how-we-work"' in html)
     check(f"[{base_name}] work-together heading", "How we work" in html)
+    check(f"[{base_name}] work section on WHITE canvas", 'bg-white' in html and 'data-header-theme="light"' in html)
+    check(f"[{base_name}] eyebrow retired", "Our engagement model" not in html)
+    check(f"[{base_name}] photorealistic visual referenced", "/images/work-together.webp" in html)
     steps = len(re.findall(r"We (map what you need|bring the right people|set you up for a strong start|stay in it for the long run)", html))
     check(f"[{base_name}] 4 step cards with titles", steps == 4, f"found={steps}")
-    check(f"[{base_name}] work-together visual referenced", "/images/work-together.webp" in html)
 
     # hero marquee
     items = html.count("hero-marquee-item")
@@ -92,6 +97,10 @@ def verify(base_name, base):
 
     # rotating headline renders a phrase with word spans
     check(f"[{base_name}] rotating h1 present", re.search(r"<h1[^>]*aria-label=", html) is not None)
+
+    # footer "Get in touch": corporate rows + ghost-pill CTA
+    check(f"[{base_name}] footer contact rows", "Call us" in html and "Email us" in html)
+    check(f"[{base_name}] footer ghost-pill CTA", re.search(r'hero-ghost-pill[^"]*"[^>]*>\s*<[^>]*>\s*Start a conversation', html) is not None or ("hero-ghost-pill" in html and "Start a conversation" in html))
 
     # ── compiled CSS (ALL chunks concatenated — the unlayered rules
     #    live in the big chunk; Next serves several) ──────────────────
@@ -114,6 +123,7 @@ def verify(base_name, base):
         check(f"[{base_name}] css: marquee item 13px", re.search(r"\.hero-marquee-item\{[^}]*font-size:13px", css) is not None)
         check(f"[{base_name}] css: marquee 30px rhythm", re.search(r"\.hero-marquee-item\{[^}]*margin-right:30px", css) is not None)
         check(f"[{base_name}] css: in-cell orange focus ring", ".industry-cell:focus-visible" in css)
+        check(f"[{base_name}] css: footer ghost pill reusable", ".hero-ghost-pill" in css)
     else:
         check(f"[{base_name}] compiled CSS found", False, "no stylesheet link in HTML")
 

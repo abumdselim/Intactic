@@ -281,66 +281,103 @@
 }
 
 /* ≥1200px — the client's 4-column PC floor (unchanged, 2026-12-03):
-   4 columns + the outer-edge line trim (3rd/7th vertical lines dropped,
-   bottom lines dropped on the 2nd row) */
+   4 columns + the outer-edge "+" trim (the right edge of every 4th cell
+   and the bottom edge of the 2nd row carry the marks that close the
+   lattice) */
 @media (min-width: 1200px) {
   .industries-grid {
     grid-template-columns: repeat(4, minmax(0, 1fr));
   }
-  .industries-grid .industry-cell:nth-child(4n) {
-    border-right: 0;
-  }
-  .industries-grid .industry-cell:nth-child(n + 5) {
-    border-bottom: 0;
-  }
 }
 
-/* ── Industries grid — LINE-SEPARATED system (client redesign, 2026-12-08:
-   "বক্স ডীজাইন বাদ দিয়ে আমার দেয়া ছবির মত করে লাইন টেনে এমন ডীজাইনে সেপারেট
-   করে করে দেখানো হোক। লাইন গুলো হবে অবশ্যই উজ্জ্বল সাদা") ──
-   The boxed card family is retired: NO cell borders, NO radius, NO gaps —
-   cells sit edge-to-edge and are separated ONLY by thin internal hairlines
-   in bright solid white (#ffffff), the client's "丰" sketch: one vertical
-   line crossed by the horizontal ones (mobile 2-col = 1 vertical + 3
-   horizontal internal lines; PC 4-col = 3 vertical + 1). Cells carry
-   right+bottom lines and nth-child trims the grid's outer edges, so the
-   section stays frameless — lines exist ONLY between cells. Tailwind v4
-   sorts custom breakpoints BEFORE the named ones, so these unlayered
-   rules are the deterministic home for both the 1200px 4-column floor
-   AND the per-breakpoint edge trimming (unlayered CSS outranks the
-   layered Tailwind utilities); the column counts stay in Tailwind. */
+/* ── Industries grid — "+" SHELF-LATTICE system (client redesign,
+   2026-12-08, refinement of the line pass: "বক্স ডীজাইনের বদলে… + চিহ্নের
+   অনুকরণে শেলফ স্ট্র্যাকচার ডীজাইন জাস্ট সিম্পল + এর মত করে এর চার দিকে
+   চার টা এভাবে করে। এবং এই ইন্ড্রাস্ট্রি সেকশনটার ব্যকগ্রাউন্ড একদম প্রতিটা
+   ইন্ড্রাস্ট্রি কার্ড গুলোতে যে ব্যকগ্রাউন্ড আছে সেই ব্যকগ্রাউন্ডেই করবে… আইকন
+   গুলোকে একেবারে শুন্যে ভাসছে অর্থাত একেবারে ব্যাকগ্রাউন্ডলেস মনে হবে") ──
+   Two moves, one visual idea:
+   1. BACKGROUNDLESS CELLS — the section canvas is painted the artwork's
+      OWN navy (#070b1a, sampled off the illustration corners) and the
+      cells sit transparent: every card melts into the canvas and the
+      glowing subjects FLOAT in the void. No box, no radius, no border,
+      no gap.
+   2. "+" SHELF MARKS — the boxes/lines are replaced by a lattice of
+      simple bright-white "+" marks at EVERY grid point (each cell's
+      four corners; PC 4×2 = 5×3 = 15 marks, mobile 2×4 = 3×5 = 15) —
+      the shelf structure drawn with the client's "+" glyph. Each mark
+      is two crossing 1px bars (crisper than a font glyph at any zoom).
+   Each cell renders its four corners as spans; nth-child rules show
+   each lattice point EXACTLY ONCE (tl of every cell covers the
+   interior, tr of the last column, bl of the last row, br of the final
+   cell) — shared corners never double-draw. Tailwind v4 sorts custom
+   breakpoints BEFORE the named ones, so these unlayered rules are the
+   deterministic home for both the 1200px 4-column floor AND the
+   per-breakpoint mark wiring; the column counts stay in Tailwind. */
 .industries-grid {
   gap: 0;
 }
-.industry-cell {
-  border-right: 1px solid #ffffff;
-  border-bottom: 1px solid #ffffff;
+
+/* the "+" mark itself — bright solid white, two crossing hairlines */
+.ind-plus {
+  position: absolute;
+  width: 13px;
+  height: 13px;
+  z-index: 20;
+  pointer-events: none;
 }
-/* ≤1199px — 2 columns on every phone/tablet: even cells lose the right
-   line, the last row (items 7–8) loses the bottom line */
+.ind-plus::before,
+.ind-plus::after {
+  content: "";
+  position: absolute;
+  background-color: #ffffff;
+}
+.ind-plus::before {
+  left: 0;
+  right: 0;
+  top: 6px;
+  height: 1px;
+}
+.ind-plus::after {
+  top: 0;
+  bottom: 0;
+  left: 6px;
+  width: 1px;
+}
+/* corner placement — centered ON the grid point (half the mark rides
+   outside the cell edge, the crop-mark look of a shelf lattice) */
+.ind-plus-tl { top: 0; left: 0; transform: translate(-50%, -50%); }
+.ind-plus-tr { top: 0; right: 0; transform: translate(50%, -50%); }
+.ind-plus-bl { bottom: 0; left: 0; transform: translate(-50%, 50%); }
+.ind-plus-br { bottom: 0; right: 0; transform: translate(50%, 50%); }
+/* every lattice point exactly once: default = tl only */
+.industries-grid .ind-plus-tr,
+.industries-grid .ind-plus-bl,
+.industries-grid .ind-plus-br {
+  display: none;
+}
+/* ≤1199px — 2 columns: last-column cells add tr, last row adds bl,
+   the final cell closes the bottom-right point */
 @media (max-width: 1199.98px) {
-  .industries-grid .industry-cell:nth-child(2n) {
-    border-right: 0;
-  }
-  .industries-grid .industry-cell:nth-child(n + 7) {
-    border-bottom: 0;
-  }
+  .industries-grid > *:nth-child(2n) .ind-plus-tr { display: block; }
+  .industries-grid > *:nth-child(n + 7) .ind-plus-bl { display: block; }
+  .industries-grid > *:last-child .ind-plus-br { display: block; }
+}
+/* ≥1200px — 4 columns × 2 rows */
+@media (min-width: 1200px) {
+  .industries-grid > *:nth-child(4n) .ind-plus-tr { display: block; }
+  .industries-grid > *:nth-child(n + 5) .ind-plus-bl { display: block; }
+  .industries-grid > *:last-child .ind-plus-br { display: block; }
 }
 
-/* ── Industry cells — line-grid interaction system (2026-12-08) ──
-   With the boxes gone, a cell separates from the background by the
-   artwork alone; the white hairlines belong to the GRID (rules above),
-   not to the cell. Hover keeps the approved image zoom (the subject
-   never crops — object-cover stays top-anchored in the markup) but the
-   5px translateY lift is retired: a lifted cell would drag its
-   hairlines off the grid and tear the line pattern. Nothing casts a
-   shadow, as everywhere on the site. Keyboard focus = a solid orange
-   ring INSIDE the cell (offset −3px) so it never crosses the white
-   lines. Geometry and typography stay in Tailwind (industries.tsx). */
-.industry-cell {
-  /* #050a18 behind the artwork (the illustrations' own fade color) */
-  background-color: #050a18;
-}
+/* ── Industry cells — backgroundless interaction system (2026-12-08) ──
+   A cell separates from the canvas by NOTHING — the artwork's own navy
+   IS the canvas — so the shelf "+" marks (rules above) are the only
+   structure. Hover keeps the approved image zoom (the subject never
+   crops — object-cover stays top-anchored in the markup); the old 5px
+   lift stays retired. Nothing casts a shadow, as everywhere on the
+   site. Keyboard focus = a solid orange ring INSIDE the cell (offset
+   −3px). Geometry and typography stay in Tailwind (industries.tsx). */
 .industry-cell:focus-visible {
   outline: 2px solid var(--orange-brand);
   outline-offset: -3px;
