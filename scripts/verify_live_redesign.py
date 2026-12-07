@@ -10,7 +10,7 @@ Checks the DEPLOYED Cloudflare Workers site (prod + canary):
   orange CTA/accent classes present; compiled CSS carries the line-grid
   rules and has NOT the retired utilities
 - assets: intactic-mark.webp + work-together.webp 200 + image/webp
-- detail pages: 200 (line-grid cells + solid orange present)
+- detail pages: 200 + solid-orange CTA present (the line grid lives on home)
 - untouched pages: /products, /contact 200
 
 Standard library only, no deps. Run: python3 scripts/verify_live_redesign.py
@@ -30,7 +30,15 @@ PASS, FAIL = [], []
 
 
 def get(url):
-    req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0 (X11; Linux x86_64) live-verify"})
+    req = urllib.request.Request(
+        url,
+        headers={
+            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36",
+            "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
+            "Accept-Language": "en-US,en;q=0.9",
+            "Referer": "https://intactic.tech/",
+        },
+    )
     with urllib.request.urlopen(req, timeout=30) as r:
         return r.status, r.headers.get("content-type", ""), r.read().decode("utf-8", "ignore")
 
@@ -39,11 +47,13 @@ def check(name, ok, detail=""):
     (PASS if ok else FAIL).append(f"{name}{(' — ' + detail) if detail else ''}")
 
 
-def css_href(html):
-    m = re.search(r'<link[^>]+rel="stylesheet"[^>]+href="([^"]+)"', html)
-    if not m:
-        m = re.search(r'href="(/_next/static[^"]+\.css[^"]*)"', html)
-    return m.group(1) if m else None
+def css_hrefs(html):
+    """Next serves several CSS chunks; return them all — the checks run
+    against the CONCATENATION (the rules live in the big chunk)."""
+    links = re.findall(r'href="(/_next/static[^"]+\.css[^"]*)"', html)
+    if not links:
+        links = re.findall(r'<link[^>]+rel="stylesheet"[^>]+href="([^"]+)"', html)
+    return links
 
 
 def verify(base_name, base):
@@ -83,11 +93,16 @@ def verify(base_name, base):
     # rotating headline renders a phrase with word spans
     check(f"[{base_name}] rotating h1 present", re.search(r"<h1[^>]*aria-label=", html) is not None)
 
-    # ── compiled CSS ──────────────────────────────────────────────────
-    href = css_href(html)
-    if href:
-        cs, _, css = get(base + href if href.startswith("/") else href)
-        check(f"[{base_name}] css 200", cs == 200, f"status={cs}")
+    # ── compiled CSS (ALL chunks concatenated — the unlayered rules
+    #    live in the big chunk; Next serves several) ──────────────────
+    hrefs = css_hrefs(html)
+    if hrefs:
+        css_parts = []
+        for href in hrefs:
+            cs, _, chunk = get(base + href if href.startswith("/") else href)
+            check(f"[{base_name}] css chunk {href.rsplit('/', 1)[-1]} 200", cs == 200, f"status={cs}")
+            css_parts.append(chunk)
+        css = "\n".join(css_parts)
         check(f"[{base_name}] css: line-grid gap 0", re.search(r"\.industries-grid\{[^}]*gap:0", css) is not None)
         check(f"[{base_name}] css: cell bright-white hairlines", re.search(r"\.industry-cell\{[^}]*border-right:1px solid #fff", css) is not None or re.search(r"\.industry-cell\{[^}]*border-right:1px\s+solid\s+#fff", css) is not None)
         check(f"[{base_name}] css: ≤1199 edge trims", ".industries-grid .industry-cell:nth-child(2n)" in css)
@@ -98,7 +113,7 @@ def verify(base_name, base):
         check(f"[{base_name}] css: marquee icon rule", ".hero-marquee-icon" in css)
         check(f"[{base_name}] css: marquee item 13px", re.search(r"\.hero-marquee-item\{[^}]*font-size:13px", css) is not None)
         check(f"[{base_name}] css: marquee 30px rhythm", re.search(r"\.hero-marquee-item\{[^}]*margin-right:30px", css) is not None)
-        check(f"[{base_name}] css: headline morph keeps phrase classes", ".industry-cell:focus-visible" in css)
+        check(f"[{base_name}] css: in-cell orange focus ring", ".industry-cell:focus-visible" in css)
     else:
         check(f"[{base_name}] compiled CSS found", False, "no stylesheet link in HTML")
 
@@ -107,11 +122,17 @@ def verify(base_name, base):
         st, ct, _ = get(base + asset)
         check(f"[{base_name}] asset {asset}", st == 200 and "webp" in ct, f"status={st} ct={ct}")
 
-    # ── detail pages ──────────────────────────────────────────────────
+    # ── detail pages (the line grid lives on HOME; detail pages carry
+    #    their own hero + the solid-orange CTA) ─────────────────────────
     for slug in DETAILS:
         st, _, dhtml = get(f"{base}/industries/{slug}")
-        ok = st == 200 and "industry-cell" in dhtml and "bg-orange-brand" in dhtml
-        check(f"[{base_name}] /industries/{slug} 200 + line grid + orange CTA", ok, f"status={st}")
+        ok = (
+            st == 200
+            and "bg-orange-brand" in dhtml
+            and "bg-gradient-brand" not in dhtml
+            and "amber-brand" not in dhtml
+        )
+        check(f"[{base_name}] /industries/{slug} 200 + solid-orange CTA", ok, f"status={st}")
 
     # ── untouched pages ───────────────────────────────────────────────
     for path in UNTOUCHED:

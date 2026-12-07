@@ -2370,6 +2370,22 @@ wordmark via potrace, IoU 0.997). Never redraw the logo.
       verify_live_redesign.py` added — run against prod + canary after
       every future deploy. Pushed + deployed via CI on the client's
       explicit go (this request).
+    - **SHIPPED (2026-12-08)** — pushed as 55188dd (main, one commit
+      with the full work-log message; the push also carried the
+      previously-gated logs 60–61); Actions run #47918595194
+      (OpenNext build → wrangler deploy) green; live audit on the
+      client's behalf ALL GREEN: `verify_live_redesign.py` 74/74 PASS
+      against BOTH intactic.tech AND the canary (no gradient/yellow
+      classes anywhere in served HTML or compiled CSS; 8 line-cells;
+      #how-we-work with 4 steps + visual; marquee = 12 items with the
+      brand mark; new CSS rules present, retired utilities absent);
+      §7 checklist — /admin/login 200, unauth /admin 307 clean,
+      industry detail pages 200 with solid-orange CTAs, POST /api/leads
+      → {"ok":true} (D1 pipeline live; one test-marked row "Deploy
+      Check — safe to delete" left in the inbox for the client to
+      discard). NOTE for future sweeps: static assets 403 plain-urllib
+      fetches — the verifier sends full browser headers; Next serves
+      SEVERAL CSS chunks — the CSS checks run on the concatenation.
 
 ---
 
