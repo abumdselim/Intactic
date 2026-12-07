@@ -34,6 +34,16 @@ import { INDUSTRIES, type Industry } from "./industries/data";
  *   • 2026-12-08 refinement: names a step BIGGER again (19→32px across
  *     the ramp — client: "প্রতিটা নাম আরো বড় করবে ফন্ট সাইজ"); the
  *     Explore affordance is a BARE orange text+arrow (no box, no wipe).
+ *   • LIGHT CORPORATE MOTION (client request, 2026-12-08: "কার্ড গুলো
+ *     হালকা কিন্তু কর্পোরেট গ্রেড, একদম মডার্ন এন্ড সিম্পল মোশন —
+ *     ইন্টারেক্টিভনেস থাকলে সাইট জীবন্ত লাগে"): four quiet moves on
+ *     hover/focus, all on the house butter curve — the artwork zoom
+ *     (existing) + a soft brightness breath so the glowing subject
+ *     pops, the copy block lifts 4px, the TrailArrow slides, and the
+ *     four "+" SHELF MARKS around the pointed cell warm to brand
+ *     orange (:has() bridge in globals.css — the shelf itself lights
+ *     up around the industry you're reading). No lift on the cell, no
+ *     shadows — geometry stays put, only light and 4px of travel.
  *   • entrance: fade + 16px rise per cell, 70ms stagger, once on
  *     scroll into view — fully disabled under prefers-reduced-motion.
  */
@@ -93,7 +103,7 @@ function IndustryCell({ ind, index }: { ind: Industry; index: number }) {
       whileInView="show"
       viewport={{ once: true, margin: "-40px" }}
       custom={index}
-      className="relative w-full"
+      className="industry-slot relative w-full"
     >
       {/* the cell itself — NO box, NO radius, NO background: the artwork
           melts into the section canvas (#070b1a, the illustrations' own
@@ -134,8 +144,10 @@ function IndustryCell({ ind, index }: { ind: Industry; index: number }) {
 
         {/* copy — pinned to the artwork's navy fade zone; NAME ONLY,
             a step BIGGER (client request, 2026-12-08) over the bare
-            orange Explore link */}
-        <div className="absolute inset-x-0 bottom-0 z-10 p-3.5 md:p-5 xl:p-6">
+            orange Explore link. Light corporate motion: the block lifts
+            4px on the butter curve while the artwork breathes brighter
+            beneath it (globals.css owns the reduced-motion override). */}
+        <div className="industry-copy absolute inset-x-0 bottom-0 z-10 p-3.5 transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:-translate-y-1 md:p-5 xl:p-6">
           <h3 className="font-heading text-[19px] font-semibold leading-tight tracking-tight text-white md:text-[25px] xl:text-[32px]">
             {ind.name}
           </h3>

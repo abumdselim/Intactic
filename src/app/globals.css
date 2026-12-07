@@ -383,14 +383,19 @@
   outline-offset: -3px;
 }
 
-/* Artwork zoom — the subject never crops (object-cover stays
-   top-anchored in the markup); the zoom breathes within the cell */
+/* Artwork zoom + brightness breath — the subject never crops
+   (object-cover stays top-anchored in the markup); the zoom breathes
+   within the cell and the glowing subject brightens a touch (light
+   corporate motion pass, client request 2026-12-08) */
 .industry-cell img {
-  transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+  transition:
+    transform 0.7s cubic-bezier(0.22, 1, 0.36, 1),
+    filter 0.7s cubic-bezier(0.22, 1, 0.36, 1);
 }
 .industry-cell:hover img,
 .industry-cell:focus-visible img {
   transform: scale(1.04);
+  filter: brightness(1.06);
 }
 
 /* Explore link — the affordance is a bare orange text+arrow link
@@ -405,6 +410,27 @@
 .industry-cell:hover .explore-pill svg,
 .industry-cell:focus-visible .explore-pill svg {
   transform: translateX(4px);
+}
+
+/* Shelf response — the four "+" marks around the pointed cell warm
+   from white to the brand orange (light corporate motion pass, client
+   request 2026-12-08: "হালকা কিন্তু কর্পোরেট গ্রেড একদম মডার্ন এন্ড
+   সিম্পল মোশন — ইন্টারেক্টিভনেস থাকলে সাইট জীবন্ত লাগে"): the shelf
+   itself lights up around the industry you're reading. The marks sit
+   OUTSIDE the cell's overflow-hidden clip (they are siblings of the
+   Link inside the .industry-slot wrapper), so an :has() bridge from
+   the slot carries the hover/focus state over to them. */
+.industry-slot .ind-plus::before,
+.industry-slot .ind-plus::after {
+  transition: background-color 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+@supports selector(:has(*)) {
+  .industry-slot:has(.industry-cell:hover) .ind-plus::before,
+  .industry-slot:has(.industry-cell:hover) .ind-plus::after,
+  .industry-slot:has(.industry-cell:focus-visible) .ind-plus::before,
+  .industry-slot:has(.industry-cell:focus-visible) .ind-plus::after {
+    background-color: var(--orange-brand);
+  }
 }
 
 /* ── Hero CTA pair — corporate polish pass (client request, 2026-12-08) ── */
@@ -517,21 +543,30 @@
   user-select: none;
 }
 
-/* prefers-reduced-motion — no lift, no zoom, no pill slide (the accent
-   states themselves still apply, instantly) */
+/* prefers-reduced-motion — no lift, no zoom, no breath, no mark warm,
+   no copy rise (the accent states themselves still apply, instantly).
+   Targets the LIVE class names (.industry-cell / .industry-slot — the
+   pre-redesign .industry-card selectors were dead rules and are retired) */
 @media (prefers-reduced-motion: reduce) {
-  .industry-card,
-  .industry-card img,
-  .industry-card .explore-pill,
-  .industry-card .explore-pill svg,
+  .industry-cell,
+  .industry-cell img,
+  .industry-cell .explore-pill,
+  .industry-cell .explore-pill svg,
+  .industry-slot .ind-plus::before,
+  .industry-slot .ind-plus::after,
   .hero-ghost-pill,
   .hero-ghost-pill svg {
     transition: none;
   }
-  .industry-card:hover,
-  .industry-card:focus-visible,
-  .industry-card:hover img,
-  .industry-card:focus-visible img,
+  .industry-cell:hover img,
+  .industry-cell:focus-visible img {
+    transform: none;
+    filter: none;
+  }
+  .industry-cell:hover .industry-copy,
+  .industry-cell:focus-visible .industry-copy {
+    transform: none;
+  }
   .hero-ghost-pill:hover,
   .hero-ghost-pill:focus-visible,
   .hero-ghost-pill:hover svg,
