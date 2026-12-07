@@ -56,3 +56,4 @@ server.log
 .open-next/
 .dev.vars
 .wrangler/
+__pycache__/
