@@ -71,7 +71,7 @@ export const PRODUCTS_PAGE = {
   portfolioTitle: "The portfolio,",
   portfolioAccent: "one standard.",
   portfolioIntro:
-    "Four slots, four products in production — each one designed from the first sketch, engineered for scale and operated long after launch. Two of the stories are published here (Ainangon, Shamlai); the rest are being prepared for publication, and the standard behind all four is already the one you can audit on a call.",
+    "Four slots, four products in production — each one designed from the first sketch, engineered for scale and operated long after launch. Three of the stories are published here (Ainangon, Shamlai, Pdfing Pro); the remaining story is being prepared for publication, and the standard behind all four is already the one you can audit on a call.",
   products: [
     {
       index: "01",
@@ -99,11 +99,16 @@ export const PRODUCTS_PAGE = {
     },
     {
       index: "03",
-      name: "Product 03", // PLACEHOLDER — real name from the client
-      status: "Live in production",
+      // REAL DATA — the client's flagship 03 (2026-12-08). Claims grounded
+      // in the Pdfing Pro codebase and its own published landing/privacy
+      // copy; see ./pdfingpro-data.ts.
+      name: "Pdfing Pro",
+      status: "Live — pdfingpro.intactic.net",
       blurb:
-        "A production product owned end-to-end by the in-house team — designed, engineered and operated under the same discipline we bring to client engagements.",
+        "A privacy-focused suite of 109 free PDF tools — merge, split, convert, compress, OCR, sign and redact, all processed in your browser so your files never leave your device. Designed, engineered and operated end-to-end by Intactic.",
       icon: "app",
+      href: "/products/pdfingpro",
+      line: "Privacy-first PDF suite · 109 tools · browser-local",
     },
     {
       index: "04",

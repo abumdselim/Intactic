@@ -3,6 +3,7 @@ import { INDUSTRIES, type Industry } from "@/components/site/industries/data";
 import { PRODUCTS_PAGE, type ProductsPageData } from "@/components/site/products/data";
 import { SHAMLAI_PRODUCT } from "@/components/site/products/shamlai-data";
 import { AINANGON_PRODUCT } from "@/components/site/products/ainangon-data";
+import { PDFINGPRO_PRODUCT } from "@/components/site/products/pdfingpro-data";
 import { CONTACT } from "@/components/site/header/nav-data";
 
 /**
@@ -121,6 +122,19 @@ export async function getAinangon() {
     /* fall through */
   }
   return AINANGON_PRODUCT;
+}
+
+export async function getPdfingpro() {
+  const db = getDb();
+  try {
+    const row = await db.contentDoc.findUnique({
+      where: { key: "product:pdfingpro" },
+    });
+    if (row?.published) return JSON.parse(row.dataJson);
+  } catch {
+    /* fall through */
+  }
+  return PDFINGPRO_PRODUCT;
 }
 
 /* ── Site settings ───────────────────────────────────────────── */

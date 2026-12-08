@@ -7,9 +7,13 @@ import {
   Calculator,
   Gavel,
   HandCoins,
+  Layers,
+  Lock,
   PackageSearch,
   Scale,
   ScanBarcode,
+  ScanText,
+  Smartphone,
   WifiOff,
   type LucideIcon,
 } from "lucide-react";
@@ -59,7 +63,14 @@ import { TrailArrow } from "./icons";
  *   • LINKS — the first link renders the solid-orange pill (internal
  *     via next/link), later ones the industries ghost button. Ainangon
  *     → ainangon.com; Shamlai → its dedicated /products/shamlai page +
- *     ghost shamlai.app ↗.
+ *     ghost shamlai.app ↗; Pdfing Pro → its dedicated /products/pdfingpro
+ *     page + ghost pdfingpro.intactic.net ↗.
+ *   • 03 Pdfing Pro (client request, 2026-12-08: "We need to add another
+ *     Product on Product section. This time this is privacy focused saas
+ *     tool. Pdfing Pro … it will be pdfingpro.intactic.net") — copy
+ *     grounded in the Pdfing Pro repo and its own published landing
+ *     claims (109 tool routes, browser-local processing, 10,000+ trust
+ *     strip); see ./pdfingpro-data.ts for the honesty rule.
  *   • STAGE — dark navy (bg-navy-deep, data-header-theme="dark") with
  *     the industries-hero header language; the cards keep their
  *     navy-soft surface and hairline (the client's no-border rule is
@@ -201,6 +212,60 @@ const FLAGSHIP_PRODUCTS: Flagship[] = [
       operatingSystem: "Web (offline-capable)",
       description:
         "The offline-first Bangla POS and credit ledger for Bangladesh's small and medium shops.",
+      author: { "@id": "https://intactic.net/#organization" },
+    },
+  },
+  {
+    n: "03",
+    name: "Pdfing Pro",
+    subtitle:
+      "The privacy-focused PDF suite — 109 free tools that run in your browser.",
+    description:
+      "Every PDF task from merge to OCR, done locally — your files never leave your device.",
+    logo: "/products/pdfingpro/pdfingpro-logo.png",
+    logoW: 1400,
+    logoH: 297,
+    logoAlt: "Pdfing Pro — the product wordmark in white.",
+    points: [
+      {
+        icon: Lock,
+        text: "Local-first processing — your files never leave your device",
+      },
+      {
+        icon: Layers,
+        text: "109 free tools — merge, split, convert, compress, sign, redact",
+      },
+      {
+        icon: ScanText,
+        text: "In-browser OCR, QR tools and batch workflows for whole folders",
+      },
+      {
+        icon: Smartphone,
+        text: "Installable PWA and desktop app — works offline, no account needed",
+      },
+    ],
+    links: [
+      {
+        label: "Explore Pdfing Pro",
+        href: "/products/pdfingpro",
+        external: false,
+      },
+      {
+        label: "pdfingpro.intactic.net ↗",
+        href: "https://pdfingpro.intactic.net",
+        external: true,
+      },
+    ],
+    jsonLd: {
+      "@context": "https://schema.org",
+      "@type": "SoftwareApplication",
+      name: "Pdfing Pro",
+      url: "https://pdfingpro.intactic.net",
+      applicationCategory: "UtilitiesApplication",
+      applicationSubCategory: "PDF tools",
+      operatingSystem: "Web (offline-capable), Windows, macOS, Linux (Electron)",
+      description:
+        "The privacy-focused PDF suite — 109 free tools that process documents locally in the browser so files never leave the device.",
       author: { "@id": "https://intactic.net/#organization" },
     },
   },
