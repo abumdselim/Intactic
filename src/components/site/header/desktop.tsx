@@ -162,19 +162,18 @@ export function HeaderDesktop({ pinned = false }: { pinned?: boolean }) {
   const pillAlive = scrolled || pinned;
 
   /* ── Compact-tier synthetic menu (640–1023px) ──
-     Below 1024 the seven labels + logo + CTA physically cannot share the
-     pill (audit 2026-12-03), so the compact tier swaps the whole link row
-     for ONE "Menu" trigger — the brainstation-23 pattern the client
-     pointed at. The trigger opens the SAME mega panel (same birth-from-
-     pill mask, same veil, same anatomy) with every top-level section as
-     a row: a synthetic NavLinks-shaped entry built right here so the
-     panel body needs zero special cases. */
+     Below 1024 the full label row + logo + CTA physically cannot share
+     the pill (audit 2026-12-03), so the compact tier swaps the whole
+     link row for ONE "Menu" trigger — the brainstation-23 pattern the
+     client pointed at. The trigger opens the SAME mega panel (same
+     birth-from-pill mask, same veil, same anatomy) with every
+     top-level section as a row: a synthetic NavLinks-shaped entry built
+     right here so the panel body needs zero special cases. */
   const MENU_PARENT_ICONS: Record<string, string> = {
     Home: "home",
     Capabilities: "discover",
     Services: "web",
     Products: "grid",
-    "Tech Stack": "server",
     "Case Studies": "trend",
     Insights: "doc",
   };
@@ -495,17 +494,24 @@ export function HeaderDesktop({ pinned = false }: { pinned?: boolean }) {
           </div>
         </div>
 
-        {/* mega panel — full-width, the pill's own container rhythm.
-            The SHELL stays mounted while the pointer sweeps across the
-            nav (keyed "mega", not by label) and only the CONTENT swaps
-            (keyed by label, 0.2s rise-in, no exit) — one continuous
-            surface, the reference site's mega behavior. The 6px air gap
-            below the header is BRIDGED by the wrapper's own padding
-            (pt-1.5, not mt-1.5 — audit fix 2026-12-03: with a margin the
-            strip belonged to no element and real-mouse paths crossed
-            dead space, closing the panel before the pointer could land
-            on it; with padding the pointer rides a descendant the whole
-            way). */}
+        {/* mega panel — the PILL'S OWN SIZE (client request, 2026-12-08:
+            "চবির এইটা পিলের সাইজেই দেখাতে হবে" — the panel must be shown
+            at exactly the pill's size): the wrapper carries the pill
+            wrapper's own horizontal padding (px-4/lg:px-6) and the inner
+            container is the pill's own max-w-[1400px] with NO extra
+            padding of its own — so the white card spans EXACTLY the pill
+            box at every viewport (before, the card's own px shaved 24px
+            off each side and the panel sat visibly inset from the pill
+            edges). The SHELL stays mounted while the pointer sweeps
+            across the nav (keyed "mega", not by label) and only the
+            CONTENT swaps (keyed by label, 0.2s rise-in, no exit) — one
+            continuous surface, the reference site's mega behavior. The
+            6px air gap below the header is BRIDGED by the wrapper's own
+            padding (pt-1.5, not mt-1.5 — audit fix 2026-12-03: with a
+            margin the strip belonged to no element and real-mouse paths
+            crossed dead space, closing the panel before the pointer
+            could land on it; with padding the pointer rides a
+            descendant the whole way). */}
         <AnimatePresence>
           {menuLink && menuLink.children.length > 0 && (
             <motion.div
@@ -536,10 +542,10 @@ export function HeaderDesktop({ pinned = false }: { pinned?: boolean }) {
                       opacity: { duration: 0.2, ease: "easeOut" },
                     }
               }
-              className="absolute inset-x-0 top-full pt-1.5"
+              className="absolute inset-x-0 top-full px-4 pt-1.5 lg:px-6"
               style={{ willChange: "clip-path, opacity" }}
             >
-              <div className="mx-auto max-w-[1400px] px-4 lg:px-6">
+              <div className="mx-auto max-w-[1400px]">
                 <div
                   aria-label={`${menuLink.label === "Menu" ? "Site" : menuLink.label} menu`}
                   className="overflow-hidden rounded-[28px] bg-white shadow-[0_50px_120px_-40px_rgba(2,8,20,0.45)] ring-1 ring-ink/[0.06]"

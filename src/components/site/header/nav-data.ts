@@ -132,27 +132,6 @@ export const NAV_LINKS: {
     ],
   },
   {
-    label: "Tech Stack",
-    href: "#stack",
-    note: "How we build",
-    intro:
-      "A TypeScript-first stack with AI where it earns its keep — every choice made for longevity, not novelty.",
-    featured: {
-      eyebrow: "Proof in production",
-      title: "AI that ships",
-      tagline: "Models running inside live products — not slideware.",
-      href: "/products/shamlai",
-      icon: "spark",
-      cta: "See what's live",
-    },
-    children: [
-      { label: "Frontend", tagline: "Modern TypeScript stacks", icon: "layout", href: "/#capabilities" },
-      { label: "Backend & APIs", tagline: "Clean, scalable architecture", icon: "server", href: "/#capabilities" },
-      { label: "Cloud & DevOps", tagline: "Ship with confidence", icon: "cloud", href: "/#capabilities" },
-      { label: "AI & data", tagline: "Models in production", icon: "database", href: "/#capabilities" },
-    ],
-  },
-  {
     label: "Case Studies",
     href: "#work",
     note: "Client outcomes",
