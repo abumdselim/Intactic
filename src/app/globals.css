@@ -910,3 +910,290 @@ html.lenis body {
       transparent 70%
     );
 }
+
+/* ── "Our Process" section (2026-12-08) — a verbatim replica of
+   brainstation-23.com's "Our Process: AI-Optimized, Transparent,
+   Scalable" (client-directed), seated below "Personalized for every
+   industry." Like the reference itself, it ships TWO device trees
+   swapped at 768px (§0 isolation: a rule for one view never touches
+   the other). Every number was measured off the live reference at
+   320/360/390/640/767/768/1024/1040/1100/1280/1440/1920 — full
+   fidelity notes live in the component
+   (src/components/site/our-process.tsx).
+
+   Canvas #f5f8fb, Manrope (the reference's family, scoped like the
+   AI section). House additions only: the CTA's focus ring + quiet
+   hover, and the entrance reveals (both disabled under
+   prefers-reduced-motion). */
+
+.op {
+  background-color: #f5f8fb;
+  font-family: var(--font-manrope), var(--font-pjs), ui-sans-serif,
+    system-ui, sans-serif;
+}
+
+/* — the two trees, swapped at the reference's own 768px — */
+.op-m {
+  display: flex;
+  flex-direction: column;
+  padding: 0 15px;
+}
+.op-d {
+  display: none;
+}
+
+/* — shared blocks (rendered once per tree) — */
+.op-inner {
+  /* width:100% keeps the flex item DEFINITE — with auto cross
+     margins alone the browser disables stretch and collapses the
+     container to its max-content (caught at 1024: 932 instead of
+     the reference's 976). */
+  width: 100%;
+  max-width: 1320px;
+  margin: 0 auto;
+}
+.op-h2 {
+  margin: 0;
+  font-size: clamp(2.25rem, 1.6778rem + 2.4413vw, 3.875rem);
+  font-weight: 500;
+  line-height: clamp(2.75rem, 2.1338rem + 2.6291vw, 4.5rem);
+  letter-spacing: -2.48px; /* the reference's fixed tracking */
+  color: #11172c;
+}
+.op-sub {
+  margin: 0;
+  font-size: clamp(1.125rem, 1.081rem + 0.1878vw, 1.25rem);
+  font-weight: 500;
+  line-height: clamp(1.6875rem, 1.6215rem + 0.2817vw, 1.875rem);
+  color: #496d7c;
+}
+.op-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: fit-content;
+  background-color: #fbaf32;
+  color: #000000;
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 24px;
+  padding: 12px 20px;
+  border-radius: 40px;
+  transition:
+    background-color 0.25s ease,
+    transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.op-cta:hover {
+  background-color: #f2a51f;
+  transform: translateY(-3px);
+}
+.op-cta:focus-visible {
+  outline: 2px solid #4992c1;
+  outline-offset: 2px;
+}
+.op-photo {
+  margin: 0;
+}
+.op-photo img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* — the step card (shared by both trees) — */
+.op-card {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+.op-card__iconwrap {
+  display: block;
+}
+.op-card__svg {
+  display: block;
+}
+.op-card__meta {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+}
+.op-card__no {
+  /* the reference's "Step N" watermark chip — #f8f8f8 on #f5f8fb is
+     invisible by their own design; kept verbatim because its 3/12px
+     padding positions the blue kicker and it still reads to screen
+     readers. */
+  padding: 3px 12px;
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 24px;
+  color: #f8f8f8;
+}
+.op-card__kicker {
+  margin: 0;
+  font-size: clamp(1.125rem, 1.081rem + 0.1878vw, 1.25rem);
+  font-weight: 500;
+  line-height: clamp(1.6875rem, 1.6215rem + 0.2817vw, 1.875rem);
+  color: #4992c1;
+}
+.op-card__statement {
+  margin: 0;
+  font-size: clamp(1.75rem, 1.5738rem + 0.7513vw, 2.25rem);
+  font-weight: 500;
+  line-height: clamp(2.125rem, 1.9049rem + 0.939vw, 2.75rem);
+  letter-spacing: -0.5px;
+  color: #11172c;
+}
+.op-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.op-list li {
+  display: flex;
+  align-items: center;
+}
+.op-list__icon {
+  display: flex;
+  color: #496d7c;
+  padding-right: 6px;
+  font-size: 4px; /* the dot: 1.25em × 1em of this value */
+}
+.op-list__icon svg {
+  display: block;
+  width: 1.25em;
+  height: 1em;
+}
+.op-list__text {
+  padding-left: 5px;
+  font-size: clamp(1rem, 0.956rem + 0.1878vw, 1.125rem);
+  font-weight: 500;
+  line-height: clamp(1.5rem, 1.434rem + 0.2818vw, 1.6875rem);
+  color: #496d7c;
+}
+
+/* — mobile tree specifics (<768) — the reference's mobile block:
+      h2 → photo → sub, steps, CTA at the very bottom — */
+.op-m .op-inner {
+  display: flex;
+  flex-direction: column;
+  gap: 60px;
+  padding: 60px 0;
+}
+.op-m-top .op-h2 {
+  margin-bottom: 40px;
+}
+.op-m-top .op-photo {
+  margin-bottom: 20px;
+}
+.op-m .op-card__iconwrap {
+  height: 45px;
+}
+.op-m .op-card__svg {
+  width: 40px;
+  height: 40px;
+}
+.op-m .op-list {
+  padding-left: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.op-m-cta {
+  display: block; /* the pill sits flush left, like the reference */
+}
+
+/* ── ≥768 — the desktop tree takes over (the reference's desktop
+      block; 768–1024 is its STACKED mode: head block above, four
+      full-width cards below) — */
+@media (min-width: 768px) {
+  .op-m {
+    display: none;
+  }
+  .op-d {
+    display: flex;
+    flex-direction: column;
+    padding: 0 24px;
+  }
+  .op-d .op-inner {
+    display: flex;
+    flex-direction: column;
+    gap: 80px;
+    padding: 80px 0;
+  }
+  .op-d .op-head {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+  }
+  .op-d .op-ctawrap {
+    margin-top: 20px; /* + the 24px gap = the reference's net 44 */
+  }
+  .op-d .op-photo {
+    margin-top: 56px; /* + the 24px gap = the reference's net 80 */
+  }
+  .op-d .op-steps {
+    display: flex;
+    flex-direction: column;
+    gap: 80px;
+  }
+  .op-d .op-card__iconwrap {
+    height: 50px;
+  }
+  .op-d .op-card__svg {
+    width: 45px;
+    height: 45px;
+  }
+  .op-d .op-card__meta {
+    gap: 12px;
+  }
+  .op-d .op-list {
+    padding-left: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .op-d .op-list__icon {
+    font-size: 5px;
+  }
+}
+
+/* ── ≥1025 — the reference's side-by-side mode: head 55% / steps 45%
+      of (content − 80px gap), steps stacked at 96px — */
+@media (min-width: 1025px) {
+  .op-d {
+    padding: 0 60px;
+  }
+  .op-d .op-inner {
+    flex-direction: row;
+    padding: 100px 0;
+  }
+  .op-d .op-head {
+    flex: 0 0 calc(55% - 44px);
+    min-width: 0;
+  }
+  .op-d .op-steps {
+    flex: 1 1 auto;
+    min-width: 0;
+    gap: 96px;
+  }
+  .op-d .op-card__iconwrap {
+    height: 53px;
+  }
+  .op-d .op-card__svg {
+    width: 48px;
+    height: 48px;
+  }
+  .op-d .op-list__icon {
+    font-size: 6px;
+  }
+}
+
+/* reduced motion — the entrance snaps (hover feedback stays instant) */
+@media (prefers-reduced-motion: reduce) {
+  .op-cta {
+    transition: none;
+  }
+  .op-cta:hover {
+    transform: none;
+  }
+}

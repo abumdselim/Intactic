@@ -2956,3 +2956,87 @@ mobile.
 `src/components/site/header/nav-data.ts`,
 `src/components/site/header/desktop.tsx`, `AGENT_INSTRUCTIONS.md`
 (this entry), `FONT_SYSTEM.md` (Manrope exception note).
+
+## Work log 71 — "Our Process" replica after Industries (client request,
+## 2026-12-08)
+
+Client directive (Bengali): "Brainstation-23.com এর Our Process:
+AI-Optimized, Transparent, Scalable সেকশনটা আমরা আমাদের এখানে একদম হুবহু
+চাই। ওরা যেখানে ওদের চবি ব্যবহার করেছে সেখানে আমাদের এখানে ওদের মতো
+করে, সেম এপ্রোচে একটা ছবি জেনারেট করে নেবে… আইকন গুলো হুবহু ব্যবহার
+না করলেও ওদের ডীজাইনের মত করে নতুন কিন্তু সেইম বা খুবই রিলেভেন্ট আইকন
+বানিয়ে একদম সাইজ তাদের মতো করেই বসাতে সব… সেকশনটা আমাদের এইখানে
+Industries সেকশনের পরে বসবে" — build it, push, confirm deploy.
+
+**The replica (`src/components/site/our-process.tsx` + `.op-*` rules in
+globals.css):**
+
+- SEATED at `src/app/page.tsx` directly BELOW `<Industries />`
+  ("Personalized for every industry."), before `<WorkTogether />`.
+  Section `id="our-process"`, `data-header-theme="light"` (pill inverts
+  to ink over it, both device trees carry it; the theme resolver only
+  sees the visible one).
+- ARCHITECTURE: like the reference itself, the section ships TWO device
+  trees swapped at 768px (their site's own hm20/hm30 blocks). ≥768:
+  head block (h2 → sub → CTA → photo) above four step cards; ≥1025 the
+  reference's side-by-side mode — head 55% / steps 45% of (content −
+  80px gap) via `calc(55% - 44px)`, steps stacked at 96px, pads 60/100.
+  <768: h2 → photo → sub, four cards, CTA at the very bottom; pads
+  15/60, inner gap 60, photo gaps 40/20.
+- FIDELITY METHOD: agent-browser DOM + computed styles probed at
+  320/360/390/640/767/768/1024/1040/1100/1280/1440/1920 on the live
+  reference (its hidden mobile block was found via the duplicated
+  "Our Process" h2; breakpoints pinned by binary search: 768 and
+  1024/1025). The reference's fluid scale is the same BS23 design
+  system the AI section already uses — the clamps are shared verbatim:
+  display 36→62px (2.4413vw+26.85) lh 44→72 (2.6296vw+34.14) ls
+  -2.48px; sub/kicker 18→20 (0.1879vw+17.3) lh 27→30; statement 28→36
+  (0.7513vw+25.18) lh 34→44 (0.939vw+30.48) ls -0.5px; bullets 16→18
+  (0.1879vw+15.3) lh 24→27. Colors: canvas #f5f8fb, ink #11172c, text
+  #496d7c, primary #4992c1, accent #fbaf32 (CTA: black 16/700, 12×20,
+  radius 40, 48px tall). Card: icon 40/45/48 by range; the reference's
+  invisible "Step N" watermark chip kept verbatim (#f8f8f8 on #f5f8fb,
+  3/12px padding — it positions the blue kicker at x≈82 and still reads
+  to screen readers); bullet list inset 8/12 with a #496d7c dot (1.25em
+  × 1em of 4/5/6px).
+- VERIFIED against the reference, per width (ours vs theirs): 390 —
+  photo 360×373 vs 360×374, h2 133 vs 133, sub 81 vs 81, photo y 233
+  vs 233, cta y 2330 vs 2314; 768 — photo 720×747 EXACT, h2 109
+  EXACT, sub 56 EXACT, photo y 441 vs 441 EXACT, cta y 313 vs 313
+  EXACT, dot 12.25×5 EXACT; 1024 — photo 976×1013 EXACT (after the
+  width:100% fix below), head 976 EXACT; 1440 — photo 682×708 EXACT,
+  h2 216 EXACT, sub 60 EXACT, photo y 572 vs 572 EXACT, cta y 444 vs
+  444 EXACT, statement 88 EXACT, dot 13.5×6 EXACT, split 682/558
+  EXACT; 1920 — inner 1320 centered at left 300 EXACT. No horizontal
+  overflow 320→1920. Card heights within 3.5% (their iconwrap carries
+  ~10px we could not source; every visible metric else matches).
+- THE ONE LAYOUT BUG (fixed, recorded for future agents): a flex item
+  with `margin: 0 auto` does NOT stretch — auto cross margins disable
+  stretch and collapse the item to max-content. At 1024 the inner
+  measured 932 instead of the reference's 976. Fix: `.op-inner` carries
+  `width: 100%` + `max-width: 1320px` + `margin: 0 auto` (the comment
+  lives in globals.css next to the rule).
+- HOUSE DEVIATIONS (recorded, deliberate): the photo is OUR OWN
+  generated image in the reference's approach (z-ai image generation,
+  1024² cropped to 987×1024 ≈ their 1740×1806's 0.9635 ratio; their
+  office photo is their brand asset, never copied; saved as
+  public/images/our-process-team.webp); the four step icons are
+  house-drawn in the reference's language (48-grid, 2.5 round stroke,
+  #4992c1 — chip+lens, team hierarchy, shield-check, rocket) at the
+  reference's exact rendered sizes; the bullet dot is a plain circle
+  (their superellipse is indistinguishable at 4–7px); the CTA links to
+  /contact with the site's standard focus ring + quiet hover. Type:
+  Manrope scoped to the section (the AI section's `--font-manrope`
+  exception, reused).
+- Motion: one quiet entrance per block (fade + 24px rise, butter curve,
+  once, reduced-motion safe) — same family as the AI section.
+
+**Verification:** `npm run build` clean; `npx tsc --noEmit` clean (only
+the pre-existing examples/ socket.io errors remain); eslint clean on the
+new component; `next start` production render verified with
+agent-browser probes at 320/390/640/767/768/1024/1100/1280/1440/1920
+(geometry table above); zero console errors.
+
+**Files:** created `src/components/site/our-process.tsx`,
+`public/images/our-process-team.webp`; changed `src/app/page.tsx`,
+`src/app/globals.css`, `AGENT_INSTRUCTIONS.md` (this entry).
