@@ -3148,3 +3148,74 @@ ink pill verified at first paint on both devices.
 `public/images/team/selim-portrait.webp`,
 `public/images/team/selim-portrait-og.png`; changed `src/app/sitemap.ts`,
 `AGENT_INSTRUCTIONS.md` (this entry).
+
+## Work log 74 — Home: "Explore Our Flagship Products" — 01 Ainangon
+## (client request, 2026-12-08)
+
+Client directive (Bangla): "How we work together সেকশনের আগে একটা নতুন
+সেকশন… Explore Our Flagship Products নামে… প্রথম প্রজেক্ট হবে Ainangon,
+domain ainangon.com — Countries first AI Driven Chamber Managemennt
+Systems and Legal AI covering Bangladeshi law (all) First ever in
+Bangaldesh. সাজিয়ে লিখবে, আমার লেখায় অনেক ভুল থাকতে পারে" — plus the
+Ainangon + Ukil repo credentials to take real product knowledge from.
+
+**Research (honest-copy basis, §2.1.3):** both repos cloned and read —
+`abumdselim/Ainangon` (Next.js 16 + React 19 + Prisma + Gemini + Supabase,
+PWA via Capacitor; README's five core modules) and `abumdselim/Ukil` (the
+data foundation: 1,687 laws parsed, 48,514 sections, 7,016 Supreme Court
+judgments, HCD/AD rules, gazettes, hybrid BM25+vector retrieval with
+citation validity). ainangon.com verified LIVE (HTTP 200). Every number
+and module line in the section comes from the product's own docs —
+nothing invented; the "Bangladesh's first" positioning is the client's
+directed claim for their own product.
+
+**What shipped (`src/components/site/flagship-products.tsx` + home wiring):**
+
+- **Placement** — exactly as directed: `<FlagshipProducts />` sits BEFORE
+  `<WorkTogether />` ("How we work together"), AFTER OurProcess — the
+  home rhythm stays light (OurProcess) → dark (Flagship) → white
+  (WorkTogether).
+- **Dark stage** — industries-hero language on a quiet scale:
+  `bg-navy-deep`, `data-header-theme="dark"`, orange-dash eyebrow
+  ("Built and operated in-house"), H2 "Explore Our Flagship
+  **Products.**" with the orange accent (client's exact requested title),
+  one intro paragraph.
+- **The card is a SERIES, not a one-off** — `FLAGSHIP_PRODUCTS` is a
+  data-driven numbered list (01 = Ainangon today; the next flagship slots
+  in as 02 without layout changes).
+- **Card anatomy** — navy-soft evidence card (rounded-3xl, white/10
+  hairline): ghost "01" warming orange on hover · "LIVE IN PRODUCTION"
+  chip with pulsing brand-orange dot · the client-provided আইনাঙ্গন
+  wordmark processed WHITE-ON-TRANSPARENT (upload image → PIL luminance
+  alpha → `public/products/ainangon/ainangon-logo.png`, 1400×284, 53 KB)
+  on a navy-deep stage tile (same precedent as shamlai-logo.png: a real
+  brand asset, not site text — FONT_SYSTEM unaffected) · polished
+  positioning headline ("Bangladesh's first AI-driven chamber management
+  system and Legal AI — built for the country's courts, covering the full
+  breadth of Bangladeshi law.") · editorial body · 2×2 capability rows
+  (chamber management / AI judgment synthesizer — ratio decidendi, obiter
+  dicta / statute-true calculators — Court Fees Act 1870, Limitation Act
+  1908, Penal Code 1860 / complete law library) · corpus strip 1,687 /
+  7,016 / 48,514 with the qualitative evidence line ("Every AI answer
+  carries its citation") · solid-orange "Visit ainangon.com" pill +
+  TrailArrow → external `https://ainangon.com` (noopener).
+- **SEO** — SoftwareApplication JSON-LD per card (name, url, category,
+  author → the layout Organization node; no invented offers/ratings).
+- **MOTION** — the WorkTogether reveal system verbatim (fade + rise,
+  staggered 0.08s, once in view, disabled under prefers-reduced-motion;
+  transform/opacity only).
+- **Scope note:** nav mega-panel / footer untouched (the Products panel
+  still features Shamlai — adding Ainangon there is the next client
+  decision, not a silent change).
+
+**Verification (all green):** `npx tsc --noEmit` clean (examples/ noise
+only); eslint clean on both files; `npm run build` compiled successfully;
+agent-browser DOM+pixel probes — desktop 1280×800 (header, logo
+naturalWidth 1400 rendered, ghost 01, live chip, 2×2 features, corpus
+strip, CTA href https://ainangon.com/) and mobile 390×844 (stacked card,
+3-col corpus strip, light→dark transition against OurProcess), ZERO
+horizontal overflow on both, zero console errors.
+
+**Files:** created `src/components/site/flagship-products.tsx`,
+`public/products/ainangon/ainangon-logo.png`; changed `src/app/page.tsx`,
+`AGENT_INSTRUCTIONS.md` (this entry).

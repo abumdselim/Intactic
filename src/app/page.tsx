@@ -5,6 +5,7 @@ import { Services } from "@/components/site/services";
 import { AIExcellence } from "@/components/site/ai-excellence";
 import { Industries } from "@/components/site/industries";
 import { OurProcess } from "@/components/site/our-process";
+import { FlagshipProducts } from "@/components/site/flagship-products";
 import { WorkTogether } from "@/components/site/work-together";
 import { FAQ } from "@/components/site/faq";
 import { Footer } from "@/components/site/footer";
@@ -31,6 +32,10 @@ export default async function Home() {
         {/* client request, 2026-12-08: the BS23 "Our Process" replica
             sits directly BELOW "Personalized for every industry." */}
         <OurProcess />
+        {/* client request, 2026-12-08: "Explore Our Flagship Products" —
+            the flagship line (01 = Ainangon) sits BEFORE "How we work
+            together." */}
+        <FlagshipProducts />
         <WorkTogether />
         <FAQ />
       </main>
