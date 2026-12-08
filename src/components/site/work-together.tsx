@@ -32,11 +32,17 @@ import { motion, useReducedMotion } from "framer-motion";
  *   • Visual — a commissioned PHOTOREALISTIC piece (public/images/
  *     work-together.webp): a real-looking BANGLADESHI engineering team
  *     collaborating around a code screen in a bright Dhaka office —
- *     Bengali faces, business-casual kurtas and shirts, premium
- *     corporate photography. Client request, 2026-12-08: "প্রধানত আমরা
- *     বাংলাদেশী কোম্পানি, তাই বাংলাদেশী চেহারা এখানে থাকা আবশ্যক" —
- *     the previous generic-Asian cast is retired. Lazy, intrinsic size
- *     = zero layout shift, hairline navy frame, 6px radius.
+ *     Bengali faces, premium corporate photography. Client request,
+ *     2026-12-08: "প্রধানত আমরা বাংলাদেশী কোম্পানি, তাই বাংলাদেশী
+ *     চেহারা এখানে থাকা আবশ্যক" — the previous generic-Asian cast is
+ *     retired. SAME-DAY REFINEMENT (client: "চেহারা উজ্জ্বল হাসিযুক্ত,
+ *     চেহারা প্রাণবন্ত, এবং ড্রেসাপ থাকবে ক্যাজুয়াল কিন্তু খুবই
+ *     পরিপাটি"): the cast was regenerated — every face is now BRIGHT
+ *     and NATURALLY SMILING, vibrant and lively (the dull/gloomy
+ *     expressions are gone), and the dress is casual but IMPECCABLY
+ *     NEAT — pressed shirts, clean fitted polos, tidy modern kurtas,
+ *     no wrinkles, put-together. Lazy, intrinsic size = zero layout
+ *     shift, hairline navy frame, 6px radius.
  *   • entrance: fade + rise per block, staggered, once on scroll into
  *     view — fully disabled under prefers-reduced-motion.
  */
@@ -118,7 +124,7 @@ export function WorkTogether() {
                 hairline navy frame, no shadow */}
             <img
               src="/images/work-together.webp"
-              alt="Photograph of Intactic's Bangladeshi engineering team collaborating around a code screen in a bright modern Dhaka office."
+              alt="Photograph of Intactic's smiling Bangladeshi engineering team in neat smart-casual attire, collaborating around a code screen in a bright modern Dhaka office."
               width={1344}
               height={768}
               loading="lazy"
