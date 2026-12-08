@@ -18,6 +18,15 @@
 
 ## 1. THE LAW — five non-negotiable rules
 
+> **SANCTIONED EXCEPTION (2026-12-08, work log 70, client-directed):** the
+> "AI-Driven Development Excellence" section (`ai-excellence.tsx`) — a
+> verbatim client-ordered replica of brainstation-23.com's section — renders
+> in **Manrope** (`--font-manrope`, loaded once in layout.tsx via the same
+> next/font pipeline), including weight 200 for the replica's stat digits.
+> The exception is scoped to `.ai-exc-section` ONLY; every other rule of
+> this document applies everywhere else, and NO other section may cite this
+> exception to introduce a new face.
+
 1. **ONE family.** Plus Jakarta Sans is the ONLY typeface of the entire
    site: headings, body, UI, buttons, forms, menus, footer, legal pages —
    everything. **Never** import, load, or style any other font family

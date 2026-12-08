@@ -63,27 +63,11 @@ export const NAV_LINKS: {
     children: [],
   },
   {
-    label: "Capabilities",
-    href: "#capabilities",
-    note: "What we do",
-    intro:
-      "Strategy, experience design, engineering and long-term scale — one senior team across the whole product cycle, so nothing gets lost between disciplines.",
-    featured: {
-      eyebrow: "The process",
-      title: "How we work together",
-      tagline: "Four steps from first sketch to a product in production.",
-      href: "/#how-we-work",
-      icon: "discover",
-      cta: "See the four steps",
-    },
-    children: [
-      { label: "Discover & strategy", tagline: "De-risk before you build", icon: "discover", href: "/#capabilities" },
-      { label: "Experience design", tagline: "Interfaces users trust", icon: "design", href: "/#capabilities" },
-      { label: "Engineering", tagline: "Production-grade software", icon: "engineer", href: "/#capabilities" },
-      { label: "Scale & support", tagline: "Grow without rewrites", icon: "scale", href: "/#capabilities" },
-    ],
-  },
-  {
+    // RETIRED (client-marked screenshot, 2026-12-08): the "Capabilities"
+    // nav entry is REMOVED from both device menus — the section itself
+    // (id="capabilities") stays on the page and remains reachable via
+    // the footer link, the hero scroll cue and breadcrumbs; only the
+    // header item is retired.
     label: "Services",
     href: "#services",
     note: "Design & engineering",

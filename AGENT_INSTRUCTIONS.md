@@ -381,6 +381,11 @@ src/
                           on PC / under on mobile, log 42) + 4.9 rating, meta bar
                           (Globally-based line PC-removed, mobile -24px lift)
     capabilities.tsx    — light section: heading, 4 capability rows, CSS dashboard mockup, 4 real stat cards
+    ai-excellence.tsx   — "AI-Driven Development Excellence" — the client-directed
+                          brainstation-23.com verbatim replica (log 70): Manrope-scoped
+                          (client-directed exception to the one-family rule), measured
+                          BS23 tokens/clamps/breakpoints, sits between Services and
+                          Industries; owns the .ai-exc-* rules in globals.css
     contact/            — contact page modules: contact-form.tsx (two-group
                           inquiry form: 01 About you / 02 The project, amber
                           focus ring + aria-wired destructive errors + first-
@@ -2856,3 +2861,98 @@ Brain Station 23 "AI-Driven Development Excellence" replica remains
 UNBUILT (never started — no component exists; it is the next major
 insertion task, target slot: after "Personalized for every industry",
 before "How we work together").
+
+## Work log 70 — hero marquee + nav Capabilities RETIRED · AI-Driven
+## Development Excellence replica (client request, 2026-12-08)
+
+Client directive (Bengali): "কাজ ১, হিরো থেকে মার্ক করে দেয়া লেখা অংশ
+গুলো রিমুভ হবে। কাজ ২, brainstation-23.com এর AI-Driven Development
+Excellence সেকশনটা হুবুহু ক্লোন করতে হবে আমাদের এখানে। একদম প্রফেশনালি…
+মোবাইল ও পিসি সহ সকল ভিউতে সেকশনটা একদম হুবুহু brainstation-23.com এর
+মতোই রেস্পন্সিভ হতে হবে। এবং সেকশন টা Personalized for every industry.
+সেকশনের উপরে বসবে" — with client-marked screenshots (red boxes on the
+hero trust ticker + the nav "Capabilities" item) and 5 reference
+screenshots (PC + mobile) of the BS23 section.
+
+**কাজ ১ — removals (client-marked screenshot):**
+
+- Hero trust marquee (`HeroMarquee` + `MARQUEE_ITEMS` + the
+  `.hero-marquee*` rules in globals.css) — fully retired; the hero fold
+  is now CTAs + the chevron fold bar alone. Hero DOM/motion untouched
+  otherwise.
+- Nav "Capabilities" entry removed from BOTH device menus
+  (nav-data.ts). The `#capabilities` SECTION stays on the page — footer
+  link, hero scroll cue, breadcrumbs and the services children hrefs
+  all still resolve to it; only the header item is gone.
+- Two dependents fixed: `about/page.tsx` no longer looks the entry up
+  (its "How we work" list is inlined as `HOW_WE_WORK` — the old code
+  had a non-null assertion that would have crashed the build), and
+  desktop.tsx's compact-tier Menu panel now borrows its featured card
+  from the Services entry (`MENU_PARENT_ICONS` Capabilities line
+  removed).
+
+**কাজ ২ — the replica (`src/components/site/ai-excellence.tsx` +
+`.ai-exc-*` rules in globals.css + `--font-manrope` in layout.tsx):**
+
+- SEATED at `src/app/page.tsx` between `<Services />` and
+  `<Industries />` — i.e. directly ABOVE "Personalized for every
+  industry." (log 69's roadmap guessed a slot after Industries; the
+  client's actual words "উপরে বসবে" place it above, and that is what
+  shipped).
+- FIDELITY METHOD: every value was measured off the live reference
+  (agent-browser DOM + computed styles at 390/640/767/768/1024/1200/
+  1440, plus its inline <style> block for the token/clamp source).
+  Colors: canvas #f5f8fb, ink #11172c, text #496d7c, stat sky #6ec1e4,
+  primary #4992c1, mist #e6eff5, accent #fbaf32. Type: Manrope, fluid
+  clamps copied verbatim (display 36→62px/-2.48px ls, stat 40→72px/200,
+  tertiary 28→36px/-0.5px, text-lg 18→20px, text 16→18px, accent-small
+  16/700 fixed). Breakpoints: pads 60/15 → 80/24 @768 → 100/60 @1200;
+  main row gap 40 wrap → 150 nowrap @768; right col pr-90; stat rhythm
+  88px stat + 20px title + 15px text + 60px between groups; bottom row
+  mt-80/40 pt-40 with the 2px mist top rule, 10X block's 2px primary
+  left border (pl 25/20), badges split by a 2px mist divider
+  (pr/pl-30).
+- VERIFIED equal to the reference: rendered section height at 390px is
+  EXACTLY 2178px both sides; every fluid font size matches to the
+  0.01px (36.3659px @390, 62px @1440…); column split lands 562/608 vs
+  the reference's 559/611 @1440 (grow ratio 52:48, empirically
+  calibrated — the calibration note lives in the CSS; re-measure if
+  the copy or image intrinsic ever changes); 768/1024/1200 within
+  1–6px; NO horizontal overflow 320→1920.
+- TWO HOUSE DEVIATIONS (recorded, deliberate): the robot photo is our
+  OWN generated image (public/images/ai-excellence-robot.webp, 800×830
+  — the reference's office photo is their brand asset, never copied),
+  and the shield-lock / medal badges are house-drawn line icons in the
+  reference's visual language (48-grid, 2.5 stroke, #4992c1). The
+  reference's ::before pattern SVG is white-at-50% over #f5f8fb —
+  invisible on their live site — and is not replicated. "Let's Talk"
+  links to /contact (typographic apostrophe preserved).
+- TYPOGRAPHY EXCEPTION: the section renders in Manrope
+  (`--font-manrope`, next/font, self-hosted — no runtime Google
+  request). This is a client-directed exception to the one-family rule
+  (§2.1.9), scoped to `.ai-exc-section` only; everything else stays
+  Plus Jakarta Sans. FONT_SYSTEM.md notes it too.
+- Motion: one quiet entrance per block (fade + 24px rise, butter
+  curve, once, reduced-motion safe); button hover = subtle darken +
+  3px lift (the reference has no hover); focus-visible ring standard.
+- Header: section carries `data-header-theme="light"` so the floating
+  pill inverts to ink over it (same system as capabilities).
+
+**Verification:** `npx tsc --noEmit` clean (only the pre-existing
+examples/ socket.io errors remain); eslint clean on all touched files;
+`npm run build` + `next start` production render verified (Manrope
+200/400 both load, split 562/608, bg #f5f8fb); all six routes 200
+(/, /about, /products, /products/shamlai, /contact, /industries/edtech);
+multi-viewport automated audit 320/390/640/767/768/1024/1200/1440/1920
+PASS (scripts: compare_views.js, verify_viewports.js, stitch_pairs.py);
+VLM screenshot reviews vs the client's own reference screenshots
+confirm layout/typography/underline/border/badge parity on PC and
+mobile.
+
+**Files:** created `src/components/site/ai-excellence.tsx`,
+`public/images/ai-excellence-robot.webp`; changed `src/app/page.tsx`,
+`src/app/layout.tsx`, `src/app/globals.css`, `src/app/about/page.tsx`,
+`src/components/site/hero.tsx`,
+`src/components/site/header/nav-data.ts`,
+`src/components/site/header/desktop.tsx`, `AGENT_INSTRUCTIONS.md`
+(this entry), `FONT_SYSTEM.md` (Manrope exception note).

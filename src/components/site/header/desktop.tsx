@@ -171,13 +171,15 @@ export function HeaderDesktop({ pinned = false }: { pinned?: boolean }) {
      right here so the panel body needs zero special cases. */
   const MENU_PARENT_ICONS: Record<string, string> = {
     Home: "home",
-    Capabilities: "discover",
     Services: "web",
     Products: "grid",
     "Case Studies": "trend",
     Insights: "doc",
   };
-  const capabilitiesMenu = NAV_LINKS.find((l) => l.label === "Capabilities");
+  // "Capabilities" is retired from the menus (client-marked screenshot,
+  // 2026-12-08) — the Menu panel's featured card falls back to the
+  // Services entry's (the panel keeps its evidence card).
+  const servicesMenu = NAV_LINKS.find((l) => l.label === "Services");
   const menuLink =
     active === "Menu"
       ? {
@@ -192,7 +194,7 @@ export function HeaderDesktop({ pinned = false }: { pinned?: boolean }) {
             icon: MENU_PARENT_ICONS[l.label] ?? "grid",
             href: l.href,
           })),
-          featured: capabilitiesMenu?.featured,
+          featured: servicesMenu?.featured,
         }
       : activeLink;
 

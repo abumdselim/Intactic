@@ -2,6 +2,16 @@ import type { Metadata } from "next";
 import { OfficialPage, OfficialSection } from "@/components/site/official/page-shell";
 import { NAV_LINKS } from "@/components/site/header/nav-data";
 
+/** The "How we work" list — inlined (2026-12-08) so this page no longer
+    depends on the retired "Capabilities" nav entry (client-marked
+    screenshot removed it from the menus); the copy is unchanged. */
+const HOW_WE_WORK = [
+  { label: "Discover & strategy", tagline: "De-risk before you build" },
+  { label: "Experience design", tagline: "Interfaces users trust" },
+  { label: "Engineering", tagline: "Production-grade software" },
+  { label: "Scale & support", tagline: "Grow without rewrites" },
+];
+
 /** Server mode (SiteControl, 2026-12-03): renders per request so the
     footer/contact settings follow the admin panel live. */
 export const dynamic = "force-dynamic";
@@ -16,9 +26,7 @@ export const metadata: Metadata = {
 /** About us — only facts the site already states; nothing invented. */
 export default function AboutPage() {
   const services = NAV_LINKS.find((l) => l.label === "Services")!.children;
-  const capabilities = NAV_LINKS.find(
-    (l) => l.label === "Capabilities",
-  )!.children;
+  const capabilities = HOW_WE_WORK;
 
   return (
     <OfficialPage

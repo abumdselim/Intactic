@@ -336,67 +336,10 @@ function ExploreProducts() {
   );
 }
 
-/** Trust marquee (client request, 2026-12-08: "হিরোতে যেখানে 4.9 দিয়ে
- *  রিভিউ দেখানো হচ্ছে সেটা এভাবে না করে সেখানে একটা অটো স্লাইড
- *  টাইপ স্ক্রলার থাকবে"): the 4.9 rating block is retired — a
- *  continuously auto-scrolling ticker strip of the client's six trust
- *  points takes its seat at the fold (the slot the phone rating was
- *  pinned to, now on EVERY device). Spelling per client copy, corrected:
- *  "SATUSFSCTION GURRENTY" → "Satisfaction Guarantee".
- *  Mechanics: two identical sets ride one flex track animated by a pure
- *  CSS transform (compositor-only — zero main-thread work, butter on
- *  every refresh rate); each item carries its own right margin, so the
- *  -50% loop lands EXACTLY one set wide — a seamless right-to-left
- *  drift with even spacing, never a jump.
- *  2026-12-08 refinement (log 62): the amber pixel diamond is retired
- *  for the brand's own mark (intactic-mark.webp, white on transparency,
- *  15px), inter-item spacing tightened (56→30px) and the labels stepped
- *  up to 13px (client: স্পেস কমাতে + নিজস্ব আইকন + লেখা বড় করতে).
- *  Like the rotating headline (client directive, 2026-12), the marquee
- *  is a LIVING element of the hero and runs on every device — it does
- *  not freeze under prefers-reduced-motion (the client's own PC runs
- *  with that setting on). Screen readers get the six claims as a quiet
- *  list instead of the moving track.
- */
-const MARQUEE_ITEMS = [
-  "100% Satisfaction Guarantee",
-  "AI-Driven Faster Development",
-  "Top 1% Talent in the Team",
-  "4 Live Products in Production",
-  "8 Industries Focus",
-  "Covering Almost Every Stack",
-] as const;
-
-function HeroMarquee() {
-  return (
-    <div className="hero-marquee" aria-label="Why teams choose Intactic">
-      <ul className="sr-only">
-        {MARQUEE_ITEMS.map((item) => (
-          <li key={item}>{item}</li>
-        ))}
-      </ul>
-      <div className="hero-marquee-track" aria-hidden="true">
-        {[...MARQUEE_ITEMS, ...MARQUEE_ITEMS].map((item, i) => (
-          <span key={i} className="hero-marquee-item">
-            {/* the brand's own small mark replaces the yellow diamond
-                (client request, 2026-12-08) */}
-            <img
-              src="/images/intactic-mark.webp"
-              alt=""
-              width={15}
-              height={17}
-              loading="eager"
-              decoding="async"
-              draggable={false}
-              className="hero-marquee-icon"
-            />
-            {item}
-          </span>
-        ))}
-      </div>
-    </div>
-  );
-}
+/** RETIRED (client-marked screenshot, 2026-12-08): the trust
+ *  marquee — the auto-scrolling ticker strip that rode the hero fold —
+ *  is removed from the hero. The CTAs stand alone under the headline;
+ *  below them the fold bar (chevron cue) owns the bottom. */
 
 export function Hero() {
   return (
@@ -409,11 +352,12 @@ export function Hero() {
 
       <div className="relative mx-auto flex w-full max-w-[1400px] min-h-0 flex-1 flex-col px-5 pb-4 pt-[88px] sm:pb-6 md:px-10 md:pb-8 md:pt-[9.5rem] xl:pt-[11rem]">
         {/* content group — vertically centered between header and bottom
-            stack. Client request (2026-12-03): on MOBILE the group sits a
-            touch higher (a light -24px lift, + the taller CTA stack already
-            re-centers it upward); PC geometry is untouched. 2026-12-08: the
-            4.9 rating left both clusters — the CTAs stand alone under the
-            headline and the trust marquee owns the fold below. */}
+            bottom fold bar. Client request (2026-12-03): on MOBILE the
+            group sits a touch higher (a light -24px lift, + the taller
+            CTA stack already re-centers it upward); PC geometry is
+            untouched. 2026-12-08 (client-marked screenshot): the trust
+            marquee that lived at the fold is RETIRED — the CTAs stand
+            alone under the headline and the fold bar owns the bottom. */}
         <div className="my-auto flex -translate-y-6 flex-col md:translate-y-0">
           <RotatingHeadline />
 
@@ -448,20 +392,6 @@ export function Hero() {
             <ExploreProducts />
           </motion.div>
         </div>
-
-        {/* trust marquee — pinned just above the fold bar (the old
-            phone-rating slot, now on EVERY device); the 4.9 review block
-            it replaces lived in the PC CTA cluster / above this bar on
-            phones (client request, 2026-12-08) */}
-        <motion.div
-          variants={fadeUp}
-          initial="hidden"
-          animate="show"
-          custom={2}
-          className="pb-1"
-        >
-          <HeroMarquee />
-        </motion.div>
 
         {/* bottom fold bar — the scroll cue: a BOLD chevron only.
             Client request (2026-12-08, this turn): "পিসি ভিউতে হিরো

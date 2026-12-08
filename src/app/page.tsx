@@ -2,6 +2,7 @@ import { Header } from "@/components/site/header";
 import { Hero } from "@/components/site/hero";
 import { Capabilities } from "@/components/site/capabilities";
 import { Services } from "@/components/site/services";
+import { AIExcellence } from "@/components/site/ai-excellence";
 import { Industries } from "@/components/site/industries";
 import { WorkTogether } from "@/components/site/work-together";
 import { FAQ } from "@/components/site/faq";
@@ -22,6 +23,9 @@ export default async function Home() {
         <Hero />
         <Capabilities />
         <Services />
+        {/* client request, 2026-12-08: the BS23 replica sits directly
+            ABOVE "Personalized for every industry." */}
+        <AIExcellence />
         <Industries items={industries} />
         <WorkTogether />
         <FAQ />

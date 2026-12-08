@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Plus_Jakarta_Sans } from "next/font/google";
+import { Plus_Jakarta_Sans, Manrope } from "next/font/google";
 import "./globals.css";
 import { Toaster } from "@/components/ui/toaster";
 import { SmoothScroll } from "@/components/site/smooth-scroll";
@@ -25,9 +25,25 @@ import { getSettings } from "@/lib/content";
  *     auto-adjusted metric-compatible fallback → zero layout shift.
  *   • The weight ladder (400 / 500 / 600 / 700 / 800) is documented in
  *     FONT_SYSTEM.md and is ENFORCED — never load extra families.
+ *     (One sanctioned exception: --font-manrope below, scoped to the AI
+ *     Excellence replica section by client directive, 2026-12-08.)
  * ──────────────────────────────────────────────────────────────────────── */
 const plusJakartaSans = Plus_Jakarta_Sans({
   variable: "--font-pjs",
+  subsets: ["latin"],
+});
+
+/** Manrope — SECTION-SCOPED exception (2026-12-08, client-directed
+ *  exact replica of brainstation-23.com's "AI-Driven Development
+ *  Excellence" section): the reference section is set in Manrope, and
+ *  the client ordered a verbatim ("হুবুহু") clone, so the AI Excellence
+ *  section alone renders in Manrope via --font-manrope. Everything else
+ *  on the site stays Plus Jakarta Sans per the standing client directive
+ *  ("সর্বত্র Plus Jakarta Sans", FONT_SYSTEM.md). Same self-hosted
+ *  next/font pipeline — no runtime Google request. Variable weight
+ *  200–800 covers the replica's 200/500/700 ladder. */
+const manrope = Manrope({
+  variable: "--font-manrope",
   subsets: ["latin"],
 });
 
@@ -186,7 +202,9 @@ export default async function RootLayout({
   const settings = await getSettings();
   return (
     <html lang="en" className="scroll-smooth">
-      <body className={`${plusJakartaSans.variable} font-body antialiased`}>
+      <body
+        className={`${plusJakartaSans.variable} ${manrope.variable} font-body antialiased`}
+      >
         <script
           type="application/ld+json"
           // structured data for search engines — Organization + WebSite

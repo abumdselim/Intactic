@@ -521,80 +521,9 @@
   }
 }
 
-/* ── Hero trust marquee (client request, 2026-12-08: the 4.9 rating is
-   retired for an auto-scrolling ticker of trust points, right-to-left)
-   ────────────────────────────────────────────────────────────────────
-   One flex track carries TWO identical sets; a pure CSS transform
-   animation translates it -50% on an infinite linear loop — compositor
-   only, zero main-thread work per frame, butter at any refresh rate.
-   Spacing discipline: each item owns its trailing margin (not a track
-   gap), so one set + its margins is EXACTLY half the track and the
-   -50% wrap lands perfectly seamless with even spacing. The strip fades
-   out at both edges (mask), never clipping an item mid-glyph in the
-   visible center. Per the client's standing hero directive (2026-12),
-   this is a LIVING hero element and runs on every device — it does NOT
-   pause under prefers-reduced-motion (the client's own PC runs with
-   that OS setting on and every hero animation must keep moving). */
-.hero-marquee {
-  overflow: hidden;
-  -webkit-mask-image: linear-gradient(
-    90deg,
-    transparent 0%,
-    #000 9%,
-    #000 91%,
-    transparent 100%
-  );
-  mask-image: linear-gradient(
-    90deg,
-    transparent 0%,
-    #000 9%,
-    #000 91%,
-    transparent 100%
-  );
-}
-.hero-marquee-track {
-  display: flex;
-  width: max-content;
-  animation: hero-marquee-scroll 42s linear infinite;
-  will-change: transform;
-  backface-visibility: hidden;
-}
-@keyframes hero-marquee-scroll {
-  from {
-    transform: translate3d(0, 0, 0);
-  }
-  to {
-    transform: translate3d(-50%, 0, 0);
-  }
-}
-/* one ticker item — tracked uppercase micro-label (FONT_SYSTEM.md);
-   the brand's own mark (public/images/intactic-mark.webp — the white
-   Intactic icon on transparency) leads each entry, replacing the amber
-   pixel diamond (client request, 2026-12-08: "যে হলুদ ইন্ডীকেটর সাইন
-   ব্যবহার করেছ সেটার পরিবর্তে আমাদের নিজস্ব আইকনকেই সে অনুযায়ী ছোট করে
-   ব্যবহার করবে" + "লেখা গুলো একটু বড় করতে পারো সাইজে"). Spacing tightened
-   in the same breath ("মধ্যকার স্পেস আরো কমাতে হবে"): inter-item margin
-   56→30px, icon gap 14→10px, label 12→13px. margin-right (not gap) keeps
-   the loop math exact and the rhythm even across the wrap seam */
-.hero-marquee-item {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  margin-right: 30px;
-  font-family: var(--font-heading);
-  font-size: 13px;
-  font-weight: 600;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  white-space: nowrap;
-  color: rgba(255, 255, 255, 0.88);
-}
-.hero-marquee-icon {
-  width: 15px;
-  height: 17px;
-  flex: none;
-  user-select: none;
-}
+/* ── Hero trust marquee — RETIRED (client-marked screenshot,
+   2026-12-08): the auto-scrolling ticker strip left the hero fold; its
+   rules are removed with it. ── */
 
 /* prefers-reduced-motion — no lift, no zoom, no breath, no mark warm,
    no copy rise (the accent states themselves still apply, instantly).
@@ -682,6 +611,279 @@ html.lenis body {
 }
 
 /* intactic v2 */
+
+/* ── AI-Driven Development Excellence — the brainstation-23.com replica
+   (client request, 2026-12-08: "হুবুহু ক্লোন… সকল ভিউতে একদম হুবুহু
+   brainstation-23.com এর মতোই রেস্পন্সিভ"), mounted above "Personalized
+   for every industry." Every value in this block was MEASURED off the
+   live reference (DOM + computed styles at 390/767/768/1024/1200/1440)
+   — the layout, breakpoints, fluid type ramps, colors and spacing are
+   the reference's own rendered values, not approximations:
+
+   • Canvas #f5f8fb · inner max-w 1320 · pads 60/15 → 80/24 @768 →
+     100/60 @1200 (the reference's exact media ladders).
+   • Main row: 150px column gap ≥768 (48:52 split ≈ the reference's
+     rendered 559/611 @1440), wraps to one column <768 @40px gap.
+   • Fluid type (the reference's Manrope clamps, verbatim):
+       display  clamp(2.25rem, 1.6778rem + 2.4413vw, 3.875rem) / 500
+       statnum  clamp(2.5rem,  1.7958rem + 3.0047vw, 4.5rem)  / 200
+       tertiary clamp(1.75rem, 1.5739rem + 0.7512vw, 2.25rem) / 500
+       text-lg  clamp(1.125rem,1.081rem + 0.1878vw, 1.25rem)  / 500
+       text     clamp(1rem,    0.956rem + 0.1878vw, 1.125rem)/ 500
+     Manrope itself is scoped here via --font-manrope (layout.tsx) —
+     a recorded client-directed exception to the one-family rule.
+   • Signature details: the 3px #e6eff5 underline riding the stat
+     digits (padding-bottom 5px), the 2px #4992c1 left border on the
+     10X statement, the 2px #e6eff5 divider between the two badges and
+     the 2px top rule over the whole bottom row.
+   • NOT replicated: the reference's ::before pattern SVG (white at
+     50% over #f5f8fb — invisible on the live site) and their office
+     photo (replaced by our own generated image — see the component).
+   • Motion: one quiet entrance per block (fade + 24px rise, butter
+     curve), once on scroll into view, fully disabled under
+     prefers-reduced-motion. The button carries the site's standard
+     focus ring and a subtle hover lift the reference lacks. */
+
+.ai-exc-section {
+  background-color: #f5f8fb;
+  padding: 0 15px;
+  font-family: var(--font-manrope), var(--font-pjs), ui-sans-serif,
+    system-ui, sans-serif;
+}
+.ai-exc-inner {
+  max-width: 1320px;
+  margin: 0 auto;
+  padding: 60px 0;
+}
+.ai-exc-main {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 40px;
+}
+.ai-exc-left {
+  display: flex;
+  flex-direction: column;
+  /* 52:48 grow — EMPIRICALLY CALIBRATED (measured in-browser) so the
+     rendered split lands on the reference's own 559px/611px @1440.
+     NOTE for future edits: this ratio is tied to the CURRENT content
+     (the nowrap stat numbers feed the flex resolution); if the copy
+     or the image intrinsic size ever changes, re-measure and re-tune
+     — target left ≈ 42.4% / right ≈ 46.3% of the 1320px inner. */
+  flex: 52 1 100%;
+  min-width: 0;
+}
+.ai-exc-right {
+  display: flex;
+  flex-direction: column;
+  flex: 48 1 100%;
+  min-width: 0;
+}
+
+/* left column */
+.ai-exc-title {
+  font-size: clamp(2.25rem, 1.6778rem + 2.4413vw, 3.875rem);
+  font-weight: 500;
+  line-height: clamp(2.75rem, 2.1338rem + 2.6291vw, 4.5rem);
+  letter-spacing: -2.48px; /* the reference's fixed tracking */
+  color: #11172c;
+}
+.ai-exc-lead {
+  margin: 20px 0 0;
+  font-size: clamp(1.125rem, 1.081rem + 0.1878vw, 1.25rem);
+  font-weight: 500;
+  line-height: clamp(1.6875rem, 1.6215rem + 0.2817vw, 1.875rem);
+  color: #496d7c;
+}
+.ai-exc-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: fit-content;
+  margin: 30px 0;
+  background-color: #fbaf32;
+  color: #000000;
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 24px;
+  padding: 12px 20px;
+  border-radius: 40px;
+  transition:
+    background-color 0.25s ease,
+    transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.ai-exc-btn:hover {
+  background-color: #f2a51f;
+  transform: translateY(-3px);
+}
+.ai-exc-btn:focus-visible {
+  outline: 2px solid #4992c1;
+  outline-offset: 2px;
+}
+.ai-exc-figure {
+  margin: 0;
+}
+.ai-exc-figure img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* right column — the four metric groups */
+.ai-exc-stat + .ai-exc-stat {
+  margin-top: 60px;
+}
+.ai-exc-stat-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.ai-exc-stat-num {
+  font-size: clamp(2.5rem, 1.7958rem + 3.0047vw, 4.5rem);
+  font-weight: 200;
+  line-height: clamp(3rem, 2.2958rem + 3.0047vw, 5rem);
+  color: #6ec1e4;
+  padding-bottom: 5px;
+  border-bottom: 3px solid #e6eff5;
+  white-space: nowrap;
+}
+.ai-exc-stat-label {
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 24px;
+  color: #4992c1;
+  min-width: 0;
+}
+.ai-exc-stat-info h3 {
+  margin: 20px 0 15px;
+  font-size: clamp(1.75rem, 1.5739rem + 0.7512vw, 2.25rem);
+  font-weight: 500;
+  line-height: clamp(2.125rem, 1.9049rem + 0.939vw, 2.75rem);
+  letter-spacing: -0.5px;
+  color: #11172c;
+}
+.ai-exc-stat-info p {
+  font-size: clamp(1rem, 0.956rem + 0.1878vw, 1.125rem);
+  font-weight: 500;
+  line-height: clamp(1.5rem, 1.434rem + 0.2817vw, 1.6875rem);
+  color: #496d7c;
+}
+
+/* bottom row — 10X statement + badges */
+.ai-exc-bottom {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 30px;
+  margin-top: 40px;
+  padding-top: 40px;
+  border-top: 2px solid #e6eff5;
+}
+.ai-exc-tenx {
+  flex: 1 1 100%;
+  padding-left: 20px;
+  border-left: 2px solid #4992c1;
+}
+.ai-exc-tenx h3 {
+  font-size: clamp(1.75rem, 1.5739rem + 0.7512vw, 2.25rem);
+  font-weight: 500;
+  line-height: clamp(2.125rem, 1.9049rem + 0.939vw, 2.75rem);
+  letter-spacing: -0.5px;
+  color: #11172c;
+  margin: 0 0 15px;
+}
+.ai-exc-tenx p {
+  font-size: clamp(1.125rem, 1.081rem + 0.1878vw, 1.25rem);
+  font-weight: 500;
+  line-height: clamp(1.6875rem, 1.6215rem + 0.2817vw, 1.875rem);
+  color: #496d7c;
+}
+.ai-exc-badges {
+  flex: 1 1 100%;
+  display: flex;
+  justify-content: flex-start;
+}
+.ai-exc-badge {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+.ai-exc-badge h3 {
+  margin: 25px 0 0;
+  font-size: clamp(1.125rem, 1.081rem + 0.1878vw, 1.25rem);
+  font-weight: 500;
+  line-height: clamp(1.6875rem, 1.6215rem + 0.2817vw, 1.875rem);
+  color: #496d7c;
+}
+.ai-exc-badge-icon {
+  display: block;
+  width: 48px;
+  height: 48px;
+  flex: none;
+}
+.ai-exc-badge-ip {
+  padding-right: 30px;
+  border-right: 2px solid #e6eff5;
+}
+.ai-exc-badge-talent {
+  padding-left: 30px;
+}
+
+/* ≥768 — the reference's two-column mode */
+@media (min-width: 768px) {
+  .ai-exc-section {
+    padding: 0 24px;
+  }
+  .ai-exc-inner {
+    padding: 80px 0;
+  }
+  .ai-exc-main {
+    flex-wrap: nowrap;
+    gap: 150px;
+  }
+  .ai-exc-left {
+    flex-basis: 0%;
+  }
+  .ai-exc-right {
+    flex-basis: 0%;
+    padding-right: 90px;
+  }
+  .ai-exc-btn {
+    margin: 50px 0 60px;
+  }
+  .ai-exc-bottom {
+    flex-wrap: nowrap;
+    gap: 150px;
+    margin-top: 80px;
+  }
+  .ai-exc-tenx {
+    flex-basis: 0%;
+    padding-left: 25px;
+  }
+  .ai-exc-badges {
+    flex-basis: 0%;
+    justify-content: center;
+  }
+}
+
+/* ≥1200 — the reference's desktop pads */
+@media (min-width: 1200px) {
+  .ai-exc-section {
+    padding: 0 60px;
+  }
+  .ai-exc-inner {
+    padding: 100px 0;
+  }
+}
+
+/* reduced motion — the entrance snaps (hover feedback stays instant) */
+@media (prefers-reduced-motion: reduce) {
+  .ai-exc-btn {
+    transition: none;
+  }
+  .ai-exc-btn:hover {
+    transform: none;
+  }
+}
 
 /* ── Services section ("From strategy to scale & everything in
    between.", 2026-12-08) — ambient depth over the absolute-black canvas.
