@@ -25,11 +25,11 @@ export default async function Home() {
         <Hero />
         <Capabilities />
         <Services />
-        {/* client request, 2026-12-08: the BS23 replica sits directly
+        {/* client request, 2026-12-08: the reference design replica sits directly
             ABOVE "Personalized for every industry." */}
         <AIExcellence />
         <Industries items={industries} />
-        {/* client request, 2026-12-08: the BS23 "Our Process" replica
+        {/* client request, 2026-12-08: the reference design "Our Process" replica
             sits directly BELOW "Personalized for every industry." */}
         <OurProcess />
         {/* client request, 2026-12-08: "Explore Our Flagship Products" —

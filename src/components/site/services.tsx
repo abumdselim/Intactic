@@ -36,7 +36,7 @@ import {
 /**
  * "From strategy to scale & everything in between." — the Services section
  * (id="services", roadmap item 1), built as a client-directed replica of
- * the reference section (client request, 2026-12-08: "musemind এর এই
+ * the reference section (client request, 2026-12-08: "the brand design এর এই
  * সেকশনটা হুবুহু same-to-same… ব্যাকগ্রাউন্ড pure black… প্রতিটা এন্ট্রির
  * জন্য একটা একটা করে খুবই মডার্ন ও প্রফেশনাল আইকন… কনটেন্ট হুবুহু").
  *

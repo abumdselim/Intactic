@@ -2,12 +2,12 @@
  * Shared header content — single source of truth for both device views.
  * (See AGENT_INSTRUCTIONS.md §2.3 — device-view pattern.)
  *
- * Children are structured (musemind-style dropdown language, client
+ * Children are structured (brand-style dropdown language, client
  * request 2026-12-03): each entry carries a one-line tagline and an
  * `icon` key resolved through MENU_ICONS (header/menu-icons.tsx).
  *
  * Mega-panel fields (client request 2026-12-08: "PC ভিউতে হেডারের
- * লিংকের ড্রপডাউন brainstation-23.com এর মতো উন্নত করতে হবে — আমাদের
+ * লিংকের ড্রপডাউন reference design এর মতো উন্নত করতে হবে — আমাদের
  * pill হেডার ডীজাইনের সামঞ্জস্য রেখে"): the PC dropdown grows into a
  * full-width mega panel. The mobile drawer keeps rendering exactly the
  * fields it already knew (label/tagline/icon) — the new fields are

@@ -480,7 +480,7 @@ export function HeaderMobile({ pinned = false }: { pinned?: boolean }) {
                               )}
                             </div>
 
-                            {/* submenu — musemind white icon card: eyebrow,
+                            {/* submenu — the brand design white icon card: eyebrow,
                                 [pictogram] Title → + tagline rows, hairlines.
                                 Smooth height reveal, one open at a time. */}
                             <AnimatePresence initial={false}>

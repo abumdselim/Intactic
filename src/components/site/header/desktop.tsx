@@ -84,11 +84,11 @@ const CONTENTS_INVERT_FOLLOW = { duration: 0.17, ease: EXPO_OUT, delay: 0.05 } a
  *   (state.ts) + buttery hide spring with opacity/scale fade.
  *
  * ── Mega menu (client request, 2026-12-08: "PC ভিউতে হেডারের লিংকের
- *    ড্রপডাউন brainstation-23.com-এর মতো ফাংশনালিটি নিয়ে উন্নত করতে
+ *    ড্রপডাউন reference design-এর মতো ফাংশনালিটি নিয়ে উন্নত করতে
  *    হবে — আমাদের pill হেডারের ডীজাইনের সাথে সামঞ্জস্য রেখে") ──
  * The old right-aligned 380px card grew into a FULL-WIDTH mega panel —
  * the reference site's mega-menu functionality rebuilt in the site's own
- * design language (white musemind surface, hairlines, icon discs, navy
+ * design language (white the brand design surface, hairlines, icon discs, navy
  * evidence card):
  *
  *   ┌ left rail ───────┬ link rows ────────────┬ featured card ┐
@@ -164,7 +164,7 @@ export function HeaderDesktop({ pinned = false }: { pinned?: boolean }) {
   /* ── Compact-tier synthetic menu (640–1023px) ──
      Below 1024 the full label row + logo + CTA physically cannot share
      the pill (audit 2026-12-03), so the compact tier swaps the whole
-     link row for ONE "Menu" trigger — the brainstation-23 pattern the
+     link row for ONE "Menu" trigger — the reference design pattern the
      client pointed at. The trigger opens the SAME mega panel (same
      birth-from-pill mask, same veil, same anatomy) with every
      top-level section as a row: a synthetic NavLinks-shaped entry built
@@ -590,7 +590,7 @@ export function HeaderDesktop({ pinned = false }: { pinned?: boolean }) {
                       </div>
                     </div>
 
-                    {/* ── link rows: the musemind icon-card language the
+                    {/* ── link rows: the the brand design icon-card language the
                         client approved, scaled up. Rows share the panel
                         height (flex-1) so 3-row and 4-row menus render
                         the SAME panel silhouette — no jumping on switch.

@@ -6,14 +6,14 @@ import { TrailArrow } from "./icons";
 import { cn } from "@/lib/utils";
 
 /**
- * "Frequently asked Questions" — musemind-inspired (client request,
+ * "Frequently asked Questions" — brand-inspired (client request,
  * 2026-12-03), upgraded to the site's own corporate language:
  *   • two-column: the dotted-rule accordion left (the site's own
- *     dot-rule motif happens to BE musemind's divider language — kept,
+ *     dot-rule motif happens to BE the brand's divider language — kept,
  *     500-weight questions at the approved body scale), plus/minus
  *     glyph right, one row open at a time, butter height reveal
  *   • right: the navy promo card — brand gradient glow, white mark,
- *     display headline, the white pill CTA (musemind's "Book a free
+ *     display headline, the white pill CTA (the brand's "Book a free
  *     call" pattern, using the site's own /contact conversion path) and
  *     the "Prefer to email?" fallback
  *   • fully responsive: single column under lg, accordion full width,
@@ -165,7 +165,7 @@ export function FAQ() {
             </ul>
           </div>
 
-          {/* promo card — musemind's conversion card, in the site's own
+          {/* promo card — the brand's conversion card, in the site's own
               brand voice: navy canvas, gradient glow, white pill CTA.
               Marked data-header-theme="dark" (client report,
               2026-12-03): this navy card sits inside the light FAQ

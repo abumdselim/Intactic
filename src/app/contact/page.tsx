@@ -25,7 +25,7 @@ const lightLink =
   "text-navy underline decoration-navy/30 underline-offset-[3px] transition-colors hover:decoration-orange-brand";
 
 /**
- * Contact page (client request, 2026-12-03) — musemind-inspired structure
+ * Contact page (client request, 2026-12-03) — brand-inspired structure
  * in our brand language, WITHOUT the co-founder quote and WITHOUT their
  * office-card branch layout. Instead: the inquiry form, direct lines,
  * and a live worldwide availability board computed per city timezone.

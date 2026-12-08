@@ -23,7 +23,7 @@ export default function CookiesPage() {
       eyebrow="Cookies Policy"
       title="Cookies, kept"
       accent="minimal."
-      intro="This policy lists everything intactic.tech stores in your browser — it is a short list. Last updated: December 2026."
+      intro="This policy lists everything intactic.net stores in your browser — it is a short list. Last updated: December 2026."
     >
       <OfficialSection title="The one thing we store">
         <p>
@@ -58,7 +58,7 @@ export default function CookiesPage() {
       <OfficialSection title="Changing your choice">
         <p>
           Clearing this site&apos;s data in your browser (site settings →
-          clear local storage for intactic.tech) removes the stored preference,
+          clear local storage for intactic.net) removes the stored preference,
           and the notice will simply ask again on your next visit. You can also
           browse in a private window — nothing is stored after it closes.
         </p>

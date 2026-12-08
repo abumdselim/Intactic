@@ -963,7 +963,7 @@ export function AinangonProductPage({ data }: { data?: AinangonProductData }) {
     operatingSystem: "Web, Android, iOS (PWA)",
     description:
       "Bangladesh's first AI-driven chamber management system and Legal AI covering the full breadth of Bangladeshi law.",
-    author: { "@id": "https://intactic.tech/#organization" },
+    author: { "@id": "https://intactic.net/#organization" },
   };
   return (
     <div className="flex min-h-screen flex-col bg-navy-deep">

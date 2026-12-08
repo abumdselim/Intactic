@@ -4,10 +4,10 @@ import { motion, useReducedMotion } from "framer-motion";
 
 /**
  * "AI-Driven Development Excellence" — a verbatim replica of
- * brainstation-23.com's section of the same name (client request,
- * 2026-12-08: "brainstation-23.com এর AI-Driven Development Excellence
+ * reference design's section of the same name (client request,
+ * 2026-12-08: "reference design এর AI-Driven Development Excellence
  * সেকশনটা হুবুহু ক্লোন করতে হবে আমাদের এখানে। একদম প্রফেশনালি… মোবাইল ও
- * পিসি সহ সকল ভিউতে সেকশনটা একদম হুবুহু brainstation-23.com এর মতোই
+ * পিসি সহ সকল ভিউতে সেকশনটা একদম হুবুহু reference design এর মতোই
  * রেস্পন্সিভ হতে হবে"), seated directly ABOVE "Personalized for every
  * industry." on the home page.
  *

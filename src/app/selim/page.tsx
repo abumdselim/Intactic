@@ -10,7 +10,7 @@ export const dynamic = "force-dynamic";
 
 /**
  * The founder page — Abu Md. Selim (client request, 2026-12-08:
- * "Create a page intactic.tech/selim — this is the page for its Founder
+ * "Create a page intactic.net/selim — this is the page for its Founder
  * ABU MD. SELIM, the visionary lead behind the Intactic team. Added one
  * of his picture also here").
  *
@@ -60,9 +60,9 @@ const founderJsonLd = {
   "@type": "Person",
   name: "Abu Md. Selim",
   jobTitle: "Founder",
-  url: "https://intactic.tech/selim",
-  image: "https://intactic.tech/images/team/selim-portrait-og.png",
-  worksFor: { "@id": "https://intactic.tech/#organization" },
+  url: "https://intactic.net/selim",
+  image: "https://intactic.net/images/team/selim-portrait-og.png",
+  worksFor: { "@id": "https://intactic.net/#organization" },
 };
 
 /** "What he leads" — the REAL approved facts (§2.1.3), same numbers the

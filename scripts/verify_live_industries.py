@@ -14,7 +14,7 @@ import sys
 import urllib.request
 
 BASES = [
-    ("PROD", "https://intactic.tech"),
+    ("PROD", "https://intactic.net"),
     ("CANARY", "https://intactic-site.standby-app.workers.dev"),
 ]
 SLUGS = ["edtech", "ecommerce", "legaltech", "pharma", "telecom", "retail", "software-ites", "startups"]

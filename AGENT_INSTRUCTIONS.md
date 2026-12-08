@@ -38,7 +38,7 @@ company. This repository contains its marketing website.
 | Stack | Next.js 16 + TypeScript + Tailwind CSS 4 + framer-motion + shadcn scaffolding |
 | Language of the site | English (demo content) |
 | Deployment | Cloudflare Pages, CI/CD via GitHub Actions |
-| Inspiration | musemind.com — for *quality bar only*. **Never copy** their layout, icons or content. |
+| Inspiration | reference design — for *quality bar only*. **Never copy** their layout, icons or content. |
 
 Contact facts (real, never invent alternatives):
 
@@ -81,7 +81,7 @@ and more intentional** — not the one with more features.
    `src/components/site/icons.tsx` — 24px grid, 1.6 stroke, round caps, one
    filled "pixel" accent each (echoing the logo's pixel motif). Never import
    lucide icons into brand UI (the star rating uses lucide's `Star` only,
-   that is accepted). Never copy Musemind or any icon library verbatim.
+   that is accepted). Never copy the brand design or any icon library verbatim.
 7. **Responsive-first, not desktop-shrunk.** Every element has explicit
    mobile sizing (`h-16 sm:h-[68px] md:h-[72px]` pattern). The mega menu
    must never overflow or clip on any phone (scrollable content area +
@@ -374,7 +374,7 @@ src/
                            state.ts (shared scroll store: hidden/scrolled/atTop),
                            theme.ts (section-aware pill theme: overLight) —
                            full spec in §2.4
-    hero.tsx            — .hero-vh hero, Musemind-style blue-white light-ribbon SVG
+    hero.tsx            — .hero-vh hero, brand-style blue-white light-ribbon SVG
                           background, rotating character-controlled headline — 5
                           phrases (sync crossfade, §2.5), PC top rhythm §2.1.12,
                           Talk-to-us + Explore-our-products gradient CTA (beside
@@ -382,9 +382,9 @@ src/
                           (Globally-based line PC-removed, mobile -24px lift)
     capabilities.tsx    — light section: heading, 4 capability rows, CSS dashboard mockup, 4 real stat cards
     ai-excellence.tsx   — "AI-Driven Development Excellence" — the client-directed
-                          brainstation-23.com verbatim replica (log 70): Manrope-scoped
+                          reference design verbatim replica (log 70): Manrope-scoped
                           (client-directed exception to the one-family rule), measured
-                          BS23 tokens/clamps/breakpoints, sits between Services and
+                          reference design tokens/clamps/breakpoints, sits between Services and
                           Industries; owns the .ai-exc-* rules in globals.css
     contact/            — contact page modules: contact-form.tsx (two-group
                           inquiry form: 01 About you / 02 The project, amber
@@ -486,8 +486,8 @@ wordmark via potrace, IoU 0.997). Never redraw the logo.
     - `nav-data.ts` single source of truth for links/contact; `clock.tsx`
       shared. Verified at 1440×900 (top/scroll/hover states) and
       390×844 / 375×667 (menu + submenu).
-21. **Hero v3 — Musemind-style (client request: remove the description
-    paragraph, bright heading, add a light visual like musemind.com's).**
+21. **Hero v3 — brand-style (client request: remove the description
+    paragraph, bright heading, add a light visual like reference design's).**
     - Description paragraph deleted; hero is now badge-free minimal:
       heading → CTA + rating (confidence-through-restraint layout).
     - Heading made fully bright white (gradient span removed), slightly
@@ -844,9 +844,9 @@ wordmark via potrace, IoU 0.997). Never redraw the logo.
       the pill's look is unchanged (the two opaque layers render
       identically to the old fill).
 
-33. **Musemind design language — cookie notice + menu/dropdown rework
+33. **the brand design design language — cookie notice + menu/dropdown rework
     (client request, 2026-12-03: "cookie notification for new users +
-    menu like the musemind screenshots, links exactly like that, the
+    menu like the the brand design screenshots, links exactly like that, the
     Services dropdown analyzed deeply with icons; PC header arranged in
     the same design; mobile menu background #d9eaf3; verify the
     pill/hero → menu flow is super smooth").**
@@ -854,25 +854,25 @@ wordmark via potrace, IoU 0.997). Never redraw the logo.
       icon}` (NavChild): every dropdown row gains a one-line tagline and
       an icon key; Services stays the flagship. Only the two header views
       consume NAV_LINKS (grep-verified).
-    - **menu-icons.tsx (new)** — musemind-style grayscale pictogram
+    - **menu-icons.tsx (new)** — brand-style grayscale pictogram
       family extending the house icon style (24px grid, 1.6 stroke, one
       pixel accent): 14 new pictograms (web, layers, spark, grid, gear,
       layout, server, cloud, database, star, trend, doc, book, note) +
       a `MENU_ICONS` registry (missing key falls back to PixelGrid — a
       typo can never crash the header).
-    - **cookie-notice.tsx (new, mounted in layout.tsx)** — the musemind
+    - **cookie-notice.tsx (new, mounted in layout.tsx)** — the the brand design
       pill: floating white pill bottom-center, "This website uses
       **Cookies**." + black Accept button; only NEW visitors (no
       `intactic-cookie-consent` in localStorage); slides up at ~0.9s
       (expo-out, transform/opacity only), z-[70] above the mobile menu
-      exactly like musemind's. **Critical detail:** the pill card is
+      exactly like the brand's. **Critical detail:** the pill card is
       `pointer-events-none` with ONLY the Accept button interactive — on
       mobile the pill otherwise covers the hero's bottom-center
       "Scroll down" CTA and swallows its click (found by the ride
       regression: elementFromPoint at the CTA returned the cookie span).
-      Visual identical to musemind; the CTA stays clickable beneath.
+      Visual identical to the brand design; the CTA stays clickable beneath.
     - **Mobile menu (mobile.tsx)** — background now #d9eaf3 (client
-      spec); musemind rows: ink links (font-heading ~1.55rem) with
+      spec); the brand design rows: ink links (font-heading ~1.55rem) with
       dot-rule-dark separators + circular outlined chevron buttons;
       expanded sections render the WHITE ICON CARD (rounded-2xl, soft
       shadow): eyebrow (link.note), then [pictogram] Title + TrailArrow →
@@ -900,7 +900,7 @@ wordmark via potrace, IoU 0.997). Never redraw the logo.
       icon card, the PC dropdown and the cookie pill on both devices.
 
 34. **Contact page + official pages + hero/footer restyle (client
-    request, 2026-12-03: "musemind-inspired contact page, no co-founder
+    request, 2026-12-03: "brand-inspired contact page, no co-founder
     quote, no branch cards — instead worldwide cities with time windows
     matched to our 10AM–12AM GMT+6 availability, day-part icons in brand
     color; official pages keep the pill pinned; hero rating icon+stars
@@ -917,7 +917,7 @@ wordmark via potrace, IoU 0.997). Never redraw the logo.
       pages the pill shell is born at first paint (mood never 0) and the
       hide-spring never fires (`hidden && !pinned`). Home page rhythm
       unchanged. Logo href is pinned-aware ("/" vs "#top").
-    - **Contact page** (`components/site/contact/`): musemind structure
+    - **Contact page** (`components/site/contact/`): the brand design structure
       in our brand language — hero ("Let's start the *conversation.*"),
       inquiry form (name/company/email/service/budget/details; no mail
       backend, so submit composes a mailto: with every field prefilled —
@@ -1311,7 +1311,7 @@ wordmark via potrace, IoU 0.997). Never redraw the logo.
       (11 routes). Screenshots: download/screenshots/contact-form-{desktop,
       mobile,success-mobile}.png; probe: scripts/verify_contact_form.py.
 
-44. **Corporate polish pass + SEO suite + musemind sections (client
+44. **Corporate polish pass + SEO suite + the brand design sections (client
     request, 2026-12-03 — six asks in one message).**
     - **Footer:** logo enlarged to `h-9 md:h-10` (was h-7-ish default);
       the hotline moved BACK under the "Get in touch" heading as the
@@ -1346,13 +1346,13 @@ wordmark via potrace, IoU 0.997). Never redraw the logo.
       PJS via headless browser); `app/sitemap.ts` (all 6 routes,
       force-static for `output: export`); robots.txt gains the
       Sitemap line; JSON-LD Organization + WebSite graph in <body>.
-    - **New home sections (musemind-inspired, "এর চেয়েও প্রফেশনাল"):
+    - **New home sections (brand-inspired, "এর চেয়েও প্রফেশনাল"):
       `industries.tsx`** — "Personalized for every industry": split
       header (display heading left, editorial copy + paired white
       circular controls right), 8 real-photo cards
       (public/industries/*.jpg — image-searched, 800×1000 4:5 crops)
       on a native snap-scroll track (touch swipe, no JS carousel),
-      each with the musemind **frosted-glass lower panel**
+      each with the the brand design **frosted-glass lower panel**
       (`.frost-panel` in globals.css: backdrop-blur 16px + brand navy
       vignette, top edge dissolved by a mask), AA-safe text contrast
       (deepened vignette after vision review), right-edge brand fade
@@ -1396,7 +1396,7 @@ wordmark via potrace, IoU 0.997). Never redraw the logo.
       card image + 16:9 1600×900 hero image (16 files, verdicts in
       scripts/industry_image_verdicts.json).
     - **Industry detail pages (8 routes, /industries/[slug],
-      SSG):** musemind-inspired STRUCTURE, our own corporate copy
+      SSG):** brand-inspired STRUCTURE, our own corporate copy
       (client directive: "হুবুহু কপি করা যাবে না" — nothing copied).
       One shared template (components/site/industries/page-shell.tsx)
       + single-source data (industries/data.ts): per industry — dark
@@ -2436,14 +2436,14 @@ wordmark via potrace, IoU 0.997). Never redraw the logo.
       footer ghost pill, plus-mark CSS wiring). Pushed + deployed via CI
       on the client's standing go for this session.
 
-64. **PC mega menu — brainstation-23-inspired full-width panel (client
+64. **PC mega menu — reference design-inspired full-width panel (client
     request, 2026-12-08: "পিসি ভিউতে হেডারের লিংকের উপর ক্লিক/হোভারে
-    যে ড্রপডাউন আসে সেটা brainstation-23.com এর হেডার লিংকের
+    যে ড্রপডাউন আসে সেটা reference design এর হেডার লিংকের
     ফাংশনালিটি অনুপ্রাণিত আরো উন্নত করতে হবে — আমাদের pill হেডারের
     ডীজাইনের সাথে খুবই প্রফেশনালি সামঞ্জস্য রেখে").** The old
     right-aligned 380px card grew into a FULL-WIDTH mega panel — the
     reference site's mega-menu model rebuilt in the site's own design
-    language (white musemind surface, hairlines, icon discs, navy
+    language (white the brand design surface, hairlines, icon discs, navy
     evidence card; zero gradients, zero shadows on the pill itself):
     - **nav-data.ts** — new optional fields consumed by desktop.tsx
       ONLY (mobile drawer unchanged, grep-verified): `intro` (the left
@@ -2457,7 +2457,7 @@ wordmark via potrace, IoU 0.997). Never redraw the logo.
       directive).
     - **desktop.tsx** — panel anatomy: left rail (eyebrow + menu title
       + intro + "Explore {label} →" pointing at the first child's real
-      href) · middle link rows (musemind icon-card language scaled up:
+      href) · middle link rows (the brand design icon-card language scaled up:
       44px hairline icon disc, 15px title, 13px tagline, hairline
       separators, TrailArrow warms on hover) · right navy #0c162c
       featured card (whole card is a link, ring-white/8, brand-orange
@@ -2540,7 +2540,7 @@ Five client asks, five separate commits (0789ef7 → 6324eb1), all shipped toget
 5. **DEVICE SPLIT 640** ("মোবাইলের চেয়ে বড় হলেই পিসি ভিউ") — desktop
    `hidden sm:block` / mobile `sm:hidden`; the drawer exists only under
    640px. 640–1023 = compact tier: logo + ONE "Menu" trigger + CTA (the
-   brainstation pattern) whose trigger opens the SAME mega panel through a
+   reference design pattern) whose trigger opens the SAME mega panel through a
    synthetic menu entry (all 7 sections as icon rows + the process featured
    card) — hover on pointer devices, tap toggle on touch. ≥1024 keeps the
    full row with a new 1024–1279 sub-tier (12.5px/px-1.5/8px chevrons, CTA
@@ -2588,7 +2588,7 @@ continue:
    menu sub-link hrefs from parent anchors to real routes).
 
 Content rules: English only, no lorem ipsum left in production, no fake
-numbers (§2.1.3), no copied Musemind content.
+numbers (§2.1.3), no copied the brand design content.
 
 ## 6. Verification protocol (never skip)
 
@@ -2745,7 +2745,7 @@ tsc (examples/ scaffold noise only) + eslint + next build green.
 ## Work log 68 — SERVICES section: the "From strategy to scale & everything
 in between." replica (client request, 2026-12-08)
 
-Client directive (Bengali): build musemind.com's "From strategy to scale &
+Client directive (Bengali): build reference design's "From strategy to scale &
 everything in between." section 99–100% same-to-same in BOTH views, on
 absolute black, directly ABOVE "Personalized for every industry" — with
 modern professional IN-HOUSE icons replacing the reference's artwork, and
@@ -2795,7 +2795,7 @@ services" CTA):
   the client asked for. `RollArrow` (»→) redrawn in house stroke language
   for the active tab + Learn-more pill.
 - **Content** — copied verbatim from the reference per the client's
-  explicit directive (this supersedes the "no copied Musemind content"
+  explicit directive (this supersedes the "no copied the brand design content"
   rule for THIS section only — recorded here deliberately). Rows link to
   /contact until dedicated service pages exist (the pre-detail-page
   pattern from logs 44/45).
@@ -2857,7 +2857,7 @@ for.
 live in production on the `intactic-site` Worker (custom domain
 intactic.tech). Pending client iteration passes (in the client's stated
 order): Services Design deep-iteration → Development → AI; the
-Brain Station 23 "AI-Driven Development Excellence" replica remains
+reference design "AI-Driven Development Excellence" replica remains
 UNBUILT (never started — no component exists; it is the next major
 insertion task, target slot: after "Personalized for every industry",
 before "How we work together").
@@ -2866,13 +2866,13 @@ before "How we work together").
 ## Development Excellence replica (client request, 2026-12-08)
 
 Client directive (Bengali): "কাজ ১, হিরো থেকে মার্ক করে দেয়া লেখা অংশ
-গুলো রিমুভ হবে। কাজ ২, brainstation-23.com এর AI-Driven Development
+গুলো রিমুভ হবে। কাজ ২, reference design এর AI-Driven Development
 Excellence সেকশনটা হুবুহু ক্লোন করতে হবে আমাদের এখানে। একদম প্রফেশনালি…
-মোবাইল ও পিসি সহ সকল ভিউতে সেকশনটা একদম হুবুহু brainstation-23.com এর
+মোবাইল ও পিসি সহ সকল ভিউতে সেকশনটা একদম হুবুহু reference design এর
 মতোই রেস্পন্সিভ হতে হবে। এবং সেকশন টা Personalized for every industry.
 সেকশনের উপরে বসবে" — with client-marked screenshots (red boxes on the
 hero trust ticker + the nav "Capabilities" item) and 5 reference
-screenshots (PC + mobile) of the BS23 section.
+screenshots (PC + mobile) of the reference design section.
 
 **কাজ ১ — removals (client-marked screenshot):**
 
@@ -2960,7 +2960,7 @@ mobile.
 ## Work log 71 — "Our Process" replica after Industries (client request,
 ## 2026-12-08)
 
-Client directive (Bengali): "Brainstation-23.com এর Our Process:
+Client directive (Bengali): "reference design-23.com এর Our Process:
 AI-Optimized, Transparent, Scalable সেকশনটা আমরা আমাদের এখানে একদম হুবহু
 চাই। ওরা যেখানে ওদের চবি ব্যবহার করেছে সেখানে আমাদের এখানে ওদের মতো
 করে, সেম এপ্রোচে একটা ছবি জেনারেট করে নেবে… আইকন গুলো হুবহু ব্যবহার
@@ -2987,7 +2987,7 @@ globals.css):**
   320/360/390/640/767/768/1024/1040/1100/1280/1440/1920 on the live
   reference (its hidden mobile block was found via the duplicated
   "Our Process" h2; breakpoints pinned by binary search: 768 and
-  1024/1025). The reference's fluid scale is the same BS23 design
+  1024/1025). The reference's fluid scale is the same reference design design
   system the AI section already uses — the clamps are shared verbatim:
   display 36→62px (2.4413vw+26.85) lh 44→72 (2.6296vw+34.14) ls
   -2.48px; sub/kicker 18→20 (0.1879vw+17.3) lh 27→30; statement 28→36
@@ -3422,7 +3422,7 @@ Process... Step 2 তে থাকা (800+ experts) লেখাটা বা�
      var(--orange-brand)/700 (the pale #e6eff5 underline stays, the
      reference's own). Computed verified: rgb(255,122,41) @ 700.
   2. OUR PROCESS — Step 2 bullet lost "(800+ experts)" (the claim was
-     the brainstation replica's copy, never our fact — good riddance);
+     the reference design replica's copy, never our fact — good riddance);
      the section's light blues moved to the brand navy family: Step
      pill bg #4992c1 → var(--navy-deep), kicker → --navy-deep, bullet
      dots → --navy-deep, sub + bullet text #496d7c → --navy, focus

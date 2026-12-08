@@ -20,7 +20,7 @@
 
 > **SANCTIONED EXCEPTION (2026-12-08, work log 70, client-directed):** the
 > "AI-Driven Development Excellence" section (`ai-excellence.tsx`) — a
-> verbatim client-ordered replica of brainstation-23.com's section — renders
+> verbatim client-ordered replica of reference design's section — renders
 > in **Manrope** (`--font-manrope`, loaded once in layout.tsx via the same
 > next/font pipeline), including weight 200 for the replica's stat digits.
 > The exception is scoped to `.ai-exc-section` ONLY; every other rule of
@@ -203,7 +203,7 @@ exactly one step:
   panel title is 15px/600 (chip-step 3) with 15px/400 body and 15px
   inline links; the privacy caption under the submit row is 12px/400.
   All map to existing ladder steps — no new weights introduced.
-- **Industries + FAQ sections (2026-12-03, work log 44 — musemind-
+- **Industries + FAQ sections (2026-12-03, work log 44 — the brand design-
   inspired home sections; industries cards amended 2026-12-03, log 53):**
   both section h2s reuse the standard ramp (600, 4xl/6xl,
   tracking-tight) with the site's two-tone second line (text-ink/45 ·

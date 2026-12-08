@@ -155,7 +155,7 @@ const FLAGSHIP_PRODUCTS: Flagship[] = [
       operatingSystem: "Web, Android, iOS (PWA)",
       description:
         "Bangladesh's first AI-driven chamber management system and Legal AI covering the full breadth of Bangladeshi law.",
-      author: { "@id": "https://intactic.tech/#organization" },
+      author: { "@id": "https://intactic.net/#organization" },
     },
   },
   {
@@ -201,7 +201,7 @@ const FLAGSHIP_PRODUCTS: Flagship[] = [
       operatingSystem: "Web (offline-capable)",
       description:
         "The offline-first Bangla POS and credit ledger for Bangladesh's small and medium shops.",
-      author: { "@id": "https://intactic.tech/#organization" },
+      author: { "@id": "https://intactic.net/#organization" },
     },
   },
 ];

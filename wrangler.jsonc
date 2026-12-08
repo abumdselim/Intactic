@@ -27,7 +27,7 @@
   },
   "routes": [
     {
-      "pattern": "intactic.tech",
+      "pattern": "intactic.net",
       "custom_domain": true
     }
   ]

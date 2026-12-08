@@ -7,18 +7,18 @@ export const dynamic = "force-static";
 /**
  * Sitemap (SEO suite, client request 2026-12-03) — every indexable route
  * of the static export. Anchored to the same origin as metadataBase in
- * layout.tsx (the production domain intactic.tech). The eight industry
+ * layout.tsx (the production domain intactic.net). The eight industry
  * detail pages (/industries/<slug>, client request 2026-12-03) are
  * included at 0.8 — content-rich, cross-linked from the home carousel.
  */
-const SITE_URL = "https://intactic.tech";
+const SITE_URL = "https://intactic.net";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const routes: { path: string; priority: number; changeFrequency: "monthly" | "yearly" }[] = [
     { path: "", priority: 1, changeFrequency: "monthly" },
     { path: "/about", priority: 0.8, changeFrequency: "monthly" },
     { path: "/contact", priority: 0.9, changeFrequency: "monthly" },
-    // Founder page (2026-12-08): intactic.tech/selim — Abu Md. Selim.
+    // Founder page (2026-12-08): intactic.net/selim — Abu Md. Selim.
     { path: "/selim", priority: 0.8, changeFrequency: "monthly" },
     { path: "/products", priority: 0.8, changeFrequency: "monthly" },
     // Flagship detail pages — 01 Ainangon, 02 Shamlai (the home flagship

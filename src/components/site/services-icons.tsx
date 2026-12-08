@@ -7,7 +7,7 @@ import { cn } from "@/lib/utils";
  * Style rules (house language, §2.1.6 / icons.tsx): 24px grid, 1.6 stroke,
  * round caps & joins, exactly one filled "pixel" accent per icon echoing
  * the five-square brand mark. Every icon is drawn in-house — none is
- * derived from Musemind's or any external icon set.
+ * derived from the brand's or any external icon set.
  *
  * The three category glyphs are the tab icons; the service glyphs sit in
  * each service row's slot in place of the reference site's artwork

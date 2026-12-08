@@ -7,7 +7,7 @@ import { CONTACT } from "../header/nav-data";
 import { cn } from "@/lib/utils";
 
 /**
- * Project inquiry form (musemind-inspired structure, our brand language):
+ * Project inquiry form (brand-inspired structure, our brand language):
  * two numbered groups — 01 About you (name / company / email) and
  * 02 The project (service / budget / details), separated by a hairline.
  * There is no mail backend in this static deployment, so submit composes

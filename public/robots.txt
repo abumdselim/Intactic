@@ -13,4 +13,4 @@ Allow: /
 User-agent: *
 Allow: /
 
-Sitemap: https://intactic.tech/sitemap.xml
+Sitemap: https://intactic.net/sitemap.xml

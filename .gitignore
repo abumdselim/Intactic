@@ -57,3 +57,8 @@ server.log
 .dev.vars
 .wrangler/
 __pycache__/
+# agent working artifacts — never commit
+/tool-results/
+/download/
+/upload/
+/.zscripts/dev.pid

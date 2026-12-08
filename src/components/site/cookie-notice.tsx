@@ -6,7 +6,7 @@ import Link from "next/link";
 import { AnimatePresence, motion } from "framer-motion";
 
 /**
- * Cookie notice (client request, 2026-12-03) — the musemind pill:
+ * Cookie notice (client request, 2026-12-03) — the the brand design pill:
  * a floating white pill bottom-center, "This website uses Cookies."
  * with a black Accept button. Shown ONLY to new visitors (no stored
  * consent in localStorage); Accept persists and the pill glides away.
@@ -19,7 +19,7 @@ import { AnimatePresence, motion } from "framer-motion";
  *
  * Motion: transform/opacity only (composited — zero jank), expo-out
  * landing like the header pill. Sits above the mobile menu overlay
- * (z-[70]) exactly like musemind's, which stays visible over the open
+ * (z-[70]) exactly like the brand's, which stays visible over the open
  * menu. Reduced motion: snaps, no glide.
  */
 

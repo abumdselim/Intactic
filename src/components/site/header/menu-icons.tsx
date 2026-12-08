@@ -13,7 +13,7 @@ import {
  * Menu pictogram family — extends the Intactic house icon style
  * (icons.tsx): 24px grid, 1.6 stroke, round caps, one filled "pixel"
  * accent per icon echoing the brand mark. Rendered grayscale at the
- * usage site (text-ink/45) — musemind-style dropdown language.
+ * usage site (text-ink/45) — brand-style dropdown language.
  *
  * MENU_ICONS maps the `icon` keys in nav-data.ts to components; a
  * missing key falls back to the pixel grid so a typo can never crash

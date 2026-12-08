@@ -4,8 +4,8 @@ import { motion, useReducedMotion } from "framer-motion";
 
 /**
  * "Our Process: AI-Optimized, Transparent, Scalable" — a verbatim replica
- * of brainstation-23.com's section of the same name (client request,
- * 2026-12-08: "Brainstation-23.com এর Our Process: AI-Optimized,
+ * of reference design's section of the same name (client request,
+ * 2026-12-08: "reference design-23.com এর Our Process: AI-Optimized,
  * Transparent, Scalable সেকশনটা আমরা আমাদের এখানে একদম হুবহু চাই…
  * মোটামুটি এই সেকশনটার পুরোটাই ক্লোন হয়ে আমাদের এখানে আসবে এবং সেকশনটা
  * আমাদের এইখানে Industries সেকশনের পরে বসবে"), seated directly BELOW
@@ -26,7 +26,7 @@ import { motion, useReducedMotion } from "framer-motion";
  *   • <768 — the reference's mobile mode: h2 → photo → sub, four cards,
  *     CTA at the very bottom; pads 15/60; inner gap 60; photo gaps 40/20.
  *   • TYPE — the reference's own fluid scale (identical to the AI
- *     section's reference — the same BS23 design system): h2 clamp
+ *     section's reference — the same reference design design system): h2 clamp
  *     (36px, 26.85+2.4413vw, 62px) / lh clamp(44px, 34.14+2.6296vw,
  *     72px), ls -2.48px; sub & kicker clamp(18px, 17.3+0.1879vw, 20px);
  *     statement clamp(28px, 25.18+0.7513vw, 36px), ls -0.5px; bullets

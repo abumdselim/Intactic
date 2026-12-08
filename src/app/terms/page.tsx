@@ -10,7 +10,7 @@ export const metadata: Metadata = {
   title: "Terms & Conditions",
   alternates: { canonical: "/terms" },
   description:
-    "The terms that govern the use of intactic.tech and the basis on which Intactic Group takes on client work.",
+    "The terms that govern the use of intactic.net and the basis on which Intactic Group takes on client work.",
 };
 
 /** Terms & Conditions — plain-language corporate terms for the website

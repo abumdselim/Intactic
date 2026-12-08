@@ -5,7 +5,7 @@ import { AnimatePresence, motion } from "framer-motion";
 import { ChevronDownBold, TrailArrow } from "./icons";
 
 /**
- * Hero background — Musemind-style flowing light ribbon.
+ * Hero background — brand-style flowing light ribbon.
  * Layered S-curve strokes (deep blue glow → bright white core + fine
  * fiber strands) cresting on the right, with a soft reflection below.
  * Pure SVG + blur, animated with transform-only drift (60fps-safe).

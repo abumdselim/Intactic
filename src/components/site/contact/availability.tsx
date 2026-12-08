@@ -12,7 +12,7 @@ import { CONTACT } from "../header/nav-data";
 import { Eyebrow } from "../official/page-shell";
 
 /**
- * Global availability (client request, 2026-12-03 — musemind-inspired
+ * Global availability (client request, 2026-12-03 — brand-inspired
  * contact page, OUR take instead of their office cards):
  *
  * The team is reachable 10:00 AM – 12:00 AM Bangladesh Time (GMT+6) —

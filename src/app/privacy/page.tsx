@@ -21,7 +21,7 @@ export default function PrivacyPage() {
       eyebrow="Privacy Policy"
       title="Your data, treated with"
       accent="respect."
-      intro="This policy explains what we collect through intactic.tech, what we never do with it, and the choices you control. Last updated: December 2026."
+      intro="This policy explains what we collect through intactic.net, what we never do with it, and the choices you control. Last updated: December 2026."
     >
       <OfficialSection title="What we collect">
         <p>

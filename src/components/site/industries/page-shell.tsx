@@ -8,7 +8,7 @@ import { INDUSTRIES, type Industry } from "./data";
 import { TrailArrow } from "../icons";
 
 /**
- * Industry detail page (client request, 2026-12-03): musemind-inspired
+ * Industry detail page (client request, 2026-12-03): brand-inspired
  * structure, Intactic's own corporate voice, one shared template for all
  * eight /industries/[slug] routes.
  *

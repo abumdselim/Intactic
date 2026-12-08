@@ -98,7 +98,7 @@ function ProductMockup() {
           <span className="h-2.5 w-2.5 rounded-full bg-white/20" />
           <span className="h-2.5 w-2.5 rounded-full bg-white/20" />
           <span className="ml-4 rounded-full bg-white/8 px-4 py-1 text-[11px] text-white/45">
-            app.intactic.com — Overview
+            app.intactic.net — Overview
           </span>
         </div>
 

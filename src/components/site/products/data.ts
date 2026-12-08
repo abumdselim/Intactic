@@ -15,7 +15,7 @@
  *   (04 live products · 100% in-house · 4.9/5 rating · 98% returning
  *   clients) — the same facts the home page already publishes.
  *
- * Structure is the proven industry-page language (musemind-inspired
+ * Structure is the proven industry-page language (brand-inspired
  * quality bar, our own corporate voice — nothing copied).
  */
 

@@ -34,7 +34,7 @@ const plusJakartaSans = Plus_Jakarta_Sans({
 });
 
 /** Manrope — SECTION-SCOPED exception (2026-12-08, client-directed
- *  exact replica of brainstation-23.com's "AI-Driven Development
+ *  exact replica of reference design's "AI-Driven Development
  *  Excellence" section): the reference section is set in Manrope, and
  *  the client ordered a verbatim ("হুবুহু") clone, so the AI Excellence
  *  section alone renders in Manrope via --font-manrope. Everything else
@@ -66,7 +66,7 @@ const manrope = Manrope({
  *     social profiles, contactPoint with the public hotline
  * ────────────────────────────────────────────────────────────────────────
  */
-export const SITE_URL = "https://intactic.tech";
+export const SITE_URL = "https://intactic.net";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
