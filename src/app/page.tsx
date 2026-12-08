@@ -6,6 +6,7 @@ import { AIExcellence } from "@/components/site/ai-excellence";
 import { Industries } from "@/components/site/industries";
 import { OurProcess } from "@/components/site/our-process";
 import { FlagshipProducts } from "@/components/site/flagship-products";
+import { HomeCaseStudies } from "@/components/site/home-case-studies";
 import { WorkTogether } from "@/components/site/work-together";
 import { FAQ } from "@/components/site/faq";
 import { Footer } from "@/components/site/footer";
@@ -36,6 +37,10 @@ export default async function Home() {
             the flagship line (01 = Ainangon) sits BEFORE "How we work
             together." */}
         <FlagshipProducts />
+        {/* client request, 2026-12-08: the case-studies preview (the
+            reference-site home block language) sits directly BEFORE
+            "How we work together." */}
+        <HomeCaseStudies />
         <WorkTogether />
         <FAQ />
       </main>
