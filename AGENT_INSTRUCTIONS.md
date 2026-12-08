@@ -3259,3 +3259,36 @@ stage, headline, 2×2 features, 20/100%/0 strip, both CTAs) and mobile
 `public/products/ainangon/ainangon-logo.png`,
 `public/products/shamlai/shamlai-wordmark.png`; changed `src/app/page.tsx`,
 `AGENT_INSTRUCTIONS.md` (this entry).
+
+RESTYLE (client, same day: "সব প্রোডাক্টেই — শিরোনাম (১লাইনের বেশি না),
+উপশিরোনাম (১ লাইনের বেশি না), অল্প বর্ণনা ২ বা ৩ লাইন, আর পয়েন্ট করে
+মেইন ফিচার গুলোর উল্লেখ এক লাইনে (প্রফেশনালি, রিলেভেন্ট এবং প্রিমিয়াম
+কর্পোরেট গ্রেড আইকন সহ) তারপরেই CTA। বেশি ওভার ডীটেলস যেনো হোমপেজে না
+দেখায়। ছবি সবসময় ব্যাকগ্রাউন্ডলেস পিএঞ্জিতেই বসবে, কোনো বর্ডার এড করবে
+না। Live in production নামে বাটন টা থাকবে না"): the card recipe for
+EVERY flagship card is now exactly —
+
+1. ghost series number · 2. TITLE = the product name, one line ("Ainangon"
+/ "Shamlai", display 3xl/4xl) · 3. SUBTITLE = the one-line claim ·
+4. DESCRIPTION = 2–3 short lines · 5. FEATURE POINTS = one line each with
+a premium corporate-grade lucide icon (Relevant picks: Gavel / ScanText /
+Calculator / BookOpen for Ainangon; ScanBarcode / HandCoins / WifiOff /
+PackageSearch for Shamlai) in the house hairline box (white/[0.04] +
+white/10 ring + brand-orange glyph) · 6. CTA (first link = orange pill,
+later = ghost).
+
+REMOVED as homepage over-detail (per the directive): the "Live in
+production" chip, the corpus stats strip (1,687/7,016/48,514 and
+20/100%/0 — the numbers live on the dedicated pages), the evidence lines,
+and the logo stage tile — the backgroundless wordmark PNGs now render
+BARE on the card with no border or frame of any kind. The layout became
+1.05fr/0.95fr: left rail = number → logo → title → subtitle →
+description; right rail = the four icon points → CTA (the client's
+order, preserved in the mobile stack).
+
+**Verification round 3 (all green):** tsc + eslint clean; `npm run build`
+compiled successfully; DOM probes — "Live in production" absent, stats
+labels absent, titles = [Ainangon, Shamlai], both logos naturalWidth 1400;
+screenshots desktop 1280×800 (both cards: bare wordmarks, icon points,
+CTA-after-points, transition into "How we work") and mobile 390×844
+(exact recipe order stacked, ZERO horizontal overflow).

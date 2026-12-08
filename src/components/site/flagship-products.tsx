@@ -2,45 +2,61 @@
 
 import { motion, useReducedMotion } from "framer-motion";
 import Link from "next/link";
+import {
+  BookOpen,
+  Calculator,
+  Gavel,
+  HandCoins,
+  PackageSearch,
+  ScanBarcode,
+  ScanText,
+  WifiOff,
+  type LucideIcon,
+} from "lucide-react";
 import { TrailArrow } from "./icons";
 
 /**
  * "Explore Our Flagship Products" (client request, 2026-12-08: "How we
  * work together সেকশনের আগে একটা নতুন সেকশন… প্রথম প্রজেক্ট হবে
- * Ainangon, domain ainangon.com …"; same-day follow-up: "এরপরে যে
- * প্রজেক্ট টা দেখাবে সেটা হচ্ছে Shamlai | সামলাই, Domain: Shamlai.app …
- * পুরো প্রজেক্ট টা গভীরভাবে এনালাইসিস করে … ডিজাইন করতে পারো এবং লিখতে
- * পারো" — with the note that Shamlai already has a dedicated page).
+ * Ainangon, domain ainangon.com …"; follow-up: "এরপরে যে প্রজেক্ট টা
+ * দেখাবে সেটা হচ্ছে Shamlai | সামলাই, Domain: Shamlai.app …"; restyle
+ * same day: "সব প্রোডাক্টেই — শিরোনাম (১লাইনের বেশি না), উপশিরোনাম
+ * (১ লাইনের বেশি না), অল্প বর্ণনা ২ বা ৩ লাইন, আর পয়েন্ট করে মেইন
+ * ফিচার গুলোর উল্লেখ এক লাইনে (প্রফেশনালি, রিলেভেন্ট এবং প্রিমিয়াম
+ * কর্পোরেট গ্রেড আইকন সহ) তারপরেই CTA। বেশি ওভার ডীটেলস যেনো
+ * হোমপেজে না দেখায়। ছবি সবসময় ব্যাকগ্রাউন্ডলেস পিএঞ্জিতেই বসবে,
+ * কোনো বর্ডার এড করবে না। Live in production নামে বাটন টা থাকবে না").
  *
- *   • DARK STAGE — the flagship showcase earns the premium navy surface:
- *     bg-navy-deep, data-header-theme="dark" (industries-hero language:
- *     orange-dash eyebrow, orange-accent heading, chips, solid-orange
- *     pill). Sits between OurProcess (light) and WorkTogether (white),
- *     so the home rhythm stays light → dark → white.
- *   • THE CARD SYSTEM is a series, not a one-off: FLAGSHIP_PRODUCTS is
- *     data-driven and numbered (01 = Ainangon, 02 = Shamlai; the next
- *     flagship slots in as 03 without touching the layout).
- *   • COPY — polished from the client's brief ("সাজিয়ে লিখবে, আমার লেখায়
- *     অনেক ভুল থাকতে পারে") and grounded in the product repos: Ainangon +
- *     Ukil (1,687 laws · 7,016 Supreme Court judgments · 48,514 sections)
- *     and Shamlai (offline-first Bangla POS — 20-action RBAC matrix, 100%
- *     JSON export policy, zero external DB / paid SaaS, local-engine POS
- *     parsing, outbox+idempotent offline sync with monthly recovery
- *     drills). Every number and module line comes from each product's own
- *     documentation — §2.1.3 honest data only, nothing invented. The
- *     "Bangladesh's first" positioning is the client's directed claim.
- *   • LINKS — Ainangon has no dedicated page here, so its pill goes to
- *     the domain; Shamlai's primary pill routes to its dedicated
- *     /products/shamlai page with a ghost shamlai.app ↗ beside it.
- *   • LOGO — the client-provided wordmarks, white-on-transparent:
+ *   • CARD RECIPE (per product, exactly the client's structure):
+ *     ghost series number → TITLE = the product name (one line) →
+ *     SUBTITLE = the one-line claim → DESCRIPTION = 2–3 short lines →
+ *     FEATURE POINTS = one line each with a premium corporate-grade
+ *     icon → CTA. Everything else is retired as homepage over-detail:
+ *     the "Live in production" chip, the corpus stats strip and the
+ *     evidence line are GONE (they live on the product pages instead).
+ *   • LOGO — backgroundless white-on-transparent PNG, rendered BARE:
+ *     no stage tile, no frame, no border of any kind (client rule).
  *     ainangon-logo.png (PIL luminance-alpha) and shamlai-wordmark.png
- *     (already transparent, trimmed+resized; the products page's old
- *     square shamlai-logo.png is untouched). Bengali glyph shapes are the
- *     products' real brand assets — NOT site text, so FONT_SYSTEM's
- *     one-family rule is unaffected.
- *   • MOTION — the WorkTogether reveal system verbatim: fade + rise,
- *     staggered, once in view, disabled under prefers-reduced-motion;
- *     transform/opacity only (§2.1.4).
+ *     (trimmed+resized). Bengali glyph shapes are the products' real
+ *     brand assets — NOT site text, so FONT_SYSTEM is unaffected.
+ *   • ICONS — lucide-react (same 24px grid language as the ecosystem):
+ *     one relevant icon per point in the house hairline box
+ *     (white/[0.04] surface, white/10 ring, brand-orange glyph), one
+ *     line of copy beside it.
+ *   • COPY — polished from the client's brief ("সাজিয়ে লিখবে") and
+ *     grounded in the product repos (Ainangon+Ukil, Shamlai); the deep
+ *     detail stays off the homepage, the numbers live on the dedicated
+ *     pages. "Bangladesh's first" positioning is the client's directed
+ *     claim (§2.1.3).
+ *   • LINKS — the first link renders the solid-orange pill (internal
+ *     via next/link), later ones the industries ghost button. Ainangon
+ *     → ainangon.com; Shamlai → its dedicated /products/shamlai page +
+ *     ghost shamlai.app ↗.
+ *   • STAGE — dark navy (bg-navy-deep, data-header-theme="dark") with
+ *     the industries-hero header language; the cards keep their
+ *     navy-soft surface and hairline (the client's no-border rule is
+ *     about the LOGO, not the card). MOTION — the WorkTogether reveal
+ *     system verbatim, disabled under prefers-reduced-motion (§2.1.4).
  */
 
 /** Reveal ease — the site-wide butter curve (§2.1.4). */
@@ -58,25 +74,22 @@ const blockReveal = {
 type Flagship = {
   /** Series number rendered as the ghost figure ("01", "02", …). */
   n: string;
+  /** TITLE — the product name, one line. */
   name: string;
-  /** The product's real logo — white-on-transparent PNG. */
+  /** SUBTITLE — the one-line claim. */
+  subtitle: string;
+  /** DESCRIPTION — 2–3 short lines in the house voice. */
+  description: string;
+  /** The product's real logo — backgroundless white-on-transparent PNG. */
   logo: string;
   logoW: number;
   logoH: number;
   logoAlt: string;
-  /** One-line positioning the client directed for this product. */
-  positioning: string;
-  /** Editorial body in the house voice. */
-  body: string;
-  /** 2×2 capability rows — title + one muted sentence each. */
-  features: { title: string; body: string }[];
-  /** Corpus/evidence strip under the hairline. */
-  stats: { value: string; label: string }[];
-  evidence: string;
+  /** FEATURE POINTS — one line each, corporate-grade lucide icon. */
+  points: { icon: LucideIcon; text: string }[];
   /** CTAs in order — the first renders as the solid-orange pill, any
       later one as the industries ghost button; internal links use <Link>. */
   links: { label: string; href: string; external: boolean }[];
-  liveLabel: string;
   /** Structured data for the product (Person/Org-safe subset). */
   jsonLd: object;
 };
@@ -85,38 +98,32 @@ const FLAGSHIP_PRODUCTS: Flagship[] = [
   {
     n: "01",
     name: "Ainangon",
+    subtitle:
+      "Bangladesh's first AI-driven chamber management system and Legal AI.",
+    description:
+      "Built for Supreme Court advocates and district chambers, Ainangon turns scattered diaries, loose PDFs and manual fee arithmetic into one digital command centre.",
     logo: "/products/ainangon/ainangon-logo.png",
     logoW: 1400,
     logoH: 284,
     logoAlt: "Ainangon — the product wordmark in Bengali beside a scales-of-justice icon.",
-    positioning:
-      "Bangladesh's first AI-driven chamber management system and Legal AI — built for the country's courts, covering the full breadth of Bangladeshi law.",
-    body: "Built for Supreme Court advocates and district chambers, Ainangon replaces scattered physical diaries, loose PDFs and manual court-fee arithmetic with one digital command centre — from the day's cause list to a judgment's binding legal principle, in seconds.",
-    features: [
+    points: [
       {
-        title: "Chamber management, AI-driven",
-        body: "Live cause lists, serial progression and hearing countdowns across the Appellate Division, the High Court and the district benches.",
+        icon: Gavel,
+        text: "Chamber management with live cause lists and hearing countdowns",
       },
       {
-        title: "AI judgment synthesizer",
-        body: "Feed it a judgment PDF and it returns the ratio decidendi, obiter dicta, material facts, statutory provisions and the precedents relied on.",
+        icon: ScanText,
+        text: "AI judgment synthesizer — ratio decidendi from any judgment PDF",
       },
       {
-        title: "Statute-true calculators",
-        body: "Court Fees Act 1870 ad-valorem slabs, Limitation Act 1908 limitation periods and the Penal Code 1860 bail schedule — computed from the Acts themselves.",
+        icon: Calculator,
+        text: "Statute-true calculators — Court Fees, Limitation, Penal Code",
       },
       {
-        title: "The complete law library",
-        body: "The Constitution, every Act in force, court rules, gazettes and SROs — searchable in Bangla and English, one question away.",
+        icon: BookOpen,
+        text: "The complete law library of Bangladesh, in Bangla and English",
       },
     ],
-    stats: [
-      { value: "1,687", label: "Laws collected" },
-      { value: "7,016", label: "Supreme Court judgments" },
-      { value: "48,514", label: "Sections indexed" },
-    ],
-    evidence:
-      "Every AI answer carries its citation — the exact law it relied on.",
     links: [
       {
         label: "Visit ainangon.com",
@@ -124,7 +131,6 @@ const FLAGSHIP_PRODUCTS: Flagship[] = [
         external: true,
       },
     ],
-    liveLabel: "Live in production",
     jsonLd: {
       "@context": "https://schema.org",
       "@type": "SoftwareApplication",
@@ -141,43 +147,36 @@ const FLAGSHIP_PRODUCTS: Flagship[] = [
   {
     n: "02",
     name: "Shamlai",
+    subtitle:
+      "The offline-first Bangla POS and credit ledger for Bangladesh's shops.",
+    description:
+      "Runs the whole shop in Bangla — POS, baki-r khata, inventory and P&L — and keeps selling when the internet drops, healing the ledger on reconnect.",
     logo: "/products/shamlai/shamlai-wordmark.png",
     logoW: 1400,
     logoH: 444,
     logoAlt: "Shamlai — the product wordmark in Bengali over an underline bar.",
-    positioning:
-      "The offline-first Bangla POS and credit ledger for Bangladesh's shops — AI that writes sales without internet, and a ledger that never gets lost.",
-    body: "Shamlai runs the whole shop — point-of-sale, the credit ledger (baki-r khata), inventory and P&L — entirely in Bangla, in taka and poisha, on the Dhaka clock. When the internet drops it keeps selling; when the network returns, the ledger heals itself.",
-    features: [
+    points: [
       {
-        title: "POS that speaks Bangla",
-        body: "Ring up a sale by typing a Bangla sentence — parsed by a local AI engine that runs offline with zero cost and zero hallucination — or take the classic POS path.",
+        icon: ScanBarcode,
+        text: "Bangla-sentence POS that writes sales offline — zero hallucination",
       },
       {
-        title: "The baki ledger, digitised",
-        body: "Per-customer credit and collection history with partial payments and SMS receipts — every due tracked to the last paisa.",
+        icon: HandCoins,
+        text: "Baki-r khata digitised — dues, collections and SMS receipts",
       },
       {
-        title: "Offline-first by design",
-        body: "Sales queue in an outbox and replay idempotently when the network returns — double-entry safe, proven by monthly recovery drills.",
+        icon: WifiOff,
+        text: "Offline-first sync — the ledger heals itself on reconnect",
       },
       {
-        title: "Inventory, expenses and P&L",
-        body: "Stock movements, restocks and low-stock alerts; profit-and-loss built from per-item cost snapshots, with revenue and profit trends.",
+        icon: PackageSearch,
+        text: "Inventory and P&L — low-stock alerts and profit trends",
       },
     ],
-    stats: [
-      { value: "20", label: "Server-enforced RBAC actions" },
-      { value: "100%", label: "JSON data export, any plan" },
-      { value: "0", label: "External database or paid SaaS" },
-    ],
-    evidence:
-      "AI writes the sale — but the money math stays deterministic, checked in one atomic transaction.",
     links: [
       { label: "Explore Shamlai", href: "/products/shamlai", external: false },
       { label: "shamlai.app ↗", href: "https://shamlai.app", external: true },
     ],
-    liveLabel: "Live in production",
     jsonLd: {
       "@context": "https://schema.org",
       "@type": "SoftwareApplication",
@@ -228,8 +227,9 @@ export function FlagshipProducts() {
           </p>
         </motion.div>
 
-        {/* the flagship cards — navy-soft evidence-card language, one per
-            product, numbered as a series */}
+        {/* the flagship cards — one per product, numbered as a series,
+            each card exactly: title → subtitle → description → icon
+            points → CTA */}
         <div className="mt-14 flex flex-col gap-8 md:mt-16 md:gap-10">
           {FLAGSHIP_PRODUCTS.map((p, i) => (
             <motion.article
@@ -246,53 +246,68 @@ export function FlagshipProducts() {
                 dangerouslySetInnerHTML={{ __html: JSON.stringify(p.jsonLd) }}
               />
 
-              <div className="grid gap-10 md:grid-cols-[0.95fr_1.05fr] md:gap-14">
-                {/* left rail — ghost series number, the wordmark on its
-                    own stage, positioning, live badge, CTA */}
+              <div className="grid gap-10 md:grid-cols-[1.05fr_0.95fr] md:gap-14">
+                {/* left rail — ghost series number, the bare backgroundless
+                    wordmark, then title / subtitle / description */}
                 <div className="flex flex-col items-start">
-                  <div className="flex w-full items-start justify-between gap-6">
-                    <span
-                      aria-hidden="true"
-                      className="font-heading text-[2.5rem] font-semibold leading-none text-white/15 transition-colors duration-300 group-hover:text-orange-brand md:text-[3.5rem]"
-                    >
-                      {p.n}
-                    </span>
-                    <span className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[0.04] px-4 py-1.5 text-[11px] font-medium uppercase tracking-[0.16em] text-white/70">
-                      <span
-                        aria-hidden="true"
-                        className="bg-orange-brand h-1.5 w-1.5 animate-pulse rounded-full"
-                      />
-                      {p.liveLabel}
-                    </span>
-                  </div>
+                  <span
+                    aria-hidden="true"
+                    className="font-heading text-[2.5rem] font-semibold leading-none text-white/15 transition-colors duration-300 group-hover:text-orange-brand md:text-[3.5rem]"
+                  >
+                    {p.n}
+                  </span>
 
-                  {/* the wordmark stage — the product's own brand asset,
-                      framed like the industries CTA band (hairline, deep
-                      surface), NOT a browser mock-up */}
-                  <div className="mt-8 inline-flex w-full max-w-[420px] items-center justify-center rounded-2xl border border-white/10 bg-navy-deep/70 px-7 py-8">
-                    <img
-                      src={p.logo}
-                      alt={p.logoAlt}
-                      width={p.logoW}
-                      height={p.logoH}
-                      loading="lazy"
-                      decoding="async"
-                      draggable={false}
-                      className="w-full max-w-[340px] select-none"
-                    />
-                  </div>
+                  {/* the wordmark — bare PNG on the card, NO tile, NO
+                      border (client rule) */}
+                  <img
+                    src={p.logo}
+                    alt={p.logoAlt}
+                    width={p.logoW}
+                    height={p.logoH}
+                    loading="lazy"
+                    decoding="async"
+                    draggable={false}
+                    className="mt-7 w-full max-w-[300px] select-none"
+                  />
 
-                  <h3 className="font-heading mt-8 text-[22px] font-semibold leading-snug tracking-tight text-white md:text-2xl">
-                    {p.positioning}
+                  {/* TITLE — the product name, one line */}
+                  <h3 className="font-heading mt-7 text-3xl font-semibold leading-tight tracking-tight text-white md:text-4xl">
+                    {p.name}
                   </h3>
-                  <p className="mt-3 text-[14.5px] leading-relaxed text-white/65 md:text-[15px]">
-                    {p.body}
+                  {/* SUBTITLE — the one-line claim */}
+                  <p className="mt-2.5 text-[15.5px] font-medium leading-snug text-white/75 md:text-base">
+                    {p.subtitle}
                   </p>
+                  {/* DESCRIPTION — 2–3 short lines */}
+                  <p className="mt-3 max-w-[52ch] text-[14.5px] leading-relaxed text-white/60 md:text-[15px]">
+                    {p.description}
+                  </p>
+                </div>
 
-                  {/* CTAs — first link is the solid-orange pill (external
-                      anchors open safely; internal ones route in-app),
-                      any later link is the industries ghost button */}
-                  <div className="mt-8 flex w-full flex-wrap items-center gap-3">
+                {/* right rail — the feature points, one line each with a
+                    corporate-grade icon, THEN the CTA (the client's
+                    order) */}
+                <div className="flex flex-col md:border-l md:border-white/10 md:pl-14">
+                  <ul className="flex flex-col gap-3.5">
+                    {p.points.map((pt) => (
+                      <li key={pt.text} className="flex items-center gap-4">
+                        <span
+                          aria-hidden="true"
+                          className="flex h-10 w-10 shrink-0 items-center justify-center rounded-[10px] border border-white/10 bg-white/[0.04] text-orange-brand"
+                        >
+                          <pt.icon className="h-[18px] w-[18px]" strokeWidth={1.75} />
+                        </span>
+                        <span className="text-[14.5px] leading-relaxed text-white/80 md:text-[15px]">
+                          {pt.text}
+                        </span>
+                      </li>
+                    ))}
+                  </ul>
+
+                  {/* CTA — after the points; first link is the solid-orange
+                      pill (external anchors open safely; internal ones
+                      route in-app), any later link is the ghost button */}
+                  <div className="mt-9 flex flex-wrap items-center gap-3">
                     {p.links.map((l, li) =>
                       l.external ? (
                         <a
@@ -320,49 +335,6 @@ export function FlagshipProducts() {
                         </Link>
                       ),
                     )}
-                  </div>
-                </div>
-
-                {/* right rail — the capability rows + the corpus strip,
-                    the about-page dash-list scaled onto the dark surface */}
-                <div className="flex flex-col justify-between gap-8 md:border-l md:border-white/10 md:pl-14">
-                  <ul className="grid gap-x-8 gap-y-6 sm:grid-cols-2">
-                    {p.features.map((f) => (
-                      <li key={f.title} className="flex items-start gap-3">
-                        <span
-                          aria-hidden="true"
-                          className="bg-orange-brand mt-2.5 h-px w-4 shrink-0"
-                        />
-                        <span>
-                          <span className="font-medium text-white">
-                            {f.title}
-                          </span>
-                          <span className="mt-1 block text-[13.5px] leading-relaxed text-white/60">
-                            {f.body}
-                          </span>
-                        </span>
-                      </li>
-                    ))}
-                  </ul>
-
-                  {/* corpus strip — the product's own verified numbers;
-                      the evidence line is qualitative, never a metric */}
-                  <div className="border-t border-white/10 pt-6">
-                    <div className="grid grid-cols-3 gap-4">
-                      {p.stats.map((s) => (
-                        <div key={s.label} className="flex flex-col gap-1.5">
-                          <span className="font-heading text-2xl font-bold tracking-tight text-white tabular-nums md:text-3xl">
-                            {s.value}
-                          </span>
-                          <span className="text-xs leading-snug text-white/55 md:text-[13px]">
-                            {s.label}
-                          </span>
-                        </div>
-                      ))}
-                    </div>
-                    <p className="mt-4 text-[13px] leading-relaxed text-white/55">
-                      {p.evidence}
-                    </p>
                   </div>
                 </div>
               </div>
