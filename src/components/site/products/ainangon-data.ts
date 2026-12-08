@@ -73,7 +73,7 @@ export const AINANGON_PRODUCT = {
     "Switch the view below; the app renders at the device's true CSS width, so what you see is the genuine interface — real dockets, real Noto Serif Bengali typography, never an imitation.",
   demoCaption:
     "The demo chamber of Advocate Tahirul Islam Sikdar — synthetic data inside the real system.",
-  demoSrc: "/ainangon-live/app.html?preview=demo&theme=light",
+  demoSrc: "/ainangon-live/app?preview=demo&theme=light",
 
   devices: [
     {
