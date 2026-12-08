@@ -18,6 +18,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { path: "", priority: 1, changeFrequency: "monthly" },
     { path: "/about", priority: 0.8, changeFrequency: "monthly" },
     { path: "/contact", priority: 0.9, changeFrequency: "monthly" },
+    // Founder page (2026-12-08): intactic.tech/selim — Abu Md. Selim.
+    { path: "/selim", priority: 0.8, changeFrequency: "monthly" },
     { path: "/products", priority: 0.8, changeFrequency: "monthly" },
     { path: "/products/shamlai", priority: 0.9, changeFrequency: "monthly" },
     ...INDUSTRIES.map((i) => ({

@@ -3088,3 +3088,63 @@ screenshots (desktop + mobile) visually identical to the reference.
 verbatim, doc comment updated), `src/app/globals.css` (.op-card__no pill,
 meta center+wrap, iconwrap margins, statement -4px), `AGENT_INSTRUCTIONS.md`
 (this entry). Reference SVG sources kept at download/our-process/ref/.
+
+## Work log 73 — Founder page /selim — Abu Md. Selim (client request,
+## 2026-12-08)
+
+Client directive: "Create a page intactic.tech/selim — actually this is the
+page for its Founder ABU MD. SELIM, the visionary lead behind the Intactic
+team. Added one of his picture also here." — a dedicated founder page with
+his portrait.
+
+**What shipped (`src/app/selim/page.tsx` + assets + sitemap):**
+
+- **Route `/selim`** — the official-page system verbatim: `OfficialPage`
+  shell (light #d9eaf3 canvas, soft bloom, unified bold H1 ramp), so the
+  header pill is the PINNED INK pill from first paint (automatic via
+  header/index.tsx `pinned = pathname !== "/"` — zero header changes
+  needed) and the page reads as a sibling of /about and /contact.
+- **Hero** — eyebrow "The founder"; H1 `Abu Md. Selim,` + accent
+  `the visionary lead.` (the client's own phrase, FONT_SYSTEM ladder:
+  700 display + 800 accent); intro states the founder role in the site's
+  corporate voice.
+- **The signature element** — portrait section: the client-provided
+  headshot (upload/cropped.png, 647×812) processed to
+  `public/images/team/selim-portrait.webp` (28 KB, q84 — 96% smaller than
+  the source PNG) inside the official-section card language (white/70,
+  navy/10 hairline, deep soft shadow, rounded-2xl) + figcaption credit;
+  his story beside it ("The founder" h2, three paragraphs). Photo stacks
+  first on phones, `md:grid-cols-[0.8fr_1.2fr]` split from 768px.
+- **"What he leads"** — the four REAL approved stats (§2.1.3, same numbers
+  as the Capabilities section: 04 live products · 98% clients return ·
+  05 industries in focus · 100% in-house team) in a quiet value + orange
+  dash + label grid (2×2 phones / 4-up sm+), tabular-nums 700 values.
+- **"How he works"** — four qualitative leadership principles in the
+  about-page dash-list language; the closing band reuses the contact
+  page's approved pattern (rounded-3xl card, soft bloom, "Meet the team
+  he leads." with 800 accent, SOLID ORANGE pill → /contact).
+- **COPY RULE kept:** nothing invented about the founder — no years, no
+  history, no fabricated quotes; only the site's existing verified facts
+  (Shamlai live, portfolio, in-house, 98% return).
+- **SEO** — absolute title "Abu Md. Selim — Founder of Intactic",
+  canonical /selim, OG/Twitter with a branded 1200×630 banner generated
+  from the portrait (`public/images/team/selim-portrait-og.png` — navy
+  #070f20 canvas, orange brand bar, bottom-faded portrait), Person JSON-LD
+  wired to the Organization node in layout.tsx, and /selim added to
+  sitemap.ts (priority 0.8, monthly).
+- **Scope note (no scope creep):** nav/footer/sitemap menus were NOT
+  touched — the page is reachable by URL and sitemap; adding a footer
+  "Company" link is proposed as the next client decision.
+
+**Verification (all green):** `npx tsc --noEmit` clean (examples/ noise
+only); eslint clean on both touched files; `npm run build` green with
+/selim in the route table; agent-browser DOM+pixel probes — desktop
+1280×800 (hero, portrait nw=647 rendered 323px, stats, principles,
+closing band, footer) and mobile 390×844 (2×2 stat grid, photo-first
+stack), ZERO horizontal overflow on both, zero console errors; pinned
+ink pill verified at first paint on both devices.
+
+**Files:** created `src/app/selim/page.tsx`,
+`public/images/team/selim-portrait.webp`,
+`public/images/team/selim-portrait-og.png`; changed `src/app/sitemap.ts`,
+`AGENT_INSTRUCTIONS.md` (this entry).
