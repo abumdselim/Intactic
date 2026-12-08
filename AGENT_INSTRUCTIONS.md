@@ -3474,3 +3474,41 @@ down to two empty boxes just above the chevron):
   • Geometry verified in dev at 390/320/1280 (PC: same row, under the
     headline, cue flush right at 1240); eslint clean; production
     build compiled.
+
+## Work log 75 — Case studies not live: CI secrets pointed at the retired
+## Cloudflare account (client-reported, 2026-12-08)
+
+Client report: the home case-studies section (work log 74's follow-up,
+commit 3db6b7e) and the /case-studies suite are not showing on the live
+site. All code was already pushed (origin/main = main at 3db6b7e) — the
+problem was deployment, not code.
+
+**Root cause:** every GitHub Actions deploy since run #71 FAILED
+(runs 71–75, first at 5060e8e / 11:14, last at 3db6b7e / 12:08). The
+client switched Cloudflare accounts that day (b22f5e6 already pointed
+wrangler.jsonc at the new account's D1 database c7100cff-…), but the CI
+secrets `CLOUDFLARE_ACCOUNT_ID` / `CLOUDFLARE_API_TOKEN` still held the
+OLD account's values — so `wrangler deploy` validated the D1 binding
+against the old account and rejected it: "D1 binding 'DB' references
+database 'c7100cff-…' which was not found [code: 10181]". The live
+worker stayed on its last pre-case-studies version, served through the
+new account's DNS (domain already migrated).
+
+**Fix (infrastructure only; zero code changes):**
+
+  • GitHub repo secrets updated to the new account via the API
+    (scripts/set_gh_secrets.py — sealed-box encryption on the repo
+    public key): CLOUDFLARE_ACCOUNT_ID → 1c7340c8…, CLOUDFLARE_API_TOKEN
+    → the new account token.
+  • New account's D1 `intactic-site` had schema but stale metadata; ran
+    the idempotent d1_seed.sql over the D1 HTTP API
+    (scripts/apply_d1_migrations.py) and verified: tables ContentDoc /
+    Lead / SiteSetting present, 9 approved ContentDoc rows seeded,
+    Lead 0 rows (fresh account).
+  • Workflow re-dispatched (workflow_dispatch, run #76) — completed
+    SUCCESS, first green run since the account switch.
+
+**Verification (live, 2026-12-08):** https://intactic.net HTTP 200 with
+the home case-studies section rendered (3× "Read the case" links) BEFORE
+"How we work together" in the served HTML; /case-studies 200 with Chatta
+content; /case-studies/chattametro, /shamlai, /ainangon all HTTP 200.
