@@ -31,10 +31,15 @@ import { motion, useReducedMotion } from "framer-motion";
  *     72px), ls -2.48px; sub & kicker clamp(18px, 17.3+0.1879vw, 20px);
  *     statement clamp(28px, 25.18+0.7513vw, 36px), ls -0.5px; bullets
  *     clamp(16px, 15.3+0.1879vw, 18px). Canvas #f5f8fb, Manrope.
- *   • CARD — icon 40/45/48 by range; meta row: the reference's "Step N"
- *     watermark chip (#f8f8f8 on #f5f8fb — invisible by design, kept
- *     verbatim: it sets the blue kicker's start x and still reads to
- *     screen readers), then the blue kicker #4992c1; statement #11172c;
+ *   • CARD — icon 40/45/48 by range (icon block keeps the reference's
+ *     pad-bottom 5px via the wrapper height + its 14px/6px margin, so
+ *     the meta row lands at the reference's exact y: 87 desktop / 71
+ *     mobile); meta row center-aligned: the reference's "Step N" BLUE
+ *     PILL (#4992c1 bg, #f8f8f8 text, 56px radius, 3/12px pad, 16px
+ *     400/24 — visible at every breakpoint, desktop and mobile alike;
+ *     the first pass wrongly shipped it as their desktop-only watermark
+ *     ghost), then the blue kicker #4992c1; statement #11172c
+ *     with the reference's -4px top margin;
  *     bullet list inset 8/12px with a #496d7c dot (1.25em × 1em of
  *     4/5/6px by range, 6px clear of the text).
  *   • CTA — the reference's orange pill (#fbaf32, black 16/700, 12×20,
@@ -43,13 +48,14 @@ import { motion, useReducedMotion } from "framer-motion";
  * House deviations (recorded): the photo is OUR OWN generated image in
  * the reference's approach — their office photo is their brand asset
  * and was never copied (987×1024 ≈ their 1740×1806's 0.9635 ratio);
- * the four step icons are house-drawn line icons in the reference's
- * visual language (48-grid, 2.5 round stroke, #4992c1: chip+lens,
- * team hierarchy, shield-check, rocket) at the reference's exact sizes;
- * the bullet dot is a plain circle (the reference's superellipse is
- * indistinguishable at 4–7px); the CTA links to /contact and gains the
- * site's standard focus ring + a quiet hover (the reference has no
- * hover state).
+ * the four step icons are the reference's own 48-grid glyphs (their
+ * public icon assets — AI brain, org chart person, security check,
+ * rocket-01 — inlined verbatim at 2.5 stroke, #4992c1, per the
+ * client's "icons হুবহু" directive, 2026-12-08 fix: the first pass had
+ * house-drawn stand-ins and none matched); the bullet dot is a plain
+ * circle (the reference's superellipse is indistinguishable at 4–7px);
+ * the CTA links to /contact and gains the site's standard focus ring
+ * + a quiet hover (the reference has no hover state).
  */
 
 /** Reveal ease — the site-wide butter curve (§2.1.4). */
@@ -108,93 +114,103 @@ const STEPS = [
   },
 ] as const;
 
-/* ── Step icons — house-drawn line icons in the reference's language
-   (48 viewBox, 2.5 round stroke, #4992C1), one per step, at the
-   reference's exact rendered sizes (40/45/48 by range). */
+/* ── Step icons — the reference's own 48-grid glyphs, inlined verbatim
+   (48 viewBox, 2.5 stroke, #4992C1) at the reference's exact rendered
+   sizes (40/45/48 by range). Client directive: their exact icons were
+   available, so exact ones ship — AI brain / org person / security
+   check / rocket-01. */
 
-function IconChipLens() {
+function IconAiBrain() {
   return (
     <svg viewBox="0 0 48 48" fill="none" aria-hidden="true" className="op-card__svg">
-      {/* chip body + inner die */}
-      <rect x="4.5" y="13.5" width="21" height="21" rx="4.5" stroke="#4992C1" strokeWidth="2.5" />
-      <rect x="10.5" y="19.5" width="9" height="9" rx="2" stroke="#4992C1" strokeWidth="2.5" />
-      {/* chip pins — left + bottom */}
-      <path d="M4.5 18.5H1" stroke="#4992C1" strokeWidth="2.5" strokeLinecap="round" />
-      <path d="M4.5 29.5H1" stroke="#4992C1" strokeWidth="2.5" strokeLinecap="round" />
-      <path d="M10 34.5V38" stroke="#4992C1" strokeWidth="2.5" strokeLinecap="round" />
-      <path d="M20 34.5V38" stroke="#4992C1" strokeWidth="2.5" strokeLinecap="round" />
-      {/* magnifier over the chip's lower right */}
-      <circle cx="35" cy="27" r="9.5" stroke="#4992C1" strokeWidth="2.5" />
-      <path d="M41.9 33.9L46.5 38.5" stroke="#4992C1" strokeWidth="2.5" strokeLinecap="round" />
-    </svg>
-  );
-}
-
-function IconHierarchy() {
-  return (
-    <svg viewBox="0 0 48 48" fill="none" aria-hidden="true" className="op-card__svg">
-      {/* lead node */}
-      <circle cx="24" cy="10.5" r="5" stroke="#4992C1" strokeWidth="2.5" />
-      {/* trunk + distribution bar + drops */}
-      <path d="M24 15.5V22" stroke="#4992C1" strokeWidth="2.5" strokeLinecap="round" />
-      <path d="M11 22H37" stroke="#4992C1" strokeWidth="2.5" strokeLinecap="round" />
-      <path d="M11 22V27.5" stroke="#4992C1" strokeWidth="2.5" strokeLinecap="round" />
-      <path d="M24 22V27.5" stroke="#4992C1" strokeWidth="2.5" strokeLinecap="round" />
-      <path d="M37 22V27.5" stroke="#4992C1" strokeWidth="2.5" strokeLinecap="round" />
-      {/* team nodes */}
-      <circle cx="11" cy="33" r="5" stroke="#4992C1" strokeWidth="2.5" />
-      <circle cx="24" cy="33" r="5" stroke="#4992C1" strokeWidth="2.5" />
-      <circle cx="37" cy="33" r="5" stroke="#4992C1" strokeWidth="2.5" />
-    </svg>
-  );
-}
-
-function IconShieldCheck() {
-  return (
-    <svg viewBox="0 0 48 48" fill="none" aria-hidden="true" className="op-card__svg">
-      {/* shield */}
+      {/* right hemisphere */}
       <path
-        d="M24 4.5C19.2 7.8 13.6 9.6 7.5 9.8V21.5C7.5 31.6 13.9 39.4 24 44C34.1 39.4 40.5 31.6 40.5 21.5V9.8C34.4 9.6 28.8 7.8 24 4.5Z"
+        d="M24 39.5553C23.9992 40.6477 24.4007 41.7022 25.1279 42.5174C25.855 43.3327 26.857 43.8515 27.9424 43.975C29.0279 44.0985 30.1207 43.8179 31.0125 43.1868C31.9042 42.5558 32.5323 41.6184 32.7768 40.5537C33.9667 40.7767 35.1949 40.6715 36.3295 40.2492C37.4641 39.827 38.4624 39.1038 39.2171 38.1572C39.9717 37.2106 40.4544 36.0763 40.6132 34.8761C40.772 33.676 40.6009 32.4552 40.1184 31.3449C41.3151 30.5297 42.2943 29.4343 42.9707 28.1541C43.6471 26.8738 44.0002 25.4476 43.9992 23.9997C44.0001 22.5513 43.6468 21.1247 42.9699 19.8442C42.2931 18.5638 41.3133 17.4683 40.116 16.6533C40.5985 15.543 40.7696 14.3222 40.6108 13.122C40.452 11.9219 39.9693 10.7876 39.2147 9.84097C38.46 8.89436 37.4617 8.17113 36.3271 7.74892C35.1925 7.32671 33.9643 7.22147 32.7744 7.44449C32.5256 6.38405 31.8961 5.45185 31.0055 4.8248C30.1148 4.19774 29.025 3.91945 27.9427 4.04274C26.8605 4.16603 25.8612 4.68233 25.1344 5.49364C24.4076 6.30496 24.0039 7.35485 24 8.44409V39.5553Z"
         stroke="#4992C1"
         strokeWidth="2.5"
         strokeLinejoin="round"
       />
-      {/* check */}
+      {/* left hemisphere */}
       <path
-        d="M17 24L22.2 29.2L31.5 19.5"
+        d="M23.9999 39.5557C24.0008 40.6481 23.5993 41.7026 22.8721 42.5178C22.1449 43.3331 21.1429 43.8519 20.0575 43.9754C18.9721 44.0989 17.8792 43.8183 16.9875 43.1872C16.0957 42.5562 15.4677 41.6188 15.2231 40.5541C14.0332 40.7771 12.805 40.6719 11.6704 40.2497C10.5358 39.8274 9.53754 39.1042 8.78286 38.1576C8.02818 37.211 7.54554 36.0767 7.38674 34.8765C7.22795 33.6764 7.39899 32.4556 7.88151 31.3453C6.6846 30.5303 5.70517 29.4349 5.02855 28.1547C4.35192 26.8744 3.99865 25.4481 3.99951 24.0001C3.99846 22.5518 4.35164 21.1253 5.02826 19.8448C5.70489 18.5644 6.68444 17.4688 7.88151 16.6537C7.39943 15.5434 7.22873 14.3227 7.3877 13.1228C7.54668 11.9228 8.02935 10.7887 8.78393 9.84223C9.5385 8.89574 10.5365 8.17254 11.6709 7.75019C12.8053 7.32785 14.0333 7.22231 15.2231 7.44489C15.4699 6.38214 16.0988 5.44722 16.9901 4.81808C17.8815 4.18894 18.973 3.9095 20.057 4.03296C21.141 4.15642 22.1418 4.67416 22.8689 5.48762C23.5959 6.30108 23.9985 7.35348 23.9999 8.44449V39.5557Z"
+        stroke="#4992C1"
+        strokeWidth="2.5"
+        strokeLinejoin="round"
+      />
+      {/* circuit marks */}
+      <path
+        d="M30 18C28.4087 18 26.8826 17.3679 25.7574 16.2426C24.6321 15.1174 24 13.5913 24 12C24 13.5913 23.3679 15.1174 22.2426 16.2426C21.1174 17.3679 19.5913 18 18 18M18 30C19.5913 30 21.1174 30.6321 22.2426 31.7574C23.3679 32.8826 24 34.4087 24 36C24 34.4087 24.6321 32.8826 25.7574 31.7574C26.8826 30.6321 28.4087 30 30 30"
+        stroke="#4992C1"
+        strokeWidth="2.5"
+        strokeLinecap="round"
+      />
+    </svg>
+  );
+}
+
+function IconOrgPerson() {
+  return (
+    <svg viewBox="0 0 48 48" fill="none" aria-hidden="true" className="op-card__svg">
+      {/* top box + branches + bottom boxes */}
+      <path
+        d="M38.9975 35.9999V31.0007C38.9977 30.4755 38.8944 29.9554 38.6935 29.47C38.4927 28.9847 38.1982 28.5437 37.8269 28.1722C37.4556 27.8007 37.0148 27.506 36.5296 27.3048C36.0444 27.1037 35.5243 27.0001 34.9991 26.9999H28.9991M8.99751 35.9999V30.9995C8.99751 29.9388 9.4189 28.9214 10.169 28.1714C10.919 27.4213 11.9364 26.9999 12.9971 26.9999H18.9995M23.9987 14.0003V21.9995M13.9991 41.9999V38.0003C13.9991 36.8963 13.1039 35.9999 11.9999 35.9999H5.99991C4.89591 35.9999 3.99951 36.8951 3.99951 38.0003V41.9999C3.99951 43.1039 4.89471 44.0003 5.99991 44.0003H11.9999C13.1039 44.0003 13.9991 43.1039 13.9991 41.9999ZM43.9991 41.9999V38.0003C43.9991 36.8963 43.1039 35.9999 41.9999 35.9999H35.9999C34.8959 35.9999 33.9995 36.8951 33.9995 38.0003V41.9999C33.9995 43.1039 34.8947 44.0003 35.9999 44.0003H41.9999C43.1039 44.0003 43.9991 43.1039 43.9991 41.9999ZM31.9991 11.9999V5.99991C31.9991 4.89591 31.1039 3.99951 29.9999 3.99951H17.9999C16.8959 3.99951 15.9995 4.89471 15.9995 5.99991V11.9999C15.9995 13.1039 16.8947 14.0003 17.9999 14.0003H29.9999C31.1039 14.0003 31.9991 13.1039 31.9991 11.9999Z"
+        stroke="#4992C1"
+        strokeWidth="2.5"
+        strokeLinejoin="round"
+      />
+      {/* person at the hub */}
+      <path
+        d="M28.9992 26.9998C29.0095 27.6629 28.8878 28.3215 28.6411 28.9371C28.3945 29.5527 28.0278 30.1131 27.5625 30.5856C27.0972 31.0582 26.5426 31.4335 25.9309 31.6896C25.3192 31.9458 24.6626 32.0777 23.9994 32.0777C23.3362 32.0777 22.6797 31.9458 22.068 31.6896C21.4563 31.4335 20.9016 31.0582 20.4363 30.5856C19.971 30.1131 19.6044 29.5527 19.3577 28.9371C19.1111 28.3215 18.9894 27.6629 18.9996 26.9998C19.02 25.6872 19.5557 24.4353 20.4911 23.5142C21.4265 22.5932 22.6867 22.0769 23.9994 22.0769C25.3122 22.0769 26.5723 22.5932 27.5077 23.5142C28.4432 24.4353 28.9789 25.6872 28.9992 26.9998Z"
+        stroke="#4992C1"
+        strokeWidth="2.5"
+      />
+    </svg>
+  );
+}
+
+function IconSecurityCheck() {
+  return (
+    <svg viewBox="0 0 48 48" fill="none" aria-hidden="true" className="op-card__svg">
+      {/* swoosh check */}
+      <path
+        d="M18 26C18 26 20 26 22 30C22 30 28.353 20 34 18"
         stroke="#4992C1"
         strokeWidth="2.5"
         strokeLinecap="round"
         strokeLinejoin="round"
       />
+      {/* shield */}
+      <path
+        d="M42 22.3666V16.5606C42 13.2806 42 11.6406 41.1918 10.5706C40.3836 9.50058 38.5562 8.98112 34.9014 7.9422C32.4044 7.2324 30.2032 6.37726 28.4446 5.59658C26.0468 4.5322 24.848 4 24 4C23.152 4 21.9532 4.5322 19.5554 5.59658C17.7968 6.37726 15.5957 7.23238 13.0987 7.9422C9.44386 8.98112 7.61644 9.50058 6.80822 10.5706C6 11.6406 6 13.2806 6 16.5606V22.3666C6 33.617 16.1255 40.367 21.188 43.0388C22.4022 43.6796 23.0092 44 24 44C24.9908 44 25.5978 43.6796 26.812 43.0388C31.8744 40.367 42 33.617 42 22.3666Z"
+        stroke="#4992C1"
+        strokeWidth="2.5"
+        strokeLinecap="round"
+      />
     </svg>
   );
 }
 
-function IconRocket() {
+function IconRocket01() {
   return (
     <svg viewBox="0 0 48 48" fill="none" aria-hidden="true" className="op-card__svg">
-      {/* rocket body */}
+      {/* rocket body, diagonal */}
       <path
-        d="M24 5.5C30 11 33 18.5 33 26V36.5H15V26C15 18.5 18 11 24 5.5Z"
+        d="M23.6026 12.979L26.5738 10.0078C29.9192 6.66241 34.299 5.27475 38.9342 5.04799C40.7372 4.95979 41.6386 4.91569 42.3614 5.63857C43.0844 6.36143 43.0402 7.26287 42.952 9.06579C42.7252 13.701 41.3376 18.0808 37.9922 21.4262L35.021 24.3974C32.5742 26.8442 31.8786 27.54 32.3922 30.194C32.8992 32.2214 33.3898 34.1846 31.9156 35.6588C30.1274 37.447 28.4962 37.447 26.708 35.6588L12.3412 21.292C10.553 19.5038 10.5529 17.8726 12.3412 16.0844C13.8153 14.6102 15.7786 15.1009 17.8059 15.6078C20.46 16.1215 21.1558 15.4258 23.6026 12.979Z"
         stroke="#4992C1"
         strokeWidth="2.5"
         strokeLinejoin="round"
       />
-      {/* window */}
-      <circle cx="24" cy="19.5" r="4.5" stroke="#4992C1" strokeWidth="2.5" />
-      {/* fins */}
-      <path d="M15 29L8.5 35.5V41H15" stroke="#4992C1" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" />
-      <path d="M33 29L39.5 35.5V41H33" stroke="#4992C1" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" />
-      {/* exhaust ticks — the launch energy of "scale" */}
-      <path d="M18.5 43.5V47" stroke="#4992C1" strokeWidth="2.5" strokeLinecap="round" />
-      <path d="M24 43.5V47" stroke="#4992C1" strokeWidth="2.5" strokeLinecap="round" />
-      <path d="M29.5 43.5V47" stroke="#4992C1" strokeWidth="2.5" strokeLinecap="round" />
+      {/* porthole */}
+      <path d="M33.9917 14H34.0097" stroke="#4992C1" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" />
+      {/* speed lines */}
+      <path d="M5 43L15 33" stroke="#4992C1" strokeWidth="2.5" strokeLinecap="round" />
+      <path d="M17 43L21 39" stroke="#4992C1" strokeWidth="2.5" strokeLinecap="round" />
+      <path d="M5 31L9 27" stroke="#4992C1" strokeWidth="2.5" strokeLinecap="round" />
     </svg>
   );
 }
 
-const STEP_ICONS = [IconChipLens, IconHierarchy, IconShieldCheck, IconRocket];
+const STEP_ICONS = [IconAiBrain, IconOrgPerson, IconSecurityCheck, IconRocket01];
 
 /** The list's dot marker — the reference's tiny filled dot. */
 function DotMarker() {

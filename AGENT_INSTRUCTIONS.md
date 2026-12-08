@@ -3040,3 +3040,51 @@ agent-browser probes at 320/390/640/767/768/1024/1100/1280/1440/1920
 **Files:** created `src/components/site/our-process.tsx`,
 `public/images/our-process-team.webp`; changed `src/app/page.tsx`,
 `src/app/globals.css`, `AGENT_INSTRUCTIONS.md` (this entry).
+
+---
+
+## Work log 72 — Our Process icon fidelity fix (client-reported, 2026-12-08)
+
+CLIENT REPORT: "আইকন গুলোর প্লেসমেন্ট সঠিক নাই একটারও নতুন এই সেকশনে" —
+the client compared the deployed section with the live reference and none
+of the four step rows matched. Their screenshots (desktop + mobile of OUR
+site, annotated with black arrows at each icon) proved decisive once
+re-measured against the live reference:
+
+- ROOT CAUSE 1 — WRONG ICONS: the first pass shipped house-drawn stand-ins
+  (chip+lens, hierarchy circles, straight-check shield, vertical rocket).
+  The reference's ACTUAL four icons are its own public 48-grid glyph
+  assets (AI brain / org-chart person / security-check shield swoosh /
+  rocket-01), and the exact SVG files were already downloaded at
+  download/our-process/ref/ during the first pass — they are now inlined
+  VERBATIM into the component (48 viewBox, 2.5 stroke, #4992C1), per the
+  client's original "icons হুবহু" directive.
+- ROOT CAUSE 2 — THE "STEP N" CHIP IS A VISIBLE BLUE PILL: the first pass
+  shipped the chip as an invisible #f8f8f8 watermark (a wrong inference
+  from a low-res screenshot). Computed styles probed on the live reference
+  at 384/900/1440: the chip is a real pill at EVERY breakpoint —
+  background #4992c1, text #f8f8f8, radius 56px, pad 3/12, inner text
+  16px/24 at weight 700 (the wrapper div reads 400; the inner p is 700 —
+  matching the wrapper's weight made the pill 2.5px narrow). Fixed in
+  .op-card__no.
+- Vertical rhythm deltas fixed to the reference's exact numbers: icon
+  block keeps its pad-bottom 5px (wrapper heights 45/50/53 already
+  carried it) PLUS margin-bottom 14px (≥768) / 6px (<768) — meta row now
+  lands at the reference's exact y (87 desktop / 84 tablet / 71 mobile);
+  statement gets the reference's own -4px top margin; meta row switched
+  to align-items: center (their kicker y=84.9 at 768 proves it).
+- 320px detail: at 320 the reference does NOT squeeze the pill — it wraps
+  the kicker to the next line at x=0 (y=109). Replicated with
+  flex-wrap: wrap on .op-card__meta + flex-shrink: 0 on the pill.
+
+**Verification (all EXACT vs live reference probes at the same widths):**
+1440: icon 48×48 @(0,0), chip (0,87,70.5,30), kicker x=82.5, stmt y=133,
+list y=241. 768: chip y=84, kicker 82.5/84.9. 1024: kicker 82.5/84.6.
+384: chip (0,71,70.5,30), kicker 78.5/72.5, stmt (0,117,68.2), list
+y=205.2. 320: chip intact, kicker (0,109), stmt y=152. Side-by-side
+screenshots (desktop + mobile) visually identical to the reference.
+
+**Files:** changed `src/components/site/our-process.tsx` (icons inlined
+verbatim, doc comment updated), `src/app/globals.css` (.op-card__no pill,
+meta center+wrap, iconwrap margins, statement -4px), `AGENT_INSTRUCTIONS.md`
+(this entry). Reference SVG sources kept at download/our-process/ref/.

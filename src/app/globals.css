@@ -1014,19 +1014,23 @@ html.lenis body {
 }
 .op-card__meta {
   display: flex;
-  align-items: flex-start;
+  align-items: center; /* the reference centers chip & kicker on the row */
+  flex-wrap: wrap; /* at ~320px the reference drops the kicker below the pill (x=0) */
   gap: 8px;
 }
 .op-card__no {
-  /* the reference's "Step N" watermark chip — #f8f8f8 on #f5f8fb is
-     invisible by their own design; kept verbatim because its 3/12px
-     padding positions the blue kicker and it still reads to screen
-     readers. */
+  /* the reference's "Step N" chip — a VISIBLE blue pill at every
+     breakpoint (verified on the live reference at 384/900/1440:
+     #4992c1 bg, #f8f8f8 text, 56px radius; inner text 16px/24 at 700
+     so the pill is 70.5px wide and anchors the kicker at x=82.5). */
   padding: 3px 12px;
   font-size: 1rem;
   font-weight: 700;
   line-height: 24px;
   color: #f8f8f8;
+  background: #4992c1;
+  border-radius: 56px;
+  flex-shrink: 0; /* the pill never squeezes — the kicker wraps instead */
 }
 .op-card__kicker {
   margin: 0;
@@ -1036,7 +1040,8 @@ html.lenis body {
   color: #4992c1;
 }
 .op-card__statement {
-  margin: 0;
+  /* -4px top pull — the reference's own margin on the statement block */
+  margin: -4px 0 0;
   font-size: clamp(1.75rem, 1.5738rem + 0.7513vw, 2.25rem);
   font-weight: 500;
   line-height: clamp(2.125rem, 1.9049rem + 0.939vw, 2.75rem);
@@ -1087,6 +1092,7 @@ html.lenis body {
 }
 .op-m .op-card__iconwrap {
   height: 45px;
+  margin-bottom: 6px; /* + the 20px card gap = the reference's 26 net */
 }
 .op-m .op-card__svg {
   width: 40px;
@@ -1138,6 +1144,7 @@ html.lenis body {
   }
   .op-d .op-card__iconwrap {
     height: 50px;
+    margin-bottom: 14px; /* the reference's image margin-bottom */
   }
   .op-d .op-card__svg {
     width: 45px;
@@ -1178,6 +1185,7 @@ html.lenis body {
   }
   .op-d .op-card__iconwrap {
     height: 53px;
+    margin-bottom: 14px; /* the reference's image margin-bottom */
   }
   .op-d .op-card__svg {
     width: 48px;
