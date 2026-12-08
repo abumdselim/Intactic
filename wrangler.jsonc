@@ -19,7 +19,7 @@
     {
       "binding": "DB",
       "database_name": "intactic-site",
-      "database_id": "d7d7fb0c-9d24-4fe1-b943-09a6d2a35785"
+      "database_id": "c7100cff-3da1-4cae-a10a-f107ac5b4334"
     }
   ],
   "observability": {
@@ -28,6 +28,10 @@
   "routes": [
     {
       "pattern": "intactic.net",
+      "custom_domain": true
+    },
+    {
+      "pattern": "www.intactic.net",
       "custom_domain": true
     }
   ]
