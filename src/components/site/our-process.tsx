@@ -87,7 +87,7 @@ const STEPS = [
     kicker: "Hybrid Team Onboarding",
     statement: "Right talent + AI tools from day one",
     bullets: [
-      "Match with vetted engineers (800+ experts)",
+      "Match with vetted engineers",
       "AI-augmented sprint planning for 30% faster kickoff",
       "Dedicated PM + automated progress dashboards",
     ],

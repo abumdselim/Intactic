@@ -3409,3 +3409,49 @@ cleaner path.
 (STATIC_BASE_PATH + STATIC_ONLY_APP knobs), `next.config.ts` +
 `public/_headers` (frame-ancestors + intactic.tech, pushed as
 387a6f1).
+
+LOG 64 — four polish items + the 404 (client, 2026-12-08, same day as
+log 63: "সব কাজ পুশ কর... AI-Driven Development Excellence সেকশনে
+নাম্বার গুলো আমাদের ব্রান্ড কালারে করতে হবে এবং বোল্ড করতে হবে... Our
+Process... Step 2 তে থাকা (800+ experts) লেখাটা বাদ দিতে হবে। এই
+সেকশনের হালকা নীল কালার গুলোও আমাদের ব্রান্ড কালার গাঢ় নেভি ব্লুতে
+করতে হবে। শেষে একটা প্রফেশনাল মানের ৪০৪ পেজ... মোবাইল ভিউতে, হিরো এর
+যে ড্রপডাঊন বাটন সেটাকে আরোও বোল্ড এবং কালার সাদা").
+
+  1. AI EXCELLENCE NUMBERS — `.ai-exc-stat-num`: #6ec1e4/200 →
+     var(--orange-brand)/700 (the pale #e6eff5 underline stays, the
+     reference's own). Computed verified: rgb(255,122,41) @ 700.
+  2. OUR PROCESS — Step 2 bullet lost "(800+ experts)" (the claim was
+     the brainstation replica's copy, never our fact — good riddance);
+     the section's light blues moved to the brand navy family: Step
+     pill bg #4992c1 → var(--navy-deep), kicker → --navy-deep, bullet
+     dots → --navy-deep, sub + bullet text #496d7c → --navy, focus
+     ring → --navy-deep, and the step glyphs' inlined #4992C1 strokes
+     are overridden by `.op-card__svg path { stroke: var(--navy-deep) }`
+     (CSS beats presentation attributes — the icon markup untouched).
+     Canvas stays #f5f8fb (a dark canvas would be a redesign, not a
+     color swap; the client's "হালকা নীল কালার গুলো" reads as the blue
+     ELEMENTS). Computed verified: pill/kicker/stroke all rgb(7,15,32).
+  3. HERO FOLD CUE — the mobile request joins the morning's PC one:
+     text-white at EVERY width (the phone's orange tint retires) and
+     the 3.4 stroke is unconditional (the 640px media query collapses
+     into the base rule). NOTE: a stale Turbopack dev cache served the
+     old CSS for a while (computed stroke stuck at 2.6) — a dev-server
+     restart with .next cleared settled it; production compiles fresh.
+  4. THE 404 (src/app/not-found.tsx, was ABSENT — the site had no
+     custom 404) — the house philosophy in one screen: navy-deep
+     canvas + mirrored blooms + noise, the ghost-numeral motif carries
+     the 404 itself (clamp(14rem,42vw,32rem) white/[0.045] behind the
+     copy), the house headline recipe ("This page isn't ON THE MAP."
+     — orange accent ending), orange pill home + ghost contact, and
+     the Explore-more chips row pointing at Products / Ainangon /
+     Shamlai / Industries / Contact. Static export ships it as
+     404.html; the Workers host serves it with the 404 status.
+
+**Verification (all green):** tsc + eslint clean (examples/ noise is
+pre-existing and excluded by the build); computed styles verified in
+dev for all three CSS changes; screenshots — AI numbers orange/bold,
+process step-1 pill+kicker+glyph navy with Step 2 sans "(800+
+experts)", the 404 desktop (ghost numeral + chips row), mobile hero
+cue white/bold 3.4; production build compiled with _not-found.html +
+pages/404.html in the bundle.

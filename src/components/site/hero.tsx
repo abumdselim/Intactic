@@ -394,21 +394,23 @@ export function Hero() {
         </div>
 
         {/* bottom fold bar — the scroll cue: a BOLD chevron only.
-            Client request (2026-12-08, this turn): "পিসি ভিউতে হিরো
+            Client request (2026-12-08, PC): "পিসি ভিউতে হিরো
             সেকসনের ড্রপডাউনটা একদ্ম ডান পাশে অবস্থান করবে, এবং আরো বড়
             এবং বোল্ড হয়ে, কালার থাকবে সাদা" — on PC the cue sits FLUSH
             RIGHT (sm:items-end, the container's own content edge), a
             step BIGGER (32→36px vs 22→24px) and drawn BOLDER (3.4
             stroke via the .hero-fold-cue rule in globals.css), colored
-            WHITE (the old brand-orange retires here). Phones keep the
-            original centered orange cue — the request is PC-scoped.
-            The click still rides the butter anchor-glide to
+            WHITE. Same day, MOBILE joined: "মোবাইল ভিউতে, হিরো এর যে
+            ড্রপডাঊন বাটন সেটাকে আরোও বোল্ড এবং কালার সাদা করতে হবে" —
+            so the anchor is text-white at EVERY width and the 3.4
+            stroke is unconditional (the brand-orange phone tint
+            retires). The click still rides the butter anchor-glide to
             #capabilities. */}
         <div className="flex flex-col items-center gap-4 pb-5 pt-6 sm:items-end md:pt-10">
           <a
             href="#capabilities"
             aria-label="Scroll to capabilities"
-            className="group flex items-center justify-center text-orange-brand transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-0.5 sm:text-white"
+            className="group flex items-center justify-center text-white transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-0.5"
           >
             {/* gentle up-down bounce on the bold glyph */}
             <motion.span

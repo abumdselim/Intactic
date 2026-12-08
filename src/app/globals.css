@@ -509,16 +509,16 @@
   transform: translateX(4px);
 }
 
-/* ── Hero fold cue — the PC chevron draws BOLDER (client request,
-   2026-12-08: "আরো বড় এবং বোল্ড হয়ে, কালার থাকবে সাদা" — PC view:
-   flush right, bigger, bolder, white): the glyph's stroke widens from
-   the icon's own 2.6 to 3.4 from the 640px device split. CSS wins over
-   the SVG's presentation attribute; phones keep the original 2.6
-   glyph exactly. ── */
-@media (min-width: 640px) {
-  .hero-fold-cue path {
-    stroke-width: 3.4;
-  }
+/* ── Hero fold cue — the chevron draws BOLDER + WHITE everywhere
+   (client requests, 2026-12-08: PC first — "আরো বড় এবং বোল্ড হয়ে,
+   কালার থাকবে সাদা"; then MOBILE in the same turn — "মোবাইল ভিউতে,
+   হিরো এর যে ড্রপডাঊন বাটন সেটাকে আরোও বোল্ড এবং কালার সাদা করতে
+   হবে"): the glyph's stroke widens from the icon's own 2.6 to 3.4 at
+   EVERY width now, and the anchor is text-white at all sizes (the
+   mobile brand-orange tint retires). CSS wins over the SVG's
+   presentation attribute. ── */
+.hero-fold-cue path {
+  stroke-width: 3.4;
 }
 
 /* ── Hero trust marquee — RETIRED (client-marked screenshot,
@@ -738,10 +738,13 @@ html.lenis body {
   gap: 12px;
 }
 .ai-exc-stat-num {
+  /* 2026-12-08 client request: the huge digits carry the BRAND ORANGE
+     (#ff7a29) and draw BOLD (700) — the reference's thin #6ec1e4 blue
+     retires. The pale underline stays the reference's own. */
   font-size: clamp(2.5rem, 1.7958rem + 3.0047vw, 4.5rem);
-  font-weight: 200;
+  font-weight: 700;
   line-height: clamp(3rem, 2.2958rem + 3.0047vw, 5rem);
-  color: #6ec1e4;
+  color: var(--orange-brand);
   padding-bottom: 5px;
   border-bottom: 3px solid #e6eff5;
   white-space: nowrap;
@@ -965,7 +968,9 @@ html.lenis body {
   font-size: clamp(1.125rem, 1.081rem + 0.1878vw, 1.25rem);
   font-weight: 500;
   line-height: clamp(1.6875rem, 1.6215rem + 0.2817vw, 1.875rem);
-  color: #496d7c;
+  /* 2026-12-08 client request: the section's light blues move to the
+     brand NAVY family — body copy takes --navy (#0c162c). */
+  color: var(--navy);
 }
 .op-cta {
   display: inline-flex;
@@ -988,7 +993,7 @@ html.lenis body {
   transform: translateY(-3px);
 }
 .op-cta:focus-visible {
-  outline: 2px solid #4992c1;
+  outline: 2px solid var(--navy-deep);
   outline-offset: 2px;
 }
 .op-photo {
@@ -1012,6 +1017,13 @@ html.lenis body {
 .op-card__svg {
   display: block;
 }
+/* 2026-12-08 client request: the step glyphs lose the reference's
+   light blue — the strokes read in the brand's deep navy now. CSS
+   stroke wins over the SVG presentation attributes, so the inlined
+   #4992C1 values retire without touching the icon markup. */
+.op-card__svg path {
+  stroke: var(--navy-deep);
+}
 .op-card__meta {
   display: flex;
   align-items: center; /* the reference centers chip & kicker on the row */
@@ -1019,16 +1031,17 @@ html.lenis body {
   gap: 8px;
 }
 .op-card__no {
-  /* the reference's "Step N" chip — a VISIBLE blue pill at every
-     breakpoint (verified on the live reference at 384/900/1440:
-     #4992c1 bg, #f8f8f8 text, 56px radius; inner text 16px/24 at 700
-     so the pill is 70.5px wide and anchors the kicker at x=82.5). */
+  /* the reference's "Step N" chip — a VISIBLE pill at every breakpoint
+     (verified on the live reference at 384/900/1440: 56px radius; inner
+     text 16px/24 at 700 so the pill anchors the kicker at x=82.5).
+     2026-12-08 client request: the reference's light blue #4992c1 gives
+     way to the brand's deep navy (#070f20), text stays #f8f8f8. */
   padding: 3px 12px;
   font-size: 1rem;
   font-weight: 700;
   line-height: 24px;
   color: #f8f8f8;
-  background: #4992c1;
+  background: var(--navy-deep);
   border-radius: 56px;
   flex-shrink: 0; /* the pill never squeezes — the kicker wraps instead */
 }
@@ -1037,7 +1050,8 @@ html.lenis body {
   font-size: clamp(1.125rem, 1.081rem + 0.1878vw, 1.25rem);
   font-weight: 500;
   line-height: clamp(1.6875rem, 1.6215rem + 0.2817vw, 1.875rem);
-  color: #4992c1;
+  /* 2026-12-08 client request: light blue → brand deep navy. */
+  color: var(--navy-deep);
 }
 .op-card__statement {
   /* -4px top pull — the reference's own margin on the statement block */
@@ -1059,7 +1073,8 @@ html.lenis body {
 }
 .op-list__icon {
   display: flex;
-  color: #496d7c;
+  /* 2026-12-08 client request: the bullet dot reads in deep navy. */
+  color: var(--navy-deep);
   padding-right: 6px;
   font-size: 4px; /* the dot: 1.25em × 1em of this value */
 }
@@ -1073,7 +1088,8 @@ html.lenis body {
   font-size: clamp(1rem, 0.956rem + 0.1878vw, 1.125rem);
   font-weight: 500;
   line-height: clamp(1.5rem, 1.434rem + 0.2818vw, 1.6875rem);
-  color: #496d7c;
+  /* 2026-12-08 client request: the slate-blue bullets take --navy. */
+  color: var(--navy);
 }
 
 /* — mobile tree specifics (<768) — the reference's mobile block:
