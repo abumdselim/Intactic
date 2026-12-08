@@ -2822,3 +2822,37 @@ now resolves; zero console/page errors; `tsc --noEmit` clean (examples/
 noise only), eslint 0 errors on the new files, `next build` green.
 Screenshots: download/screenshots/services/ (desktop-1440, mobile-390,
 mobile-390-open).
+
+## Work log 69 — client GO: push + Cloudflare deploy (2026-12-08)
+
+Client directive (Bengali): "পুশ কর এবং ক্লাউডফ্লেয়ারে ডেপ্লয় নিশ্চিত কর" —
+push to GitHub and confirm the Cloudflare deployment. This is the
+explicit go that work log 68's push/PR/deploy standing rule was waiting
+for.
+
+**What happened:**
+
+- `git push origin main` — b9dd376 → af799cd (e038ee1 = Services section,
+  work log 68; af799cd = chore commit tracking AGENTS.md, the next-dev
+  agent-rules file, so the tree stays clean on future runs).
+- GitHub Actions "Deploy to Cloudflare Workers" run **47972916828**
+  fired automatically on the push (workflow trigger `branches: [main]`
+  confirmed intact — earlier suspicion of a corrupted `ain]` trigger was
+  a terminal-rendering artifact only; base64 byte-probe verified the
+  file). Run status: **completed / success** (~90 s: npm ci → prisma
+  generate → opennextjs-cloudflare build → wrangler deploy).
+- Live verification on https://intactic.tech/ (HTTP 200, ~194 KB body):
+  `id="services"` present, "From strategy to scale" headline live;
+  section order confirmed in the served HTML — capabilities →
+  **services** → industries → how-we-work → faq; "Personalized for
+  every industry" and "how we work" both present. The header pill/
+  mega-menu /#services anchor now resolves on production.
+
+**Standing state after this push:** everything through work log 68 is
+live in production on the `intactic-site` Worker (custom domain
+intactic.tech). Pending client iteration passes (in the client's stated
+order): Services Design deep-iteration → Development → AI; the
+Brain Station 23 "AI-Driven Development Excellence" replica remains
+UNBUILT (never started — no component exists; it is the next major
+insertion task, target slot: after "Personalized for every industry",
+before "How we work together").
