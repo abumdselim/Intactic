@@ -147,13 +147,15 @@ export function Footer() {
         <div className="grid gap-12 md:grid-cols-[1.4fr_0.85fr_0.85fr_1.3fr] md:gap-8 lg:gap-10">
           {/* brand */}
           <div>
-            {/* brand lockup — client request (2026-12-03): the footer logo
-                is a step BIGGER (h-9 ≈ 36px vs the old h-7 ≈ 28px) so the
-                lockup anchors the column like a proper corporate masthead.
-                Wrapped in LogoLink: click → homepage from anywhere, and
-                the mark can't be saved/dragged/selected (logo.tsx). */}
+            {/* brand lockup — client request (2026-12-08, this turn):
+                "ফুটারে আমাদের লোগোটা আরো বড় করতে হবে" — a second size
+                step up (h-12 ≈ 48px mobile / h-14 ≈ 56px PC vs the old
+                h-9/h-10) so the lockup anchors the column like a proper
+                corporate masthead. Wrapped in LogoLink: click → homepage
+                from anywhere, and the mark can't be saved/dragged/
+                selected (logo.tsx). */}
             <LogoLink>
-              <Logo className="h-9 w-auto md:h-10" />
+              <Logo className="h-12 w-auto sm:h-12 md:h-14 lg:h-14" />
             </LogoLink>
             <p className="mt-6 max-w-[38ch] text-sm leading-relaxed text-white/90">
               A design-led software company crafting end-to-end digital
