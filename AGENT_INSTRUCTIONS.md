@@ -3512,3 +3512,54 @@ new account's DNS (domain already migrated).
 the home case-studies section rendered (3× "Read the case" links) BEFORE
 "How we work together" in the served HTML; /case-studies 200 with Chatta
 content; /case-studies/chattametro, /shamlai, /ainangon all HTTP 200.
+
+## Work log 76 — Home "Case Studies" section: verbatim brainstation-23.com
+## replica (client request, 2026-12-08)
+
+Client directive (Bangla): "Case studies সেকশনের ডীজাইন টা একদম
+brainstation-23.com এর অনুকরণে হতে হবে" — replace the previous
+house-language interpretation (three stacked alternating cards on the
+#d9eaf3 canvas) with a faithful replica of the reference's home
+case-studies section.
+
+**Reference analysis (live, headless Chromium — agent-browser):** the
+site's sgcaptcha bot wall blocks curl; passed via real browser session.
+Captured markup, computed styles @1440 and screenshots of the section:
+white canvas (~100px pad, 1160 boxed inner) → H2 "Case Studies"
+(Manrope 45.6/500, #11172c) + slate lead (#496d7c 19.7/500) with the
+orange pill "See all Case Studies" (#fbaf32, black 16/700, radius 40,
+h48) right → client-LOGO TAB STRIP (#f8f8f8 tiles 148×99, radius 8,
+logo 120×78 contain, gap 20; selected tile rides a 3px #4992c1 bottom
+border) → featured panel (image 486px radius 10 left / story right,
+80px gap): blue category (#4992c1) → title (34.8/500, -0.5px) → slate
+paragraph → orange "View Case Study →" text button (14/700) → hairline
+divider → two stats: thin blue digits (59/200, ls -2.48px) over slate
+labels.
+
+**What shipped (src/components/site/home-case-studies.tsx rewritten +
+.cs-rep-* block appended to globals.css):**
+
+  • The full tabbed replica in the reference's exact tokens, set in
+    Manrope via --font-manrope (the recorded client-directed exception,
+    same scoping as the AI-Excellence / Our-Process replicas).
+  • Tabs are real ARIA tabs (tablist/tab/tabpanel, arrow-key + roving
+    tabindex, site focus ring); clicking a tile swaps the featured
+    panel.
+  • Content stays ours: Chatta Metro / Shamlai / Ainangon with their
+    honest fact-strip stats; panel media = the chattametro artwork,
+    shamlai landing.jpg, ainangon app-dashboard.png (real product
+    imagery, never the reference's); tab tiles carry each product's
+    brand art. data-header-theme="light" for the floating pill.
+  • Fluid clamps carry the reference's rendered sizes; ≤767px: header
+    stacks, tab strip scrolls horizontally (scrollbar hidden), panel
+    stacks image-over-story, stats keep two columns.
+  • Motion: the house's quiet fade+rise entrances, once on view, fully
+    disabled under prefers-reduced-motion; tab swaps are instant.
+
+**Verification:** eslint clean on the file (repo's 50 pre-existing
+errors live in scaffold files — examples/, cloudflare-env.d.ts);
+opennextjs-cloudflare production build compiled; wrangler dev served
+the built worker locally and the section was screenshot-audited at
+1440 (full section + both tab states) and 390 (stacked layout) — zero
+horizontal overflow at 390 (docOverflow 0, no offenders). Deploy via
+the usual CI pipeline; live check follows the push.

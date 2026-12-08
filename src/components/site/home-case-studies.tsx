@@ -2,29 +2,41 @@
 
 import Image from "next/image";
 import Link from "next/link";
+import { useRef, useState } from "react";
 import { motion, useReducedMotion } from "framer-motion";
 
 /**
- * "Case Studies" — the HOME preview section (client request, 2026-12-08:
- * "ব্রেইন স্টেশনের ডীজাইনের আদলে How we work together. সেকশনের ঠিক আগে
- * কেস স্টাডীস সেকশনটা বসবে").
+ * "Case Studies" — the HOME preview section, verbatim brainstation-23.com
+ * replica (client request, 2026-12-08: "Case studies সেকশনের ডীজাইন টা
+ * একদম brainstation-23.com এর অনুকরণে হতে হবে").
  *
- * The reference site's home case-study block (brainstation-23.com,
- * reviewed 2026-12-08): one big featured card per story — a large image
- * panel on one side, and on the other the topic chips → the story title
- * → one paragraph → "View Case Study ↗" → two big stat figures. The
- * rhythm here is rebuilt in the house language, never its artwork:
+ * The reference (reviewed live 2026-12-08 in headless Chromium — markup,
+ * computed styles and screenshots captured):
  *
- *   • LIGHT CANVAS (#d9eaf3 — the /case-studies index surface) so the
- *     home rhythm runs dark flagship → light cases → white engagement.
- *   • Cards alternate the media panel left/right (the reference stacks
- *     one featured story; alternating keeps three stories scannable).
- *   • Media panel — navy, the product's real logo (same artwork the
- *     flagship cards carry), hairline frame, no shadow (site rule).
- *   • Stats — the honest figures from each case study's own fact strip
- *     (grounded in the product repos; see case-studies/data.ts).
- *   • entrance: fade + rise per block, once on scroll into view —
- *     fully disabled under prefers-reduced-motion.
+ *   • WHITE canvas, ~100px vertical padding, 1160px boxed inner.
+ *   • Header row — H2 "Case Studies" (Manrope 45.6/500, #11172c) over a
+ *     two-line slate lead (#496d7c 19.7/500); an orange pill button
+ *     ("See all Case Studies", #fbaf32, black 16/700, radius 40, h48)
+ *     rides the right edge.
+ *   • Client-logo TAB STRIP (gap 20) — #f8f8f8 tiles (radius 8, padding
+ *     9×14, logo 120×78 contain); the selected tile gets a 3px #4992c1
+ *     bottom border. Clicking a tile swaps the featured panel.
+ *   • PANEL — image left (486px, radius 10), content right (80px gap):
+ *     blue category (#4992c1 19.7/500) → story title (#11172c 34.8/500,
+ *     -0.5px) → slate paragraph (#496d7c 19.4/27.4) → orange
+ *     "View Case Study →" text button (14/700) → hairline divider →
+ *     TWO stats per block: huge thin blue digits (59/200, ls -2.48px,
+ *     #4992c1) over slate labels.
+ *   • The section renders in Manrope via --font-manrope (layout.tsx) —
+ *     the recorded client-directed exception, same scoping as the
+ *     AI-Excellence and Our-Process replicas.
+ *   • Content is NEVER the reference's: our own case studies, our own
+ *     logos/artwork, the honest fact-strip figures already published on
+ *     each /case-studies/<slug> page.
+ *   • Motion: one quiet entrance per block (fade + 24px rise), tabs and
+ *     panels swap without animation cost; fully disabled under
+ *     prefers-reduced-motion. Buttons carry the site's standard focus
+ *     ring; tabs are a real ARIA tablist with arrow-key support.
  */
 
 const EASE = [0.22, 1, 0.36, 1] as const;
@@ -38,27 +50,33 @@ const reveal = {
   }),
 };
 
-type CaseCard = {
+type CaseStory = {
+  /** blue kicker over the title — the reference's "AI & ML, LMS" slot */
+  category: string;
   title: string;
   description: string;
-  topics: string[];
+  /** wordmark/square art shown inside the #f8f8f8 tab tile */
+  tileImage: string;
+  tileAlt: string;
+  tileFit: "cover" | "contain";
+  /** the large media block (the reference's 486px photo slot) */
   image: string;
   imageAlt: string;
-  /** Square art fills the panel; wide wordmarks letterbox on it. */
-  fit: "cover" | "contain";
   href: string;
   stats: { value: string; label: string }[];
 };
 
-const CASES: CaseCard[] = [
+const CASES: CaseStory[] = [
   {
+    category: "E-commerce, Multivendor",
     title: "Chatta Metro — hyper-local multivendor e-commerce for Chattogram",
     description:
       "A 25-page multivendor commerce platform: vendor onboarding at 0% commission, one reusable storefront template for every seller, edge delivery on Cloudflare Workers, and a serverless Postgres backbone with automated weekly backups.",
-    topics: ["Multivendor", "Edge delivery", "Serverless database"],
+    tileImage: "/case-studies/chattametro/logo-home.png",
+    tileAlt: "Chatta Metro",
+    tileFit: "cover",
     image: "/case-studies/chattametro/logo-home.png",
-    imageAlt: "Chatta Metro logo",
-    fit: "cover",
+    imageAlt: "Chatta Metro brand artwork",
     href: "/case-studies/chattametro",
     stats: [
       { value: "0%", label: "seller commission — the onboarding promise" },
@@ -66,13 +84,15 @@ const CASES: CaseCard[] = [
     ],
   },
   {
+    category: "POS, SaaS",
     title: "Shamlai — the offline-first Bengali POS that never loses the খাতা",
     description:
       "A shop-management SaaS for Bangladesh's small and medium stores: POS sales, বাকির-খাতা, inventory and reports — all in Bengali, all running without internet. One atomic 7-table transaction per sale, AI that answers from the shop's own data.",
-    topics: ["Offline-first", "POS", "AI assistant"],
-    image: "/products/shamlai/shamlai-logo.png",
-    imageAlt: "Shamlai logo",
-    fit: "contain",
+    tileImage: "/products/shamlai/shamlai-logo.png",
+    tileAlt: "Shamlai",
+    tileFit: "cover",
+    image: "/products/shamlai/landing.jpg",
+    imageAlt: "Shamlai app landing screen",
     href: "/case-studies/shamlai",
     stats: [
       { value: "7", label: "tables in one atomic sale transaction" },
@@ -80,13 +100,15 @@ const CASES: CaseCard[] = [
     ],
   },
   {
+    category: "LegalTech, Legal AI",
     title: "Ainangon — Bangladesh's first AI-driven chamber management and Legal AI",
     description:
       "The complete digital command centre for Bangladesh's chambers and courts: 1,687 laws and 7,016 Supreme Court judgments in one corpus, an AI judgment synthesizer, statute-true calculators and a full law library in Bangla and English.",
-    topics: ["LegalTech", "Legal AI", "Corpus search"],
-    image: "/products/ainangon/ainangon-logo.png",
-    imageAlt: "Ainangon logo",
-    fit: "contain",
+    tileImage: "/products/ainangon/app-cases.png",
+    tileAlt: "Ainangon",
+    tileFit: "contain",
+    image: "/products/ainangon/app-dashboard.png",
+    imageAlt: "Ainangon dashboard screen",
     href: "/case-studies/ainangon",
     stats: [
       { value: "1,687", label: "laws in the corpus" },
@@ -97,122 +119,161 @@ const CASES: CaseCard[] = [
 
 export function HomeCaseStudies() {
   const reduce = useReducedMotion();
+  const [active, setActive] = useState(0);
+  const tabRefs = useRef<(HTMLButtonElement | null)[]>([]);
+  const story = CASES[active];
+
+  const onTabKeyDown = (e: React.KeyboardEvent, i: number) => {
+    if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
+    e.preventDefault();
+    const next =
+      e.key === "ArrowRight"
+        ? (i + 1) % CASES.length
+        : (i - 1 + CASES.length) % CASES.length;
+    setActive(next);
+    tabRefs.current[next]?.focus();
+  };
 
   return (
-    <section id="case-studies" className="bg-[#d9eaf3] py-16 md:py-24">
-      <div className="mx-auto max-w-[1400px] px-5 md:px-10">
-        {/* heading row — heading left, "view all" right */}
-        <motion.div
-          variants={reduce ? undefined : reveal}
-          custom={0}
-          initial="hidden"
-          whileInView="show"
-          viewport={{ once: true, margin: "-80px" }}
-          className="flex flex-col gap-5 md:flex-row md:items-end md:justify-between"
-        >
+    <section id="case-studies" className="cs-rep-section" data-header-theme="light">
+      <div className="cs-rep-inner">
+        {/* header row — heading + lead left, see-all pill right */}
+        <div className="cs-rep-head">
           <div>
-            <p className="text-orange-brand text-[13px] font-semibold uppercase tracking-[0.18em]">
-              Case studies
-            </p>
-            <h2 className="font-heading mt-2 text-2xl font-semibold leading-tight text-navy-deep md:text-3xl lg:text-4xl">
-              The evidence, in production.
-            </h2>
-          </div>
-          <Link
-            href="/case-studies"
-            className="text-navy-deep/70 hover:text-navy-deep group inline-flex shrink-0 items-center gap-2 text-[14px] font-semibold transition-colors"
-          >
-            View all case studies
-            <span
-              aria-hidden="true"
-              className="transition-transform group-hover:translate-x-1"
-            >
-              →
-            </span>
-          </Link>
-        </motion.div>
-
-        {/* the featured cards — media panel alternates sides */}
-        <div className="mt-10 flex flex-col gap-8 md:mt-14 md:gap-10">
-          {CASES.map((c, i) => (
-            <motion.article
-              key={c.href}
+            <motion.h2
               variants={reduce ? undefined : reveal}
-              custom={i + 1}
-              initial="hidden"
+              initial={reduce ? "show" : "hidden"}
               whileInView="show"
               viewport={{ once: true, margin: "-80px" }}
-              className="grid overflow-hidden rounded-3xl border border-navy-deep/10 bg-white md:grid-cols-2"
+              custom={0}
+              className="cs-rep-h2"
             >
-              {/* media panel */}
-              <div
-                className={`relative min-h-[240px] bg-navy-deep sm:min-h-[300px] md:min-h-[360px] ${
-                  i % 2 === 1 ? "md:order-2" : ""
-                }`}
+              Case Studies
+            </motion.h2>
+            <motion.p
+              variants={reduce ? undefined : reveal}
+              initial={reduce ? "show" : "hidden"}
+              whileInView="show"
+              viewport={{ once: true, margin: "-80px" }}
+              custom={1}
+              className="cs-rep-lead"
+            >
+              Case studies that show how our own software, built end-to-end
+              in-house, performs in real production.
+            </motion.p>
+          </div>
+          <motion.div
+            variants={reduce ? undefined : reveal}
+            initial={reduce ? "show" : "hidden"}
+            whileInView="show"
+            viewport={{ once: true, margin: "-60px" }}
+            custom={2}
+          >
+            <Link href="/case-studies" className="cs-rep-pill">
+              See all Case Studies
+            </Link>
+          </motion.div>
+        </div>
+
+        {/* client-logo tab strip — the selected tile rides a 3px blue rule */}
+        <motion.div
+          variants={reduce ? undefined : reveal}
+          initial={reduce ? "show" : "hidden"}
+          whileInView="show"
+          viewport={{ once: true, margin: "-60px" }}
+          custom={3}
+          className="cs-rep-tabs-wrap"
+        >
+          <div className="cs-rep-tabs" role="tablist" aria-label="Featured case studies">
+            {CASES.map((c, i) => (
+              <button
+                key={c.href}
+                ref={(el) => {
+                  tabRefs.current[i] = el;
+                }}
+                type="button"
+                role="tab"
+                id={`cs-rep-tab-${i}`}
+                aria-selected={i === active}
+                aria-controls="cs-rep-panel"
+                tabIndex={i === active ? 0 : -1}
+                onClick={() => setActive(i)}
+                onKeyDown={(e) => onTabKeyDown(e, i)}
+                className={`cs-rep-tab${i === active ? " is-active" : ""}`}
               >
                 <Image
-                  src={c.image}
-                  alt={c.imageAlt}
-                  fill
-                  sizes="(max-width: 768px) 100vw, 50vw"
-                  className={
-                    c.fit === "cover"
-                      ? "object-cover"
-                      : "object-contain p-8 sm:p-10"
-                  }
+                  src={c.tileImage}
+                  alt={c.tileAlt}
+                  width={120}
+                  height={78}
+                  className={c.tileFit === "cover" ? "cs-rep-tabimg-cover" : "cs-rep-tabimg-contain"}
                 />
-              </div>
+              </button>
+            ))}
+          </div>
+        </motion.div>
 
-              {/* content panel */}
-              <div className="flex flex-col justify-center p-6 sm:p-8 md:p-10">
-                <div className="flex flex-wrap gap-2">
-                  {c.topics.map((t) => (
-                    <span
-                      key={t}
-                      className="rounded-full border border-navy-deep/15 bg-[#d9eaf3] px-3 py-1 text-[12px] font-medium text-navy-deep/80"
-                    >
-                      {t}
-                    </span>
-                  ))}
-                </div>
-                <h3 className="font-heading mt-4 text-xl font-semibold leading-snug text-navy-deep md:text-2xl">
-                  <Link href={c.href} className="hover:text-orange-brand transition-colors">
-                    {c.title}
-                  </Link>
-                </h3>
-                <p className="mt-3 text-[15px] leading-relaxed text-navy-deep/70">
-                  {c.description}
-                </p>
-                <Link
-                  href={c.href}
-                  className="text-orange-brand group mt-5 inline-flex w-fit items-center gap-2 text-[14px] font-semibold"
-                >
-                  Read the case study
-                  <span
-                    aria-hidden="true"
-                    className="transition-transform group-hover:translate-x-1"
-                  >
-                    →
-                  </span>
-                </Link>
+        {/* the featured panel — image left, story right (80px gap) */}
+        <motion.div
+          key={story.href}
+          variants={reduce ? undefined : reveal}
+          initial={reduce ? "show" : "hidden"}
+          whileInView="show"
+          viewport={{ once: true, margin: "-60px" }}
+          custom={4}
+          className="cs-rep-panel"
+          role="tabpanel"
+          id="cs-rep-panel"
+          aria-labelledby={`cs-rep-tab-${active}`}
+        >
+          <div className="cs-rep-media">
+            <Image
+              src={story.image}
+              alt={story.imageAlt}
+              fill
+              sizes="(max-width: 768px) 100vw, 42vw"
+              className="object-cover"
+            />
+          </div>
 
-                {/* the reference's big stat figures — honest facts only */}
-                <div className="mt-7 grid grid-cols-2 gap-6 border-t border-navy-deep/10 pt-6">
-                  {c.stats.map((s) => (
-                    <div key={s.label}>
-                      <p className="font-heading text-orange-brand text-3xl font-semibold md:text-4xl">
-                        {s.value}
-                      </p>
-                      <p className="mt-1 text-[13px] leading-snug text-navy-deep/65">
-                        {s.label}
-                      </p>
-                    </div>
-                  ))}
+          <div className="cs-rep-body">
+            <h3 className="cs-rep-cat">{story.category}</h3>
+            <p className="cs-rep-title">
+              <Link href={story.href} className="hover:text-orange-brand transition-colors">
+                {story.title}
+              </Link>
+            </p>
+            <p className="cs-rep-desc">{story.description}</p>
+            <Link href={story.href} className="cs-rep-view group">
+              View Case Study
+              <svg
+                aria-hidden="true"
+                viewBox="0 0 16 16"
+                fill="none"
+                className="h-[14px] w-[14px] transition-transform group-hover:translate-x-1"
+              >
+                <path
+                  d="M2 8h11M9 3.5 13.5 8 9 12.5"
+                  stroke="currentColor"
+                  strokeWidth="1.8"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                />
+              </svg>
+            </Link>
+
+            <div className="cs-rep-divider" aria-hidden="true" />
+
+            <div className="cs-rep-stats">
+              {story.stats.map((s) => (
+                <div key={s.label}>
+                  <p className="cs-rep-statnum">{s.value}</p>
+                  <p className="cs-rep-statlabel">{s.label}</p>
                 </div>
-              </div>
-            </motion.article>
-          ))}
-        </div>
+              ))}
+            </div>
+          </div>
+        </motion.div>
       </div>
     </section>
   );

@@ -1221,3 +1221,233 @@ html.lenis body {
     transform: none;
   }
 }
+
+/* ============================================================
+   Case Studies — HOME section, verbatim brainstation-23.com
+   replica (client request, 2026-12-08: "একদম অনুকরণে"). Tokens
+   captured live from the reference (headless Chromium, computed
+   styles @1440): white canvas, Manrope via --font-manrope (the
+   recorded client-directed exception, same scoping as the
+   AI-Excellence / Our-Process replicas), #11172c ink, #496d7c
+   slate, #4992c1 blue, #fbaf32 orange, #f8f8f8 tab tiles.
+   Fluid clamps carry the reference's rendered sizes (h2 45.6,
+   panel title 34.8, text 19.4-19.7, stat digits 59/200 ls-2.48).
+   ≤767px: header stacks, tab strip scrolls horizontally, the
+   panel stacks image-over-story, stats keep two columns.
+   ============================================================ */
+.cs-rep-section {
+  background-color: #ffffff;
+  padding: 15px;
+  font-family: var(--font-manrope), var(--font-pjs), ui-sans-serif,
+    system-ui, sans-serif;
+}
+.cs-rep-inner {
+  max-width: 1160px;
+  margin: 0 auto;
+  padding: clamp(3.5rem, 2.2rem + 5.2vw, 6.25rem) 0;
+}
+.cs-rep-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 32px;
+}
+.cs-rep-h2 {
+  color: #11172c;
+  font-size: clamp(2rem, 1.35rem + 2.68vw, 2.85rem);
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+}
+.cs-rep-lead {
+  margin-top: 16px;
+  max-width: 464px;
+  color: #496d7c;
+  font-size: clamp(1.0625rem, 1rem + 0.26vw, 1.23rem);
+  font-weight: 500;
+  line-height: 1.5;
+}
+.cs-rep-pill {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  height: 48px;
+  padding: 12px 20px;
+  border-radius: 40px;
+  background-color: #fbaf32;
+  color: #111720;
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1.5;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.cs-rep-pill:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 16px rgb(251 175 50 / 0.35);
+}
+.cs-rep-pill:focus-visible,
+.cs-rep-tab:focus-visible,
+.cs-rep-view:focus-visible {
+  outline: 2px solid var(--navy-deep);
+  outline-offset: 3px;
+}
+
+/* tab strip — logo tiles, active tile rides the 3px blue rule */
+.cs-rep-tabs-wrap {
+  margin-top: 56px;
+}
+.cs-rep-tabs {
+  display: flex;
+  gap: 20px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.cs-rep-tabs::-webkit-scrollbar {
+  display: none;
+}
+.cs-rep-tab {
+  flex: 0 0 auto;
+  width: 148px;
+  height: 99px;
+  padding: 9px 14px;
+  border-radius: 8px;
+  background-color: #f8f8f8;
+  border: 0;
+  border-bottom: 3px solid transparent;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: border-color 0.2s ease;
+}
+.cs-rep-tab.is-active {
+  border-bottom-color: #4992c1;
+}
+.cs-rep-tabimg-cover,
+.cs-rep-tabimg-contain {
+  width: 120px;
+  height: 78px;
+}
+.cs-rep-tabimg-cover {
+  object-fit: cover;
+  border-radius: 4px;
+}
+.cs-rep-tabimg-contain {
+  object-fit: contain;
+}
+
+/* featured panel — media left / story right, 80px gap */
+.cs-rep-panel {
+  margin-top: 40px;
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+}
+.cs-rep-media {
+  position: relative;
+  aspect-ratio: 554 / 493;
+  border-radius: 10px;
+  overflow: hidden;
+  background-color: #f8f8f8;
+}
+.cs-rep-body {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+.cs-rep-cat {
+  color: #4992c1;
+  font-size: clamp(1.0625rem, 1rem + 0.26vw, 1.23rem);
+  font-weight: 500;
+  line-height: 1.5;
+}
+.cs-rep-title {
+  margin-top: 10px;
+  color: #11172c;
+  font-size: clamp(1.5rem, 1.15rem + 1.49vw, 2.175rem);
+  font-weight: 500;
+  line-height: 1.22;
+  letter-spacing: -0.5px;
+}
+.cs-rep-desc {
+  margin-top: 18px;
+  max-width: 594px;
+  color: #496d7c;
+  font-size: clamp(1.0625rem, 1rem + 0.26vw, 1.2125rem);
+  font-weight: 500;
+  line-height: 1.41;
+}
+.cs-rep-view {
+  margin-top: 22px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: #fbaf32;
+  font-size: 0.875rem;
+  font-weight: 700;
+  line-height: 1.5;
+}
+.cs-rep-divider {
+  width: 100%;
+  max-width: 594px;
+  height: 1px;
+  margin: 24px 0;
+  background-color: #e6eff5;
+}
+.cs-rep-stats {
+  width: 100%;
+  max-width: 594px;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+}
+.cs-rep-statnum {
+  color: #4992c1;
+  font-size: clamp(2.25rem, 1.7rem + 2.3vw, 3.7rem);
+  font-weight: 200;
+  letter-spacing: -2.48px;
+  line-height: 1.16;
+}
+.cs-rep-statlabel {
+  margin-top: 6px;
+  color: #496d7c;
+  font-size: clamp(1.0625rem, 1rem + 0.26vw, 1.2125rem);
+  font-weight: 500;
+  line-height: 1.41;
+}
+
+/* ≥768px — the reference's row: 42% media / flex story, 80px gap */
+@media (min-width: 768px) {
+  .cs-rep-panel {
+    flex-direction: row;
+    gap: 80px;
+  }
+  .cs-rep-media {
+    flex: 0 0 42%;
+  }
+}
+/* ≤767px — header stacks, pill drops under the lead */
+@media (max-width: 767px) {
+  .cs-rep-head {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 24px;
+  }
+  .cs-rep-tabs-wrap {
+    margin-top: 40px;
+  }
+  .cs-rep-stats {
+    gap: 16px;
+  }
+}
+
+/* reduced motion — entrance snaps (hover feedback stays instant) */
+@media (prefers-reduced-motion: reduce) {
+  .cs-rep-pill,
+  .cs-rep-tab {
+    transition: none;
+  }
+  .cs-rep-pill:hover {
+    transform: none;
+  }
+}
