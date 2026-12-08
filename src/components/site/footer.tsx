@@ -17,7 +17,9 @@ const SITEMAP = [
   { label: "Services", href: "#services" },
   // Real route (log 46) — the portfolio is a page, not a home anchor.
   { label: "Products", href: "/products" },
-  { label: "Case Studies", href: "#work" },
+  // Real route (client request, 2026-12-08) — the case-study index is a
+  // page at /case-studies, same rule as Products above.
+  { label: "Case Studies", href: "/case-studies" },
   { label: "Insights", href: "#blog" },
 ];
 

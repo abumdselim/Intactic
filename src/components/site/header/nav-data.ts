@@ -122,22 +122,31 @@ export const NAV_LINKS: {
     ],
   },
   {
+    // Real route (client request, 2026-12-08): the case-study index lives
+    // at /case-studies (the reference-site listing language, our own
+    // cards) — an anchor here could never be followed, same rule as
+    // /products (log 46).
     label: "Case Studies",
-    href: "#work",
+    href: "/case-studies",
     note: "Client outcomes",
     intro:
-      "The evidence: live products, measured outcomes and the industries we know cold.",
+      "The evidence: real platforms in production, what they do today and the discipline that carried them there.",
     featured: {
-      eyebrow: "In production",
-      title: "Shamlai, end to end",
-      tagline: "The flagship story — sketch, build, launch, operate.",
-      href: "/products/shamlai",
+      eyebrow: "First case study",
+      title: "Chatta Metro, in production",
+      tagline: "Multivendor e-commerce for Chattogram, built and run by us.",
+      href: "/case-studies/chattametro",
       icon: "trend",
-      cta: "Read the story",
+      cta: "Read the case",
     },
     children: [
-      { label: "Featured work", tagline: "Selected engagements", icon: "star", href: "/products" },
-      { label: "Client outcomes", tagline: "Measured business impact", icon: "trend", href: "/#how-we-work" },
+      { label: "Overview", tagline: "Every case, one page", icon: "star", href: "/case-studies" },
+      {
+        label: "Chatta Metro",
+        tagline: "Multivendor e-commerce, live",
+        icon: "trend",
+        href: "/case-studies/chattametro",
+      },
       { label: "Industries", tagline: "Where we ship most", icon: "industries", href: "/#industries" },
     ],
   },

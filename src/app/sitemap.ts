@@ -21,6 +21,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
     // Founder page (2026-12-08): intactic.net/selim — Abu Md. Selim.
     { path: "/selim", priority: 0.8, changeFrequency: "monthly" },
     { path: "/products", priority: 0.8, changeFrequency: "monthly" },
+    // Case-study suite (client request, 2026-12-08): the index plus the
+    // first case study (/case-studies/chattametro) — content-rich and
+    // cross-linked from the header, footer and products pages.
+    { path: "/case-studies", priority: 0.8, changeFrequency: "monthly" },
+    { path: "/case-studies/chattametro", priority: 0.9, changeFrequency: "monthly" },
     // Flagship detail pages — 01 Ainangon, 02 Shamlai (the home flagship
     // series order; both routes are content-rich and cross-linked).
     { path: "/products/ainangon", priority: 0.9, changeFrequency: "monthly" },

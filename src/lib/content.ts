@@ -5,6 +5,10 @@ import { SHAMLAI_PRODUCT } from "@/components/site/products/shamlai-data";
 import { AINANGON_PRODUCT } from "@/components/site/products/ainangon-data";
 import { PDFINGPRO_PRODUCT } from "@/components/site/products/pdfingpro-data";
 import { PHARMASYS_PRODUCT } from "@/components/site/products/pharmasys-data";
+import {
+  CASE_STUDIES_PAGE,
+  CHATTA_METRO_CASE,
+} from "@/components/site/case-studies/data";
 import { CONTACT } from "@/components/site/header/nav-data";
 
 /**
@@ -149,6 +153,35 @@ export async function getPharmasys() {
     /* fall through */
   }
   return PHARMASYS_PRODUCT;
+}
+
+/* ── Case studies ────────────────────────────────────────────── */
+
+export async function getCaseStudiesIndex() {
+  const db = getDb();
+  try {
+    const row = await db.contentDoc.findUnique({
+      where: { key: "case_studies_index" },
+    });
+    if (row?.published) return JSON.parse(row.dataJson);
+  } catch {
+    /* fall through */
+  }
+  return CASE_STUDIES_PAGE;
+}
+
+export async function getCaseStudy(slug: string) {
+  const db = getDb();
+  try {
+    const row = await db.contentDoc.findUnique({
+      where: { key: `case_study:${slug}` },
+    });
+    if (row?.published) return JSON.parse(row.dataJson);
+  } catch {
+    /* fall through */
+  }
+  if (slug === "chattametro") return CHATTA_METRO_CASE;
+  return null;
 }
 
 /* ── Site settings ───────────────────────────────────────────── */
