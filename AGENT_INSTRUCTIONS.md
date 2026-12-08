@@ -3455,3 +3455,22 @@ process step-1 pill+kicker+glyph navy with Step 2 sans "(800+
 experts)", the 404 desktop (ghost numeral + chips row), mobile hero
 cue white/bold 3.4; production build compiled with _not-found.html +
 pages/404.html in the bundle.
+
+LOG 65 — the mobile CTA pair moves to the fold, side by side (client,
+2026-12-08, marked screenshot: "মোবাইল ভিউতে হিরো এর দুই বাটন আমি যেখানে
+দেখিয়েছি নিচে সেখানে যেভাবে দেখিয়েছি পাশাপাশি, সেভাবে বসাও" — the
+arrows in the shot point from the stacked pills under the headline
+down to two empty boxes just above the chevron):
+
+  • The sm:hidden stacked block under the headline is RETIRED; the
+    pair now lives in the fold bar as a `w-full flex-wrap
+    justify-between` row ABOVE the centered chevron (sm keeps the PC
+    cluster under the headline + flush-right cue, untouched).
+  • Both pills gained a `compact` prop for that row: px-2.5 / py-2 /
+    12px text / 20px TrailArrow — measured one line at 390 (row spans
+    the 20→370 content edges, 16px above the cue) AND at 320 (one
+    line, right edge 300/320, zero overflow); the wrap is a safety
+    net only, never reached at ≥340.
+  • Geometry verified in dev at 390/320/1280 (PC: same row, under the
+    headline, cue flush right at 1240); eslint clean; production
+    build compiled.

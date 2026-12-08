@@ -299,14 +299,30 @@ function RotatingHeadline() {
  *  pill geometry, but the hover swaps the generic scale-up for the
  *  house's refined motion language — a quiet 3px lift on the butter
  *  curve + the TrailArrow nudge (the footer "Start a conversation"
- *  pattern). Shadow-free, as everywhere on the site. */
-function TalkToUs() {
+ *  pattern). Shadow-free, as everywhere on the site.
+ *
+ *  `compact` — the MOBILE fold-row size (client request, 2026-12-08:
+ *  the pair sits side by side just above the chevron, so both pills
+ *  shrink to px-3 / py-2.5 / 12.5px to share one 350px row without
+ *  wrapping at 390 and staying overflow-free at 320). The PC cluster
+ *  never passes it — full size there. */
+function TalkToUs({ compact = false }: { compact?: boolean }) {
   return (
     <a
       href="/contact"
-      className="group inline-flex items-center gap-3 rounded-full border border-transparent bg-white px-6 py-3 text-sm font-semibold text-ink transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-[3px] focus-visible:ring-2 focus-visible:ring-white/80 focus-visible:ring-offset-2 focus-visible:ring-offset-navy-deep active:translate-y-0 sm:px-8 sm:py-4 sm:text-[15px]"
+      className={
+        compact
+          ? "group inline-flex items-center gap-1.5 rounded-full border border-transparent bg-white px-2.5 py-2 text-[12px] font-semibold text-ink transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-[3px] focus-visible:ring-2 focus-visible:ring-white/80 focus-visible:ring-offset-2 focus-visible:ring-offset-navy-deep active:translate-y-0"
+          : "group inline-flex items-center gap-3 rounded-full border border-transparent bg-white px-6 py-3 text-sm font-semibold text-ink transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-[3px] focus-visible:ring-2 focus-visible:ring-white/80 focus-visible:ring-offset-2 focus-visible:ring-offset-navy-deep active:translate-y-0 sm:px-8 sm:py-4 sm:text-[15px]"
+      }
     >
-      <TrailArrow className="text-ink transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-x-1" />
+      <TrailArrow
+        className={
+          compact
+            ? "h-2.5 w-5 text-ink transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-x-1"
+            : "text-ink transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-x-1"
+        }
+      />
       Talk to us
     </a>
   );
@@ -324,13 +340,17 @@ function TalkToUs() {
  *  dark navy, the exact interaction system of the industry
  *  Explore-more pill (.hero-ghost-pill in globals.css owns ALL its
  *  transitions — no Tailwind transition utilities on this element). */
-function ExploreProducts() {
+function ExploreProducts({ compact = false }: { compact?: boolean }) {
   return (
     <a
       href="/products"
-      className="hero-ghost-pill group inline-flex items-center gap-3 rounded-full border border-white/40 bg-white/[0.04] px-6 py-3 text-sm font-semibold text-white focus-visible:ring-2 focus-visible:ring-white/80 focus-visible:ring-offset-2 focus-visible:ring-offset-navy-deep sm:px-8 sm:py-4 sm:text-[15px]"
+      className={
+        compact
+          ? "hero-ghost-pill group inline-flex items-center gap-1.5 rounded-full border border-white/40 bg-white/[0.04] px-2.5 py-2 text-[12px] font-semibold text-white focus-visible:ring-2 focus-visible:ring-white/80 focus-visible:ring-offset-2 focus-visible:ring-offset-navy-deep"
+          : "hero-ghost-pill group inline-flex items-center gap-3 rounded-full border border-white/40 bg-white/[0.04] px-6 py-3 text-sm font-semibold text-white focus-visible:ring-2 focus-visible:ring-white/80 focus-visible:ring-offset-2 focus-visible:ring-offset-navy-deep sm:px-8 sm:py-4 sm:text-[15px]"
+      }
     >
-      <TrailArrow />
+      <TrailArrow className={compact ? "h-2.5 w-5" : undefined} />
       Explore our products
     </a>
   );
@@ -378,19 +398,11 @@ export function Hero() {
             <ExploreProducts />
           </motion.div>
 
-          {/* CTA stack — phones only (sm:hidden): Talk to us under the
-              headline, "Explore our products" directly UNDER it (client
-              request, 2026-12-03). */}
-          <motion.div
-            variants={fadeUp}
-            initial="hidden"
-            animate="show"
-            custom={1}
-            className="mt-8 flex flex-col items-start gap-5 sm:hidden"
-          >
-            <TalkToUs />
-            <ExploreProducts />
-          </motion.div>
+          {/* CTA stack — RETIRED on phones (client-marked screenshot,
+              2026-12-08): "মোবাইল ভিউতে হিরো এর দুই বাটন... নিচে সেখানে
+              ... পাশাপাশি" — the pair MOVED to the fold bar, side by
+              side just above the chevron (see the mobile row there).
+              2026-12-03 history: the stack sat under the headline. */}
         </div>
 
         {/* bottom fold bar — the scroll cue: a BOLD chevron only.
@@ -407,6 +419,21 @@ export function Hero() {
             retires). The click still rides the butter anchor-glide to
             #capabilities. */}
         <div className="flex flex-col items-center gap-4 pb-5 pt-6 sm:items-end md:pt-10">
+          {/* MOBILE fold row (client-marked screenshot, 2026-12-08):
+              the CTA pair — moved from under the headline — sits HERE,
+              side by side ("পাশাপাশি"), spanning the content edge to
+              edge just above the chevron; compact sizing keeps the row
+              one-line at 390 and overflow-free at 320. */}
+          <motion.div
+            variants={fadeUp}
+            initial="hidden"
+            animate="show"
+            custom={1}
+            className="flex w-full flex-wrap items-center justify-between gap-x-2 gap-y-3 sm:hidden"
+          >
+            <TalkToUs compact />
+            <ExploreProducts compact />
+          </motion.div>
           <a
             href="#capabilities"
             aria-label="Scroll to capabilities"
