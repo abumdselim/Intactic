@@ -147,6 +147,18 @@ export const NAV_LINKS: {
         icon: "trend",
         href: "/case-studies/chattametro",
       },
+      {
+        label: "Shamlai",
+        tagline: "Offline-first Bengali POS, live",
+        icon: "live",
+        href: "/case-studies/shamlai",
+      },
+      {
+        label: "Ainangon",
+        tagline: "AI chamber management & Legal AI, live",
+        icon: "spark",
+        href: "/case-studies/ainangon",
+      },
       { label: "Industries", tagline: "Where we ship most", icon: "industries", href: "/#industries" },
     ],
   },

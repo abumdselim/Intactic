@@ -8,6 +8,8 @@ import { PHARMASYS_PRODUCT } from "@/components/site/products/pharmasys-data";
 import {
   CASE_STUDIES_PAGE,
   CHATTA_METRO_CASE,
+  SHAMLAI_CASE,
+  AINANGON_CASE,
 } from "@/components/site/case-studies/data";
 import { CONTACT } from "@/components/site/header/nav-data";
 
@@ -181,6 +183,8 @@ export async function getCaseStudy(slug: string) {
     /* fall through */
   }
   if (slug === "chattametro") return CHATTA_METRO_CASE;
+  if (slug === "shamlai") return SHAMLAI_CASE;
+  if (slug === "ainangon") return AINANGON_CASE;
   return null;
 }
 
