@@ -71,7 +71,7 @@ export const PRODUCTS_PAGE = {
   portfolioTitle: "The portfolio,",
   portfolioAccent: "one standard.",
   portfolioIntro:
-    "Four slots, four products in production — each one designed from the first sketch, engineered for scale and operated long after launch. Three of the stories are published here (Ainangon, Shamlai, Pdfing Pro); the remaining story is being prepared for publication, and the standard behind all four is already the one you can audit on a call.",
+    "Four slots, four products in production — each one designed from the first sketch, engineered for scale and operated long after launch. All four stories are published here (Ainangon, Shamlai, Pdfing Pro, Pharmasys), and the standard behind them is the one you can audit on a call.",
   products: [
     {
       index: "01",
@@ -112,11 +112,16 @@ export const PRODUCTS_PAGE = {
     },
     {
       index: "04",
-      name: "Product 04", // PLACEHOLDER — real name from the client
-      status: "Live in production",
+      // REAL DATA — the client's flagship 04 (2026-12-08). Claims grounded
+      // in the Pharmasys codebase and its own published README/AGENDA
+      // numbers; see ./pharmasys-data.ts.
+      name: "Pharmasys",
+      status: "Live — pharmasys.app",
       blurb:
-        "A production product owned end-to-end by the in-house team — designed, engineered and operated under the same discipline we bring to client engagements.",
-      icon: "web",
+        "An AI-driven pharmacy management system with offline-first infrastructure — a 25,929-medicine Bangladeshi database, DGDA regulatory shield, unit-fraction billing that loses nothing on broken packs, and instant generic alternatives. Designed, engineered and operated end-to-end by Intactic.",
+      icon: "platform",
+      href: "/products/pharmasys",
+      line: "AI pharmacy ERP · 25,929 medicines · offline-first",
     },
   ] as ProductSlot[],
   runTitle: "How our products",

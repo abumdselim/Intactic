@@ -3,6 +3,7 @@
 import { motion, useReducedMotion } from "framer-motion";
 import Link from "next/link";
 import {
+  ArrowLeftRight,
   BookOpen,
   Calculator,
   Gavel,
@@ -10,9 +11,11 @@ import {
   Layers,
   Lock,
   PackageSearch,
+  Pill,
   Scale,
   ScanBarcode,
   ScanText,
+  ShieldCheck,
   Smartphone,
   WifiOff,
   type LucideIcon,
@@ -71,6 +74,13 @@ import { TrailArrow } from "./icons";
  *     grounded in the Pdfing Pro repo and its own published landing
  *     claims (109 tool routes, browser-local processing, 10,000+ trust
  *     strip); see ./pdfingpro-data.ts for the honesty rule.
+ *   • 04 Pharmasys (client request, 2026-12-08: "as well we need to add
+ *     this one too. Pharmasys (AI Driven pharmacy management systems,
+ *     offline first infrastructure with 20K+ Bangladeshi medicine
+ *     database). Domain - Pharmasys.app") — copy grounded in the
+ *     Pharmasys repo and its own published numbers (25,929-medicine
+ *     catalog, DGDA DAR/License stats, 100% offline capable markers);
+ *     see ./pharmasys-data.ts for the honesty rule.
  *   • STAGE — dark navy (bg-navy-deep, data-header-theme="dark") with
  *     the industries-hero header language; the cards keep their
  *     navy-soft surface and hairline (the client's no-border rule is
@@ -266,6 +276,60 @@ const FLAGSHIP_PRODUCTS: Flagship[] = [
       operatingSystem: "Web (offline-capable), Windows, macOS, Linux (Electron)",
       description:
         "The privacy-focused PDF suite — 109 free tools that process documents locally in the browser so files never leave the device.",
+      author: { "@id": "https://intactic.net/#organization" },
+    },
+  },
+  {
+    n: "04",
+    name: "Pharmasys",
+    subtitle:
+      "The AI-driven pharmacy ERP — offline-first, with a 25,929-medicine DGDA-verified database.",
+    description:
+      "From the counter POS to the DGDA regulatory shield — built for how Bangladeshi pharmacies actually sell.",
+    logo: "/products/pharmasys/pharmasys-logo.png",
+    logoW: 1400,
+    logoH: 230,
+    logoAlt: "Pharmasys — the product wordmark in white with a pulse-heart icon.",
+    points: [
+      {
+        icon: Pill,
+        text: "25,929-medicine Bangladeshi database with DGDA DAR verification",
+      },
+      {
+        icon: ShieldCheck,
+        text: "Prescription sentinel — instant antibiotic & narcotics alerts",
+      },
+      {
+        icon: ArrowLeftRight,
+        text: "1-click generic alternatives and price-saver finder",
+      },
+      {
+        icon: WifiOff,
+        text: "Offline-first — the counter never waits for the internet",
+      },
+    ],
+    links: [
+      {
+        label: "Explore Pharmasys",
+        href: "/products/pharmasys",
+        external: false,
+      },
+      {
+        label: "pharmasys.app ↗",
+        href: "https://pharmasys.app",
+        external: true,
+      },
+    ],
+    jsonLd: {
+      "@context": "https://schema.org",
+      "@type": "SoftwareApplication",
+      name: "Pharmasys",
+      url: "https://pharmasys.app",
+      applicationCategory: "BusinessApplication",
+      applicationSubCategory: "Pharmacy management and ERP",
+      operatingSystem: "Web (offline-capable), Windows, macOS, Linux",
+      description:
+        "The AI-driven, offline-first pharmacy management system with a 25,929-medicine Bangladeshi database and DGDA regulatory shield.",
       author: { "@id": "https://intactic.net/#organization" },
     },
   },

@@ -4,6 +4,7 @@ import { PRODUCTS_PAGE, type ProductsPageData } from "@/components/site/products
 import { SHAMLAI_PRODUCT } from "@/components/site/products/shamlai-data";
 import { AINANGON_PRODUCT } from "@/components/site/products/ainangon-data";
 import { PDFINGPRO_PRODUCT } from "@/components/site/products/pdfingpro-data";
+import { PHARMASYS_PRODUCT } from "@/components/site/products/pharmasys-data";
 import { CONTACT } from "@/components/site/header/nav-data";
 
 /**
@@ -135,6 +136,19 @@ export async function getPdfingpro() {
     /* fall through */
   }
   return PDFINGPRO_PRODUCT;
+}
+
+export async function getPharmasys() {
+  const db = getDb();
+  try {
+    const row = await db.contentDoc.findUnique({
+      where: { key: "product:pharmasys" },
+    });
+    if (row?.published) return JSON.parse(row.dataJson);
+  } catch {
+    /* fall through */
+  }
+  return PHARMASYS_PRODUCT;
 }
 
 /* ── Site settings ───────────────────────────────────────────── */

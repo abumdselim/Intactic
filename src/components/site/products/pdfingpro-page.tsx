@@ -450,6 +450,7 @@ const RELATED = [
   { label: "All products", href: "/products" },
   { label: "Ainangon", href: "/products/ainangon" },
   { label: "Shamlai", href: "/products/shamlai" },
+  { label: "Pharmasys", href: "/products/pharmasys" },
   { label: "Contact", href: "/contact" },
 ];
 
