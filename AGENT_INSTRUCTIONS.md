@@ -3292,3 +3292,20 @@ labels absent, titles = [Ainangon, Shamlai], both logos naturalWidth 1400;
 screenshots desktop 1280×800 (both cards: bare wordmarks, icon points,
 CTA-after-points, transition into "How we work") and mobile 390×844
 (exact recipe order stacked, ZERO horizontal overflow).
+
+ROUND 3 (client, same day: "বর্ণা মূলক লেখা থাকবে এদের ভেতরের পেজে।
+আরো কমাতে হবে যেমন আইনাঙ্গন থেকে … একই ভাবে সামলাই থেকে … এবং আইকন
+গুলো আরো বোল্ড হতে হবে, আইকন গুলা হবে সাদা। কোনো বক্সের ভেতরে নয়
+বরং স্বাধীনভাবে থাকবে। খুবই রিলীভেন্ট আর প্রফেশনালি কর্পোরেট মানের
+আইকন ইমপোর্ট করতে হবে"): (1) DESCRIPTIONS halved to one short line —
+Ainangon: "One digital command centre for Bangladesh's chambers and
+courts."; Shamlai: "The whole shop in Bangla — and it keeps selling
+when the internet drops." The long-form product stories stay on the
+INNER pages (/products/shamlai; ainangon.com). (2) ICONS standalone —
+the hairline box removed entirely; white glyphs, h-6 w-6, strokeWidth
+2.25; ScanText swapped for Scale (the corporate legal mark) beside
+Gavel / Calculator / BookOpen.
+
+**Verification round 3 (all green):** tsc + eslint clean; build
+compiled; screenshots desktop 1280×800 + mobile 390×844 — one-line
+descriptions, bare bold white icons, ZERO horizontal overflow.

@@ -8,8 +8,8 @@ import {
   Gavel,
   HandCoins,
   PackageSearch,
+  Scale,
   ScanBarcode,
-  ScanText,
   WifiOff,
   type LucideIcon,
 } from "lucide-react";
@@ -25,24 +25,32 @@ import { TrailArrow } from "./icons";
  * ফিচার গুলোর উল্লেখ এক লাইনে (প্রফেশনালি, রিলেভেন্ট এবং প্রিমিয়াম
  * কর্পোরেট গ্রেড আইকন সহ) তারপরেই CTA। বেশি ওভার ডীটেলস যেনো
  * হোমপেজে না দেখায়। ছবি সবসময় ব্যাকগ্রাউন্ডলেস পিএঞ্জিতেই বসবে,
- * কোনো বর্ডার এড করবে না। Live in production নামে বাটন টা থাকবে না").
+ * কোনো বর্ডার এড করবে না। Live in production নামে বাটন টা থাকবে না";
+ * round 3: "বর্ণা মূলক লেখা থাকবে এদের ভেতরের পেজে। আরো কমাতে হবে…
+ * এবং আইকন গুলো আরো বোল্ড হতে হবে, আইকন গুলা হবে সাদা। কোনো বক্সের
+ * ভেতরে নয় বরং স্বাধীনভাবে থাকবে। খুবই রিলীভেন্ট আর প্রফেশনালি
+ * কর্পোরেট মানের আইকন ইমপোর্ট করতে হবে").
  *
  *   • CARD RECIPE (per product, exactly the client's structure):
  *     ghost series number → TITLE = the product name (one line) →
- *     SUBTITLE = the one-line claim → DESCRIPTION = 2–3 short lines →
+ *     SUBTITLE = the one-line claim → DESCRIPTION = one short line →
  *     FEATURE POINTS = one line each with a premium corporate-grade
  *     icon → CTA. Everything else is retired as homepage over-detail:
  *     the "Live in production" chip, the corpus stats strip and the
  *     evidence line are GONE (they live on the product pages instead).
+ *     The long-form product stories live on the INNER pages
+ *     (/products/shamlai; ainangon.com), not on the homepage.
  *   • LOGO — backgroundless white-on-transparent PNG, rendered BARE:
  *     no stage tile, no frame, no border of any kind (client rule).
  *     ainangon-logo.png (PIL luminance-alpha) and shamlai-wordmark.png
  *     (trimmed+resized). Bengali glyph shapes are the products' real
  *     brand assets — NOT site text, so FONT_SYSTEM is unaffected.
- *   • ICONS — lucide-react (same 24px grid language as the ecosystem):
- *     one relevant icon per point in the house hairline box
- *     (white/[0.04] surface, white/10 ring, brand-orange glyph), one
- *     line of copy beside it.
+ *   • ICONS — lucide-react, the most relevant corporate-grade pick per
+ *     point (Gavel / Scale / Calculator / BookOpen for Ainangon;
+ *     ScanBarcode / HandCoins / WifiOff / PackageSearch for Shamlai),
+ *     rendered STANDALONE — no box, no frame: WHITE glyphs, larger
+ *     (h-6 w-6) with a bolder stroke (2.25), per the round-3
+ *     directive.
  *   • COPY — polished from the client's brief ("সাজিয়ে লিখবে") and
  *     grounded in the product repos (Ainangon+Ukil, Shamlai); the deep
  *     detail stays off the homepage, the numbers live on the dedicated
@@ -78,7 +86,8 @@ type Flagship = {
   name: string;
   /** SUBTITLE — the one-line claim. */
   subtitle: string;
-  /** DESCRIPTION — 2–3 short lines in the house voice. */
+  /** DESCRIPTION — one short line; the long-form story lives on the
+      product's inner page. */
   description: string;
   /** The product's real logo — backgroundless white-on-transparent PNG. */
   logo: string;
@@ -101,7 +110,7 @@ const FLAGSHIP_PRODUCTS: Flagship[] = [
     subtitle:
       "Bangladesh's first AI-driven chamber management system and Legal AI.",
     description:
-      "Built for Supreme Court advocates and district chambers, Ainangon turns scattered diaries, loose PDFs and manual fee arithmetic into one digital command centre.",
+      "One digital command centre for Bangladesh's chambers and courts.",
     logo: "/products/ainangon/ainangon-logo.png",
     logoW: 1400,
     logoH: 284,
@@ -112,7 +121,7 @@ const FLAGSHIP_PRODUCTS: Flagship[] = [
         text: "Chamber management with live cause lists and hearing countdowns",
       },
       {
-        icon: ScanText,
+        icon: Scale,
         text: "AI judgment synthesizer — ratio decidendi from any judgment PDF",
       },
       {
@@ -150,7 +159,7 @@ const FLAGSHIP_PRODUCTS: Flagship[] = [
     subtitle:
       "The offline-first Bangla POS and credit ledger for Bangladesh's shops.",
     description:
-      "Runs the whole shop in Bangla — POS, baki-r khata, inventory and P&L — and keeps selling when the internet drops, healing the ledger on reconnect.",
+      "The whole shop in Bangla — and it keeps selling when the internet drops.",
     logo: "/products/shamlai/shamlai-wordmark.png",
     logoW: 1400,
     logoH: 444,
@@ -278,7 +287,8 @@ export function FlagshipProducts() {
                   <p className="mt-2.5 text-[15.5px] font-medium leading-snug text-white/75 md:text-base">
                     {p.subtitle}
                   </p>
-                  {/* DESCRIPTION — 2–3 short lines */}
+                  {/* DESCRIPTION — one short line (the long-form story
+                      lives on the inner page) */}
                   <p className="mt-3 max-w-[52ch] text-[14.5px] leading-relaxed text-white/60 md:text-[15px]">
                     {p.description}
                   </p>
@@ -291,12 +301,13 @@ export function FlagshipProducts() {
                   <ul className="flex flex-col gap-3.5">
                     {p.points.map((pt) => (
                       <li key={pt.text} className="flex items-center gap-4">
-                        <span
+                        {/* the icon STANDALONE — no box, no frame:
+                            white, larger, bolder stroke (client rule) */}
+                        <pt.icon
                           aria-hidden="true"
-                          className="flex h-10 w-10 shrink-0 items-center justify-center rounded-[10px] border border-white/10 bg-white/[0.04] text-orange-brand"
-                        >
-                          <pt.icon className="h-[18px] w-[18px]" strokeWidth={1.75} />
-                        </span>
+                          className="h-6 w-6 shrink-0 text-white"
+                          strokeWidth={2.25}
+                        />
                         <span className="text-[14.5px] leading-relaxed text-white/80 md:text-[15px]">
                           {pt.text}
                         </span>
