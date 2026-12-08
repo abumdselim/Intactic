@@ -15,7 +15,9 @@
 
 export const SHAMLAI_PRODUCT = {
   slug: "shamlai",
-  index: "01",
+  // Flagship series number — 02, aligned with the home flagship section
+  // (01 Ainangon, 02 Shamlai; the client's own series order, 2026-12-08).
+  index: "02",
   name: "Shamlai",
   banglaName: "শামলাই",
   tagline: "The AI-powered shop manager, built for Bangladesh.",
@@ -34,7 +36,7 @@ export const SHAMLAI_PRODUCT = {
   /* ── HERO — deliberately minimal: logo, one headline, one line, two CTAs ── */
   hero: {
     breadcrumb: "Shamlai",
-    eyebrow: "Flagship product · 01",
+    eyebrow: "Flagship product · 02",
     headline: "The shop manager that",
     accent: "speaks Bengali.",
     line: "POS, the বাকির খাতা credit ledger, inventory and an AI manager — built for Bangladesh's shops. Live at shamlai.app.",

@@ -1,0 +1,58 @@
+{
+  "name": "Ainangon — Legal Operating System",
+  "short_name": "Ainangon",
+  "description": "Offline-first Legal OS for Advocates — আইনাঙ্গন",
+  "id": "/app",
+  "start_url": "/app",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#004fb7",
+  "theme_color": "#004fb7",
+  "lang": "bn",
+  "dir": "ltr",
+  "categories": ["business", "productivity", "utilities"],
+  "launch_handler": {
+    "client_mode": "focus-existing"
+  },
+  "icons": [
+    {
+      "src": "/icons/icon-192x192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icons/icon-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icons/icon-maskable-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "আজ — Today",
+      "short_name": "আজ",
+      "url": "/app?tab=today",
+      "icons": [{ "src": "/icons/icon-192x192.png", "sizes": "192x192" }]
+    },
+    {
+      "name": "মামলা — Cases",
+      "short_name": "মামলা",
+      "url": "/app?tab=cases",
+      "icons": [{ "src": "/icons/icon-192x192.png", "sizes": "192x192" }]
+    },
+    {
+      "name": "কোর্টরুম মোড — Courtroom",
+      "short_name": "কোর্টরুম",
+      "url": "/app?tab=today&courtroom=1",
+      "icons": [{ "src": "/icons/icon-192x192.png", "sizes": "192x192" }]
+    }
+  ]
+}

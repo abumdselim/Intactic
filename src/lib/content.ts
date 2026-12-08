@@ -2,6 +2,7 @@ import { getDb } from "@/lib/db";
 import { INDUSTRIES, type Industry } from "@/components/site/industries/data";
 import { PRODUCTS_PAGE, type ProductsPageData } from "@/components/site/products/data";
 import { SHAMLAI_PRODUCT } from "@/components/site/products/shamlai-data";
+import { AINANGON_PRODUCT } from "@/components/site/products/ainangon-data";
 import { CONTACT } from "@/components/site/header/nav-data";
 
 /**
@@ -107,6 +108,19 @@ export async function getShamlai() {
     /* fall through */
   }
   return SHAMLAI_PRODUCT;
+}
+
+export async function getAinangon() {
+  const db = getDb();
+  try {
+    const row = await db.contentDoc.findUnique({
+      where: { key: "product:ainangon" },
+    });
+    if (row?.published) return JSON.parse(row.dataJson);
+  } catch {
+    /* fall through */
+  }
+  return AINANGON_PRODUCT;
 }
 
 /* ── Site settings ───────────────────────────────────────────── */

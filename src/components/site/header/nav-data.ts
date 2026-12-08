@@ -107,6 +107,12 @@ export const NAV_LINKS: {
     children: [
       { label: "Overview", tagline: "The Intactic portfolio", icon: "grid", href: "/products" },
       {
+        label: "Ainangon — flagship",
+        tagline: "Chamber management & Legal AI, live",
+        icon: "live",
+        href: "/products/ainangon",
+      },
+      {
         label: "Shamlai — flagship",
         tagline: "AI shop management, live",
         icon: "live",

@@ -135,7 +135,12 @@ const FLAGSHIP_PRODUCTS: Flagship[] = [
     ],
     links: [
       {
-        label: "Visit ainangon.com",
+        label: "Explore Ainangon",
+        href: "/products/ainangon",
+        external: false,
+      },
+      {
+        label: "ainangon.com ↗",
         href: "https://ainangon.com",
         external: true,
       },

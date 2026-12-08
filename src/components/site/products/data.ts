@@ -71,12 +71,24 @@ export const PRODUCTS_PAGE = {
   portfolioTitle: "The portfolio,",
   portfolioAccent: "one standard.",
   portfolioIntro:
-    "Four slots, four products in production — each one designed from the first sketch, engineered for scale and operated long after launch. Individual product stories are being prepared for publication; the standard behind all four is already the one you can audit on a call.",
+    "Four slots, four products in production — each one designed from the first sketch, engineered for scale and operated long after launch. Two of the stories are published here (Ainangon, Shamlai); the rest are being prepared for publication, and the standard behind all four is already the one you can audit on a call.",
   products: [
     {
       index: "01",
-      // REAL DATA — the client's first flagship product (2026-12-03).
-      // Claims grounded in the Shamlai codebase/docs; see ./shamlai-data.ts.
+      // REAL DATA — the client's flagship 01 (2026-12-08). Claims grounded
+      // in the Ainangon codebase/landing; see ./ainangon-data.ts.
+      name: "Ainangon",
+      status: "Live — ainangon.com",
+      blurb:
+        "Bangladesh's first AI-driven chamber management system and Legal AI — live cause lists across the country's courts, judgment synthesis, statute-true calculators and the complete law library in Bangla and English. Designed, engineered and operated end-to-end by Intactic.",
+      icon: "intelligence",
+      href: "/products/ainangon",
+      line: "Chamber management · Legal AI · বাংলা-ইংরেজি",
+    },
+    {
+      index: "02",
+      // REAL DATA — the client's flagship 02 (2026-12-03). Claims grounded
+      // in the Shamlai codebase/docs; see ./shamlai-data.ts.
       name: "Shamlai",
       status: "Live — shamlai.app",
       blurb:
@@ -86,20 +98,12 @@ export const PRODUCTS_PAGE = {
       line: "AI shop management · POS · বাকির খাতা",
     },
     {
-      index: "02",
-      name: "Product 02", // PLACEHOLDER — real name from the client
-      status: "Live in production",
-      blurb:
-        "A production product owned end-to-end by the in-house team — designed, engineered and operated under the same discipline we bring to client engagements.",
-      icon: "app",
-    },
-    {
       index: "03",
       name: "Product 03", // PLACEHOLDER — real name from the client
       status: "Live in production",
       blurb:
         "A production product owned end-to-end by the in-house team — designed, engineered and operated under the same discipline we bring to client engagements.",
-      icon: "web",
+      icon: "app",
     },
     {
       index: "04",
@@ -107,7 +111,7 @@ export const PRODUCTS_PAGE = {
       status: "Live in production",
       blurb:
         "A production product owned end-to-end by the in-house team — designed, engineered and operated under the same discipline we bring to client engagements.",
-      icon: "intelligence",
+      icon: "web",
     },
   ] as ProductSlot[],
   runTitle: "How our products",

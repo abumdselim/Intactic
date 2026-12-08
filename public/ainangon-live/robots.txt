@@ -1,0 +1,9 @@
+User-Agent: *
+Allow: /
+Disallow: /api/
+Disallow: /app
+Disallow: /demo
+Disallow: /login
+Disallow: /register
+
+Sitemap: https://ainangon.ainangon.workers.dev/sitemap.xml

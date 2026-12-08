@@ -3309,3 +3309,82 @@ Gavel / Calculator / BookOpen.
 **Verification round 3 (all green):** tsc + eslint clean; build
 compiled; screenshots desktop 1280×800 + mobile 390×844 — one-line
 descriptions, bare bold white icons, ZERO horizontal overflow.
+
+LOG 63 — /products/ainangon (client, 2026-12-08: "আইনাঙ্গন প্রজেক্টের
+সব ক্রেডেনশিয়ালস এবং সবকিছু তোমার কাছে আছে সেহেতু Products/Ainangon
+পেজ টা প্রফেশনালি বানিয়ে ফেলো। আইনাঙ্গনের ল্যান্ডীং পেইজে তুমি Iframe
+দিয়ে বিভিন্ন ডীভাইসে চালিয়ে দেখানোর ফিচারটা দেখবে। সেটাও আইনাঙ্গনের
+পেজে নিয়ে আসবে। মানে সেই ভিউ ফিচার গুলাও থাকবে").
+
+THE PAGE (dark→light rhythm, the shamlai-page system):
+  • HERO — breadcrumb, "Flagship product · 01", "The chamber, run on
+    Legal AI.", the bare backgroundless wordmark + Live chip, 2 CTAs,
+    corpus stats strip (1,687 / 7,016 / 48,514 — the product's own
+    numbers; the homepage cards dropped them, the detail page is where
+    depth lives per the client's "বর্ণা মূলক লেখা থাকবে এদের ভেতরের
+    পেজে").
+  • LIVE DEMO (the centerpiece) — the ainangon.com DeviceShowcase +
+    ScaledLivePreview ported into the house chrome: pill switcher
+    (Tablet/iPad 1024×768 ↔ Desktop/PC 1440×900, orange sliding pill),
+    real iPad chassis (camera pinhole) + macOS browser window (traffic
+    lights, tab, SSL pill), flanking sync/offline badges on xl + chips
+    below, "not a screenshot" heading language.
+  • TOUR — two blocks with REAL captures of the running demo chamber
+    (app-dashboard.png, app-cases.png; app-tablet.png is the series
+    sibling) in the WindowShot chrome, labelled ainangon.com.
+  • CAPABILITIES — the four pillars in depth (icon cards; the long-form
+    story lives here, homepage stays light per the client order).
+  • PLATFORM — engineering truths (offline-first PWA, real-time sync,
+    citations-first AI) + stack chips (Next.js PWA, Firebase,
+    Cloudflare Workers + R2, Gemini, Postgres+pgvector — all from the
+    ainangon deployment config).
+  • CTA — dark promo + related chips; SoftwareApplication JSON-LD.
+
+THE EMBED DECISION (the interesting part): ainangon.com sends
+X-Frame-Options: SAMEORIGIN + CSP frame-ancestors 'self' — intactic.tech
+cannot cross-origin-iframe it. The ainangon CI quality-gate is ALSO
+broken independent of any change (static-export build → /api/* routes
+absent → the security tests that expect 401 get 200 SPA-fallback; 11
+fail; deploy job skipped) — so relaxing the headers could NOT be
+deployed from here either (no Cloudflare token in the sandbox). And a
+full static build was OOM-killed on 4 GB. SOLUTION — SAME-ORIGIN MOUNT:
+the ainangon static export IS a fully client-side SPA (zustand +
+localStorage/IndexedDB, zero server dependency; the demo session is
+localStorage). scripts/build-static.mjs gained two documented env knobs:
+  • STATIC_BASE_PATH=/ainangon-live → basePath+assetPrefix (out/ stays
+    unprefixed; deploy its CONTENTS at the mount point);
+  • STATIC_ONLY_APP=1 → prune to ONLY the gated panel route (/app) so
+    the build fits runner memory and the export stays 5 MB.
+The export now lives at repo-i public/ainangon-live/ and the iframe
+src is /ainangon-live/app.html?preview=demo&theme=light — SAME-ORIGIN,
+so SAMEORIGIN/frame-ancestors pass untouched, it always renders, and
+the demo runs on synthetic data inside the real system. The ainangon
+frame-ancestors widening (commit 387a6f1, next.config.ts +
+public/_headers) stays pushed as future-proofing for a direct
+ainangon.com embed once their CI is repaired.
+
+ALIGNED: products index slot 01 = Ainangon (real data, href), 02 =
+Shamlai (real data, href), 03/04 stay placeholders; nav Products menu
+gained the Ainangon entry; shamlai-data index/eyebrow 01→02 (the home
+flagship series order: 01 Ainangon, 02 Shamlai); sitemap gained
+/products/ainangon (0.9).
+
+**Verification (all green):** ainangon export boots on the mount
+(title + preview-demo mark + the demo dashboard rendered); tsc +
+eslint clean; `npm run build` compiled with ƒ /products/ainangon;
+screenshots — hero (bare wordmark + stats strip), demo tablet AND
+desktop views (live app visible inside both hardware frames, switcher
+pill animates), capabilities, mobile 390 (ZERO horizontal overflow).
+
+**Files:** created `src/components/site/products/ainangon-data.ts`,
+`src/components/site/products/ainangon-page.tsx`,
+`src/app/products/ainangon/page.tsx`,
+`public/products/ainangon/{app-dashboard,app-cases,app-tablet}.png`
+(real demo-chamber captures, 2026-12-08), `public/ainangon-live/` (the
+5 MB app-only export, mount); changed `src/lib/content.ts` (getAinangon),
+`src/components/site/products/data.ts` (slot 01 real),
+`shamlai-data.ts` (index 02), `header/nav-data.ts` (menu entry),
+`src/app/sitemap.ts`; ainangon repo: `scripts/build-static.mjs`
+(STATIC_BASE_PATH + STATIC_ONLY_APP knobs), `next.config.ts` +
+`public/_headers` (frame-ancestors + intactic.tech, pushed as
+387a6f1).
