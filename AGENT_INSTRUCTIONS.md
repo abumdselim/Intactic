@@ -3216,6 +3216,46 @@ strip, CTA href https://ainangon.com/) and mobile 390×844 (stacked card,
 3-col corpus strip, light→dark transition against OurProcess), ZERO
 horizontal overflow on both, zero console errors.
 
+SAME-DAY ADDITION (client follow-up: "এরপরে যে প্রজেক্ট টা দেখাবে সেটা
+হচ্ছে Shamlai | সামলাই, Domain: Shamlai.app … পুরো প্রজেক্ট টা গভীরভাবে
+এনালাইসিস করে … ডিজাইন করতে পারো এবং লিখতে পারো" — with the note that
+Shamlai already has a dedicated page): **card 02 = Shamlai.**
+
+- **Research basis** — the `abumdselim/Shamlai` repo read deep (README's
+  honesty-ledger): offline-first Bangla POS + বাকির-খাতা for small/medium
+  shops — local-engine Bangla-sentence sale parsing (0 cost, 0
+  hallucination), outbox+idempotent offline sync with monthly recovery
+  drills, per-customer credit ledger with SMS receipts, inventory +
+  per-item-cost P&L, 20-action server-enforced RBAC, full JSON export on
+  any plan, zero external DB / paid SaaS (Cloudflare D1/KV/R2/Workers AI
+  only). shamlai.app verified LIVE (HTTP 200 with browser UA — bot curls
+  get 403).
+- **Wordmark** — the client-provided new সামলাই wordmark was already
+  white-on-transparent; trimmed + resized to 1400×444 →
+  `public/products/shamlai/shamlai-wordmark.png` (27 KB). The products
+  page's old square `shamlai-logo.png` is UNTOUCHED.
+- **Links system** — `href` became a `links[]` array: the first entry
+  renders the solid-orange pill (internal links via next/link), later
+  ones render the industries ghost button. Ainangon keeps one pill
+  (external domain); Shamlai gets primary "Explore Shamlai" →
+  /products/shamlai (its dedicated page, as the client pointed out) +
+  ghost "shamlai.app ↗" external.
+- **Copy** — positioning "The offline-first Bangla POS and credit ledger
+  for Bangladesh's shops — AI that writes sales without internet, and a
+  ledger that never gets lost."; features = POS speaks Bangla / baki
+  ledger digitised / offline-first sync / inventory+P&L; stats strip
+  20 / 100% / 0 (all three verbatim from the repo README); evidence line
+  "AI writes the sale — but the money math stays deterministic, checked
+  in one atomic transaction." SoftwareApplication JSON-LD added.
+
+**Verification round 2 (all green):** tsc + eslint clean; `npm run build`
+compiled successfully; DOM probes — 2 cards, card-02 links correct
+(/products/shamlai internal, shamlai.app _blank external), wordmark
+naturalWidth 1400; screenshots desktop 1280×800 (card 02 full: wordmark
+stage, headline, 2×2 features, 20/100%/0 strip, both CTAs) and mobile
+390×844 (stacked, CTAs wrap, ZERO horizontal overflow).
+
 **Files:** created `src/components/site/flagship-products.tsx`,
-`public/products/ainangon/ainangon-logo.png`; changed `src/app/page.tsx`,
+`public/products/ainangon/ainangon-logo.png`,
+`public/products/shamlai/shamlai-wordmark.png`; changed `src/app/page.tsx`,
 `AGENT_INSTRUCTIONS.md` (this entry).

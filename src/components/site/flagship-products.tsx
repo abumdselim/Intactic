@@ -1,14 +1,16 @@
 "use client";
 
 import { motion, useReducedMotion } from "framer-motion";
+import Link from "next/link";
 import { TrailArrow } from "./icons";
 
 /**
  * "Explore Our Flagship Products" (client request, 2026-12-08: "How we
  * work together সেকশনের আগে একটা নতুন সেকশন… প্রথম প্রজেক্ট হবে
- * Ainangon, domain ainangon.com — Countries first AI Driven Chamber
- * Management Systems and Legal AI covering Bangladeshi law (all), first
- * ever in Bangladesh").
+ * Ainangon, domain ainangon.com …"; same-day follow-up: "এরপরে যে
+ * প্রজেক্ট টা দেখাবে সেটা হচ্ছে Shamlai | সামলাই, Domain: Shamlai.app …
+ * পুরো প্রজেক্ট টা গভীরভাবে এনালাইসিস করে … ডিজাইন করতে পারো এবং লিখতে
+ * পারো" — with the note that Shamlai already has a dedicated page).
  *
  *   • DARK STAGE — the flagship showcase earns the premium navy surface:
  *     bg-navy-deep, data-header-theme="dark" (industries-hero language:
@@ -16,20 +18,26 @@ import { TrailArrow } from "./icons";
  *     pill). Sits between OurProcess (light) and WorkTogether (white),
  *     so the home rhythm stays light → dark → white.
  *   • THE CARD SYSTEM is a series, not a one-off: FLAGSHIP_PRODUCTS is
- *     data-driven and numbered (01 = Ainangon today; the next flagship
- *     slots in as 02 without touching the layout).
+ *     data-driven and numbered (01 = Ainangon, 02 = Shamlai; the next
+ *     flagship slots in as 03 without touching the layout).
  *   • COPY — polished from the client's brief ("সাজিয়ে লিখবে, আমার লেখায়
- *     অনেক ভুল থাকতে পারে") and grounded in the Ainangon/Ukil repos:
- *     every module line and corpus number (1,687 laws · 7,016 Supreme
- *     Court judgments · 48,514 sections) comes from the product's own
+ *     অনেক ভুল থাকতে পারে") and grounded in the product repos: Ainangon +
+ *     Ukil (1,687 laws · 7,016 Supreme Court judgments · 48,514 sections)
+ *     and Shamlai (offline-first Bangla POS — 20-action RBAC matrix, 100%
+ *     JSON export policy, zero external DB / paid SaaS, local-engine POS
+ *     parsing, outbox+idempotent offline sync with monthly recovery
+ *     drills). Every number and module line comes from each product's own
  *     documentation — §2.1.3 honest data only, nothing invented. The
- *     "first ever in Bangladesh" positioning is the client's directed
- *     claim for their own product.
- *   • LOGO — the client-provided wordmark (আইনাঙ্গন + scales), processed
- *     white-on-transparent (public/products/ainangon/ainangon-logo.png)
- *     so it sits directly on the navy card. Bengali glyph shapes are the
- *     product's real brand asset — NOT site text, so FONT_SYSTEM's
- *     one-family rule is unaffected (same precedent: shamlai-logo.png).
+ *     "Bangladesh's first" positioning is the client's directed claim.
+ *   • LINKS — Ainangon has no dedicated page here, so its pill goes to
+ *     the domain; Shamlai's primary pill routes to its dedicated
+ *     /products/shamlai page with a ghost shamlai.app ↗ beside it.
+ *   • LOGO — the client-provided wordmarks, white-on-transparent:
+ *     ainangon-logo.png (PIL luminance-alpha) and shamlai-wordmark.png
+ *     (already transparent, trimmed+resized; the products page's old
+ *     square shamlai-logo.png is untouched). Bengali glyph shapes are the
+ *     products' real brand assets — NOT site text, so FONT_SYSTEM's
+ *     one-family rule is unaffected.
  *   • MOTION — the WorkTogether reveal system verbatim: fade + rise,
  *     staggered, once in view, disabled under prefers-reduced-motion;
  *     transform/opacity only (§2.1.4).
@@ -65,8 +73,9 @@ type Flagship = {
   /** Corpus/evidence strip under the hairline. */
   stats: { value: string; label: string }[];
   evidence: string;
-  /** Live destination — always a real, reachable URL. */
-  href: string;
+  /** CTAs in order — the first renders as the solid-orange pill, any
+      later one as the industries ghost button; internal links use <Link>. */
+  links: { label: string; href: string; external: boolean }[];
   liveLabel: string;
   /** Structured data for the product (Person/Org-safe subset). */
   jsonLd: object;
@@ -108,7 +117,13 @@ const FLAGSHIP_PRODUCTS: Flagship[] = [
     ],
     evidence:
       "Every AI answer carries its citation — the exact law it relied on.",
-    href: "https://ainangon.com",
+    links: [
+      {
+        label: "Visit ainangon.com",
+        href: "https://ainangon.com",
+        external: true,
+      },
+    ],
     liveLabel: "Live in production",
     jsonLd: {
       "@context": "https://schema.org",
@@ -120,6 +135,59 @@ const FLAGSHIP_PRODUCTS: Flagship[] = [
       operatingSystem: "Web, Android, iOS (PWA)",
       description:
         "Bangladesh's first AI-driven chamber management system and Legal AI covering the full breadth of Bangladeshi law.",
+      author: { "@id": "https://intactic.tech/#organization" },
+    },
+  },
+  {
+    n: "02",
+    name: "Shamlai",
+    logo: "/products/shamlai/shamlai-wordmark.png",
+    logoW: 1400,
+    logoH: 444,
+    logoAlt: "Shamlai — the product wordmark in Bengali over an underline bar.",
+    positioning:
+      "The offline-first Bangla POS and credit ledger for Bangladesh's shops — AI that writes sales without internet, and a ledger that never gets lost.",
+    body: "Shamlai runs the whole shop — point-of-sale, the credit ledger (baki-r khata), inventory and P&L — entirely in Bangla, in taka and poisha, on the Dhaka clock. When the internet drops it keeps selling; when the network returns, the ledger heals itself.",
+    features: [
+      {
+        title: "POS that speaks Bangla",
+        body: "Ring up a sale by typing a Bangla sentence — parsed by a local AI engine that runs offline with zero cost and zero hallucination — or take the classic POS path.",
+      },
+      {
+        title: "The baki ledger, digitised",
+        body: "Per-customer credit and collection history with partial payments and SMS receipts — every due tracked to the last paisa.",
+      },
+      {
+        title: "Offline-first by design",
+        body: "Sales queue in an outbox and replay idempotently when the network returns — double-entry safe, proven by monthly recovery drills.",
+      },
+      {
+        title: "Inventory, expenses and P&L",
+        body: "Stock movements, restocks and low-stock alerts; profit-and-loss built from per-item cost snapshots, with revenue and profit trends.",
+      },
+    ],
+    stats: [
+      { value: "20", label: "Server-enforced RBAC actions" },
+      { value: "100%", label: "JSON data export, any plan" },
+      { value: "0", label: "External database or paid SaaS" },
+    ],
+    evidence:
+      "AI writes the sale — but the money math stays deterministic, checked in one atomic transaction.",
+    links: [
+      { label: "Explore Shamlai", href: "/products/shamlai", external: false },
+      { label: "shamlai.app ↗", href: "https://shamlai.app", external: true },
+    ],
+    liveLabel: "Live in production",
+    jsonLd: {
+      "@context": "https://schema.org",
+      "@type": "SoftwareApplication",
+      name: "Shamlai",
+      url: "https://shamlai.app",
+      applicationCategory: "BusinessApplication",
+      applicationSubCategory: "Point of sale and shop management",
+      operatingSystem: "Web (offline-capable)",
+      description:
+        "The offline-first Bangla POS and credit ledger for Bangladesh's small and medium shops.",
       author: { "@id": "https://intactic.tech/#organization" },
     },
   },
@@ -221,15 +289,38 @@ export function FlagshipProducts() {
                     {p.body}
                   </p>
 
-                  <a
-                    href={p.href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="bg-orange-brand mt-8 inline-flex items-center justify-center gap-3 rounded-full px-8 py-4 text-[16px] font-bold text-black transition-transform duration-200 hover:scale-[1.03] active:scale-[0.98]"
-                  >
-                    Visit {p.href.replace("https://", "")}
-                    <TrailArrow className="h-3 w-[24px]" />
-                  </a>
+                  {/* CTAs — first link is the solid-orange pill (external
+                      anchors open safely; internal ones route in-app),
+                      any later link is the industries ghost button */}
+                  <div className="mt-8 flex w-full flex-wrap items-center gap-3">
+                    {p.links.map((l, li) =>
+                      l.external ? (
+                        <a
+                          key={l.href}
+                          href={l.href}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className={
+                            li === 0
+                              ? "bg-orange-brand inline-flex items-center justify-center gap-3 rounded-full px-8 py-4 text-[16px] font-bold text-black transition-transform duration-200 hover:scale-[1.03] active:scale-[0.98]"
+                              : "inline-flex items-center justify-center gap-2.5 rounded-full border border-white/20 px-7 py-3.5 text-[15px] font-semibold text-white transition-colors duration-200 hover:border-white/50 hover:bg-white/[0.04]"
+                          }
+                        >
+                          {li === 0 && <TrailArrow className="h-3 w-[24px]" />}
+                          {l.label}
+                        </a>
+                      ) : (
+                        <Link
+                          key={l.href}
+                          href={l.href}
+                          className="bg-orange-brand inline-flex items-center justify-center gap-3 rounded-full px-8 py-4 text-[16px] font-bold text-black transition-transform duration-200 hover:scale-[1.03] active:scale-[0.98]"
+                        >
+                          {l.label}
+                          <TrailArrow className="h-3 w-[24px]" />
+                        </Link>
+                      ),
+                    )}
+                  </div>
                 </div>
 
                 {/* right rail — the capability rows + the corpus strip,
