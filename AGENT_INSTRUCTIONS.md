@@ -3376,6 +3376,27 @@ screenshots — hero (bare wordmark + stats strip), demo tablet AND
 desktop views (live app visible inside both hardware frames, switcher
 pill animates), capabilities, mobile 390 (ZERO horizontal overflow).
 
+PRODUCTION CONTENT PIPELINE (post-deploy): the live /products page
+rendered the STALE 2026-12-03 D1 seed row for `products_index`
+(Shamlai at 01, placeholder 02) — the DB row overrides code data by
+design (DB FIRST). Fixed through the designed pipeline, SiteControl:
+logged in at /admin/login (ADMIN_PASSWORD, documented in this log at
+line 1752 region), opened /admin/products/products_index and ran
+"Reset to code" (resetDocAction deletes the row; the page instantly
+falls back to the CODE data — which is now Ainangon 01 / Shamlai 02).
+The editor re-renders from code, so the client keeps full edit power.
+Live verified after the reset: slot order Ainangon→Shamlai (byte
+positions in the HTML), placeholders only at 03/04, new intro line
+present. The embed itself was verified ON PRODUCTION: the #live-demo
+iframe (same-origin /ainangon-live/app?preview=demo&theme=light)
+reaches readyState complete and renders the real demo dashboard
+inside the iPad chassis; the mount returns 200 on the clean path (the
+.html variant 307s to it — the embed points at the clean path).
+scripts/products-db.mjs (repo) is the ContentDoc row inspector used
+for the diagnosis; scripts/build-products-index.py (sandbox) prepared
+the alternate full-JSON edit, unused once Reset-to-code proved the
+cleaner path.
+
 **Files:** created `src/components/site/products/ainangon-data.ts`,
 `src/components/site/products/ainangon-page.tsx`,
 `src/app/products/ainangon/page.tsx`,
