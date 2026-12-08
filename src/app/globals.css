@@ -682,3 +682,29 @@ html.lenis body {
 }
 
 /* intactic v2 */
+
+/* ── Services section ("From strategy to scale & everything in
+   between.", 2026-12-08) — ambient depth over the absolute-black canvas.
+   The reference site's decorative background image re-imagined as pure
+   CSS light: a deep-violet bloom rising from the bottom center, a faint
+   warm glow at the right edge and a navy breath top-left — whisper-quiet
+   by design (§2.1.2 depth beats noise). Desktop only, like the
+   reference's; phones keep the flat pure black. No assets copied. */
+.services-bg {
+  background:
+    radial-gradient(
+      min(46%, 640px) min(34%, 460px) at 50% 114%,
+      rgba(72, 68, 160, 0.22),
+      transparent 70%
+    ),
+    radial-gradient(
+      min(26%, 360px) min(20%, 280px) at 92% 58%,
+      rgba(255, 122, 41, 0.08),
+      transparent 70%
+    ),
+    radial-gradient(
+      min(38%, 520px) min(30%, 400px) at 4% 6%,
+      rgba(25, 32, 109, 0.15),
+      transparent 70%
+    );
+}

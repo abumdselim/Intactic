@@ -2736,3 +2736,89 @@ every surface, footer logo 48/56 exact, cue right/white/bigger ≥640 and
 centered/orange <640, industries one-page intact ≥1200, work-together
 img 1344x768, 0px horizontal overflow, ZERO console/page errors.
 tsc (examples/ scaffold noise only) + eslint + next build green.
+
+## Work log 68 — SERVICES section: the "From strategy to scale & everything
+in between." replica (client request, 2026-12-08)
+
+Client directive (Bengali): build musemind.com's "From strategy to scale &
+everything in between." section 99–100% same-to-same in BOTH views, on
+absolute black, directly ABOVE "Personalized for every industry" — with
+modern professional IN-HOUSE icons replacing the reference's artwork, and
+the card content copied verbatim ("আমরা ঠিক একই কাজ করি"). Delivery order
+(client, same day): section-by-section for corporate grade — Design's 8
+services first, Development and Artificial Intelligence to be iterated
+deeply next, in that order.
+
+**What shipped** (`src/components/site/services.tsx` +
+`services-icons.tsx`, mounted in page.tsx between Capabilities and
+Industries; `id="services"` activates every previously-dormant anchor —
+nav "Services", footer "Services", the Capabilities "Explore our
+services" CTA):
+
+- **Shell** — the reference's structure measured from the live site (DOM
+  probes at 1440/390) and rebuilt 1:1: display H2 → category rail
+  (phones: horizontal scroller, h-41px, 10%-white active chip + gradient
+  hairline · md+: vertical column, 48px icons, hairline separators,
+  active tab grows a description lead + roll-arrow »→) → TWO balanced
+  service columns (4+4 / 3+3). Geometry probed against the reference:
+  H2 877px wide / exactly 2 lines / 60px@1440 bold; rail 306px; active
+  tab 306×93; columns 381px with 86px gap; rows ~84px; title 21px→28px
+  (1.46vw cap); lead 12px→16px.
+- **Canvas** — absolute black #000 on every view (client's explicit word;
+  the reference itself is #000 mobile / #010101 desktop). Desktop gains
+  a whisper ambient depth layer (`.services-bg` in globals.css — the
+  reference's decorative background re-imagined as pure CSS light: violet
+  bloom bottom-center, warm right edge, navy top-left; no assets copied).
+  Phones stay flat black (the reference's mobile is flat too).
+- **Rows** — white 500-weight names, hairline separators (white/16, never
+  the first row); on hover (pointer) / focus (keyboard) / tap-open
+  (phones): the name takes the reference's five-stop gradient + 600
+  weight, the description reveals, and the service glyph rotates 15°
+  while scaling ×1.2 on the house butter curve (0.6s
+  cubic-bezier(0.22,1,0.36,1)) — the reference's open state exactly
+  (rotate 15deg / scale 1.2 probed live).
+- **Iconography (client directive)** — the reference's artwork
+  thumbnails replaced by 25 NEW house icons in services-icons.tsx
+  (3 category glyphs + 22 service glyphs; 24-grid, 1.6 stroke, round
+  caps, one filled pixel accent — §2.1.6 language, zero lucide imports):
+  stylus-nib Design, bracket Development, neural-cluster AI; UI/UX
+  wireframe, brand gem, layered product, browser+pointer, mobile UI,
+  SaaS chart, creative pencil, refresh orbit; mobile-dev, globe, iOS app
+  grid, stacked Flutter panels, terminal, Webflow flow-nodes, Shopify
+  bag, ecommerce cart; AI sparkle, rocket, target+satellite, pipeline,
+  plug, enterprise towers. White on black — the "modern professional"
+  the client asked for. `RollArrow` (»→) redrawn in house stroke language
+  for the active tab + Learn-more pill.
+- **Content** — copied verbatim from the reference per the client's
+  explicit directive (this supersedes the "no copied Musemind content"
+  rule for THIS section only — recorded here deliberately). Rows link to
+  /contact until dedicated service pages exist (the pre-detail-page
+  pattern from logs 44/45).
+- **Interaction** — desktop: hover/focus opens rows, click navigates
+  (reference behavior). Phones: first tap opens the row (description +
+  the reference's white Learn-more pill — 37px/rounded-48 + black roll
+  arrow + 14px label), taps thereafter navigate to /contact; probed
+  live (lead 130px open, pill 152×37 rgb(255,255,255), rotate 15deg,
+  scale 1.2, navigation verified).
+- **The gradient exception, scoped** — the reference's five-stop
+  gradient (title + active underline) lives ONLY in this section as the
+  client's same-to-same directive; every other section keeps the
+  one-orange rule from log 62. Deliberate, documented, reversible.
+- **Typography** — all ladder steps: H2 700 display, tab labels 400→600
+  active, titles 500→600 open, leads 400 white/60-80 (FONT_SYSTEM §6
+  note added in the same commit).
+
+**NOT pushed** — standing rule (client's explicit go required for push/
+PR/deploy). Development and AI tabs are fully wired with the same
+template and content and await their dedicated client iteration passes
+(Design first, then Development, then AI — the client's stated order).
+
+**Verified (agent-browser, live DOM):** tab switching works on all three
+categories (8/8/6 rows, keyed re-mount with staggered rise); zero
+horizontal overflow at 320/360/390/640/768/1024/1280/1440/1920; the
+header pill inverts to WHITE over the black canvas (ink layer opacity 0 /
+white layer opacity 1 — probed); the header mega-menu anchor /#services
+now resolves; zero console/page errors; `tsc --noEmit` clean (examples/
+noise only), eslint 0 errors on the new files, `next build` green.
+Screenshots: download/screenshots/services/ (desktop-1440, mobile-390,
+mobile-390-open).

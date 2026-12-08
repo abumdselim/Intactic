@@ -1,6 +1,7 @@
 import { Header } from "@/components/site/header";
 import { Hero } from "@/components/site/hero";
 import { Capabilities } from "@/components/site/capabilities";
+import { Services } from "@/components/site/services";
 import { Industries } from "@/components/site/industries";
 import { WorkTogether } from "@/components/site/work-together";
 import { FAQ } from "@/components/site/faq";
@@ -20,6 +21,7 @@ export default async function Home() {
       <main className="flex-1">
         <Hero />
         <Capabilities />
+        <Services />
         <Industries items={industries} />
         <WorkTogether />
         <FAQ />

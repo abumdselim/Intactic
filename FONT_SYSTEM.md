@@ -306,3 +306,12 @@ FAMILY: --font-pjs (one variable woff2, self-hosted, preloaded, latin)
 *Plus Jakarta Sans — Tokotype, 2020. Variable weights 200–800. The site
 uses 400–800 per the ladder above. If the brand ever changes its typeface,
 this entire file is rewritten — not patched.*
+
+### Services section (2026-12-08, work log 68 — the reference-site replica):
+the display H2 rides a replica ramp `text-[28px] md:text-[min(80px,4.17vw)]`
+bold 700 (display step 4) with max-w-877px — measured from the reference's
+own geometry (2 lines at every md+ width, probed); category tab labels
+400 → 600 when active (chip step); service titles 500 → 600 in the open
+state; descriptions/tab leads 400 at white/60–80; the Learn-more pill
+label 14px/600. No new weights — the replica's sizes are geometry, not a
+new type role.
