@@ -2698,3 +2698,41 @@ viewport height exactly, last copy block bottom ≤ viewport bottom, 8 cells,
 exactly like the client's reference image at every height. tsc clean (only
 the pre-existing examples/websocket scaffold errors), eslint clean, next
 build green.
+
+## Work log 67 — panel at the pill's own size · Tech Stack retired · bigger footer logo · right/white hero cue · brighter work-together cast (client request, 2026-12-08)
+
+Four client asks, four commits (1f267f3 → 68e84ad):
+
+1. **Mega panel = the pill's own size + Tech Stack retired** — the panel
+   card used to sit ~24px inside the pill's edges on each side (the
+   panel's own inner px duplicated the pill wrapper's padding). The
+   wrapper now carries px-4/lg:px-6 and the inner is the pill's bare
+   max-w-[1400px] → card == pill box, edges align <1.5px at every
+   viewport. Tech Stack deleted from NAV_LINKS (single source of truth:
+   PC row, drawer, aggregate Menu panel all lose it in one stroke; its
+   MENU_PARENT_ICONS row removed).
+2. **Footer logo bigger — and the REAL bug fixed**: the Logo component's
+   default ladder (h-[20px]/sm:h-[22px]/md:h-6/lg:h-7, built for the
+   header pill) beat any partial override at sm/lg — the footer mark
+   rendered 22/28px no matter what. Footer now passes h-12 w-auto
+   sm:h-12 md:h-14 lg:h-14 (48px phone / 56px md+). RULE: any Logo size
+   override MUST cover every breakpoint the default ladder touches.
+3. **Hero fold cue PC restyle** — flush right (sm:items-end, edge-gap 0),
+   bigger (32/36px), bolder (stroke 2.6→3.4 via .hero-fold-cue in
+   globals.css — CSS beats the SVG presentation attribute), WHITE.
+   Phones keep the centered orange 22px glyph.
+4. **Work-together cast regenerated** — same 1344x768 frame, Bengali
+   team, bright naturally-smiling vibrant faces, casual-but-impeccably-
+   neat dress (pressed shirts / fitted polos / tidy kurtas). WebP q84
+   102KB; CLS contract untouched; alt text updated. Candidate review
+   rejected an East-Asian-leaning render.
+
+AUDIT (client: "পিল ডিজাইন সহ সকল ডীজাইন একদম বাগ-ফ্রি এবং সকল ডীভাইসে
+সমান ভাবে খুবই প্রফেশনালি রেস্পন্সিভনেস নিশ্চিত করা হয়েছে কিনা যাচাই"):
+full-site probe — home at 320/390/640/768/1024/1100/1200/1280/1366/1440/
+1920 + /products /contact /about /industries/edtech /products/shamlai at
+390/768/1440 = 26 combos: panel==pill everywhere, Tech Stack absent on
+every surface, footer logo 48/56 exact, cue right/white/bigger ≥640 and
+centered/orange <640, industries one-page intact ≥1200, work-together
+img 1344x768, 0px horizontal overflow, ZERO console/page errors.
+tsc (examples/ scaffold noise only) + eslint + next build green.
