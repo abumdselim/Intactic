@@ -509,6 +509,18 @@
   transform: translateX(4px);
 }
 
+/* ── Hero fold cue — the PC chevron draws BOLDER (client request,
+   2026-12-08: "আরো বড় এবং বোল্ড হয়ে, কালার থাকবে সাদা" — PC view:
+   flush right, bigger, bolder, white): the glyph's stroke widens from
+   the icon's own 2.6 to 3.4 from the 640px device split. CSS wins over
+   the SVG's presentation attribute; phones keep the original 2.6
+   glyph exactly. ── */
+@media (min-width: 640px) {
+  .hero-fold-cue path {
+    stroke-width: 3.4;
+  }
+}
+
 /* ── Hero trust marquee (client request, 2026-12-08: the 4.9 rating is
    retired for an auto-scrolling ticker of trust points, right-to-left)
    ────────────────────────────────────────────────────────────────────
