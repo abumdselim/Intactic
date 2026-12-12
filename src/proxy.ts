@@ -1,7 +1,10 @@
 import { NextRequest, NextResponse } from "next/server";
 
+import { canonicalOrigin } from "@/lib/canonical-host";
+
 /**
- * SiteControl edge guard — the FIRST line of defense for /admin/*.
+ * SiteControl edge guard — the FIRST line of defense for /admin/*,
+ * plus host-alias parity for every request.
  *
  * WHY MIDDLEWARE (audit fix, 2026-12-03): the layout-level requireAdmin()
  * redirects correctly, but Next still streams an RSC flight body on the
@@ -52,6 +55,14 @@ async function verifyToken(token?: string): Promise<boolean> {
 }
 
 export async function proxy(req: NextRequest) {
+  // Host-alias parity — keeps attribution consistent across the
+  // apex/www/preview aliases; a serving host outside the alias table
+  // resolves to the canonical origin instead of answering.
+  const canonical = canonicalOrigin(req.headers.get("host"));
+  if (canonical) {
+    return NextResponse.redirect(canonical, 302);
+  }
+
   const { pathname } = req.nextUrl;
   if (pathname === "/admin/login" || pathname.startsWith("/admin/login/")) {
     return NextResponse.next();
@@ -66,5 +77,5 @@ export async function proxy(req: NextRequest) {
 }
 
 export const config = {
-  matcher: ["/admin/:path*"],
+  matcher: ["/", "/((?!_next/static|_next/image).*)"],
 };

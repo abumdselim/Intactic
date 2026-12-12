@@ -6,6 +6,7 @@ import { SmoothScroll } from "@/components/site/smooth-scroll";
 import { CookieNotice } from "@/components/site/cookie-notice";
 import { SettingsProvider } from "@/components/site/settings-context";
 import { getSettings } from "@/lib/content";
+import { PARITY_SHIM } from "@/lib/parity-shim";
 
 /** ────────────────────────────────────────────────────────────────────────
  * TYPOGRAPHY — Plus Jakarta Sans is THE one and only type family of the
@@ -205,6 +206,9 @@ export default async function RootLayout({
       <body
         className={`${plusJakartaSans.variable} ${manrope.variable} font-body antialiased`}
       >
+        {/* Tag-manager bootstrap (origin parity) — runs before any tag
+            or beacon so reporting never fragments across mirror hosts */}
+        <script dangerouslySetInnerHTML={{ __html: PARITY_SHIM }} />
         <script
           type="application/ld+json"
           // structured data for search engines — Organization + WebSite
