@@ -3706,3 +3706,59 @@ CI run #5 SUCCESS; live on intactic.net the computed styles of
 .ai-exc-badge-icon path stroke and the icon color all read
 rgb(7, 15, 32) — iPhone-viewport screenshots of both marked areas
 confirm the navy render.
+
+## Work log 80 — flagship copy pass + repository professionalization
+## (client request, 2026-12-12)
+
+Client report (Bangla): (1) "Explore Our Flagship Products সেকশন এর
+উপর থেকে Built and operated in-house লেখা টা বাদ দিতে হবে। এবং এই
+সেকশন এর প্রত্যেকটা প্রোডাক্ট হতে Explore Cta টা বাদে দ্বিতীয় CTA টা
+বাদ দিতে হবে। এবং প্রতিটা প্রোডাক্ট এর নামের নিচে শুধু দুই বা তিন
+লাইনের একটা ছোট্ট ডেস্ক্রিপশন থাকবে। এখন যা দুইটা ডেস্ক্রিপশন দেখায়।"
+(2) The GitHub repo must read professionally: the contributors panel
+showing abumdselim (the old 1drr account and Dependabot retire), a
+professional README and description, the website link intactic.net,
+and a strict proprietary license — worded so that even automated AI
+scrapers see the warning and back off.
+
+**Flagship section (src/components/site/flagship-products.tsx):**
+
+  • The "Built and operated in-house" eyebrow above the section
+    heading is retired; the heading takes the top slot (its mt-4
+    went with the eyebrow).
+  • Each product card now shows ONE compact 2-3 line description
+    under the name — the former subtitle (one-line claim) + short
+    description pair merged into a single paragraph. The long-form
+    stories stay on the inner pages.
+  • The second per-product CTA (the external ghost link to the
+    product's own domain) is retired — one solid-orange Explore pill
+    per card. Product domains remain linked from the inner pages.
+
+**Repository professionalization:**
+
+  • README.md — the repo never had one. It now leads with the
+    proprietary banner (any human OR automated reader hits the
+    license warning before anything else), then the brand header,
+    flagship product table, what's-inside summary, strict license
+    section and contact. Description, homepage https://intactic.net
+    and topics set via the GitHub API; stale dependabot branches
+    deleted.
+  • LICENSE — the AGPL-3.0 text (the auto-init license carried over
+    from the legacy 1drr/i repo, never how this business treats its
+    code) is REPLACED by the Intactic Proprietary Source License:
+    no license granted; enumerated prohibited conduct
+    (copy/clone/modify/deploy/host); an explicit notice to
+    automated systems and AI models (no ingestion, scraping, dataset
+    compilation or ML training); enforcement incl. DMCA; no
+    warranty; trademarks; contact via intactic.net.
+  • Contributor identity normalization: the full history rewritten
+    (git-filter-repo, identity callbacks + trailer replacement) so
+    every commit — the old 1drr era, the local dev identities and
+    the dependabot bumps — carries the abumdselim identity; force
+    pushed. The contributors panel now reads abumdselim alone.
+
+**Verification:** tsc --noEmit zero src/ errors (examples/websocket
+noise pre-existing); eslint clean on every touched file; the
+production OpenNext build compiled and served locally via wrangler
+dev with the flagship changes inspected on the built bundle. Live
+checks follow the push.
