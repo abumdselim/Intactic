@@ -62,3 +62,6 @@ __pycache__/
 /download/
 /upload/
 /.zscripts/dev.pid
+
+# stray prisma-local sqlite (real file is db/custom.db)
+prisma/db/
