@@ -3879,3 +3879,17 @@ canvas (bright, real-office-world, no cinematic grade), no layout
 breakage, stacking order intact (mobile: heading → photo → copy; the
 process photo's warm wood tone matches the reference's own tabletop
 photo). Live intactic.net verification recorded below after deploy.
+
+**Work log 82 — live verification (intactic.net, post-deploy
+CI run success, head a564b2d):** direct asset URLs —
+/images/ai-excellence-team.webp 200, /images/our-process-team.webp
+200, the retired /images/ai-excellence-robot.webp 404 (gone from the
+edge, as it must be). Live screenshots of both sections at 1440×900
+and 390×844, VLM-verified: the AI Excellence slot carries the two-
+engineers + analytics-dashboard photo (no humanoid robot anywhere on
+the page), the Our Process slot carries the overhead sprint-planning
+tabletop (wireframe notebook, kanban laptop, sticky notes, coffee);
+both render complete at the correct aspect with no distortion at
+either breakpoint, and both sections read corporate-grade professional
+with the photos sitting naturally on the light canvas. Only overlay
+seen in shots: the standard cookie-consent banner — not a defect.
