@@ -4402,3 +4402,48 @@ seo: rows.
 sandbox has no production admin password). First production request
 after deploy exercises it; the failure mode is the code default, so a
 D1 hiccup cannot break <head>.
+
+## Work log 93 — admin password rotation + the secret-list incident it exposed
+
+**Trigger:** client (phase 5): "পরের ফেজের কাজ শুরু করবে, Pass change
+হবে" with the new password supplied in chat.
+
+**Mechanism (plaintext never touches git):** the new password was set
+as a GitHub Actions repo secret via the API (libsodium sealed box,
+scripts/set_gh_secret.py, value read from stdin); a new reusable
+workflow_dispatch workflow (rotate-admin-password.yml) pipes the secret
+into `wrangler secret put ADMIN_PASSWORD --name intactic-site` using
+the CI Cloudflare token. Both repo secrets were DELETED after the
+rotation — nothing recoverable from the repo.
+
+**The incident (caught and fixed same hour):** the first rotation run
+"completed success" — but every successful login on production then
+returned 500 (wrong passwords still errored cleanly, which masked it
+for a moment). Root cause, confirmed with a read-only `wrangler secret
+list` diagnostic workflow: the rotation left the worker carrying ONLY
+ADMIN_PASSWORD — **SESSION_SECRET was gone**. loginAction's success
+path is the ONLY place that throws (the fail-closed signer from audit
+P1) — so the symptom was precisely "correct password → 500, wrong
+password → clean error". Public site, D1, and static assets were never
+affected (home/og-image/favicon all 200 throughout).
+
+**Remediation:** the rotation workflow now (re)writes BOTH secrets on
+every run — ADMIN_PASSWORD from ADMIN_PASSWORD_NEW, SESSION_SECRET from
+SESSION_SECRET_NEW — so a rotation can never leave the worker
+half-configured again. SESSION_SECRET was replaced with a fresh
+random 64-hex value; consequence: all previously issued admin sessions
+invalidated (by design; users log in again). diagnose-secrets.yml stays
+as a permanent read-only secret-name checker (values are never
+exposable).
+
+**Verified live (real logins against intactic.net):** new password →
+Sign in lands on /admin Dashboard, /admin/seo reachable in the same
+session (cookie works end-to-end); wrong password → clean "Wrong
+password" message; public site 200 throughout. Temp repo secrets
+deleted (204s).
+
+**Operational note for future rotations:** Actions → "Rotate admin
+password" → Run workflow, with ADMIN_PASSWORD_NEW (and SESSION_SECRET_NEW,
+if rotating it too) set as repo secrets beforehand and deleted after.
+Login is throttled (5 fails / 15 min → lock), so automated probes
+against production login must stay sparse.
