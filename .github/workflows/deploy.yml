@@ -13,6 +13,15 @@ on:
     branches: [main]
   workflow_dispatch:
 
+# One production deploy at a time (2026-12-12): dependency-bump batches
+# (dependabot PR merges) push to main in rapid succession — without this
+# group the runs would race and an older bundle could win the "last
+# deploy" race. Newer queued run CANCELS the older in-progress one, so
+# only the final commit's deploy ever completes.
+concurrency:
+  group: production-deploy
+  cancel-in-progress: true
+
 jobs:
   deploy:
     runs-on: ubuntu-latest
