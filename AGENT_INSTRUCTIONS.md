@@ -3762,3 +3762,51 @@ noise pre-existing); eslint clean on every touched file; the
 production OpenNext build compiled and served locally via wrangler
 dev with the flagship changes inspected on the built bundle. Live
 checks follow the push.
+
+## Work log 81 — Case Studies section invisible on PC after fast
+## wheel scrolling: reveal-line controller (client report,
+## 2026-12-12)
+
+Client report (Bangla): "pc ভিউতে এখনো Explore Our Flagship
+Products সেকশন এর নিচে Case Studies সেকশন টা দেখতে পাচ্ছিনা" — on
+desktop the home Case Studies section read as missing between the
+flagship section and "How we work together"; phones were unaffected.
+
+**Root cause (reproduced live, headless Chromium @1440×900):** the
+section's entrance animations were gated by framer-motion
+`whileInView` (`once: true`), i.e. IntersectionObserver. The site's
+Lenis wheel glide (PC-only; touch stays native) can move the viewport
+~1000px in a single frame on a fast wheel burst, hopping small
+elements from "fully below" to "fully above" the viewport without an
+intersection ever being observed. Measured live: one fast wheel burst
+(22×700px) left the h2, the lead, the see-all pill wrapper and the
+tab strip stuck at opacity 0 / y+24 FOREVER — a blank white band
+exactly where the section should be (the larger panel still fired).
+Scrolling back up through the section does recover the elements, but
+a user scanning downward never sees them — matching the report.
+
+**Fix (src/components/site/home-case-studies.tsx only):** the five
+entrance slots (h2, lead, pill, tabs-wrap, panel) now render with a
+self-managed reveal line instead of whileInView: a passive,
+rAF-throttled scroll/resize listener (plus one mount measure) flips
+each element to "show" the frame its top crosses its original
+whileInView margin (−80px h2/lead, −60px pill/tabs/panel) into the
+viewport — anything a fast glide jumped past (top already above the
+line) is backfilled shown the very next frame, so nothing can ever
+stick at opacity 0, including reloads with a restored deep scroll
+position. Same `reveal` variants, same per-slot custom delays, same
+EASE — the approved entrance look is byte-for-byte; the panel's
+key-remount-on-tab-switch behavior is preserved. Reduced-motion users
+short-circuit exactly as before (initial="show", no variants).
+
+**Untouched on purpose:** every other section still rides whileInView
+(the same theoretical skip exists site-wide, but only small header
+elements are vulnerable and only this section was reported — a
+site-wide hardening pass stays on offer, not silently done).
+
+**Verification:** tsc --noEmit — zero src/ errors; eslint clean on the
+file. Live on intactic.net after deploy: fresh load + the same
+22×700px fast wheel burst → all five slots report opacity 1 and the
+"Case Studies" heading, lead, orange pill, logo tab strip and
+featured panel are all visible in screenshots (VLM-verified); slow
+scroll still plays the staggered entrance; iPhone viewport untouched.
