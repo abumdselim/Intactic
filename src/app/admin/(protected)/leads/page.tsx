@@ -35,9 +35,11 @@ export default async function AdminLeadsPage({
   const counts = await db.lead.groupBy({ by: ["status"], _count: true });
   const countOf = (s: string) =>
     counts.find((c) => c.status === s)?._count ?? 0;
-  const total = Object.values(countOf).length
-    ? counts.reduce((acc, c) => acc + c._count, 0)
-    : 0;
+  // (audit 2026-12-12) the old guard — Object.values(countOf).length —
+  // measured a FUNCTION (always empty) so the All tab showed 0 even when
+  // leads existed. Reduce with an init of 0 instead: correct when there
+  // are counts, correct on an empty inbox, never throws.
+  const total = counts.reduce((acc, c) => acc + c._count, 0);
 
   return (
     <div>

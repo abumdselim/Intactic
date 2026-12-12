@@ -4484,3 +4484,13 @@ details (no XSS surface). FIXED (2 real gaps + 1 polish) —
 RateLimit rows created and nothing stored; 6000-char details → 400;
 broken JSON → 400; valid submission → 200. tsc + eslint + prod build
 green. DB left clean (0 leads, 0 rate rows).
+
+**Audit addendum (live-pass finding):** the production Leads panel
+carried a REAL display bug the dev tests missed — the All tab showed 0
+while the list rendered leads. Root cause: `Object.values(countOf)`
+measures a FUNCTION (always an empty array) so `total` was hardwired to
+0. Fix: plain `counts.reduce((acc, c) => acc + c._count, 0)` — correct
+with counts, correct on an empty inbox, never throws. Verified in dev
+(probe lead → All=1/New=1). Live production had 1 real submission at
+audit time ("Healthcheck" probe-style lead, left untouched for the
+client to triage).
