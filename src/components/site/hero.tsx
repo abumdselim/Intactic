@@ -2,7 +2,7 @@
 
 import { Fragment, useEffect, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import { ChevronDownBold, TrailArrow } from "./icons";
+import { ChevronDownBold } from "./icons";
 
 /**
  * Hero background — brand-style flowing light ribbon.
@@ -298,8 +298,13 @@ function RotatingHeadline() {
  *  Corporate polish pass (client request, 2026-12-08): same approved
  *  pill geometry, but the hover swaps the generic scale-up for the
  *  house's refined motion language — a quiet 3px lift on the butter
- *  curve + the TrailArrow nudge (the footer "Start a conversation"
- *  pattern). Shadow-free, as everywhere on the site.
+ *  curve (the footer "Start a conversation" pattern). Shadow-free,
+ *  as everywhere on the site.
+ *
+ *  2026-12-12 (client request, marked screenshot): the TrailArrow that
+ *  rode INSIDE the pill is retired — hero CTAs are text-only now; the
+ *  quiet 3px hover lift stays. (The arrow elsewhere on the site —
+ *  footer, header, cards — is untouched; this is hero-only.)
  *
  *  `compact` — the MOBILE fold-row size (client request, 2026-12-08:
  *  the pair sits side by side just above the chevron). 2026-12-12
@@ -319,13 +324,6 @@ function TalkToUs({ compact = false }: { compact?: boolean }) {
           : "group inline-flex items-center gap-3 rounded-full border border-transparent bg-white px-6 py-3 text-sm font-semibold text-ink transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-[3px] focus-visible:ring-2 focus-visible:ring-white/80 focus-visible:ring-offset-2 focus-visible:ring-offset-navy-deep active:translate-y-0 sm:px-8 sm:py-4 sm:text-[15px]"
       }
     >
-      <TrailArrow
-        className={
-          compact
-            ? "h-2.5 w-5 min-[360px]:h-3 min-[360px]:w-6 text-ink transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-x-1"
-            : "text-ink transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-x-1"
-        }
-      />
       Talk to us
     </a>
   );
@@ -339,10 +337,14 @@ function TalkToUs({ compact = false }: { compact?: boolean }) {
  *  Corporate polish pass (client request, 2026-12-08): the gradient
  *  fill is retired in favor of the classic corporate primary/secondary
  *  pairing — a hairline WHITE/35 ghost that wipes SOLID WHITE
- *  left-to-right on hover while text + TrailArrow flip to the brand's
+ *  left-to-right on hover while the text flips to the brand's
  *  dark navy, the exact interaction system of the industry
  *  Explore-more pill (.hero-ghost-pill in globals.css owns ALL its
- *  transitions — no Tailwind transition utilities on this element). */
+ *  transitions — no Tailwind transition utilities on this element).
+ *
+ *  2026-12-12 (client request, marked screenshot — the arrow overlapped
+ *  the label on phones): the in-pill TrailArrow is retired here too,
+ *  matching Talk to us. Text-only pill, both compact and PC sizes. */
 function ExploreProducts({ compact = false }: { compact?: boolean }) {
   return (
     <a
@@ -353,9 +355,6 @@ function ExploreProducts({ compact = false }: { compact?: boolean }) {
           : "hero-ghost-pill group inline-flex items-center gap-3 rounded-full border border-white/40 bg-white/[0.04] px-6 py-3 text-sm font-semibold text-white focus-visible:ring-2 focus-visible:ring-white/80 focus-visible:ring-offset-2 focus-visible:ring-offset-navy-deep sm:px-8 sm:py-4 sm:text-[15px]"
       }
     >
-      <TrailArrow
-        className={compact ? "h-2.5 w-5 min-[360px]:h-3 min-[360px]:w-6" : undefined}
-      />
       Explore our products
     </a>
   );
