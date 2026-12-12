@@ -188,6 +188,58 @@ export async function getCaseStudy(slug: string) {
   return null;
 }
 
+/* ── Homepage sections ───────────────────────────────────────── */
+
+/**
+ * Per-section readers for the homepage (work log 90, audit P7). The
+ * contract mirrors every other reader — DB FIRST, CODE AS SAFETY NET —
+ * with ONE addition: a row saved with published=false means the admin
+ * HID the section, so the reader returns null and the homepage skips it
+ * entirely (fallback data exists but is deliberately not served).
+ */
+import { HERO_SECTION_DATA } from "@/components/site/home/hero-data";
+import { CAPABILITIES_SECTION_DATA } from "@/components/site/home/capabilities-data";
+import { SERVICES_SECTION_DATA } from "@/components/site/home/services-data";
+import { OUR_PROCESS_SECTION_DATA } from "@/components/site/home/our-process-data";
+import { AI_EXCELLENCE_SECTION_DATA } from "@/components/site/home/ai-excellence-data";
+import { FLAGSHIP_SECTION_DATA } from "@/components/site/home/flagship-products-data";
+import { HOME_CASES_SECTION_DATA } from "@/components/site/home/home-case-studies-data";
+import { WORK_TOGETHER_SECTION_DATA } from "@/components/site/home/work-together-data";
+import { FAQ_SECTION_DATA } from "@/components/site/home/faq-data";
+
+export const HOMEPAGE_SECTION_DEFAULTS: Record<string, unknown> = {
+  hero: HERO_SECTION_DATA,
+  capabilities: CAPABILITIES_SECTION_DATA,
+  services: SERVICES_SECTION_DATA,
+  "our-process": OUR_PROCESS_SECTION_DATA,
+  "ai-excellence": AI_EXCELLENCE_SECTION_DATA,
+  "flagship-products": FLAGSHIP_SECTION_DATA,
+  "home-case-studies": HOME_CASES_SECTION_DATA,
+  "work-together": WORK_TOGETHER_SECTION_DATA,
+  faq: FAQ_SECTION_DATA,
+};
+
+export async function getHomepageSection(
+  section: string
+): Promise<unknown | null> {
+  const fallback = HOMEPAGE_SECTION_DEFAULTS[section] ?? null;
+  const db = getDb();
+  try {
+    const row = await db.contentDoc.findUnique({
+      where: { key: `homepage:${section}` },
+    });
+    if (!row) return fallback; // no doc → code data
+    if (!row.published) return null; // hidden in the admin
+    try {
+      return JSON.parse(row.dataJson);
+    } catch {
+      return fallback; // corrupt row → code data, site stays up
+    }
+  } catch {
+    return fallback; // DB unreachable → code data, site stays up
+  }
+}
+
 /* ── Site settings ───────────────────────────────────────────── */
 
 export type SiteSettings = {

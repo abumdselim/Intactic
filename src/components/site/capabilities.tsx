@@ -1,7 +1,6 @@
 "use client";
 
 import { motion } from "framer-motion";
-import type { ComponentType } from "react";
 import {
   IconDesign,
   IconDiscover,
@@ -13,59 +12,20 @@ import {
   IconTeam,
   TrailArrow,
 } from "./icons";
+import {
+  CAPABILITIES_SECTION_DATA,
+  type CapabilitiesSectionData,
+} from "./home/capabilities-data";
 
-const CAPABILITIES: {
-  title: string;
-  body: string;
-  icon: ComponentType<{ className?: string }>;
-}[] = [
-  {
-    title: "Discover, strategize and validate.",
-    body: "Product thinking, user research and roadmaps that de-risk your investment before a single screen is designed.",
-    icon: IconDiscover,
-  },
-  {
-    title: "Design experiences users trust.",
-    body: "UX architecture, UI systems and brand-grade visual craft — validated with real users, not assumptions.",
-    icon: IconDesign,
-  },
-  {
-    title: "Engineer and ship production software.",
-    body: "Web platforms, SaaS products, mobile apps and APIs built with modern TypeScript stacks and clean architecture.",
-    icon: IconEngineer,
-  },
-  {
-    title: "Scale, optimize and support.",
-    body: "Performance tuning, cloud infrastructure, analytics and long-term product partnership after launch.",
-    icon: IconScale,
-  },
-];
-
-const STATS = [
-  {
-    value: "04",
-    label: "Live products in production",
-    note: "Fully functional and serving real users",
-    icon: IconLiveProduct,
-  },
-  {
-    value: "98%",
-    label: "Clients who return",
-    note: "Retention across every completed engagement",
-    icon: IconRetention,
-  },
-  {
-    value: "08",
-    label: "Industries in focus",
-    note: "Sectors we serve with dedicated playbooks",
-    icon: IconIndustries,
-  },
-  {
-    value: "100%",
-    label: "In-house team",
-    note: "Dedicated design & engineering, no outsourcing",
-    icon: IconTeam,
-  },
+/* Icons ride ALONGSIDE the editable data (work log 90, audit P7): the
+   JSON document (homepage:capabilities) carries text only; glyphs are
+   mapped back by index here, so render stays bit-identical. */
+const CAP_ICONS = [IconDiscover, IconDesign, IconEngineer, IconScale];
+const STAT_ICONS = [
+  IconLiveProduct,
+  IconRetention,
+  IconIndustries,
+  IconTeam,
 ];
 
 const reveal = {
@@ -238,7 +198,19 @@ function ProductMockup() {
   );
 }
 
-export function Capabilities() {
+export function Capabilities({
+  data = CAPABILITIES_SECTION_DATA,
+}: {
+  data?: CapabilitiesSectionData;
+} = {}) {
+  const CAPABILITIES = data.items.map((it, i) => ({
+    ...it,
+    icon: CAP_ICONS[i % CAP_ICONS.length],
+  }));
+  const STATS = data.stats.map((st, i) => ({
+    ...st,
+    icon: STAT_ICONS[i % STAT_ICONS.length],
+  }));
   return (
     <section
       id="capabilities"

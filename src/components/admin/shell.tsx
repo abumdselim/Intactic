@@ -6,6 +6,8 @@ import { usePathname } from "next/navigation";
 import {
   Building2,
   ExternalLink,
+  FileText,
+  Home,
   Inbox,
   LayoutDashboard,
   LogOut,
@@ -29,6 +31,9 @@ const NAV = [
   { href: "/admin/leads", label: "Leads", Icon: Inbox },
   { href: "/admin/industries", label: "Industries", Icon: Building2 },
   { href: "/admin/products", label: "Products", Icon: Package },
+  { href: "/admin/case-studies", label: "Case studies", Icon: FileText },
+  { href: "/admin/homepage", label: "Homepage", Icon: Home },
+  { href: "/admin/pages", label: "Pages", Icon: FileText },
   { href: "/admin/settings", label: "Settings", Icon: Settings2 },
 ];
 

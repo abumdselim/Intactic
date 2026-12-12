@@ -2,6 +2,7 @@ import Link from "next/link";
 import { ArrowRight, Building2, Inbox, Package } from "lucide-react";
 import { getDb } from "@/lib/db";
 import { getIndustries } from "@/lib/content";
+import { PRODUCT_ENTRIES } from "@/lib/admin-content";
 
 export const dynamic = "force-dynamic";
 
@@ -105,8 +106,8 @@ export default async function AdminDashboard() {
         />
         <StatCard
           label="Products"
-          value={1}
-          sub="Flagship + index page"
+          value={PRODUCT_ENTRIES.filter((e) => e.docKey !== "products_index").length}
+          sub="+ the overview page"
           href="/admin/products"
           Icon={Package}
         />

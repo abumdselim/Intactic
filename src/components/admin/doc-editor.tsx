@@ -385,11 +385,15 @@ export function DocEditor({
   title,
   previewHref,
   initialData,
+  helpNote,
 }: {
   docKey: string;
   title: string;
   previewHref?: string;
   initialData: Json;
+  /** Optional editor guidance (e.g. how the index doc's arrays map to
+      the public grid) — rendered under the title. */
+  helpNote?: string;
 }) {
   const [doc, setDoc] = useState<Json>(() => clone(initialData));
   const [saving, setSaving] = useState(false);
@@ -448,6 +452,11 @@ export function DocEditor({
           <h1 className="font-heading mt-0.5 truncate text-xl font-bold tracking-tight text-navy sm:text-2xl">
             {title}
           </h1>
+          {helpNote && (
+            <p className="mt-1.5 max-w-2xl text-[12.5px] leading-relaxed text-ink/55">
+              {helpNote}
+            </p>
+          )}
         </div>
         <div className="flex items-center gap-2">
           {previewHref && (

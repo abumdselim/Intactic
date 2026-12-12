@@ -1,6 +1,10 @@
 "use client";
 
 import { motion, useReducedMotion } from "framer-motion";
+import {
+  OUR_PROCESS_SECTION_DATA,
+  type ProcessStepData,
+} from "./home/our-process-data";
 
 /**
  * "Our Process: AI-Optimized, Transparent, Scalable" — a verbatim replica
@@ -71,48 +75,8 @@ const reveal = {
 };
 
 /** The four process steps — copy verbatim from the reference section. */
-const STEPS = [
-  {
-    no: "Step 1",
-    kicker: "AI-Powered Discovery Audit",
-    statement: "Zero-risk assessment, tailored roadmap",
-    bullets: [
-      "Free 60-min strategy session to analyze your tech stack",
-      "AI-driven scoping tool estimates time/cost savings",
-      "Receive a GDPR/ISO 27001-compliant project blueprint",
-    ],
-  },
-  {
-    no: "Step 2",
-    kicker: "Hybrid Team Onboarding",
-    statement: "Right talent + AI tools from day one",
-    bullets: [
-      "Match with vetted engineers",
-      "AI-augmented sprint planning for 30% faster kickoff",
-      "Dedicated PM + automated progress dashboards",
-    ],
-  },
-  {
-    no: "Step 3",
-    kicker: "Build with AI Guardrails",
-    statement: "Code, test, deploy—smarter",
-    bullets: [
-      "AI pair-programming assistants (70% faster dev)",
-      "Self-healing test suites (99.9% reliability)",
-      "Real-time compliance checks (ISO 27001 baked in)",
-    ],
-  },
-  {
-    no: "Step 4",
-    kicker: "Scale with Confidence",
-    statement: "Your growth, automated",
-    bullets: [
-      "AI-optimized cloud deployment",
-      "Continuous performance monitoring + predictive scaling",
-      "90-day post-launch support with AI-driven analytics",
-    ],
-  },
-] as const;
+/* Step text lives in the editable JSON (homepage:our-process, work
+   log 90, audit P7); glyphs map back by index here. */
 
 /* ── Step icons — the reference's own 48-grid glyphs, inlined verbatim
    (48 viewBox, 2.5 stroke, #4992C1) at the reference's exact rendered
@@ -310,7 +274,7 @@ function StepCard({
   index,
   reduce,
 }: {
-  step: (typeof STEPS)[number];
+  step: ProcessStepData;
   index: number;
   reduce: boolean | null;
 }) {
@@ -346,7 +310,12 @@ function StepCard({
   );
 }
 
-export function OurProcess() {
+export function OurProcess({
+  data = OUR_PROCESS_SECTION_DATA,
+}: {
+  data?: { steps: ProcessStepData[] };
+} = {}) {
+  const STEPS = data.steps;
   const reduce = useReducedMotion();
 
   return (

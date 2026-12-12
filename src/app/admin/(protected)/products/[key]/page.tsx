@@ -1,13 +1,18 @@
 import { notFound } from "next/navigation";
 import { DocEditor } from "@/components/admin/doc-editor";
-import { getShamlai, getProductsIndex } from "@/lib/content";
+import { findProductEntry } from "@/lib/admin-content";
 
 export const dynamic = "force-dynamic";
 
 /**
- * Product document editor — one route serves both live documents:
+ * Product document editor — one registry-driven route serves ALL product
+ * documents (work log 90, audit P4):
  *   /admin/products/shamlai         → the flagship's deep page data
+ *   /admin/products/ainangon        → Ainangon
+ *   /admin/products/pdfingpro       → Pdfing Pro
+ *   /admin/products/pharmasys       → Pharmasys
  *   /admin/products/products_index  → the /products overview data
+ * The reader is DB-first/code-fallback, exactly like the public page.
  */
 export default async function AdminProductEditPage({
   params,
@@ -15,29 +20,16 @@ export default async function AdminProductEditPage({
   params: Promise<{ key: string }>;
 }) {
   const { key } = await params;
+  const entry = findProductEntry(key);
+  if (!entry) notFound();
 
-  if (key === "shamlai") {
-    const data = await getShamlai();
-    const name = (data as { name?: string }).name ?? "Shamlai";
-    return (
-      <DocEditor
-        docKey="product:shamlai"
-        title={name}
-        previewHref="/products/shamlai"
-        initialData={data}
-      />
-    );
-  }
-  if (key === "products_index") {
-    const data = await getProductsIndex();
-    return (
-      <DocEditor
-        docKey="products_index"
-        title="Products overview"
-        previewHref="/products"
-        initialData={data}
-      />
-    );
-  }
-  notFound();
+  const data = await entry.reader();
+  return (
+    <DocEditor
+      docKey={entry.docKey}
+      title={entry.title}
+      previewHref={entry.publicPath}
+      initialData={data}
+    />
+  );
 }

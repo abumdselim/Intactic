@@ -1,6 +1,10 @@
 "use client";
 
 import { motion, useReducedMotion } from "framer-motion";
+import {
+  AI_EXCELLENCE_SECTION_DATA,
+  type AiExcellenceSectionData,
+} from "./home/ai-excellence-data";
 
 /**
  * "AI-Driven Development Excellence" — a verbatim replica of
@@ -71,33 +75,9 @@ const reveal = {
 };
 
 /** The four metric groups — copy verbatim from the reference section. */
-const STATS = [
-  {
-    value: "70%",
-    label: "/ Faster Development",
-    title: "Intelligent Coding",
-    text: "AI-powered code synthesis and auto-completion reduce manual effort while maintaining enterprise-grade standards.",
-  },
-  {
-    value: "99.9%",
-    label: "/ Defect-Free Releases",
-    title: "Bulletproof QA",
-    text: "Self-learning test suites detect bugs early, with automated fixes for flawless deployments.",
-  },
-  {
-    value: "40%",
-    label: "/ Higher Efficiency",
-    title: "Peak Performance",
-    text: "ML algorithms optimize resource allocation, predict scaling needs, and eliminate bottlenecks in real-time.",
-  },
-  {
-    value: "90%",
-    label: "/ Faster Deployments",
-    title: "Zero-Downtime DevOps",
-    text: "AI-driven CI/CD pipelines automate rollbacks and canary releases for seamless updates.",
-  },
-] as const;
-
+/* Stat-card text lives in the editable JSON (homepage:ai-excellence,
+   work log 90, audit P7) — the reference-calibration and badge icons
+   in this file are untouched. */
 /* ── Badge icons — house-drawn line icons in the reference's language
    (48 viewBox, 2.5 round stroke). 2026-12-12: stroke rides
    currentColor — .ai-exc-badge-icon paints both badges in the brand
@@ -189,7 +169,12 @@ function IconMedal() {
   );
 }
 
-export function AIExcellence() {
+export function AIExcellence({
+  data = AI_EXCELLENCE_SECTION_DATA,
+}: {
+  data?: AiExcellenceSectionData;
+} = {}) {
+  const STATS = data.stats;
   const reduce = useReducedMotion();
 
   return (

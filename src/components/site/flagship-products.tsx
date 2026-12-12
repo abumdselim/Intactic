@@ -1,6 +1,10 @@
 "use client";
 
 import { motion, useReducedMotion } from "framer-motion";
+import {
+  FLAGSHIP_SECTION_DATA,
+  type FlagshipItemData,
+} from "./home/flagship-products-data";
 import Link from "next/link";
 import {
   ArrowLeftRight,
@@ -128,194 +132,49 @@ type Flagship = {
   jsonLd: object;
 };
 
-const FLAGSHIP_PRODUCTS: Flagship[] = [
-  {
-    n: "01",
-    name: "Ainangon",
-    description:
-      "Bangladesh's first AI-driven chamber management system and Legal AI — one digital command centre for the country's chambers and courts.",
-    logo: "/products/ainangon/ainangon-logo.png",
-    logoW: 1400,
-    logoH: 284,
-    logoAlt: "Ainangon — the product wordmark in Bengali beside a scales-of-justice icon.",
-    points: [
-      {
-        icon: Gavel,
-        text: "Chamber management with live cause lists and hearing countdowns",
-      },
-      {
-        icon: Scale,
-        text: "AI judgment synthesizer — ratio decidendi from any judgment PDF",
-      },
-      {
-        icon: Calculator,
-        text: "Statute-true calculators — Court Fees, Limitation, Penal Code",
-      },
-      {
-        icon: BookOpen,
-        text: "The complete law library of Bangladesh, in Bangla and English",
-      },
-    ],
-    links: [
-      {
-        label: "Explore Ainangon",
-        href: "/products/ainangon",
-        external: false,
-      },
-    ],
-    jsonLd: {
-      "@context": "https://schema.org",
-      "@type": "SoftwareApplication",
-      name: "Ainangon",
-      url: "https://ainangon.com",
-      applicationCategory: "BusinessApplication",
-      applicationSubCategory: "Legal practice management",
-      operatingSystem: "Web, Android, iOS (PWA)",
-      description:
-        "Bangladesh's first AI-driven chamber management system and Legal AI covering the full breadth of Bangladeshi law.",
-      author: { "@id": "https://intactic.net/#organization" },
-    },
-  },
-  {
-    n: "02",
-    name: "Shamlai",
-    description:
-      "The offline-first Bangla POS and credit ledger for Bangladesh's shops — the whole shop in Bangla, and it keeps selling when the internet drops.",
-    logo: "/products/shamlai/shamlai-wordmark.png",
-    logoW: 1400,
-    logoH: 444,
-    logoAlt: "Shamlai — the product wordmark in Bengali over an underline bar.",
-    points: [
-      {
-        icon: ScanBarcode,
-        text: "Bangla-sentence POS that writes sales offline — zero hallucination",
-      },
-      {
-        icon: HandCoins,
-        text: "Baki-r khata digitised — dues, collections and SMS receipts",
-      },
-      {
-        icon: WifiOff,
-        text: "Offline-first sync — the ledger heals itself on reconnect",
-      },
-      {
-        icon: PackageSearch,
-        text: "Inventory and P&L — low-stock alerts and profit trends",
-      },
-    ],
-    links: [
-      { label: "Explore Shamlai", href: "/products/shamlai", external: false },
-    ],
-    jsonLd: {
-      "@context": "https://schema.org",
-      "@type": "SoftwareApplication",
-      name: "Shamlai",
-      url: "https://shamlai.app",
-      applicationCategory: "BusinessApplication",
-      applicationSubCategory: "Point of sale and shop management",
-      operatingSystem: "Web (offline-capable)",
-      description:
-        "The offline-first Bangla POS and credit ledger for Bangladesh's small and medium shops.",
-      author: { "@id": "https://intactic.net/#organization" },
-    },
-  },
-  {
-    n: "03",
-    name: "Pdfing Pro",
-    description:
-      "The privacy-focused PDF suite — 109 free tools that run in your browser, so your files never leave your device.",
-    logo: "/products/pdfingpro/pdfingpro-logo.png",
-    logoW: 1400,
-    logoH: 297,
-    logoAlt: "Pdfing Pro — the product wordmark in white.",
-    points: [
-      {
-        icon: Lock,
-        text: "Local-first processing — your files never leave your device",
-      },
-      {
-        icon: Layers,
-        text: "109 free tools — merge, split, convert, compress, sign, redact",
-      },
-      {
-        icon: ScanText,
-        text: "In-browser OCR, QR tools and batch workflows for whole folders",
-      },
-      {
-        icon: Smartphone,
-        text: "Installable PWA and desktop app — works offline, no account needed",
-      },
-    ],
-    links: [
-      {
-        label: "Explore Pdfing Pro",
-        href: "/products/pdfingpro",
-        external: false,
-      },
-    ],
-    jsonLd: {
-      "@context": "https://schema.org",
-      "@type": "SoftwareApplication",
-      name: "Pdfing Pro",
-      url: "https://pdfingpro.intactic.net",
-      applicationCategory: "UtilitiesApplication",
-      applicationSubCategory: "PDF tools",
-      operatingSystem: "Web (offline-capable), Windows, macOS, Linux (Electron)",
-      description:
-        "The privacy-focused PDF suite — 109 free tools that process documents locally in the browser so files never leave the device.",
-      author: { "@id": "https://intactic.net/#organization" },
-    },
-  },
-  {
-    n: "04",
-    name: "Pharmasys",
-    description:
-      "The AI-driven, offline-first pharmacy ERP with a 25,929-medicine DGDA-verified database — from the counter POS to the regulatory shield.",
-    logo: "/products/pharmasys/pharmasys-logo.png",
-    logoW: 1400,
-    logoH: 230,
-    logoAlt: "Pharmasys — the product wordmark in white with a pulse-heart icon.",
-    points: [
-      {
-        icon: Pill,
-        text: "25,929-medicine Bangladeshi database with DGDA DAR verification",
-      },
-      {
-        icon: ShieldCheck,
-        text: "Prescription sentinel — instant antibiotic & narcotics alerts",
-      },
-      {
-        icon: ArrowLeftRight,
-        text: "1-click generic alternatives and price-saver finder",
-      },
-      {
-        icon: WifiOff,
-        text: "Offline-first — the counter never waits for the internet",
-      },
-    ],
-    links: [
-      {
-        label: "Explore Pharmasys",
-        href: "/products/pharmasys",
-        external: false,
-      },
-    ],
-    jsonLd: {
-      "@context": "https://schema.org",
-      "@type": "SoftwareApplication",
-      name: "Pharmasys",
-      url: "https://pharmasys.app",
-      applicationCategory: "BusinessApplication",
-      applicationSubCategory: "Pharmacy management and ERP",
-      operatingSystem: "Web (offline-capable), Windows, macOS, Linux",
-      description:
-        "The AI-driven, offline-first pharmacy management system with a 25,929-medicine Bangladeshi database and DGDA regulatory shield.",
-      author: { "@id": "https://intactic.net/#organization" },
-    },
-  },
+/* Point glyphs ride ALONGSIDE the editable JSON (homepage:flagship-products,
+   work log 90, audit P7): the document carries text + logo strings only;
+   Lucide icons map back per product order + point index. Structured data
+   (jsonLd) stays code-built from the same fields. */
+const POINT_ICONS: LucideIcon[][] = [
+  [Gavel, Scale, Calculator, BookOpen], // 01 Ainangon
+  [ScanBarcode, HandCoins, WifiOff, PackageSearch], // 02 Shamlai
+  [Lock, Layers, ScanText, Smartphone], // 03 Pdfing Pro
+  [Pill, ShieldCheck, ArrowLeftRight, WifiOff], // 04 Pharmasys
 ];
 
-export function FlagshipProducts() {
+function buildFlagship(item: FlagshipItemData, i: number): Flagship {
+  const icons = POINT_ICONS[i % POINT_ICONS.length];
+  return {
+    n: item.n,
+    name: item.name,
+    description: item.description,
+    logo: item.logo,
+    logoW: item.logoW,
+    logoH: item.logoH,
+    logoAlt: item.logoAlt,
+    points: item.points.map((pt, j) => ({
+      icon: icons[j % icons.length],
+      text: pt.text,
+    })),
+    links: item.links,
+    jsonLd: {
+      "@context": "https://schema.org",
+      "@type": "SoftwareApplication",
+      name: item.name,
+      url: `https://intactic.net${item.links[0]?.href ?? ""}`,
+      applicationCategory: "BusinessApplication",
+      description: item.description,
+      author: { "@id": "https://intactic.net/#organization" },
+    },
+  };
+}
+export function FlagshipProducts({
+  data = FLAGSHIP_SECTION_DATA,
+}: {
+  data?: { products: FlagshipItemData[] };
+} = {}) {
+  const FLAGSHIP_PRODUCTS: Flagship[] = data.products.map(buildFlagship);
   const reduce = useReducedMotion();
 
   return (

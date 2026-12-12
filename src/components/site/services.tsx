@@ -1,6 +1,10 @@
 "use client";
 
 import { useState } from "react";
+import {
+  SERVICES_SECTION_DATA,
+  type ServiceCategoryData,
+} from "./home/services-data";
 import type { ComponentType, MouseEvent } from "react";
 import { motion, useReducedMotion } from "framer-motion";
 import { cn } from "@/lib/utils";
@@ -100,164 +104,22 @@ type Category = {
   services: Service[];
 };
 
-const CATEGORIES: Category[] = [
-  {
-    key: "design",
-    label: "Design",
-    lead: "Strategy-led design that turns ideas into usable digital products.",
-    tabIcon: IconServiceDesign,
-    services: [
-      {
-        title: "UI/UX Design",
-        body: "Intuitive interfaces shaped around real users and business goals.",
-        href: "/contact",
-        icon: IconUiUx,
-      },
-      {
-        title: "Brand Design",
-        body: "Distinct brand systems built to stay consistent across channels.",
-        href: "/contact",
-        icon: IconBrand,
-      },
-      {
-        title: "Digital Product Design",
-        body: "End-to-end product design from discovery through validation.",
-        href: "/contact",
-        icon: IconProduct,
-      },
-      {
-        title: "Website Design",
-        body: "Conversion-focused websites built around user needs and goals.",
-        href: "/contact",
-        icon: IconWeb,
-      },
-      {
-        title: "Mobile App UI UX Design",
-        body: "Mobile experiences designed for clarity, speed, and daily use.",
-        href: "/contact",
-        icon: IconMobileUi,
-      },
-      {
-        title: "SaaS UI UX Design",
-        body: "Scalable SaaS experiences that simplify complex product workflows.",
-        href: "/contact",
-        icon: IconSaas,
-      },
-      {
-        title: "Creative Graphics Design",
-        body: "Visual assets that keep campaigns clear, cohesive, and on-brand.",
-        href: "/contact",
-        icon: IconGraphics,
-      },
-      {
-        title: "Website Redesign",
-        body: "Modernize dated websites with stronger UX, visuals, and flows.",
-        href: "/contact",
-        icon: IconRedesign,
-      },
-    ],
-  },
-  {
-    key: "development",
-    label: "Development",
-    lead: "Engineering that turns product strategy into scalable software.",
-    tabIcon: IconServiceDev,
-    services: [
-      {
-        title: "Mobile App Development",
-        body: "Reliable mobile apps built for performance, growth, and scale.",
-        href: "/contact",
-        icon: IconMobileDev,
-      },
-      {
-        title: "Web Development",
-        body: "Fast, scalable web experiences built for modern businesses.",
-        href: "/contact",
-        icon: IconWebDev,
-      },
-      {
-        title: "iOS App Development",
-        body: "Native iOS apps optimized for Apple devices and user standards.",
-        href: "/contact",
-        icon: IconIosDev,
-      },
-      {
-        title: "Flutter App Development",
-        body: "Cross-platform apps with consistent performance across devices.",
-        href: "/contact",
-        icon: IconFlutter,
-      },
-      {
-        title: "Software Development",
-        body: "Custom software engineered around your workflows and goals.",
-        href: "/contact",
-        icon: IconSoftware,
-      },
-      {
-        title: "Webflow Development",
-        body: "Responsive Webflow builds that are flexible and easy to manage.",
-        href: "/contact",
-        icon: IconWebflow,
-      },
-      {
-        title: "Shopify Development",
-        body: "High-converting Shopify stores built for smooth buying journeys.",
-        href: "/contact",
-        icon: IconShopify,
-      },
-      {
-        title: "Ecommerce Development",
-        body: "Scalable online stores designed for seamless shopping flows.",
-        href: "/contact",
-        icon: IconEcommerce,
-      },
-    ],
-  },
-  {
-    key: "ai",
-    label: "Artificial Intelligence",
-    lead: "Practical AI solutions built around real business use cases.",
-    tabIcon: IconServiceAI,
-    services: [
-      {
-        title: "Artificial Intelligence",
-        body: "Intelligent solutions that improve experiences, automate tasks, and drive business value.",
-        href: "/contact",
-        icon: IconAi,
-      },
-      {
-        title: "AI Product Development",
-        body: "Take AI products from first idea to a launched, usable product.",
-        href: "/contact",
-        icon: IconAiProduct,
-      },
-      {
-        title: "AI Strategy Consulting",
-        body: "Identify high-value AI opportunities and build actionable roadmaps for adoption.",
-        href: "/contact",
-        icon: IconAiStrategy,
-      },
-      {
-        title: "AI Workflow Automation",
-        body: "Connect your tools so routine work runs itself, end to end.",
-        href: "/contact",
-        icon: IconAiWorkflow,
-      },
-      {
-        title: "AI Integration",
-        body: "Embed AI into existing products and systems to improve functionality and efficiency.",
-        href: "/contact",
-        icon: IconAiIntegration,
-      },
-      {
-        title: "Enterprise AI",
-        body: "Scalable AI solutions that streamline complex operations and support business growth.",
-        href: "/contact",
-        icon: IconEnterpriseAi,
-      },
-    ],
-  },
-];
+/* Icons ride ALONGSIDE the editable JSON (homepage:services, work log 90,
+   audit P7): the document carries text only; glyphs map back per
+   category key + index. Editable extra services reuse the first glyph. */
+type IconCmp = ComponentType<{ className?: string }>;
+
+const TAB_ICONS: Record<string, IconCmp> = {
+  design: IconServiceDesign,
+  development: IconServiceDev,
+  ai: IconServiceAI,
+};
+const SERVICE_ICONS: Record<string, IconCmp[]> = {
+  design: [IconUiUx, IconBrand, IconProduct, IconWeb, IconMobileUi, IconSaas, IconGraphics, IconRedesign],
+  development: [IconMobileDev, IconWebDev, IconIosDev, IconFlutter, IconSoftware, IconWebflow, IconShopify, IconEcommerce],
+  ai: [IconAi, IconAiProduct, IconAiStrategy, IconAiWorkflow, IconAiIntegration, IconEnterpriseAi],
+};
+
 
 const blockReveal = {
   hidden: { opacity: 0, y: 24 },
@@ -274,7 +136,19 @@ function columnsOf(services: Service[]): Service[][] {
   return [services.slice(0, half), services.slice(half)];
 }
 
-export function Services() {
+export function Services({
+  data = SERVICES_SECTION_DATA,
+}: {
+  data?: { categories: ServiceCategoryData[] };
+} = {}) {
+  const CATEGORIES: Category[] = data.categories.map((cat) => ({
+    ...cat,
+    tabIcon: TAB_ICONS[cat.key] ?? TAB_ICONS.design,
+    services: cat.services.map((sv, i) => {
+      const icons = SERVICE_ICONS[cat.key] ?? SERVICE_ICONS.design;
+      return { ...sv, icon: icons[i % icons.length] };
+    }),
+  }));
   const reduce = useReducedMotion();
   const [active, setActive] = useState("design");
   const [openRow, setOpenRow] = useState<string | null>(null);

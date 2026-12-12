@@ -119,6 +119,115 @@ export async function logoutAction() {
 }
 
 /**
+ * Create a NEW case study (audit P5): a slug+title from the manager
+ * form becomes a ContentDoc "case_study:<slug>" seeded with a blank
+ * template shaped like a real case study — then the editor opens.
+ */
+export async function createCaseStudyAction(slug: string, title: string) {
+  const db = getDb();
+  await assertAdmin();
+  const cleanSlug = String(slug ?? "")
+    .trim()
+    .toLowerCase();
+  if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(cleanSlug) || cleanSlug.length > 60) {
+    throw new Error(
+      "Invalid slug — lowercase letters, numbers and hyphens only."
+    );
+  }
+  const cleanTitle = String(title ?? "").trim();
+  if (!cleanTitle) throw new Error("A title is required.");
+  const key = `case_study:${cleanSlug}`;
+  const existing = await db.contentDoc.findUnique({ where: { key } });
+  if (existing) throw new Error("A case study with this slug already exists.");
+  const { blankLike, CASE_STUDY_TEMPLATE_SOURCE } =
+    await import("@/lib/admin-content");
+  const template = blankLike(
+    CASE_STUDY_TEMPLATE_SOURCE
+  ) as Record<string, unknown>;
+  // seed the obvious identity fields so the editor opens pre-titled
+  if (template.meta && typeof template.meta === "object") {
+    (template.meta as Record<string, unknown>).title =
+      `${cleanTitle} — Case study`;
+    (template.meta as Record<string, unknown>).description = "";
+  }
+  for (const k of ["name", "title", "client"]) {
+    if (k in template) template[k] = cleanTitle;
+  }
+  await db.contentDoc.create({
+    data: { key, dataJson: JSON.stringify(template), published: false },
+  });
+  LIVE();
+  redirect(`/admin/case-studies/${cleanSlug}`);
+}
+
+/**
+ * Delete an admin-created case study (no code counterpart exists, so
+ * removing the row removes the page from the site).
+ */
+export async function deleteCaseStudyAction(slug: string) {
+  const db = getDb();
+  await assertAdmin();
+  const cleanSlug = String(slug ?? "").trim().toLowerCase();
+  if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(cleanSlug)) {
+    throw new Error("Invalid slug.");
+  }
+  await db.contentDoc.delete({ where: { key: `case_study:${cleanSlug}` } });
+  LIVE();
+  return { ok: true };
+}
+
+/**
+ * Create a NEW industry (audit P6): slug+title → ContentDoc
+ * "industry:<slug>" seeded with a blank Industry template. Starts
+ * unpublished — it appears on the public site once the admin fills it
+ * in and flips the publish switch.
+ */
+export async function createIndustryDocAction(slug: string, name: string) {
+  const db = getDb();
+  await assertAdmin();
+  const cleanSlug = String(slug ?? "")
+    .trim()
+    .toLowerCase();
+  if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(cleanSlug) || cleanSlug.length > 60) {
+    throw new Error(
+      "Invalid slug — lowercase letters, numbers and hyphens only."
+    );
+  }
+  const cleanName = String(name ?? "").trim();
+  if (!cleanName) throw new Error("A name is required.");
+  const key = `industry:${cleanSlug}`;
+  const existing = await db.contentDoc.findUnique({ where: { key } });
+  if (existing) throw new Error("An industry with this slug already exists.");
+  const { blankLike } = await import("@/lib/admin-content");
+  const { INDUSTRIES } = await import("@/components/site/industries/data");
+  const template = blankLike(INDUSTRIES[0]) as Record<string, unknown>;
+  if ("name" in template) template.name = cleanName;
+  if ("slug" in template) template.slug = cleanSlug;
+  await db.contentDoc.create({
+    data: { key, dataJson: JSON.stringify(template), published: false },
+  });
+  LIVE();
+  redirect(`/admin/industries/${cleanSlug}`);
+}
+
+/**
+ * Delete an admin-created industry (audit P6) — no code counterpart,
+ * so the row IS the page. Confirm text in the manager warns the page
+ * leaves the site.
+ */
+export async function deleteIndustryDocAction(slug: string) {
+  const db = getDb();
+  await assertAdmin();
+  const cleanSlug = String(slug ?? "").trim().toLowerCase();
+  if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(cleanSlug)) {
+    throw new Error("Invalid slug.");
+  }
+  await db.contentDoc.delete({ where: { key: `industry:${cleanSlug}` } });
+  LIVE();
+  return { ok: true };
+}
+
+/**
  * "Sign out everywhere" (audit P1): bumps the session epoch so every
  * previously issued cookie (all devices) stops verifying, then keeps
  * the actor signed in on THIS device with a fresh epoch-signed token.

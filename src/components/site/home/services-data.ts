@@ -1,0 +1,151 @@
+/**
+ * Services section data (work log 90, audit P7) — extracted verbatim
+ * from services.tsx for homepage:services. Tab/service icons stay in
+ * the component (mapped by category key + index); pure JSON-safe here.
+ */
+export type ServiceItem = { title: string; body: string; href: string };
+
+export type ServiceCategoryData = {
+  key: string;
+  label: string;
+  lead: string;
+  services: ServiceItem[];
+};
+
+export type ServicesSectionData = { categories: ServiceCategoryData[] };
+
+export const SERVICES_SECTION_DATA: ServicesSectionData = {
+  categories: [
+    {
+      key: "design",
+      label: "Design",
+      lead: "Strategy-led design that turns ideas into usable digital products.",
+      services: [
+        {
+          title: "UI/UX Design",
+          body: "Intuitive interfaces shaped around real users and business goals.",
+          href: "/contact",
+        },
+        {
+          title: "Brand Design",
+          body: "Distinct brand systems built to stay consistent across channels.",
+          href: "/contact",
+        },
+        {
+          title: "Digital Product Design",
+          body: "End-to-end product design from discovery through validation.",
+          href: "/contact",
+        },
+        {
+          title: "Website Design",
+          body: "Conversion-focused websites built around user needs and goals.",
+          href: "/contact",
+        },
+        {
+          title: "Mobile App UI UX Design",
+          body: "Mobile experiences designed for clarity, speed, and daily use.",
+          href: "/contact",
+        },
+        {
+          title: "SaaS UI UX Design",
+          body: "Scalable SaaS experiences that simplify complex product workflows.",
+          href: "/contact",
+        },
+        {
+          title: "Creative Graphics Design",
+          body: "Visual assets that keep campaigns clear, cohesive, and on-brand.",
+          href: "/contact",
+        },
+        {
+          title: "Website Redesign",
+          body: "Modernize dated websites with stronger UX, visuals, and flows.",
+          href: "/contact",
+        },
+      ],
+    },
+    {
+      key: "development",
+      label: "Development",
+      lead: "Engineering that turns product strategy into scalable software.",
+      services: [
+        {
+          title: "Mobile App Development",
+          body: "Reliable mobile apps built for performance, growth, and scale.",
+          href: "/contact",
+        },
+        {
+          title: "Web Development",
+          body: "Fast, scalable web experiences built for modern businesses.",
+          href: "/contact",
+        },
+        {
+          title: "iOS App Development",
+          body: "Native iOS apps optimized for Apple devices and user standards.",
+          href: "/contact",
+        },
+        {
+          title: "Flutter App Development",
+          body: "Cross-platform apps with consistent performance across devices.",
+          href: "/contact",
+        },
+        {
+          title: "Software Development",
+          body: "Custom software engineered around your workflows and goals.",
+          href: "/contact",
+        },
+        {
+          title: "Webflow Development",
+          body: "Responsive Webflow builds that are flexible and easy to manage.",
+          href: "/contact",
+        },
+        {
+          title: "Shopify Development",
+          body: "High-converting Shopify stores built for smooth buying journeys.",
+          href: "/contact",
+        },
+        {
+          title: "Ecommerce Development",
+          body: "Scalable online stores designed for seamless shopping flows.",
+          href: "/contact",
+        },
+      ],
+    },
+    {
+      key: "ai",
+      label: "Artificial Intelligence",
+      lead: "Practical AI solutions built around real business use cases.",
+      services: [
+        {
+          title: "Artificial Intelligence",
+          body: "Intelligent solutions that improve experiences, automate tasks, and drive business value.",
+          href: "/contact",
+        },
+        {
+          title: "AI Product Development",
+          body: "Take AI products from first idea to a launched, usable product.",
+          href: "/contact",
+        },
+        {
+          title: "AI Strategy Consulting",
+          body: "Identify high-value AI opportunities and build actionable roadmaps for adoption.",
+          href: "/contact",
+        },
+        {
+          title: "AI Workflow Automation",
+          body: "Connect your tools so routine work runs itself, end to end.",
+          href: "/contact",
+        },
+        {
+          title: "AI Integration",
+          body: "Embed AI into existing products and systems to improve functionality and efficiency.",
+          href: "/contact",
+        },
+        {
+          title: "Enterprise AI",
+          body: "Scalable AI solutions that streamline complex operations and support business growth.",
+          href: "/contact",
+        },
+      ],
+    },
+  ],
+};

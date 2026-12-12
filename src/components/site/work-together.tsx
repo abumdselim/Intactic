@@ -1,6 +1,10 @@
 "use client";
 
 import { motion, useReducedMotion } from "framer-motion";
+import {
+  WORK_TOGETHER_SECTION_DATA,
+  type WorkTogetherSectionData,
+} from "./home/work-together-data";
 
 /**
  * "How we work together" — the engagement-model section (client request,
@@ -62,30 +66,14 @@ const blockReveal = {
 /** The four steps — subject matter per the client's reference (clarify
  * needs → find the right people → help you get started → ongoing
  * collaboration), written in Intactic's own voice. */
-const STEPS = [
-  {
-    n: "01",
-    title: "We map what you need",
-    body: "Roles, skills, team shape, budget, start date and the way you like to run things — we ask the questions first, so the engagement starts from a picture both of us trust.",
-  },
-  {
-    n: "02",
-    title: "We bring the right people",
-    body: "We shortlist from the top 1% of our talent pool — or open a targeted hunt when your stack demands it. The final call on who joins your team is always yours.",
-  },
-  {
-    n: "03",
-    title: "We set you up for a strong start",
-    body: "Onboarding, tooling, access and rituals are ready before day one, so your new developer walks in with the same information, tools and meetings as the rest of your team.",
-  },
-  {
-    n: "04",
-    title: "We stay in it for the long run",
-    body: "You manage the work directly; we carry the employment, HR and local follow-up behind it — and the team scales up or down whenever the roadmap says so.",
-  },
-] as const;
-
-export function WorkTogether() {
+/* Step text lives in the editable JSON (homepage:work-together,
+   work log 90, audit P7). */
+export function WorkTogether({
+  data = WORK_TOGETHER_SECTION_DATA,
+}: {
+  data?: WorkTogetherSectionData;
+} = {}) {
+  const STEPS = data.steps;
   const reduce = useReducedMotion();
 
   return (

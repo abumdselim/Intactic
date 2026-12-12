@@ -4,6 +4,10 @@ import { useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { TrailArrow } from "./icons";
 import { cn } from "@/lib/utils";
+import {
+  FAQ_SECTION_DATA,
+  type FaqSectionData,
+} from "./home/faq-data";
 
 /**
  * "Frequently asked Questions" — brand-inspired (client request,
@@ -22,42 +26,14 @@ import { cn } from "@/lib/utils";
 
 const EASE = [0.32, 0.72, 0, 1] as const;
 
-const FAQS: { q: string; a: string }[] = [
-  {
-    q: "What does Intactic actually help businesses with?",
-    a: "End-to-end digital products. Strategy, UX/UI design, engineering and AI development work as one team — from first sketch through production, launch and long-term support.",
-  },
-  {
-    q: "Can you handle strategy, design and development under one roof?",
-    a: "Yes — that is the operating model. Discovery, experience design, engineering and scale-and-support run as one accountable team, so nothing gets lost between disciplines and every decision stays product-led.",
-  },
-  {
-    q: "Can you work with an existing product, or only build from scratch?",
-    a: "Both. We regularly audit existing platforms, redesign critical flows, harden architecture and ship new features on live codebases — with zero-disruption release plans.",
-  },
-  {
-    q: "What kinds of digital products does Intactic build?",
-    a: "Web platforms, SaaS products, mobile apps, internal tools and AI-powered features. The common thread: production-grade engineering behind interfaces users trust.",
-  },
-  {
-    q: "How does a project with Intactic usually start?",
-    a: "With a free discovery call. We listen to your goals, review what exists today and return a clear proposal — scope, timeline, budget — before any commitment is made.",
-  },
-  {
-    q: "How long does a typical engagement take?",
-    a: "A focused first release ships in about six weeks. Larger platforms run in steady two-week iterations, each one ending in working software you can put in front of users.",
-  },
-  {
-    q: "Can Intactic integrate AI into an existing product or workflow?",
-    a: "Yes. We ship AI features that reach production — not demos: model-backed workflows, data pipelines, copilots and automation, measured against real business outcomes.",
-  },
-  {
-    q: "Can you work alongside our in-house product or engineering team?",
-    a: "Yes — embedded or parallel, whichever fits. We plug into your process, review culture and tooling, and document as we go so the work outlives the engagement.",
-  },
-];
-
-export function FAQ() {
+/* Q&A text lives in the editable JSON (homepage:faq, work log 90,
+   audit P7). */
+export function FAQ({
+  data = FAQ_SECTION_DATA,
+}: {
+  data?: FaqSectionData;
+} = {}) {
+  const FAQS = data.faqs;
   const [open, setOpen] = useState<number | null>(0);
 
   return (

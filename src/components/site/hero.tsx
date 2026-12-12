@@ -3,6 +3,10 @@
 import { Fragment, useEffect, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { ChevronDownBold } from "./icons";
+import {
+  HERO_SECTION_DATA,
+  type HeroSectionData,
+} from "./home/hero-data";
 
 /**
  * Hero background — brand-style flowing light ribbon.
@@ -201,13 +205,6 @@ const fadeUp = {
  * <640 and exactly 2 lines ≥640, same as the original four; 31ch matches
  * the longest approved phrase, so the reserved footprint is identical.
  */
-const PHRASES = [
-  "Software, crafted end to end.",
-  "Design, led from first sketch.",
-  "Code, engineered to scale.",
-  "Products, shipped with care.",
-  "Partners, trusted from day one.",
-] as const;
 const PHRASE_HOLD_MS = 4000;
 
 /** Whole-phrase morph — the smooth professional swap (log 62). The
@@ -244,18 +241,18 @@ const phraseVariants = {
   },
 };
 
-function RotatingHeadline() {
+function RotatingHeadline({ phrases }: { phrases: string[] }) {
   const [index, setIndex] = useState(0);
 
   useEffect(() => {
     const id = setInterval(
-      () => setIndex((i) => (i + 1) % PHRASES.length),
+      () => setIndex((i) => (i + 1) % phrases.length),
       PHRASE_HOLD_MS
     );
     return () => clearInterval(id);
   }, []);
 
-  const phrase = PHRASES[index];
+  const phrase = phrases[index] ?? "";
 
   return (
     <h1
@@ -314,17 +311,25 @@ function RotatingHeadline() {
  *  the 350px row was tuned to), then px-3.5/py-3/13px from 360 and
  *  px-4/13.5px from 420 — the row re-scales with the viewport instead
  *  of one fixed size. The PC cluster never passes it — full size there. */
-function TalkToUs({ compact = false }: { compact?: boolean }) {
+function TalkToUs({
+  compact = false,
+  label,
+  href,
+}: {
+  compact?: boolean;
+  label: string;
+  href: string;
+}) {
   return (
     <a
-      href="/contact"
+      href={href}
       className={
         compact
           ? "group inline-flex items-center gap-1.5 rounded-full border border-transparent bg-white px-2.5 py-2.5 text-[12px] font-semibold text-ink transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-[3px] focus-visible:ring-2 focus-visible:ring-white/80 focus-visible:ring-offset-2 focus-visible:ring-offset-navy-deep active:translate-y-0 min-[360px]:px-3.5 min-[360px]:py-3 min-[360px]:text-[13px] min-[420px]:px-4 min-[420px]:text-[13.5px]"
           : "group inline-flex items-center gap-3 rounded-full border border-transparent bg-white px-6 py-3 text-sm font-semibold text-ink transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-[3px] focus-visible:ring-2 focus-visible:ring-white/80 focus-visible:ring-offset-2 focus-visible:ring-offset-navy-deep active:translate-y-0 sm:px-8 sm:py-4 sm:text-[15px]"
       }
     >
-      Talk to us
+      {label}
     </a>
   );
 }
@@ -345,17 +350,25 @@ function TalkToUs({ compact = false }: { compact?: boolean }) {
  *  2026-12-12 (client request, marked screenshot — the arrow overlapped
  *  the label on phones): the in-pill TrailArrow is retired here too,
  *  matching Talk to us. Text-only pill, both compact and PC sizes. */
-function ExploreProducts({ compact = false }: { compact?: boolean }) {
+function ExploreProducts({
+  compact = false,
+  label,
+  href,
+}: {
+  compact?: boolean;
+  label: string;
+  href: string;
+}) {
   return (
     <a
-      href="/products"
+      href={href}
       className={
         compact
           ? "hero-ghost-pill group inline-flex items-center gap-1.5 rounded-full border border-white/40 bg-white/[0.04] px-2.5 py-2.5 text-[12px] font-semibold text-white focus-visible:ring-2 focus-visible:ring-white/80 focus-visible:ring-offset-2 focus-visible:ring-offset-navy-deep min-[360px]:px-3.5 min-[360px]:py-3 min-[360px]:text-[13px] min-[420px]:px-4 min-[420px]:text-[13.5px]"
           : "hero-ghost-pill group inline-flex items-center gap-3 rounded-full border border-white/40 bg-white/[0.04] px-6 py-3 text-sm font-semibold text-white focus-visible:ring-2 focus-visible:ring-white/80 focus-visible:ring-offset-2 focus-visible:ring-offset-navy-deep sm:px-8 sm:py-4 sm:text-[15px]"
       }
     >
-      Explore our products
+      {label}
     </a>
   );
 }
@@ -365,7 +378,11 @@ function ExploreProducts({ compact = false }: { compact?: boolean }) {
  *  is removed from the hero. The CTAs stand alone under the headline;
  *  below them the fold bar (chevron cue) owns the bottom. */
 
-export function Hero() {
+export function Hero({
+  data = HERO_SECTION_DATA,
+}: {
+  data?: HeroSectionData;
+} = {}) {
   return (
     <section
       id="top"
@@ -383,7 +400,7 @@ export function Hero() {
             marquee that lived at the fold is RETIRED — the CTAs stand
             alone under the headline and the fold bar owns the bottom. */}
         <div className="my-auto flex -translate-y-6 flex-col md:translate-y-0">
-          <RotatingHeadline />
+          <RotatingHeadline phrases={data.phrases} />
 
           {/* PC cluster (client-marked, 2026-12): the CTA pair sits directly
               under the headline, left-aligned in the same column. PC-only
@@ -398,8 +415,11 @@ export function Hero() {
             custom={2}
             className="mt-10 hidden items-center gap-x-8 sm:flex"
           >
-            <TalkToUs />
-            <ExploreProducts />
+            <TalkToUs label={data.ctaPrimary.label} href={data.ctaPrimary.href} />
+            <ExploreProducts
+              label={data.ctaSecondary.label}
+              href={data.ctaSecondary.href}
+            />
           </motion.div>
 
           {/* CTA stack — RETIRED on phones (client-marked screenshot,
@@ -443,8 +463,12 @@ export function Hero() {
             custom={1}
             className="flex w-full flex-wrap items-center justify-center gap-x-2 gap-y-3 sm:hidden"
           >
-            <TalkToUs compact />
-            <ExploreProducts compact />
+            <TalkToUs compact label={data.ctaPrimary.label} href={data.ctaPrimary.href} />
+            <ExploreProducts
+              compact
+              label={data.ctaSecondary.label}
+              href={data.ctaSecondary.href}
+            />
           </motion.div>
           <a
             href="#capabilities"
