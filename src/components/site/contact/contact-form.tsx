@@ -53,7 +53,14 @@ const GROUP =
 
 const ORDER = ["name", "email", "service", "budget", "details"] as const;
 
-type Key = "name" | "company" | "email" | "service" | "budget" | "details";
+type Key =
+  | "name"
+  | "company"
+  | "email"
+  | "service"
+  | "budget"
+  | "details"
+  | "website";
 
 const errId = (k: Key) => `f-${k}-err`;
 
@@ -65,6 +72,7 @@ export function ContactForm() {
     service: "",
     budget: "",
     details: "",
+    website: "", // honeypot — humans never see or fill this
   });
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [sent, setSent] = useState(false);
@@ -135,6 +143,7 @@ export function ContactForm() {
           service: values.service,
           budget: values.budget,
           details: values.details.trim(),
+          website: values.website, // honeypot — API drops bot submissions
         }),
       });
     } catch {
@@ -217,6 +226,22 @@ export function ContactForm() {
       data-mailto={mailto}
       className="rounded-3xl border border-navy/10 bg-white/70 p-6 shadow-[0_18px_50px_-30px_rgba(12,22,44,0.18)] sm:p-8"
     >
+      {/*
+        Honeypot (work log 89, audit P2): bots autofill every named field;
+        humans never see this one. The API treats a filled "website" as a
+        bot and silently drops the submission. Kept out of the tab order
+        and a11y tree, inert for screen readers and keyboards alike.
+      */}
+      <input
+        type="text"
+        name="website"
+        value={values.website}
+        onChange={set("website")}
+        tabIndex={-1}
+        autoComplete="off"
+        aria-hidden="true"
+        className="pointer-events-none absolute left-[-9999px] h-0 w-0 opacity-0"
+      />
       <div className="grid gap-5 sm:grid-cols-2">
         {/* 01 — About you */}
         <p className="col-span-full">

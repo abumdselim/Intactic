@@ -4153,3 +4153,80 @@ frame (50ms watcher), URL changes correctly; reload → veil replays
 and clears again; zero console/page errors. (First probe run had a
 false positive: it clicked the header <a>, which is a full load —
 mid-nav "veil" there is the intro replaying by design.)
+
+## Work log 89 — SiteControl security hardening (audit P1+P2+P3)
+
+**Trigger:** client directive (2026-12-12): make the admin panel fully
+functional via the admin-panel-prompt-series; Phase 1 = security
+hardening (P1 auth, P2 contact spam, P3 mutation safety). The prompt
+series follows the 2026-12-12 audit; every claim in it was verified
+against the code before work started (all confirmed).
+
+**P1 — auth hardening (src/lib/admin-auth.ts + actions.ts + settings):**
+1. SESSION_SECRET is now FAIL-CLOSED in production (NODE_ENV=production
+   without the secret → explicit throw). Local dev keeps the fallback
+   with a one-time console warning. DEPLOY NOTE: the Worker secret
+   SESSION_SECRET already exists (set in work log 52-53 era) — no
+   manual step, but verify after deploy that /admin/login returns 200.
+2. Session cookie: secure: true whenever x-forwarded-proto is https
+   (Workers always TLS); local http dev unaffected.
+3. Login throttle — new Prisma model RateLimit (namespace+ip unique,
+   count, windowStart; ISO-8601 DATETIME per the D1 house rule).
+   Migration: prisma/migrations/d1_ratelimit.sql (idempotent, IF NOT
+   EXISTS) — apply on D1 with `wrangler d1 execute intactic-site
+   --remote --file prisma/migrations/d1_ratelimit.sql` BEFORE or right
+   after the next deploy. Local db/custom.db already has the table.
+   5 wrong passwords / 15 min → 15-min lock (loginThrottle /
+   recordLoginFailure / resetLoginAttempts in admin-auth.ts; IP from
+   cf-connecting-ip → x-forwarded-for → "unknown"). Throttle fails OPEN
+   on DB errors (never a lockout).
+4. "Sign out everywhere" — token now carries the session epoch
+   (admin.<exp>.<epoch>.<hmac>), matched against SiteSetting
+   "sessionEpoch"; signOutEverywhereAction bumps the epoch and re-mints
+   the actor's cookie. Legacy 2-part tokens fail the epoch check
+   cleanly → everyone re-logs once after this deploy. Button lives in
+   Settings → Sessions (settings-form.tsx) with a confirm dialog.
+
+**P2 — contact form spam protection (api/leads/route.ts + contact-form):**
+- 3 submissions / IP / 10 min → 429 {"ok":false,"error":"rate_limited"}
+  (same RateLimit table, namespace "leads"; fails open on DB errors).
+- Honeypot: hidden "website" field in the public form (tabIndex -1,
+  aria-hidden, off-screen, autocomplete off); a filled value → fake
+  200, nothing stored. Sent along in the form's fetch body.
+- Turnstile: server-side siteverify runs ONLY when both
+  TURNSTILE_SITE_KEY + TURNSTILE_SECRET Worker secrets exist
+  (TURNSTILE_SECRET alone → tokens required but no widget = broken, so
+  the pair must be set together; absent → feature fully off). The
+  public form does NOT render the widget yet — set the env pair only
+  after P14 wires it, or never (graceful contract).
+- Response contract unchanged (ok/error codes, no internals).
+
+**P3 — mutation safety polish (actions.ts) + scaffold cleanup:**
+- src/app/api/route.ts ("Hello, world!" scaffold) DELETED.
+- assertValidDocKey: ALLOWED_KEY_PREFIXES (industry:/product:/case_study:/
+  products_index/case_studies_index/homepage:/page:/seo:) + regex
+  ^[a-z0-9:_-]{1,80}$ — applied to saveDoc/toggle/reset. Future-ready for
+  P4-P11 namespaces.
+- saveDocAction: 512KB byte cap BEFORE JSON.parse + depth-6/width-500/
+  prototype-key shape check after.
+- resetDocAction: deleteMany → delete (key is unique) with a no-op
+  catch for already-gone rows.
+- setLeadStatusAction: status enum checked (new|read|replied|archived).
+- saveSettingsAction: key regex ^[a-zA-Z0-9_.:-]{1,64}$ + value length
+  cap (the epoch key "sessionEpoch" fits the pattern).
+
+**Verification (all real, dev server with test creds):**
+- Playwright login flow: 5 wrong tries → "Wrong password" each; 6th
+  attempt with the CORRECT password while locked → "Too many attempts.
+  Try again in 15 minutes." and still on /admin/login; a DIFFERENT IP
+  logs in fine (lock is per-IP).
+- Sign-out-everywhere: two logged-in browser contexts → bump from one →
+  the other bounces to /admin/login, the actor stays signed in (E3/E4).
+- Leads: 3 rapid curl POSTs → 200; 4th → 429 rate_limited; honeypot
+  submission → 200 but NOT in the Lead table (verified via sqlite).
+- Probe rows cleaned from db (Leads/RateLimit/sessionEpoch removed).
+- tsc --noEmit clean; eslint src clean; npm run build passing.
+- MANUAL STEPS AFTER DEPLOY: (1) wrangler d1 execute the
+  d1_ratelimit.sql on remote D1 (see §7); (2) confirm /admin/login 200
+  on intactic.net and that a real password log-in works (secret epoch
+  rollout: every existing session re-logs once).
