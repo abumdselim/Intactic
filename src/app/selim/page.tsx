@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { finalizeMetadata } from "@/lib/seo";
 import {
   OfficialPage,
   OfficialSection,
@@ -23,7 +24,7 @@ export const dynamic = "force-dynamic";
  * 05 industries, 100% in-house, Shamlai live — and invents nothing
  * about the founder (no years, no history, no fabricated quotes).
  */
-export const metadata: Metadata = {
+export const metadata: Metadata = finalizeMetadata({
   title: { absolute: "Abu Md. Selim — Founder of Intactic" },
   alternates: { canonical: "/selim" },
   description:
@@ -51,7 +52,7 @@ export const metadata: Metadata = {
       "The visionary lead behind the Intactic team — one accountable roof over strategy, design, engineering and AI.",
     images: ["/images/team/selim-portrait-og.png"],
   },
-};
+});
 
 /** JSON-LD — the Person node behind the page, wired to the Organization
     declared in layout.tsx. Only verifiable facts. */

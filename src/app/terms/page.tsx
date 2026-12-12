@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { finalizeMetadata } from "@/lib/seo";
 import { OfficialPage, OfficialSection } from "@/components/site/official/page-shell";
 import { CONTACT } from "@/components/site/header/nav-data";
 
@@ -6,12 +7,12 @@ import { CONTACT } from "@/components/site/header/nav-data";
     footer/contact settings follow the admin panel live. */
 export const dynamic = "force-dynamic";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = finalizeMetadata({
   title: "Terms & Conditions",
   alternates: { canonical: "/terms" },
   description:
     "The terms that govern the use of intactic.net and the basis on which Intactic Group takes on client work.",
-};
+});
 
 /** Terms & Conditions — plain-language corporate terms for the website
     and for engagements; no invented legal references. */

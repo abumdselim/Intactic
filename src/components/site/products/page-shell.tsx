@@ -335,14 +335,14 @@ function PortfolioSection({ page }: { page: ProductsPageData }) {
               <Link
                 key={p.index}
                 href={p.href!}
-                className="group relative flex flex-col overflow-hidden rounded-2xl border border-navy/10 bg-white/80 p-6 shadow-[0_18px_50px_-30px_rgba(12,22,44,0.18)] transition-transform duration-300 hover:-translate-y-1 md:p-7"
+                className="group relative flex flex-col overflow-hidden rounded-2xl border border-navy/10 bg-white/80 p-6 shadow-[0_18px_50px_-30px_rgba(12,22,44,0.18)] transition-transform duration-300 hover:-translate-y-1 lg:p-7"
               >
                 {card}
               </Link>
             ) : (
               <article
                 key={p.index}
-                className="group relative flex flex-col overflow-hidden rounded-2xl border border-navy/10 bg-white/80 p-6 shadow-[0_18px_50px_-30px_rgba(12,22,44,0.18)] transition-transform duration-300 hover:-translate-y-1 md:p-7"
+                className="group relative flex flex-col overflow-hidden rounded-2xl border border-navy/10 bg-white/80 p-6 shadow-[0_18px_50px_-30px_rgba(12,22,44,0.18)] transition-transform duration-300 hover:-translate-y-1 lg:p-7"
               >
                 {card}
               </article>
@@ -425,13 +425,13 @@ function ProofSection({ page }: { page: ProductsPageData }) {
           intro={page.proofIntro}
         />
 
-        <div className="mt-12 grid gap-5 sm:grid-cols-2 md:mt-16 md:grid-cols-4 md:gap-6">
+        <div className="mt-12 grid gap-5 sm:grid-cols-2 md:mt-16 lg:grid-cols-4 lg:gap-6">
           {page.proofs.map((c) => {
             const Icon = PROOF_ICONS[c.icon] ?? PixelGrid;
             return (
               <article
                 key={c.title}
-                className="flex flex-col rounded-2xl border border-navy/10 bg-white/80 p-6 shadow-[0_18px_50px_-30px_rgba(12,22,44,0.18)] transition-transform duration-300 hover:-translate-y-1 md:p-7"
+                className="flex flex-col rounded-2xl border border-navy/10 bg-white/80 p-6 shadow-[0_18px_50px_-30px_rgba(12,22,44,0.18)] transition-transform duration-300 hover:-translate-y-1 lg:p-7"
               >
                 <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-navy text-white">
                   <Icon className="h-6 w-6" />

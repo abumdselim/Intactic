@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import { JsonLd } from "@/components/site/json-ld";
+import { breadcrumbLd, finalizeMetadata } from "@/lib/seo";
 import { notFound } from "next/navigation";
 import { IndustryPage } from "@/components/site/industries/page-shell";
 import { getIndustry } from "@/lib/content";
@@ -29,7 +31,7 @@ export async function generateMetadata({
   const { slug } = await params;
   const industry = await getIndustry(slug);
   if (!industry) return {};
-  return {
+  return finalizeMetadata({
     title: industry.metaTitle,
     description: industry.metaDescription,
     alternates: { canonical: `/industries/${industry.slug}` },
@@ -50,7 +52,7 @@ export async function generateMetadata({
             },
       ],
     },
-  };
+  });
 }
 
 export default async function IndustryDetailPage({
@@ -61,5 +63,16 @@ export default async function IndustryDetailPage({
   const { slug } = await params;
   const industry = await getIndustry(slug);
   if (!industry) notFound();
-  return <IndustryPage industry={industry} />;
+  return (
+    <>
+      <JsonLd
+        data={breadcrumbLd([
+          { name: "Home", path: "/" },
+          { name: "Industries", path: "/#industries" },
+          { name: industry.name, path: `/industries/${industry.slug}` },
+        ])}
+      />
+      <IndustryPage industry={industry} />
+    </>
+  );
 }

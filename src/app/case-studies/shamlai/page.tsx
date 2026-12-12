@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import { JsonLd } from "@/components/site/json-ld";
+import { breadcrumbLd, finalizeMetadata } from "@/lib/seo";
 import { SHAMLAI_CASE } from "@/components/site/case-studies/data";
 import { CaseDetailPage } from "@/components/site/case-studies/case-detail-page";
 
@@ -6,7 +8,7 @@ import { CaseDetailPage } from "@/components/site/case-studies/case-detail-page"
 export const dynamic = "force-dynamic";
 
 export function generateMetadata(): Metadata {
-  return {
+  return finalizeMetadata({
     title: SHAMLAI_CASE.meta.title,
     description: SHAMLAI_CASE.meta.description,
     alternates: { canonical: "/case-studies/shamlai" },
@@ -17,9 +19,20 @@ export function generateMetadata(): Metadata {
         { url: SHAMLAI_CASE.heroImage.src, width: SHAMLAI_CASE.heroImage.width, height: SHAMLAI_CASE.heroImage.height },
       ],
     },
-  };
+  });
 }
 
 export default function ShamlaiCaseRoute() {
-  return <CaseDetailPage data={SHAMLAI_CASE} />;
+  return (
+    <>
+      <JsonLd
+        data={breadcrumbLd([
+          { name: "Home", path: "/" },
+          { name: "Case Studies", path: "/case-studies" },
+          { name: "Shamlai", path: "/case-studies/shamlai" },
+        ])}
+      />
+      <CaseDetailPage data={SHAMLAI_CASE} />
+    </>
+  );
 }

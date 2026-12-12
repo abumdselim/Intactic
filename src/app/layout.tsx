@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Plus_Jakarta_Sans, Manrope } from "next/font/google";
 import "./globals.css";
 import { Toaster } from "@/components/ui/toaster";
@@ -70,6 +70,10 @@ const manrope = Manrope({
  * ────────────────────────────────────────────────────────────────────────
  */
 export const SITE_URL = "https://intactic.net";
+
+/** theme-color — the mobile browser chrome paints in the brand navy
+ *  instead of a default white flash (SEO batch 2026-12-12). */
+export const viewport: Viewport = { themeColor: "#070f20" };
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),

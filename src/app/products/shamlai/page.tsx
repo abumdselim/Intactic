@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import { JsonLd } from "@/components/site/json-ld";
+import { breadcrumbLd, finalizeMetadata } from "@/lib/seo";
 import { ShamlaiProductPage } from "@/components/site/products/shamlai-page";
 import { getShamlai } from "@/lib/content";
 
@@ -11,7 +13,7 @@ export async function generateMetadata(): Promise<Metadata> {
   const description =
     p.meta?.description ??
     "Shamlai — AI-native shop management for Bangladeshi retail by Intactic.";
-  return {
+  return finalizeMetadata({
     title,
     description,
     alternates: { canonical: "/products/shamlai" },
@@ -20,10 +22,21 @@ export async function generateMetadata(): Promise<Metadata> {
       description,
       images: [{ url: "/products/shamlai/dashboard.jpg", width: 1280, height: 800 }],
     },
-  };
+  });
 }
 
 export default async function ShamlaiProductRoute() {
   const data = await getShamlai();
-  return <ShamlaiProductPage data={data} />;
+  return (
+    <>
+      <JsonLd
+        data={breadcrumbLd([
+          { name: "Home", path: "/" },
+          { name: "Products", path: "/products" },
+          { name: "Shamlai", path: "/products/shamlai" },
+        ])}
+      />
+      <ShamlaiProductPage data={data} />
+    </>
+  );
 }

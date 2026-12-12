@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { finalizeMetadata } from "@/lib/seo";
 import { Header } from "@/components/site/header";
 import { Footer } from "@/components/site/footer";
 import { ContactForm } from "@/components/site/contact/contact-form";
@@ -11,12 +12,12 @@ import { SETTINGS_DEFAULTS } from "@/lib/content";
     footer/contact settings follow the admin panel live. */
 export const dynamic = "force-dynamic";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = finalizeMetadata({
   title: "Contact — Start a project",
   alternates: { canonical: "/contact" },
   description:
     "Talk to Intactic about design, engineering and scaling your product. One team across time zones — reachable 10:00 AM to 12:00 AM GMT+6, every day.",
-};
+});
 
 /** Light link on the #d9eaf3 canvas — navy + underline, brand-orange hover
     decoration (orange TEXT measures low contrast on this surface, so it is

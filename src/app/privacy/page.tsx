@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { finalizeMetadata } from "@/lib/seo";
 import { OfficialPage, OfficialSection } from "@/components/site/official/page-shell";
 import { CONTACT } from "@/components/site/header/nav-data";
 
@@ -6,12 +7,12 @@ import { CONTACT } from "@/components/site/header/nav-data";
     footer/contact settings follow the admin panel live. */
 export const dynamic = "force-dynamic";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = finalizeMetadata({
   title: "Privacy Policy",
   alternates: { canonical: "/privacy" },
   description:
     "How Intactic handles the data you share through this website: the contact form, the cookie preference, and the principles we hold ourselves to.",
-};
+});
 
 /** Privacy Policy — describes exactly what this site actually does:
     a mailto-composed inquiry form and one localStorage cookie preference. */

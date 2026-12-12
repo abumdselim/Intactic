@@ -102,7 +102,7 @@ function ProductMockup() {
           </span>
         </div>
 
-        <div className="grid grid-cols-[180px_1fr]">
+        <div className="grid grid-cols-[minmax(64px,30%)_minmax(0,1fr)] xl:grid-cols-[180px_minmax(0,1fr)]">
           {/* sidebar */}
           <div className="space-y-1.5 border-r border-white/8 p-4">
             {["Overview", "Analytics", "Projects", "Automation", "Reports"].map(
@@ -124,9 +124,12 @@ function ProductMockup() {
             )}
           </div>
 
-          {/* main panel */}
-          <div className="space-y-4 p-5">
-            <div className="grid grid-cols-3 gap-3">
+          {/* main panel — min-w-0 + auto-fit columns: the 3-up stat cards
+              wrap to two rows in the narrow 2-col band instead of ever
+              clipping (smoothness batch, 2026-12-12); three-in-a-row at
+              desktop is pixel-identical to the previous fixed grid */}
+          <div className="min-w-0 space-y-4 p-5">
+            <div className="grid grid-cols-[repeat(auto-fit,minmax(88px,1fr))] gap-2.5 sm:gap-3">
               {[
                 { k: "Active users", v: "48,210", d: "+12.4%" },
                 { k: "Uptime", v: "99.98%", d: "SLA met" },
@@ -134,12 +137,12 @@ function ProductMockup() {
               ].map((s) => (
                 <div
                   key={s.k}
-                  className="rounded-xl border border-white/8 bg-white/4 p-3.5"
+                  className="rounded-xl border border-white/8 bg-white/4 p-2.5 xl:p-3.5"
                 >
-                  <p className="text-[10px] uppercase tracking-wider text-white/40">
+                  <p className="text-[9px] uppercase tracking-wider text-white/40 xl:text-[10px]">
                     {s.k}
                   </p>
-                  <p className="font-heading mt-1 text-lg font-semibold text-white">
+                  <p className="font-heading mt-1 text-[15px] font-semibold text-white xl:text-lg">
                     {s.v}
                   </p>
                   <p className="text-[10px] text-orange-brand">{s.d}</p>
@@ -344,7 +347,7 @@ export function Capabilities() {
               >
                 <stat.icon className="h-7 w-7 text-navy transition-colors duration-300 group-hover:text-orange-brand" />
               </span>
-              <p className="font-heading mt-5 text-[2.6rem] font-bold leading-none tracking-tight text-navy tabular-nums md:text-[3.1rem]">
+              <p className="font-heading mt-5 text-[2.6rem] font-bold leading-none tracking-tight text-navy tabular-nums md:text-[2rem] lg:text-[3.1rem]">
                 {stat.value}
               </p>
               <span

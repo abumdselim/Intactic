@@ -777,6 +777,29 @@ html.lenis body {
   color: #496d7c;
 }
 
+/* Smoothness batch (2026-12-12): below lg the calibrated clamps let long
+   words clip inside their columns (measured at 768: h2 scrollWidth 257 vs
+   a 250px column; "100%" 136px vs a 99px card with overflow-hidden; the
+   nowrap stat-row label 70px vs a 60px slot). These sub-lg formulas scale
+   the type through the tablet band while keeping every desktop (>=1024px)
+   value EXACT — the reference match is untouched — and both rejoin the
+   original clamps at 1024 (51.84px title / 59.5px stat). MUST live after
+   the base .ai-exc-* rules: same specificity, later wins. */
+@media (max-width: 1023.98px) {
+  .ai-exc-title {
+    font-size: clamp(2.25rem, -0.22rem + 5.406vw, 3.25rem);
+    line-height: 1.22;
+  }
+  .ai-exc-stat-num {
+    font-size: clamp(2rem, -2.656rem + 9.96vw, 3.72rem);
+    line-height: 1.15;
+  }
+  .ai-exc-stat-row {
+    flex-wrap: wrap;
+    row-gap: 2px;
+  }
+}
+
 /* bottom row — 10X statement + badges */
 .ai-exc-bottom {
   display: flex;

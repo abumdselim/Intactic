@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import { JsonLd } from "@/components/site/json-ld";
+import { breadcrumbLd, finalizeMetadata } from "@/lib/seo";
 import { AinangonProductPage } from "@/components/site/products/ainangon-page";
 import { getAinangon } from "@/lib/content";
 
@@ -11,7 +13,7 @@ export async function generateMetadata(): Promise<Metadata> {
   const description =
     p.meta?.description ??
     "Ainangon — AI-driven chamber management & Legal AI for Bangladeshi courts by Intactic.";
-  return {
+  return finalizeMetadata({
     title,
     description,
     alternates: { canonical: "/products/ainangon" },
@@ -20,10 +22,21 @@ export async function generateMetadata(): Promise<Metadata> {
       description,
       images: [{ url: "/products/ainangon/app-dashboard.png", width: 1280, height: 800 }],
     },
-  };
+  });
 }
 
 export default async function AinangonProductRoute() {
   const data = await getAinangon();
-  return <AinangonProductPage data={data} />;
+  return (
+    <>
+      <JsonLd
+        data={breadcrumbLd([
+          { name: "Home", path: "/" },
+          { name: "Products", path: "/products" },
+          { name: "Ainangon", path: "/products/ainangon" },
+        ])}
+      />
+      <AinangonProductPage data={data} />
+    </>
+  );
 }

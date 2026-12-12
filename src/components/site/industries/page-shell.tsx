@@ -269,13 +269,13 @@ function ChallengesSection({ industry }: { industry: Industry }) {
           intro={industry.challengesIntro}
         />
 
-        <div className="mt-12 grid gap-5 sm:grid-cols-2 md:mt-16 md:grid-cols-4 md:gap-6">
+        <div className="mt-12 grid gap-5 sm:grid-cols-2 md:mt-16 lg:grid-cols-4 lg:gap-6">
           {industry.challenges.map((c) => {
             const Icon = INDUSTRY_ICONS[c.icon] ?? INDUSTRY_ICONS.PixelGrid;
             return (
               <article
                 key={c.title}
-                className="flex flex-col rounded-2xl border border-navy/10 bg-white/80 p-6 transition-transform duration-300 hover:-translate-y-1 md:p-7"
+                className="flex flex-col rounded-2xl border border-navy/10 bg-white/80 p-6 transition-transform duration-300 hover:-translate-y-1 lg:p-7"
               >
                 {/* pictogram — FREE, no box/border (client: icons stand
                     independently inside the pages) */}
@@ -365,7 +365,7 @@ function DeliverablesSection({ industry }: { industry: Industry }) {
           {industry.deliverables.map((d) => (
             <article
               key={d.title}
-              className="group relative overflow-hidden rounded-2xl border border-navy/10 bg-white/80 p-6 transition-transform duration-300 hover:-translate-y-1 md:p-7"
+              className="group relative overflow-hidden rounded-2xl border border-navy/10 bg-white/80 p-6 transition-transform duration-300 hover:-translate-y-1 lg:p-7"
             >
               <span
                 aria-hidden="true"

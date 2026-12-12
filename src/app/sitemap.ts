@@ -32,6 +32,10 @@ export default function sitemap(): MetadataRoute.Sitemap {
     // series order; both routes are content-rich and cross-linked).
     { path: "/products/ainangon", priority: 0.9, changeFrequency: "monthly" },
     { path: "/products/shamlai", priority: 0.9, changeFrequency: "monthly" },
+    // Pdfing Pro + Pharmasys (SEO batch 2026-12-12): live, indexable
+    // and cross-linked detail pages that were missing from the sitemap.
+    { path: "/products/pdfingpro", priority: 0.9, changeFrequency: "monthly" },
+    { path: "/products/pharmasys", priority: 0.9, changeFrequency: "monthly" },
     ...INDUSTRIES.map((i) => ({
       path: `/industries/${i.slug}`,
       priority: 0.8,

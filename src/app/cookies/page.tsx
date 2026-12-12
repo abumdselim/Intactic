@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { finalizeMetadata } from "@/lib/seo";
 import { OfficialPage, OfficialSection } from "@/components/site/official/page-shell";
 import { CONTACT } from "@/components/site/header/nav-data";
 
@@ -6,12 +7,12 @@ import { CONTACT } from "@/components/site/header/nav-data";
     footer/contact settings follow the admin panel live. */
 export const dynamic = "force-dynamic";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = finalizeMetadata({
   title: "Cookies Policy",
   alternates: { canonical: "/cookies" },
   description:
     "Exactly what this website stores on your device: one cookie-consent preference in local storage. No analytics, no advertising cookies, no third-party trackers — in plain language.",
-};
+});
 
 /** Cookies Policy — describes exactly what this site actually does: ONE
     localStorage preference (the cookie-notice choice) and nothing else.

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { finalizeMetadata } from "@/lib/seo";
 import { OfficialPage, OfficialSection } from "@/components/site/official/page-shell";
 import { NAV_LINKS } from "@/components/site/header/nav-data";
 
@@ -16,12 +17,12 @@ const HOW_WE_WORK = [
     footer/contact settings follow the admin panel live. */
 export const dynamic = "force-dynamic";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = finalizeMetadata({
   title: "About us",
   alternates: { canonical: "/about" },
   description:
     "Intactic is a design-led software company working from Dhaka and Singapore — design, engineering and scale under one roof, for businesses worldwide.",
-};
+});
 
 /** About us — only facts the site already states; nothing invented. */
 export default function AboutPage() {

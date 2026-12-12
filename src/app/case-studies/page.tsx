@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { finalizeMetadata } from "@/lib/seo";
 import { CaseStudiesPage } from "@/components/site/case-studies/page-shell";
 import { getCaseStudiesIndex } from "@/lib/content";
 
@@ -14,11 +15,11 @@ export async function generateMetadata(): Promise<Metadata> {
   const description =
     page.meta?.description ??
     "How Intactic designs, builds and operates real platforms — one case study at a time.";
-  return {
+  return finalizeMetadata({
     title,
     description,
     alternates: { canonical: "/case-studies" },
-  };
+  });
 }
 
 export default async function CaseStudiesRoute() {
