@@ -3,7 +3,9 @@
   "version": "0.2.1",
   "private": true,
   "overrides": {
-    "terser": "^5.51.4"
+    "terser": "^5.51.4",
+    "effect": "^3.22.1",
+    "deepmerge-ts": "8.0.2"
   },
   "scripts": {
     "dev": "next dev -p 3000 2>&1 | tee dev.log",
