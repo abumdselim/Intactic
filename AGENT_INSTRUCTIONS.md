@@ -4060,3 +4060,54 @@ eslint + prod build passing. LIVE (intactic.net, 390×844): load plays
 feels heavy the one-line revert is the sessionStorage gate (work log
 83-era behavior), or a compromise: localStorage TTL (e.g. once per
 N hours) or a shortened repeat variant (fill-only, no draw).
+
+## Work log 87 — site-wide SEO completion + zero-clip responsive pass
+
+**Trigger:** client (2026-12-12): "পুরো সাইটের সব কিছু আরো স্মুথ আরো
+বেশি SEO ফ্রেন্ডলি" — audit everything, fix the gaps.
+
+**Audit findings (before touching anything):** the SEO floor was
+already strong — titles/descriptions/canonicals on all 22 routes, one
+h1 per page, zero img-without-alt, twitter cards, per-route og:image
+(all 200), manifest.webmanifest present, robots.txt + sitemap 200,
+404 status correct, trailing-slash 308, fonts self-hosted via
+next/font, reduced-motion already covering aurora/industry/ai-exc.
+False alarms investigated and RETIRED: www.intactic.net answering 200
+is intentional (canonical-host alias table + canonical tags), the
+"chattametro og:image 404" was my own wrong test URL (the real
+/logo.png serves 200), and the "missing rel=manifest" was a regex bug
+in my audit script.
+
+**SEO fixes (commit 7ccf447):**
+1. Next replaces a page's whole openGraph object — og:site_name,
+   og:locale and og:image:alt were absent from EVERY route, and the
+   7 pages without their own OG inherited the homepage's og:title.
+   New src/lib/seo.ts finalizeMetadata() restores the complete set;
+   applied to all metadata-defining pages (24-route audit: all green).
+2. BreadcrumbList JSON-LD on all 15 leaf routes (JsonLd component).
+3. theme-color viewport #070f20 (mobile chrome paints navy).
+4. Sitemap: + /products/pdfingpro and /products/pharmasys (live,
+   indexable, cross-linked, previously missing) — 24 URLs.
+
+**Smoothness fixes (same commit):** the pre-existing clips are GONE —
+- capabilities mockup (its card is only ~310px at md): sidebar
+  minmax(64px,30%) with xl:180px; stat cards auto-fit minmax(88px,1fr)
+  so they wrap instead of clip; big-stat ladder 2.6rem/md:2rem/lg:
+  3.1rem; stat cells p-2.5 xl:p-3.5.
+- AI Excellence replica: sub-lg clamp formulas for .ai-exc-title and
+  .ai-exc-stat-num (+ stat-row wrap) that rejoin the calibrated clamps
+  EXACTLY at 1024 (51.84px / 59.5px) — desktop reference match
+  untouched. (Note: the media block must live AFTER the base rules —
+  same specificity, later wins; first attempt sat before them and
+  lost the cascade.)
+- products/industries proof/challenge grids: 4-up starts at lg; the
+  md band keeps 2-col so single-word headings ('compounds',
+  'devices') can't clip.
+
+**Verification:** overflow scans CLEAN — / at 390/768/900/1024/1200/
+1440 (first time ever zero clips at every width) and /products,
+/case-studies, /contact, /about, /products/ainangon,
+/case-studies/chattametro, /industries/{edtech,legaltech} at
+390/768/900/1024; 24-route SEO audit green on dev AND on live
+intactic.net post-deploy; sitemap 24 URLs live; tsc clean; eslint src
+clean; prod build passing; CI run for 7ccf447 success.
