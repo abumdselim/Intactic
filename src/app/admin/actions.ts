@@ -4,6 +4,11 @@ import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { getDb } from "@/lib/db";
 import {
+  getIndustry,
+  HOMEPAGE_SECTION_DEFAULTS,
+} from "@/lib/content";
+import { findEntry } from "@/lib/admin-content";
+import {
   assertAdmin,
   bumpSessionEpoch,
   checkPassword,
@@ -260,15 +265,55 @@ export async function saveDocAction(key: string, dataJson: string) {
   return { ok: true };
 }
 
+/**
+ * The CODE-default document for a key (work log 90 bugfix): the publish
+ * toggle used to create missing rows as dataJson:"{}" — re-publishing
+ * then served an empty document to the live page. Now a first toggle
+ * (or a repair of a legacy "{}" row) seeds the real code fallback data:
+ * industries via getIndustry, homepage sections via their defaults,
+ * everything else via the registry reader (all DB-first/code-fallback).
+ */
+async function defaultDataJson(key: string): Promise<string> {
+  try {
+    if (key.startsWith("homepage:")) {
+      const d = HOMEPAGE_SECTION_DEFAULTS[key.slice(9)];
+      if (d !== undefined) return JSON.stringify(d);
+    }
+    if (key.startsWith("industry:")) {
+      const ind = await getIndustry(key.slice(9));
+      if (ind) return JSON.stringify(ind);
+    }
+    const entry = findEntry(key);
+    if (entry) {
+      const data = await entry.reader();
+      if (data) return JSON.stringify(data);
+    }
+  } catch {
+    /* fall through to the legacy empty doc */
+  }
+  return "{}";
+}
+
 export async function toggleDocPublishedAction(key: string, published: boolean) {
   const db = getDb();
   await assertAdmin();
   assertValidDocKey(key);
-  await db.contentDoc.upsert({
-    where: { key },
-    create: { key, dataJson: "{}", published },
-    update: { published },
-  });
+  const row = await db.contentDoc.findUnique({ where: { key } });
+  if (!row) {
+    // first toggle for a code-served document: persist the CODE data,
+    // never a bare "{}" (work log 90 bugfix)
+    await db.contentDoc.create({
+      data: { key, dataJson: await defaultDataJson(key), published },
+    });
+  } else if (published && (!row.dataJson.trim() || row.dataJson === "{}")) {
+    // repair a legacy empty row so re-publishing can't serve {}
+    await db.contentDoc.update({
+      where: { key },
+      data: { published, dataJson: await defaultDataJson(key) },
+    });
+  } else {
+    await db.contentDoc.update({ where: { key }, data: { published } });
+  }
   LIVE();
   return { ok: true };
 }
