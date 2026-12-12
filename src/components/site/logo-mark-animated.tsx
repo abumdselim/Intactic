@@ -2,7 +2,6 @@
 
 import * as React from "react";
 import { motion, type Transition } from "framer-motion";
-import { usePathname } from "next/navigation";
 import { cn } from "@/lib/utils";
 
 /* ==================================================================
@@ -139,24 +138,33 @@ const INTRO_UNLOCK_MS = INTRO_DRAW_MS + INTRO_HOLD_MS;
 
 /**
  * LogoIntroOverlay — the site's front door. On EVERY entry and refresh
- * (client request, 2026-12-12: "প্রতি রিফ্রেসেই এনিমেশনটা দেখিয়ে তারপর
+ * (client request, 2026-12-12: "প্রতি রিফ্রেশেই এনিমেশনটা দেখিয়ে তারপর
  * সাইট খুলবে") it covers the page with the brand deep-navy canvas
  * (plus the house noise overlay) while the mark draws itself in, then
  * melts away to reveal the page. Skipped entirely on /admin* (internal
  * tool — the brand moment belongs to the public site).
  *
+ * CLIENT REQUEST, 2026-12-12 (retiring the page-transition loader):
+ * the mark must play ONLY on site entry — never between pages. So this
+ * effect runs ONCE on mount ([]) and no longer reacts to pathname: a
+ * client-side navigation never re-locks scroll or re-runs the intro.
+ * Admin exemption is decided by a ref at mount time — the overlay is
+ * rendered from the root layout for every route, so the ONE mount
+ * decision covers the whole session.
+ *
  * Forced motion per the handoff; Escape skips to the reveal.
  */
 export function LogoIntroOverlay() {
-  const pathname = usePathname();
   // null = "not yet decided" (first paint — show while deciding),
   // false = intro playing, true = done/skipped → render nothing.
   const [shown, setShown] = React.useState<boolean | null>(null);
   const [lift, setLift] = React.useState(false);
 
   React.useEffect(() => {
-    // /admin never gets the intro (nor does it in the loader below).
-    if (pathname?.startsWith("/admin")) {
+    // /admin never gets the intro (decided once, at the session's
+    // first mount — the root layout renders this overlay on all
+    // routes, so there is exactly one mount per full page load).
+    if (window.location.pathname.startsWith("/admin")) {
       setShown(true);
       return;
     }
@@ -190,7 +198,9 @@ export function LogoIntroOverlay() {
       window.removeEventListener("keydown", skip);
       unlock();
     };
-  }, [pathname]);
+    // Mount-only by design ([]): the intro belongs to the full page
+    // load, not to any particular route (client request, 2026-12-12).
+  }, []);
 
   if (shown === true) return null;
 

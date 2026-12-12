@@ -401,12 +401,12 @@ src/
     logo-mark-animated.tsx — AnimatedLogoMark (the client's official
                           animated mark, handoff 2026-12-12: 3-beat
                           blueprint draw-in, single-color `color` prop,
-                          forced motion) + LogoIntroOverlay (session-first
-                          entry veil, once per sessionStorage key
-                          `intactic:intro:v1`)
-    page-transition-overlay.tsx — PageTransitionLoader (the same mark as
-                          a momentary veil on client-side navigations;
-                          700ms hard cap; admin exempt)
+                          forced motion) + LogoIntroOverlay (the front
+                          door: plays ONLY on site entry / every full
+                          load+refresh — mount-only effect; client
+                          request 2026-12-12 retiring the mid-journey
+                          loader; no pathname dependency, no session
+                          gate; /admin* exempt)
     icons.tsx           — ORIGINAL brand icon set (add new icons here, follow §2.1.6)
     smooth-scroll.tsx   — Lenis butter-smooth scrolling + anchor glide (reduced-motion safe)
 public/brand/           — intactic-logo.svg / intactic-logo-dark.svg / intactic-mark.svg
@@ -4111,3 +4111,45 @@ in my audit script.
 390/768/900/1024; 24-route SEO audit green on dev AND on live
 intactic.net post-deploy; sitemap 24 URLs live; tsc clean; eslint src
 clean; prod build passing; CI run for 7ccf447 success.
+
+## Work log 88 — page-transition loader RETIRED: the animated mark
+## plays on entry/refresh only (client request, 2026-12-12)
+
+**Trigger:** client (Bangla): the recently added animated logo mark
+must show ONLY when entering the site — never when moving from one
+page to another inside the site; every refresh must still play it.
+
+**Root cause:** the mid-journey veil was an explicit feature (work
+log 83's PageTransitionLoader) — the client has now reversed that
+part of the request. One latent bug surfaced during the audit:
+LogoIntroOverlay's effect depended on [pathname], so every
+client-side navigation RE-RAN the intro effect (scroll lock,
+timers) even though the overlay had already finished.
+
+**Change (this work log):**
+- `src/components/site/page-transition-overlay.tsx` DELETED and its
+  mount + import removed from `src/app/layout.tsx`. Client-side
+  navigations now render bare (Next's own RSC transition only).
+- `src/components/site/logo-mark-animated.tsx` — LogoIntroOverlay is
+  now mount-only ([] deps): the intro belongs to the full page load,
+  never to a route change. usePathname removed; the /admin exemption
+  is decided once at mount via window.location.pathname (the overlay
+  is mounted from the root layout, so one mount decision covers the
+  session). Every refresh still replays the full choreography (no
+  session gate — work log 86 stands).
+- NOTE for future agents: the header nav items are PLAIN <a> anchors
+  (motion.a), NOT next/link — a header click is a full document load
+  and therefore correctly replays the intro. True client-side
+  navigations (next/link: flagship products, case-study cards, pill
+  CTAs) now show NO veil. If the client ever wants header nav to be
+  client-side, convert those anchors to next/link first.
+
+**Verification:** tsc --noEmit clean; eslint clean on both touched
+files; prod build passing. Dev-server probes (headless Chromium):
+load → veil present T+1.2s with scroll locked, gone + unlocked by
+T+5.0s; REAL next/link click / → /case-studies and
+/case-studies → /case-studies/chattametro — NO veil at any sampled
+frame (50ms watcher), URL changes correctly; reload → veil replays
+and clears again; zero console/page errors. (First probe run had a
+false positive: it clicked the header <a>, which is a full load —
+mid-nav "veil" there is the intro replaying by design.)
