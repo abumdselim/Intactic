@@ -6,12 +6,17 @@ import {
   Check,
   ChevronDown,
   ExternalLink,
+  ImagePlus,
   Loader2,
   Plus,
   RotateCcw,
   X,
 } from "lucide-react";
-import { saveDocAction, resetDocAction } from "@/app/admin/actions";
+import {
+  saveDocAction,
+  resetDocAction,
+  uploadImageAction,
+} from "@/app/admin/actions";
 
 /**
  * DocEditor — the auto-schema content editor at the heart of SiteControl.
@@ -101,6 +106,114 @@ function StringControl({
   );
 }
 
+/* ── image fields (work log 91, audit P10) ─────────────────────── */
+
+/** A string is treated as an IMAGE field when it already looks like an
+    image URL — or the field's NAME says image (logo/photo/tile/portrait/
+    hero…) so blanked template fields get the uploader too. Non-matching
+    strings stay plain text inputs — no false positives on hrefs. */
+const IMAGE_EXT_RE = /\.(png|jpe?g|webp|gif|avif|svg)(\?.*)?$/i;
+const IMAGE_NAME_RE = /(image|img|logo|photo|portrait|tile|thumb|icon|hero|artwork|src)/i;
+
+export function isImageField(name: string, value: string): boolean {
+  const v = value.trim();
+  if (v && IMAGE_EXT_RE.test(v) && (v.startsWith("/") || v.startsWith("http"))) {
+    return true;
+  }
+  return IMAGE_NAME_RE.test(name);
+}
+
+function ImageControl({
+  name,
+  value,
+  onChange,
+}: {
+  name: string;
+  value: string;
+  onChange: (v: string) => void;
+}) {
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState("");
+
+  async function upload(file: File) {
+    setError("");
+    setBusy(true);
+    try {
+      const fd = new FormData();
+      fd.append("file", file);
+      const res = await uploadImageAction(fd);
+      onChange(res.url);
+    } catch (e) {
+      setError(e instanceof Error ? e.message : "Upload failed");
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  const looksLikeImage = Boolean(value.trim()) && IMAGE_EXT_RE.test(value.trim());
+  return (
+    <div>
+      {looksLikeImage && (
+        /* checkerboard backdrop so transparent logos read correctly */
+        <span
+          className="mb-1.5 flex h-16 w-28 items-center justify-center overflow-hidden rounded-lg border border-navy/15"
+          style={{
+            backgroundImage:
+              "repeating-conic-gradient(rgba(12,22,44,0.06) 0% 25%, transparent 0% 50%)",
+            backgroundSize: "12px 12px",
+          }}
+        >
+          <img
+            src={value}
+            alt=""
+            className="max-h-full max-w-full object-contain"
+          />
+        </span>
+      )}
+      <div className="flex items-center gap-1.5">
+        <input
+          type="text"
+          value={value}
+          onChange={(e) => onChange(e.target.value)}
+          className={INPUT}
+          placeholder="/path/to/image.png or paste a URL"
+        />
+        <label
+          className={`inline-flex shrink-0 cursor-pointer items-center gap-1.5 rounded-xl border border-navy/15 bg-white px-3 py-2 text-[12px] font-semibold text-navy transition-colors hover:border-orange-brand/60 ${
+            busy ? "pointer-events-none opacity-60" : ""
+          }`}
+          title="Upload an image (PNG/JPEG/WebP/GIF/AVIF, max 4 MB) — stored in R2, served from this site"
+        >
+          {busy ? (
+            <Loader2 className="h-3.5 w-3.5 animate-spin" />
+          ) : (
+            <ImagePlus className="h-3.5 w-3.5" />
+          )}
+          {busy ? "Uploading…" : "Upload"}
+          <input
+            type="file"
+            accept="image/png,image/jpeg,image/webp,image/gif,image/avif"
+            className="hidden"
+            onChange={(e) => {
+              const f = e.target.files?.[0];
+              if (f) upload(f);
+              e.target.value = "";
+            }}
+          />
+        </label>
+      </div>
+      {error && (
+        <span role="alert" className="mt-1 block text-[11.5px] font-medium text-destructive">
+          {error}
+        </span>
+      )}
+      <span className="mt-0.5 block text-[10.5px] text-ink/40">
+        {name} · image field — upload or paste a path
+      </span>
+    </div>
+  );
+}
+
 /* ── recursive renderer ────────────────────────────────────────── */
 
 function ValueNode({
@@ -115,6 +228,14 @@ function ValueNode({
   onChange: (v: Json) => void;
 }) {
   if (typeof value === "string") {
+    if (isImageField(name, value)) {
+      return (
+        <div>
+          <FieldLabel text={labelFor(name)} hint="image" />
+          <ImageControl name={name} value={value} onChange={onChange} />
+        </div>
+      );
+    }
     return (
       <label className="block">
         <FieldLabel text={labelFor(name)} />

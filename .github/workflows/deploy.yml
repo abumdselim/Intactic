@@ -59,6 +59,15 @@ jobs:
       - name: Build (OpenNext → Cloudflare Workers)
         run: npm run build:worker
 
+      - name: Ensure R2 media bucket exists
+        # Admin image uploads (work log 91) bind IMAGES to this bucket;
+        # create it on first deploy, no-op afterwards. "|| true" keeps
+        # the deploy green when the bucket already exists.
+        run: npx wrangler r2 bucket create intactic-site-media || true
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+
       - name: Deploy to Cloudflare Workers
         run: npx wrangler deploy
         env:

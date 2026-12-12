@@ -65,3 +65,6 @@ __pycache__/
 
 # stray prisma-local sqlite (real file is db/custom.db)
 prisma/db/
+
+# admin image uploads (dev fallback only — production stores in R2)
+public/uploads/

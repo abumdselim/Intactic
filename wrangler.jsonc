@@ -22,6 +22,15 @@
       "database_id": "c7100cff-3da1-4cae-a10a-f107ac5b4334"
     }
   ],
+  // Admin image uploads (work log 91, audit P10): served by the worker
+  // itself at /media/<key> — no public bucket or custom domain. CI
+  // creates the bucket if missing before deploy (deploy.yml).
+  "r2_buckets": [
+    {
+      "binding": "IMAGES",
+      "bucket_name": "intactic-site-media"
+    }
+  ],
   "observability": {
     "enabled": true
   },

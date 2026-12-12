@@ -4304,3 +4304,50 @@ the editor redirect never fired. Digest-bearing errors are rethrown.
   admin pages clean at 390px.
 - tsc --noEmit, eslint src, npm run build all passing.
 - Probe rows/keys cleaned from db afterwards.
+
+## Work log 91 — media pipeline: R2 uploads + editor image fields (audit P10, Phase 3)
+
+**Trigger:** client directive (phase 3 permission; R2 enabled on the
+account). Everything shipped + browser-verified.
+
+**Storage seam** (src/lib/media.ts — the R2 counterpart of db.ts):
+PRODUCTION stores admin uploads in the R2 `IMAGES` binding
+(wrangler.jsonc, bucket intactic-site-media); the worker itself serves
+them at /media/<key> with immutable cache — NO public bucket or custom
+domain needed. LOCAL DEV (no binding): getR2() returns null and the
+upload action writes public/uploads/ (gitignored), so the preview
+experience is identical.
+
+**Upload action** (uploadImageAction): assertAdmin; mime ALLOWLIST
+(png/jpeg/webp/gif/avif — SVG excluded deliberately), 4 MB cap,
+server-generated random key `uploads/<yyyy>/<24hex>.<ext>` — filenames
+never reach storage. next.config: serverActions.bodySizeLimit 5mb so
+oversized files hit OUR friendly "Too large" error, not Next's generic
+one (found in the error-path probe; 5 MB exact + multipart overhead
+still exceeds the transport limit — above our cap anyway).
+
+**ImageField** (DocEditor): a string field renders as an image control —
+checkerboard preview (transparent logos read correctly), the text input
+(paste a URL) and an Upload button — when the value looks like an image
+URL OR the field name says image (logo/photo/tile/portrait/hero/…).
+Non-matching strings stay plain inputs; zero false positives on hrefs.
+
+**CI** (deploy.yml): "Ensure R2 media bucket exists" step before deploy
+(wrangler r2 bucket create … || true) — the new binding can never turn
+a deploy red, and the bucket self-creates on the first run.
+
+**Verification (dev server + Playwright, all real):**
+- Flagship editor: Ainangon logo field shows preview; upload →
+  /uploads/<hex>.png lands in the field → Save & go live → the image is
+  LIVE on the homepage (fetch 200) → Reset to code restores.
+- Error paths: text-masquerading-as-png rejected ("Unsupported type");
+  4.5 MB rejected with the friendly size error; >5 MB transport limit
+  is Next's generic message (documented).
+- tsc --noEmit, eslint src, npm run build all passing; probe rows
+  cleaned afterwards.
+
+**NOT live-tested:** an actual upload through the PRODUCTION R2 path
+(the sandbox has no Cloudflare token / production admin password). The
+first production deploy creates the bucket; the /media route and
+binding ship in the same bundle. If the client reports an upload error
+on production, check the IMAGES binding in the deployed worker.

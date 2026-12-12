@@ -379,3 +379,59 @@ export async function saveSettingsAction(values: Record<string, string>) {
   LIVE();
   return { ok: true };
 }
+
+/**
+ * Upload an image for the doc editors (work log 91, audit P10).
+ * PRODUCTION: stored in the R2 `IMAGES` binding, served at
+ * /media/<key> with immutable cache. LOCAL DEV (no binding): written to
+ * public/uploads/ so the admin image fields work in the preview too.
+ * Images only (png/jpeg/webp/gif/avif), 4 MB max — the allowlist is the
+ * security boundary, never trust the filename.
+ */
+export async function uploadImageAction(formData: FormData) {
+  await assertAdmin();
+  const file = formData.get("file");
+  if (!(file instanceof File)) throw new Error("No file provided.");
+
+  const { ALLOWED_IMAGE_TYPES, MAX_UPLOAD_BYTES, getR2 } = await import(
+    "@/lib/media"
+  );
+  const ext = ALLOWED_IMAGE_TYPES[file.type];
+  if (!ext) {
+    throw new Error(
+      `Unsupported type — upload PNG, JPEG, WebP, GIF or AVIF (got ${file.type || "unknown"}).`
+    );
+  }
+  if (file.size > MAX_UPLOAD_BYTES) {
+    throw new Error(
+      `Too large — the limit is 4 MB (file is ${(file.size / 1024 / 1024).toFixed(1)} MB).`
+    );
+  }
+
+  // server-generated random key — filenames never reach storage
+  const bytes = new Uint8Array(16);
+  crypto.getRandomValues(bytes);
+  const rand = Array.from(bytes, (b) =>
+    b.toString(16).padStart(2, "0")
+  ).join("");
+  const key = `uploads/${new Date().getFullYear()}/${rand}.${ext}`;
+
+  const r2 = getR2();
+  if (r2) {
+    await r2.put(key, await file.arrayBuffer(), {
+      httpMetadata: { contentType: file.type },
+    });
+    return { url: `/media/${key}` };
+  }
+
+  // dev fallback — public/uploads (gitignored; Workers never hits this)
+  const { mkdir, writeFile } = await import("node:fs/promises");
+  const path = await import("node:path");
+  const dir = path.join(process.cwd(), "public", "uploads");
+  await mkdir(dir, { recursive: true });
+  await writeFile(
+    path.join(dir, `${rand}.${ext}`),
+    Buffer.from(await file.arrayBuffer())
+  );
+  return { url: `/uploads/${rand}.${ext}`, dev: true };
+}

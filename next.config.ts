@@ -17,6 +17,14 @@ const nextConfig: NextConfig = {
   devIndicators: false,
   images: { unoptimized: true },
   serverExternalPackages: ["@prisma/client", ".prisma/client"],
+  // Admin image uploads (work log 91, audit P10): the app-level cap is
+  // 4 MB (src/lib/media.ts) — the server-action body limit must sit
+  // above it or Next rejects the request before our friendly error.
+  experimental: {
+    serverActions: {
+      bodySizeLimit: "5mb",
+    },
+  },
   typescript: {
     ignoreBuildErrors: true,
   },
