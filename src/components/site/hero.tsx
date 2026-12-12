@@ -302,24 +302,27 @@ function RotatingHeadline() {
  *  pattern). Shadow-free, as everywhere on the site.
  *
  *  `compact` — the MOBILE fold-row size (client request, 2026-12-08:
- *  the pair sits side by side just above the chevron, so both pills
- *  shrink to px-3 / py-2.5 / 12.5px to share one 350px row without
- *  wrapping at 390 and staying overflow-free at 320). The PC cluster
- *  never passes it — full size there. */
+ *  the pair sits side by side just above the chevron). 2026-12-12
+ *  (client report: the pills read too small on phones): the compact
+ *  pills GROW responsively in three steps while still sharing one row
+ *  without wrapping — 12px/px-2.5/py-2.5 at 320 (the exact footprint
+ *  the 350px row was tuned to), then px-3.5/py-3/13px from 360 and
+ *  px-4/13.5px from 420 — the row re-scales with the viewport instead
+ *  of one fixed size. The PC cluster never passes it — full size there. */
 function TalkToUs({ compact = false }: { compact?: boolean }) {
   return (
     <a
       href="/contact"
       className={
         compact
-          ? "group inline-flex items-center gap-1.5 rounded-full border border-transparent bg-white px-2.5 py-2 text-[12px] font-semibold text-ink transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-[3px] focus-visible:ring-2 focus-visible:ring-white/80 focus-visible:ring-offset-2 focus-visible:ring-offset-navy-deep active:translate-y-0"
+          ? "group inline-flex items-center gap-1.5 rounded-full border border-transparent bg-white px-2.5 py-2.5 text-[12px] font-semibold text-ink transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-[3px] focus-visible:ring-2 focus-visible:ring-white/80 focus-visible:ring-offset-2 focus-visible:ring-offset-navy-deep active:translate-y-0 min-[360px]:px-3.5 min-[360px]:py-3 min-[360px]:text-[13px] min-[420px]:px-4 min-[420px]:text-[13.5px]"
           : "group inline-flex items-center gap-3 rounded-full border border-transparent bg-white px-6 py-3 text-sm font-semibold text-ink transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-[3px] focus-visible:ring-2 focus-visible:ring-white/80 focus-visible:ring-offset-2 focus-visible:ring-offset-navy-deep active:translate-y-0 sm:px-8 sm:py-4 sm:text-[15px]"
       }
     >
       <TrailArrow
         className={
           compact
-            ? "h-2.5 w-5 text-ink transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-x-1"
+            ? "h-2.5 w-5 min-[360px]:h-3 min-[360px]:w-6 text-ink transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-x-1"
             : "text-ink transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-x-1"
         }
       />
@@ -346,11 +349,13 @@ function ExploreProducts({ compact = false }: { compact?: boolean }) {
       href="/products"
       className={
         compact
-          ? "hero-ghost-pill group inline-flex items-center gap-1.5 rounded-full border border-white/40 bg-white/[0.04] px-2.5 py-2 text-[12px] font-semibold text-white focus-visible:ring-2 focus-visible:ring-white/80 focus-visible:ring-offset-2 focus-visible:ring-offset-navy-deep"
+          ? "hero-ghost-pill group inline-flex items-center gap-1.5 rounded-full border border-white/40 bg-white/[0.04] px-2.5 py-2.5 text-[12px] font-semibold text-white focus-visible:ring-2 focus-visible:ring-white/80 focus-visible:ring-offset-2 focus-visible:ring-offset-navy-deep min-[360px]:px-3.5 min-[360px]:py-3 min-[360px]:text-[13px] min-[420px]:px-4 min-[420px]:text-[13.5px]"
           : "hero-ghost-pill group inline-flex items-center gap-3 rounded-full border border-white/40 bg-white/[0.04] px-6 py-3 text-sm font-semibold text-white focus-visible:ring-2 focus-visible:ring-white/80 focus-visible:ring-offset-2 focus-visible:ring-offset-navy-deep sm:px-8 sm:py-4 sm:text-[15px]"
       }
     >
-      <TrailArrow className={compact ? "h-2.5 w-5" : undefined} />
+      <TrailArrow
+        className={compact ? "h-2.5 w-5 min-[360px]:h-3 min-[360px]:w-6" : undefined}
+      />
       Explore our products
     </a>
   );
@@ -417,19 +422,27 @@ export function Hero() {
             so the anchor is text-white at EVERY width and the 3.4
             stroke is unconditional (the brand-orange phone tint
             retires). The click still rides the butter anchor-glide to
-            #capabilities. */}
-        <div className="flex flex-col items-center gap-4 pb-5 pt-6 sm:items-end md:pt-10">
+            #capabilities.
+            2026-12-12 (client report: the mobile CTA row rides the very
+            bottom edge): the bar gains pb-7 (+8px) and gap-7 (+12px) so
+            the CTA pair sits 20px HIGHER on phones — the chevron lifts
+            only 8px with it; the sm:pb-5 guard keeps the PC fold bar at
+            its approved pb-5 (device-isolation golden rule). */}
+        <div className="flex flex-col items-center gap-7 pb-7 pt-6 sm:items-end sm:pb-5 md:pt-10">
           {/* MOBILE fold row (client-marked screenshot, 2026-12-08):
               the CTA pair — moved from under the headline — sits HERE,
-              side by side ("পাশাপাশি"), spanning the content edge to
-              edge just above the chevron; compact sizing keeps the row
-              one-line at 390 and overflow-free at 320. */}
+              side by side just above the chevron. 2026-12-12 (client
+              report: "দুইটা আরো বেশি বড় একটা আরেকটার কাছাকাছি
+              থাকতে হবে"): justify-between spread the pills to opposite
+              edges — the row now centers the pair with a tight 8px gap
+              (closest side by side), and the pills themselves grow with
+              the TalkToUs/ExploreProducts compact steps above. */}
           <motion.div
             variants={fadeUp}
             initial="hidden"
             animate="show"
             custom={1}
-            className="flex w-full flex-wrap items-center justify-between gap-x-2 gap-y-3 sm:hidden"
+            className="flex w-full flex-wrap items-center justify-center gap-x-2 gap-y-3 sm:hidden"
           >
             <TalkToUs compact />
             <ExploreProducts compact />

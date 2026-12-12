@@ -100,6 +100,21 @@ export function HeaderMobile({ pinned = false }: { pinned?: boolean }) {
   const overLight = useHeaderTheme();
   const reduced = useReducedMotion();
   const pillAlive = scrolled || pinned;
+  // 2026-12-12 (320px audit): below 360px the enlarged free-state
+  // cluster (logo 1.4×, MENU 1.22×) overflows the h-16 row — the
+  // logo's scaled box runs INTO the MENU button ("IntacticMENU",
+  // measured 34px overlap at 320). On those tiny widths the free
+  // state keeps scale 1, restoring a ~36px logo↔MENU gap. Every
+  // other width is untouched: ≥360 keeps the approved 1.4×/1.22×
+  // enlargement and the pill state was always scale 1.
+  const [tinyFree, setTinyFree] = useState(false);
+  useEffect(() => {
+    const mql = window.matchMedia("(max-width: 359px)");
+    const onChange = () => setTinyFree(mql.matches);
+    onChange();
+    mql.addEventListener("change", onChange);
+    return () => mql.removeEventListener("change", onChange);
+  }, []);
   // Anchor links (#capabilities…) only resolve on the home page; from the
   // industry detail pages they navigate home first ("/#capabilities" —
   // the footer's proven at() mapping).
@@ -282,7 +297,7 @@ export function HeaderMobile({ pinned = false }: { pinned?: boolean }) {
               draggable={false}
               style={{ transformOrigin: "left center", WebkitTouchCallout: "none" }}
               initial={false}
-              animate={{ scale: atTop && !pinned ? 1.4 : 1 }}
+              animate={{ scale: atTop && !pinned && !tinyFree ? 1.4 : 1 }}
               transition={{ duration: reduced ? 0 : 0.32, ease: EASE }}
               className="relative z-10 inline-flex select-none"
             >
@@ -293,7 +308,7 @@ export function HeaderMobile({ pinned = false }: { pinned?: boolean }) {
 
             <motion.div
               initial={false}
-              animate={{ scale: atTop && !pinned ? 1.22 : 1 }}
+              animate={{ scale: atTop && !pinned && !tinyFree ? 1.22 : 1 }}
               transition={{ duration: reduced ? 0 : 0.32, ease: EASE }}
               style={{ transformOrigin: "right center" }}
               className="relative z-10 flex items-center gap-3"

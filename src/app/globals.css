@@ -1439,6 +1439,37 @@ html.lenis body {
   .cs-rep-stats {
     gap: 16px;
   }
+
+  /* 2026-12-12 (client report: the section reads broken on phones) —
+     two mobile-only repairs; PC keeps the approved desktop spec:
+     1. Tab strip: the fixed 148px tiles + 20px gaps overflow every
+        phone width, so the third tile hung as a cut-off sliver past
+        the edge. Tiles shrink to a fluid 3-up strip (12px gaps) that
+        sits flush from 360 up; min-width 96 keeps logos legible at
+        320 (the strip still scrolls 20px there instead of cramming).
+     2. Featured media: the 1.6:1 app screenshots (Shamlai landing,
+        Ainangon dashboard) were object-cover cropped into the 554/493
+        box — both edges of every screenshot were sliced off at full
+        mobile width, cutting nav bars and mid-word copy. object-contain
+        shows the whole screen letterboxed on the #f8f8f8 canvas
+        instead (Chatta Metro's 1.11 artwork still fills the box). */
+  .cs-rep-tabs {
+    gap: 12px;
+  }
+  .cs-rep-tab {
+    width: calc((100% - 24px) / 3);
+    min-width: 96px;
+    height: 74px;
+    padding: 6px 10px;
+  }
+  .cs-rep-tabimg-cover,
+  .cs-rep-tabimg-contain {
+    width: 84px;
+    height: 56px;
+  }
+  .cs-rep-media img {
+    object-fit: contain;
+  }
 }
 
 /* reduced motion — entrance snaps (hover feedback stays instant) */
