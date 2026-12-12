@@ -3969,3 +3969,41 @@ console errors; 320×568 — one pre-existing clip (P:100%) verified
 present on unmodified main via git stash (NOT introduced by this
 change). Production `next build` — passing.
 
+
+## Work log 84 — dependency audit cleared: 18 → 3 (deploy hot-fix)
+
+**Trigger:** client (2026-12-12): "11 dependabot vulnerabilities — fix".
+`npm audit` baseline: 18 (1 low, 12 moderate, 5 high).
+
+**What changed (commit 6bda706):**
+- `npm audit fix` — minimatch + picomatch (high: method-injection /
+  ReDoS) and the typescript-eslint chain; dev/build-time subtrees
+  only, ZERO runtime dependency changes.
+- terser GHSA-6jpm-p5cq-9q44 (moderate, sourcemap leak) inside
+  @opennextjs/aws → @node-minify/terser: pinned via npm `overrides`
+  to ^5.51.4 (patched). npm's own suggested fix (downgrade
+  @opennextjs/cloudflare to 0.2.1) would break the deploy toolchain —
+  NOT taken.
+- tsconfig: scaffold `examples/` excluded from tsc (websocket demo
+  never had deps installed; surfaced by the re-prune).
+
+**Deploy hot-fix (commit 4b25a1c):** the audit-fix tree re-resolution
+left prisma CLI at 6.12.0 while @prisma/client resolved 6.19.2 — the
+6.12.0 generator copies runtime/query_engine_bg.sqlite.wasm which the
+6.19.2 client no longer ships → ENOENT in CI "Generate Prisma client"
+(run 48954722970, first deploy failure of the repo). Pinned
+prisma + @prisma/client to ^6.19.2 explicitly (the last CI-passing
+tree 041193f already had 6.19.2 across the suite) so the pair cannot
+drift apart again.
+
+**Remaining 3 dependabot alerts (accepted):** effect ×2 + deepmerge-ts
+(high) — build-time toolchain of the prisma CLI itself
+(@prisma/config); patched ONLY by the Prisma 7 major bump (schema +
+generator + runtime migration). Deferred as its own future task; no
+runtime exposure (client/server code never imports @prisma/config).
+
+**Verification:** npm audit → only those prisma-toolchain findings
+remain; tsc --noEmit clean; eslint src clean (full-repo eslint OOMs
+in this 4GB sandbox — src/ is the meaningful surface); prisma
+generate OK; npm run build:worker (exact CI path incl. terser minify)
+OK; CI run for 4b25a1c success; intactic.net 200 with intro markup.
