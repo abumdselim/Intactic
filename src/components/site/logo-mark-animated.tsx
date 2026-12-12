@@ -127,9 +127,18 @@ export function AnimatedLogoMark({
  *  entry; subsequent in-site arrivals go straight to the page). */
 const INTRO_SHOWN_KEY = "intactic:intro:v1";
 
-/** Hold the finished mark a beat, then lift the veil. */
-const INTRO_HOLD_MS = 150;
-const INTRO_FADE_MS = 500;
+/** Let the FINISHED mark own the canvas (client request, 2026-12-12:
+ *  "এনিমেশনটা যেনো স্বাচ্ছন্দে পুরো প্লে হতে পারে" — the site enters
+ *  only after the full choreography has been seen; the complete solid
+ *  mark gets a real moment, not the 150ms it had before). */
+const INTRO_HOLD_MS = 1100;
+/** Cinematic reveal: the veil melts over the live page… */
+const INTRO_FADE_MS = 800;
+/** …while the mark lingers a beat longer than the canvas behind it —
+ *  the page emerges, THEN the mark lifts away. Staggered, not a
+ *  cross-fade of everything at once. */
+const INTRO_MARK_FADE_DELAY_MS = 250;
+const INTRO_MARK_FADE_MS = 550;
 /** The scroll lock covers draw + hold; the fade runs over the live page. */
 const INTRO_UNLOCK_MS = INTRO_DRAW_MS + INTRO_HOLD_MS;
 
@@ -196,10 +205,13 @@ export function LogoIntroOverlay() {
   return (
     <motion.div
       // z-[100]: above the header (z-50) and every page surface.
-      className="fixed inset-0 z-[100] flex items-center justify-center bg-navy-deep transition-opacity"
+      // NO Tailwind transition-* class here: framer owns this opacity
+      // frame-by-frame — a CSS transition on top compounds the easing
+      // and produces exactly the "ধুম ধাপ" snap the client reported.
+      className="fixed inset-0 z-[100] flex items-center justify-center bg-navy-deep"
       initial={{ opacity: 1 }}
       animate={{ opacity: lift ? 0 : 1 }}
-      transition={{ duration: INTRO_FADE_MS / 1000, ease: "easeOut" }}
+      transition={{ duration: INTRO_FADE_MS / 1000, ease: "easeInOut" }}
       onAnimationComplete={() => {
         if (lift) setShown(true);
       }}
@@ -207,10 +219,18 @@ export function LogoIntroOverlay() {
     >
       {/* the house film-grain — the same .noise-overlay the heroes use */}
       <span className="noise-overlay" aria-hidden="true" />
-      <AnimatedLogoMark
-        color="#FFFFFF"
+      <motion.div
         className="w-[clamp(180px,30vw,320px)]"
-      />
+        initial={{ opacity: 1 }}
+        animate={{ opacity: lift ? 0 : 1 }}
+        transition={{
+          duration: INTRO_MARK_FADE_MS / 1000,
+          delay: INTRO_MARK_FADE_DELAY_MS / 1000,
+          ease: "easeInOut",
+        }}
+      >
+        <AnimatedLogoMark color="#FFFFFF" className="w-full" />
+      </motion.div>
     </motion.div>
   );
 }
