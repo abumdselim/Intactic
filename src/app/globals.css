@@ -738,13 +738,16 @@ html.lenis body {
   gap: 12px;
 }
 .ai-exc-stat-num {
-  /* 2026-12-08 client request: the huge digits carry the BRAND ORANGE
-     (#ff7a29) and draw BOLD (700) — the reference's thin #6ec1e4 blue
-     retires. The pale underline stays the reference's own. */
+  /* 2026-12-08 client request: the huge digits draw BOLD (700) — the
+     reference's thin #6ec1e4 blue retires. The pale underline stays the
+     reference's own.
+     2026-12-12 client request (marked screenshot): the digits carry the
+     BRAND DEEP NAVY (--navy-deep #070f20) — the 2026-12-08 orange
+     retires here. Bold weight and the pale underline are untouched. */
   font-size: clamp(2.5rem, 1.7958rem + 3.0047vw, 4.5rem);
   font-weight: 700;
   line-height: clamp(3rem, 2.2958rem + 3.0047vw, 5rem);
-  color: var(--orange-brand);
+  color: var(--navy-deep);
   padding-bottom: 5px;
   border-bottom: 3px solid #e6eff5;
   white-space: nowrap;
@@ -753,7 +756,10 @@ html.lenis body {
   font-size: 1rem;
   font-weight: 700;
   line-height: 24px;
-  color: #4992c1;
+  /* 2026-12-12 client request: the "/ label" rode inside the marked
+     boxes alongside the digits — it joins them in the brand deep navy
+     (the reference's #4992c1 steel blue retires). */
+  color: var(--navy-deep);
   min-width: 0;
 }
 .ai-exc-stat-info h3 {
@@ -783,7 +789,9 @@ html.lenis body {
 .ai-exc-tenx {
   flex: 1 1 100%;
   padding-left: 20px;
-  border-left: 2px solid #4992c1;
+  /* 2026-12-12 client request (marked screenshot): the statement's left
+     rule joins the brand deep navy — the reference's #4992c1 retires. */
+  border-left: 2px solid var(--navy-deep);
 }
 .ai-exc-tenx h3 {
   font-size: clamp(1.75rem, 1.5739rem + 0.7512vw, 2.25rem);
@@ -822,6 +830,10 @@ html.lenis body {
   width: 48px;
   height: 48px;
   flex: none;
+  /* 2026-12-12 client request (marked screenshot): the badge icons draw
+     in the brand deep navy — the svgs use stroke="currentColor", so
+     this one property paints every path of both badges. */
+  color: var(--navy-deep);
 }
 .ai-exc-badge-ip {
   padding-right: 30px;

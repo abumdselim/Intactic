@@ -24,14 +24,21 @@ import { motion, useReducedMotion } from "framer-motion";
  *     paragraph (#496d7c, 18→20px), the orange "Let's Talk" pill
  *     (#fbaf32, black 16/700, 12×20 padding, radius 40) and the
  *     AI-robot photo (800×830, full column width).
- *   • RIGHT — four stat groups: the huge thin number (#6ec1e4,
- *     200 weight, 40→72px) carrying a 3px #e6eff5 underline under the
- *     digits, the "/ label" beside it (#4992c1, 16/700), then the
- *     info title (#11172c, 28→36px, -0.5px) and body (#496d7c,
- *     16→18px); 60px between groups.
+ *   • RIGHT — four stat groups: the huge number (40→72px, 700 weight)
+ *     carrying a 3px #e6eff5 underline under the digits, the "/ label"
+ *     beside it (16/700), then the info title (#11172c, 28→36px,
+ *     -0.5px) and body (#496d7c, 16→18px); 60px between groups.
+ *     2026-12-12 (client request, marked screenshots): the digits AND
+ *     the "/ labels" draw in the brand deep navy (--navy-deep) — the
+ *     orange digits (2026-12-08) and the reference's #4992c1 labels
+ *     retire; owned in globals.css (.ai-exc-stat-num / -label).
  *   • BOTTOM ROW — 2px #e6eff5 top rule, two equal columns (gap 150):
- *     "10X Faster Delivery" behind a 2px #4992c1 left border, and the
- *     two icon badges (shield-lock, medal) split by a 2px divider.
+ *     "10X Faster Delivery" behind a 2px left border, and the two icon
+ *     badges (shield-lock, medal) split by a 2px divider.
+ *     2026-12-12 (client request, marked screenshot): the 10X left rule
+ *     and both badge icons join the same brand deep navy — the rule in
+ *     globals.css, the icons via stroke="currentColor" + color on
+ *     .ai-exc-badge-icon.
  *   • TYPOGRAPHY — Manrope (the reference's family), scoped to this
  *     section via --font-manrope (layout.tsx); the rest of the site
  *     stays Plus Jakarta Sans.
@@ -88,7 +95,9 @@ const STATS = [
 ] as const;
 
 /* ── Badge icons — house-drawn line icons in the reference's language
-   (48 viewBox, 2.5 round stroke, #4992c1), one per bottom badge. */
+   (48 viewBox, 2.5 round stroke). 2026-12-12: stroke rides
+   currentColor — .ai-exc-badge-icon paints both badges in the brand
+   deep navy. */
 
 function IconShieldLock() {
   return (
@@ -103,7 +112,7 @@ function IconShieldLock() {
       {/* shield outline */}
       <path
         d="M24 4.5C19.2 7.2 14.1 8.6 8.5 8.8V21.6C8.5 31.4 14.6 38.9 24 43.5C33.4 38.9 39.5 31.4 39.5 21.6V8.8C33.9 8.6 28.8 7.2 24 4.5Z"
-        stroke="#4992C1"
+        stroke="currentColor"
         strokeWidth="2.5"
         strokeLinecap="round"
         strokeLinejoin="round"
@@ -111,21 +120,21 @@ function IconShieldLock() {
       {/* padlock body */}
       <path
         d="M18 26.5C18 24.6 19.1 23.5 21 23.5H27C28.9 23.5 30 24.6 30 26.5V30.5C30 32.4 28.9 33.5 27 33.5H21C19.1 33.5 18 32.4 18 30.5V26.5Z"
-        stroke="#4992C1"
+        stroke="currentColor"
         strokeWidth="2.5"
         strokeLinejoin="round"
       />
       {/* shackle */}
       <path
         d="M20.5 23.5V20.5C20.5 18.6 22.1 17 24 17C25.9 17 27.5 18.6 27.5 20.5V23.5"
-        stroke="#4992C1"
+        stroke="currentColor"
         strokeWidth="2.5"
         strokeLinecap="round"
       />
       {/* keyhole dot */}
       <path
         d="M24 27.5V29.5"
-        stroke="#4992C1"
+        stroke="currentColor"
         strokeWidth="2.5"
         strokeLinecap="round"
       />
@@ -146,20 +155,20 @@ function IconMedal() {
       {/* medal ring */}
       <path
         d="M24 30.5C30.9036 30.5 36.5 24.9036 36.5 18C36.5 11.0964 30.9036 5.5 24 5.5C17.0964 5.5 11.5 11.0964 11.5 18C11.5 24.9036 17.0964 30.5 24 30.5Z"
-        stroke="#4992C1"
+        stroke="currentColor"
         strokeWidth="2.5"
       />
       {/* star inside */}
       <path
         d="M24 11.5L25.9 15.4L30.2 16L27.1 19L27.8 23.3L24 21.3L20.2 23.3L20.9 19L17.8 16L22.1 15.4L24 11.5Z"
-        stroke="#4992C1"
+        stroke="currentColor"
         strokeWidth="2.5"
         strokeLinejoin="round"
       />
       {/* left ribbon */}
       <path
         d="M16.5 28L13.5 41.5L19 39.5L22.5 43.5L24.5 30.5"
-        stroke="#4992C1"
+        stroke="currentColor"
         strokeWidth="2.5"
         strokeLinecap="round"
         strokeLinejoin="round"
@@ -167,7 +176,7 @@ function IconMedal() {
       {/* right ribbon */}
       <path
         d="M31.5 28L34.5 41.5L29 39.5L25.5 43.5"
-        stroke="#4992C1"
+        stroke="currentColor"
         strokeWidth="2.5"
         strokeLinecap="round"
         strokeLinejoin="round"
