@@ -4447,3 +4447,40 @@ password" → Run workflow, with ADMIN_PASSWORD_NEW (and SESSION_SECRET_NEW,
 if rotating it too) set as repo secrets beforehand and deleted after.
 Login is throttled (5 fails / 15 min → lock), so automated probes
 against production login must stay sparse.
+
+## Work log 94 — contact-form → admin Leads: live proof + hardening audit (Phase 6)
+
+**Trigger:** client: contact-form submissions must be visible in the
+admin panel; audit everything; push only when 100% functional.
+
+**Finding:** the full pipeline ALREADY exists (built earlier, survived
+the Workers migration): Lead model (name/email/service/budget/details,
+status new|read|replied|archived) → POST /api/leads (validation +
+honeypot + Turnstile-optional + D1 rate limit 3/10min) → /admin/leads
+(status tabs + two-step delete) → dashboard INBOX count. Phase 6's job
+was to PROVE it end-to-end and harden it, not rebuild it.
+
+**E2E proof (dev, real browser):** visitor form filled and submitted →
+200 → Lead row in D1 with all five fields → admin sees the submission
+(name/email/details/badge) → status new→replied→new→read transitions →
+two-step delete ("Delete" → "Delete for good") → empty state → tab
+filters correct → DB back to zero rows.
+
+**Audit results:** PASS — unauthenticated /admin/leads → 307 with ZERO
+PII in the response body (work log 89 fix still holds); bad email /
+missing fields → 400; honeypot visually hidden; leads page
+force-dynamic (no cached PII); dashboard count live; React escapes
+details (no XSS surface). FIXED (2 real gaps + 1 polish) —
+1. NO LENGTH CAPS: a 20k-char `details` would have landed in D1 whole.
+   Hard caps now on every field (name 80, email 160, service/budget 60,
+   details 5000) — over-cap → 400; mirrored as maxLength on the client
+   form fields.
+2. HONEYPOT BURNED QUOTA: bots that filled "website" consumed one of
+   the IP's 3 writes before being rejected. Honeypot check now runs
+   BEFORE the quota — bots get the fake 200 and cost nothing.
+3. Malformed JSON → clean 400 instead of the catch-all 500.
+
+**Verification:** rate table reset → honeypot returns 200 but ZERO
+RateLimit rows created and nothing stored; 6000-char details → 400;
+broken JSON → 400; valid submission → 200. tsc + eslint + prod build
+green. DB left clean (0 leads, 0 rate rows).

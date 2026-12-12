@@ -86,23 +86,28 @@ async function verifyTurnstile(token: string): Promise<boolean> {
 export async function POST(req: Request) {
   const db = getDb();
   try {
-    // Rate limit first — the cheapest check; bots are stopped before any
-    // validation work runs.
+    let body: Record<string, unknown> | null;
+    try {
+      body = (await req.json()) as Record<string, unknown> | null;
+    } catch {
+      // malformed JSON is the SENDER's bug, not a server fault
+      return NextResponse.json({ ok: false, error: "invalid" }, { status: 400 });
+    }
+
+    // Honeypot FIRST (audit 2026-12-12): a filled "website" means a bot —
+    // pretend success, store nothing, and burn none of the IP's quota.
+    const website = String(body?.website ?? "").trim();
+    if (website) {
+      return NextResponse.json({ ok: true });
+    }
+
+    // Rate limit next — the cheapest check; real visitors only.
     const ip = clientIp(req);
     if (!(await consumeLeadQuota(ip))) {
       return NextResponse.json(
         { ok: false, error: "rate_limited" },
         { status: 429 }
       );
-    }
-
-    const body = (await req.json()) as Record<string, unknown> | null;
-
-    // Honeypot: the public form keeps "website" empty and hidden. A
-    // filled value means a bot — pretend success, store nothing.
-    const website = String(body?.website ?? "").trim();
-    if (website) {
-      return NextResponse.json({ ok: true });
     }
 
     // Turnstile — only when the env pair exists (graceful, audit P2.3).
@@ -122,12 +127,20 @@ export async function POST(req: Request) {
     const budget = String(body?.budget ?? "").trim();
     const details = String(body?.details ?? "").trim();
 
+    // Hard caps (audit 2026-12-12): an uncapped payload would land in D1
+    // whole — a bloated admin row and wasted write budget. The client
+    // form already enforces these same maximums via maxLength.
     if (
       name.length < 2 ||
+      name.length > 80 ||
+      email.length > 160 ||
       !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) ||
       !service ||
+      service.length > 60 ||
       !budget ||
-      details.length < 10
+      budget.length > 60 ||
+      details.length < 10 ||
+      details.length > 5000
     ) {
       return NextResponse.json(
         { ok: false, error: "invalid" },

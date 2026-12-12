@@ -255,6 +255,7 @@ export function ContactForm() {
           <input
             id="f-name"
             name="name"
+            maxLength={80}
             className={cn(FIELD, errors.name && FIELD_INVALID)}
             placeholder="Jane Rahman"
             value={values.name}
@@ -275,6 +276,7 @@ export function ContactForm() {
           <input
             id="f-company"
             name="company"
+            maxLength={80}
             className={FIELD}
             placeholder="Acme Ltd."
             value={values.company}
@@ -289,6 +291,7 @@ export function ContactForm() {
             id="f-email"
             name="email"
             type="email"
+            maxLength={160}
             className={cn(FIELD, errors.email && FIELD_INVALID)}
             placeholder="jane@acme.com"
             value={values.email}
@@ -317,6 +320,7 @@ export function ContactForm() {
             id="f-details"
             name="details"
             rows={5}
+            maxLength={5000}
             className={cn(
               FIELD,
               "resize-none leading-relaxed",
