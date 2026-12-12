@@ -3645,3 +3645,30 @@ bundle; /, /admin/login, /case-studies, /case-studies/chattametro,
 /products/shamlai all HTTP 200). origin now points at
 abumdselim/Intactic; 1drr/i renamed to remote `legacy` (its CI should
 be disabled there to keep one deploy pipeline).
+
+## Work log 78 — hero CTAs: the in-pill TrailArrow retired (client request, 2026-12-12)
+
+Client report (Bangla, marked screenshot): "হিরো থেকে এই CTA এর ভেতরে
+থাকা এরো টা থাকবে না" — the arrow INSIDE the hero CTA pills goes. The
+screenshot boxed "Explore our products", where the arrow sat on top of
+the label at mobile width.
+
+**Change (hero.tsx only — the site-wide TrailArrow is untouched):**
+
+  • TalkToUs + ExploreProducts, BOTH size branches (the compact mobile
+    fold row AND the PC cluster): the in-pill `<TrailArrow>` element
+    removed — the pills are text-only now; the import is cleaned to
+    ChevronDownBold only.
+  • What stays: pill geometry, the responsive growth steps
+    (12px→13px→13.5px at 320/360/420), the quiet 3px hover lift, the
+    ghost-pill white wipe, the chevron fold cue — and every TrailArrow
+    elsewhere on the site (footer, header, capabilities, cards).
+  • Side effect: the overlap the screenshot flagged is gone by
+    construction — there is no glyph left to collide with the label.
+
+**Verification:** tsc --noEmit — zero errors in src/ (only the
+pre-existing examples/websocket socket.io stubs remain, untouched).
+Pushed (abb446d) → CI run #3 (push trigger, main) completed SUCCESS;
+live check on intactic.net: the served hero anchors contain zero
+`<svg>` (both pills, mobile compact + PC), agent-browser at the iPhone
+viewport screenshots a clean text-only pair above the chevron.
