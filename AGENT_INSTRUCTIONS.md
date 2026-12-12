@@ -3821,3 +3821,61 @@ arrival; PC screenshots at the section top and mid-panel VLM-verified
 (heading, lead, orange pill, three logo tiles, image, category, title,
 description, View Case Study link, divider, 0% / 24h stats all
 present, no blank bands).
+
+## Work log 82 — site photos still not corporate-grade: Brain Station
+## 23 reference study + round-3 regeneration (client report,
+## 2026-12-12)
+
+Client report (Bangla): "জেনারেট করআ ছবি গুলো এখনো কর্পোরেট গ্রেড
+প্রফেশনাল মনে হচ্ছে না। রেফারেন্স হিহসেবে তুমি brainstation-23.com
+দেখতে পারো। ওরা সেকশনগুলোতে কিভাবে কি ধরণের ছবি প্লেস করেছে তুমি
+দেখো" — the round-2 regeneration (work log via commit 269d81d) still
+did not read professional enough; the client pointed at Brain
+Station 23 as the yardstick.
+
+**Reference study (brainstation-23.com, headless Chromium @1440×900,
+full-page 14347px):** their imagery is authentic candid corporate
+photography — real people in bright offices, natural window light,
+documentary feel (hero: arms-crossed window portrait + overhead
+collaborative tabletop shot with hands, notebooks, sticky notes and
+laptops on warm wood). Photography is used sparingly; the services/
+industries/process bands are typography- and icon-led. ZERO sci-fi
+props, ZERO legible text surfaces — screens and whiteboards are never
+close enough to be read.
+
+**Art-director VLM critique of the round-2 pair confirmed the same two
+concepts as the failures:** the humanoid robot read as a glossy sci-fi
+prop (3/10 corporate realism — a brand risk, not a strength) and the
+whiteboard presenter's diagram was gibberish pseudo-text with a dead
+audience (5/10).
+
+**Round-3 regeneration (8 base + 4 refinement candidates, judged in
+head-to-head batches, winners 8.5/10 and 7.5/10):**
+  • AI Excellence slot (800×830): humanoid-robot concept RETIRED —
+    two Bangladeshi engineers around one large monitor with a clean
+    analytics dashboard (line + bar charts, labels too small to read =
+    no gibberish-text tell), standing engineer mid-explanation,
+    seated colleague listening, three-quarter candid angle, natural
+    daylight, real desk clutter.
+  • Our Process slot (987×1024): whiteboard-presenter concept
+    RETIRED — BS23's own hero-2 recipe: overhead sprint-planning
+    tabletop, hands sketching wireframes and placing sticky notes
+    around a kanban laptop on warm wood; no faces, so no uncanny-face
+    risk; short-word notes and line-drawing sketches render legible
+    and true.
+  • File rename: ai-excellence-robot.webp → ai-excellence-team.webp
+    (the name must not lie about its content); alt texts rewritten
+    for both slots; component comments record the concept change.
+
+**Processing:** winners center-cropped to the slots' 0.9638 ratio,
+Lanczos-resized, subtle micro-contrast + saturation pull + unsharp
+finish, webp q84 — identical pipeline to round 2.
+
+**Verification:** tsc --noEmit — zero src/ errors; grep confirms no
+reference to the retired ai-excellence-robot.webp anywhere; local dev
+server screenshots (desktop 1440 + mobile 390) VLM-verified — both
+photos visible in all four views, blend naturally with the #f5f8fb
+canvas (bright, real-office-world, no cinematic grade), no layout
+breakage, stacking order intact (mobile: heading → photo → copy; the
+process photo's warm wood tone matches the reference's own tabletop
+photo). Live intactic.net verification recorded below after deploy.
