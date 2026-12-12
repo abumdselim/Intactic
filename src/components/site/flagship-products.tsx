@@ -38,13 +38,16 @@ import { TrailArrow } from "./icons";
  * ভেতরে নয় বরং স্বাধীনভাবে থাকবে। খুবই রিলীভেন্ট আর প্রফেশনালি
  * কর্পোরেট মানের আইকন ইমপোর্ট করতে হবে").
  *
- *   • CARD RECIPE (per product, exactly the client's structure):
+ *   • CARD RECIPE (per product; 2026-12-12 client pass — the section
+ *     eyebrow goes, the second per-product CTA goes, and under the
+ *     name sits ONE compact description of two-three lines):
  *     ghost series number → TITLE = the product name (one line) →
- *     SUBTITLE = the one-line claim → DESCRIPTION = one short line →
- *     FEATURE POINTS = one line each with a premium corporate-grade
- *     icon → CTA. Everything else is retired as homepage over-detail:
- *     the "Live in production" chip, the corpus stats strip and the
- *     evidence line are GONE (they live on the product pages instead).
+ *     DESCRIPTION = one compact 2-3 line paragraph (the former
+ *     subtitle + description pair, merged) → FEATURE POINTS = one
+ *     line each with a premium corporate-grade icon → single CTA
+ *     pill. The "Live in production" chip, the corpus stats strip and
+ *     the evidence line stay GONE (they live on the product pages
+ *     instead).
  *     The long-form product stories live on the INNER pages
  *     (/products/shamlai; ainangon.com), not on the homepage.
  *   • LOGO — backgroundless white-on-transparent PNG, rendered BARE:
@@ -63,11 +66,13 @@ import { TrailArrow } from "./icons";
  *     detail stays off the homepage, the numbers live on the dedicated
  *     pages. "Bangladesh's first" positioning is the client's directed
  *     claim (§2.1.3).
- *   • LINKS — the first link renders the solid-orange pill (internal
- *     via next/link), later ones the industries ghost button. Ainangon
- *     → ainangon.com; Shamlai → its dedicated /products/shamlai page +
- *     ghost shamlai.app ↗; Pdfing Pro → its dedicated /products/pdfingpro
- *     page + ghost pdfingpro.intactic.net ↗.
+ *   • LINKS (2026-12-12: the client retired the second external ghost
+ *     CTA — one Explore pill per product) — the single internal link
+ *     renders the solid-orange pill via next/link: Ainangon →
+ *     /products/ainangon, Shamlai → /products/shamlai, Pdfing Pro →
+ *     /products/pdfingpro, Pharmasys → /products/pharmasys. Each
+ *     product's own domain is linked from its inner page, not the
+ *     homepage card.
  *   • 03 Pdfing Pro (client request, 2026-12-08: "We need to add another
  *     Product on Product section. This time this is privacy focused saas
  *     tool. Pdfing Pro … it will be pdfingpro.intactic.net") — copy
@@ -105,10 +110,9 @@ type Flagship = {
   n: string;
   /** TITLE — the product name, one line. */
   name: string;
-  /** SUBTITLE — the one-line claim. */
-  subtitle: string;
-  /** DESCRIPTION — one short line; the long-form story lives on the
-      product's inner page. */
+  /** DESCRIPTION — ONE compact 2-3 line paragraph under the name
+      (2026-12-12: the former subtitle + description merged); the
+      long-form story lives on the product's inner page. */
   description: string;
   /** The product's real logo — backgroundless white-on-transparent PNG. */
   logo: string;
@@ -128,10 +132,8 @@ const FLAGSHIP_PRODUCTS: Flagship[] = [
   {
     n: "01",
     name: "Ainangon",
-    subtitle:
-      "Bangladesh's first AI-driven chamber management system and Legal AI.",
     description:
-      "One digital command centre for Bangladesh's chambers and courts.",
+      "Bangladesh's first AI-driven chamber management system and Legal AI — one digital command centre for the country's chambers and courts.",
     logo: "/products/ainangon/ainangon-logo.png",
     logoW: 1400,
     logoH: 284,
@@ -160,11 +162,6 @@ const FLAGSHIP_PRODUCTS: Flagship[] = [
         href: "/products/ainangon",
         external: false,
       },
-      {
-        label: "ainangon.com ↗",
-        href: "https://ainangon.com",
-        external: true,
-      },
     ],
     jsonLd: {
       "@context": "https://schema.org",
@@ -182,10 +179,8 @@ const FLAGSHIP_PRODUCTS: Flagship[] = [
   {
     n: "02",
     name: "Shamlai",
-    subtitle:
-      "The offline-first Bangla POS and credit ledger for Bangladesh's shops.",
     description:
-      "The whole shop in Bangla — and it keeps selling when the internet drops.",
+      "The offline-first Bangla POS and credit ledger for Bangladesh's shops — the whole shop in Bangla, and it keeps selling when the internet drops.",
     logo: "/products/shamlai/shamlai-wordmark.png",
     logoW: 1400,
     logoH: 444,
@@ -210,7 +205,6 @@ const FLAGSHIP_PRODUCTS: Flagship[] = [
     ],
     links: [
       { label: "Explore Shamlai", href: "/products/shamlai", external: false },
-      { label: "shamlai.app ↗", href: "https://shamlai.app", external: true },
     ],
     jsonLd: {
       "@context": "https://schema.org",
@@ -228,10 +222,8 @@ const FLAGSHIP_PRODUCTS: Flagship[] = [
   {
     n: "03",
     name: "Pdfing Pro",
-    subtitle:
-      "The privacy-focused PDF suite — 109 free tools that run in your browser.",
     description:
-      "Every PDF task from merge to OCR, done locally — your files never leave your device.",
+      "The privacy-focused PDF suite — 109 free tools that run in your browser, so your files never leave your device.",
     logo: "/products/pdfingpro/pdfingpro-logo.png",
     logoW: 1400,
     logoH: 297,
@@ -260,11 +252,6 @@ const FLAGSHIP_PRODUCTS: Flagship[] = [
         href: "/products/pdfingpro",
         external: false,
       },
-      {
-        label: "pdfingpro.intactic.net ↗",
-        href: "https://pdfingpro.intactic.net",
-        external: true,
-      },
     ],
     jsonLd: {
       "@context": "https://schema.org",
@@ -282,10 +269,8 @@ const FLAGSHIP_PRODUCTS: Flagship[] = [
   {
     n: "04",
     name: "Pharmasys",
-    subtitle:
-      "The AI-driven pharmacy ERP — offline-first, with a 25,929-medicine DGDA-verified database.",
     description:
-      "From the counter POS to the DGDA regulatory shield — built for how Bangladeshi pharmacies actually sell.",
+      "The AI-driven, offline-first pharmacy ERP with a 25,929-medicine DGDA-verified database — from the counter POS to the regulatory shield.",
     logo: "/products/pharmasys/pharmasys-logo.png",
     logoW: 1400,
     logoH: 230,
@@ -314,11 +299,6 @@ const FLAGSHIP_PRODUCTS: Flagship[] = [
         href: "/products/pharmasys",
         external: false,
       },
-      {
-        label: "pharmasys.app ↗",
-        href: "https://pharmasys.app",
-        external: true,
-      },
     ],
     jsonLd: {
       "@context": "https://schema.org",
@@ -345,9 +325,10 @@ export function FlagshipProducts() {
       className="relative overflow-hidden bg-navy-deep text-white"
     >
       <div className="relative mx-auto max-w-[1400px] px-5 py-24 md:px-10 md:py-32">
-        {/* section header — the industries-hero language on a quiet scale:
-            orange-dash eyebrow, display heading with the orange accent,
-            one intro paragraph */}
+        {/* section header — the industries-hero language on a quiet
+            scale (2026-12-12: the "Built and operated in-house" eyebrow
+            retired by client request): display heading with the orange
+            accent, one intro paragraph */}
         <motion.div
           variants={blockReveal}
           initial={reduce ? "show" : "hidden"}
@@ -355,11 +336,7 @@ export function FlagshipProducts() {
           viewport={{ once: true, margin: "-80px" }}
           custom={0}
         >
-          <p className="flex items-center gap-2.5 text-[11px] font-medium uppercase tracking-[0.22em] text-white/60">
-            <span className="bg-orange-brand h-px w-4 shrink-0" aria-hidden="true" />
-            Built and operated in-house
-          </p>
-          <h2 className="font-heading mt-4 max-w-[24ch] text-4xl font-semibold leading-[1.08] tracking-tight text-white md:text-6xl">
+          <h2 className="font-heading max-w-[24ch] text-4xl font-semibold leading-[1.08] tracking-tight text-white md:text-6xl">
             Explore Our Flagship{" "}
             <span className="text-orange-brand">Products.</span>
           </h2>
@@ -417,13 +394,11 @@ export function FlagshipProducts() {
                   <h3 className="font-heading mt-7 text-3xl font-semibold leading-tight tracking-tight text-white md:text-4xl">
                     {p.name}
                   </h3>
-                  {/* SUBTITLE — the one-line claim */}
-                  <p className="mt-2.5 text-[15.5px] font-medium leading-snug text-white/75 md:text-base">
-                    {p.subtitle}
-                  </p>
-                  {/* DESCRIPTION — one short line (the long-form story
-                      lives on the inner page) */}
-                  <p className="mt-3 max-w-[52ch] text-[14.5px] leading-relaxed text-white/60 md:text-[15px]">
+                  {/* DESCRIPTION — ONE compact 2-3 line paragraph under
+                      the name (2026-12-12: subtitle + description
+                      merged); the long-form story lives on the inner
+                      page */}
+                  <p className="mt-2.5 max-w-[52ch] text-[15px] font-medium leading-relaxed text-white/75 md:text-base">
                     {p.description}
                   </p>
                 </div>
@@ -449,9 +424,8 @@ export function FlagshipProducts() {
                     ))}
                   </ul>
 
-                  {/* CTA — after the points; first link is the solid-orange
-                      pill (external anchors open safely; internal ones
-                      route in-app), any later link is the ghost button */}
+                  {/* CTA — after the points; the single Explore pill
+                      (2026-12-12: the second external CTA retired) */}
                   <div className="mt-9 flex flex-wrap items-center gap-3">
                     {p.links.map((l, li) =>
                       l.external ? (
