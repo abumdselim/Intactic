@@ -122,11 +122,6 @@ export function AnimatedLogoMark({
 
 /* ── Entry intro overlay ───────────────────────────────────────── */
 
-/** One intro per browser session (client request, 2026-12-12: the mark
- *  shows "একদম প্রথমে যখন আমাদের সাইটে প্রবেশ করা হবে" — the FIRST
- *  entry; subsequent in-site arrivals go straight to the page). */
-const INTRO_SHOWN_KEY = "intactic:intro:v1";
-
 /** Let the FINISHED mark own the canvas (client request, 2026-12-12:
  *  "এনিমেশনটা যেনো স্বাচ্ছন্দে পুরো প্লে হতে পারে" — the site enters
  *  only after the full choreography has been seen; the complete solid
@@ -143,13 +138,14 @@ const INTRO_MARK_FADE_MS = 550;
 const INTRO_UNLOCK_MS = INTRO_DRAW_MS + INTRO_HOLD_MS;
 
 /**
- * LogoIntroOverlay — the site's front door. On the session's first
- * entry it covers the page with the brand deep-navy canvas (plus the
- * house noise overlay) while the mark draws itself in, then melts away
- * to reveal the page. Skipped entirely on /admin* (internal tool — the
- * brand moment belongs to the public site).
+ * LogoIntroOverlay — the site's front door. On EVERY entry and refresh
+ * (client request, 2026-12-12: "প্রতি রিফ্রেসেই এনিমেশনটা দেখিয়ে তারপর
+ * সাইট খুলবে") it covers the page with the brand deep-navy canvas
+ * (plus the house noise overlay) while the mark draws itself in, then
+ * melts away to reveal the page. Skipped entirely on /admin* (internal
+ * tool — the brand moment belongs to the public site).
  *
- * Forced motion per the handoff; a click anywhere skips to the reveal.
+ * Forced motion per the handoff; Escape skips to the reveal.
  */
 export function LogoIntroOverlay() {
   const pathname = usePathname();
@@ -164,11 +160,7 @@ export function LogoIntroOverlay() {
       setShown(true);
       return;
     }
-    if (sessionStorage.getItem(INTRO_SHOWN_KEY)) {
-      setShown(true);
-      return;
-    }
-    sessionStorage.setItem(INTRO_SHOWN_KEY, "1");
+    // Every entry plays — no session gate (client request, 2026-12-12).
 
     // Lock scroll WITHOUT layout shift — the house recipe (mobile.tsx):
     // hide overflow and compensate the scrollbar width.
