@@ -2635,6 +2635,22 @@ numbers (§2.1.3), no copied the brand design content.
   build; also runnable locally) → `npx wrangler deploy`. Requires repo
   secrets `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID` (unchanged
   from the Pages era).
+- **Repo home (2026-12-12, work log 77):** the project moved to
+  **abumdselim/Intactic** (client directive: push the whole project
+  there and connect Cloudflare). History force-pushed over that repo's
+  license-only auto-init commit (same AGPL LICENSE was already in-tree;
+  nothing lost). Secrets were set on the new repo via the API
+  (scripts/set_gh_secrets.py — sealed-box on the repo public key)
+  BEFORE the first push, so run #1 went green. Verified: push → run
+  success → new CSS rules live on intactic.net
+  (`cs-rep-media img{object-fit:contain}`, mobile `cs-rep-tab`
+  3-up calc, `min-[360px]` hero steps). The old home 1drr/i is kept as
+  git remote `legacy` — its CI still fires on ITS pushes and deploys
+  the same worker; disable that workflow (or the repo) to avoid two
+  pipelines racing one worker. **Admin edits never ride CI:** deploys
+  only replace Worker code/assets; admin content lives in D1
+  (ContentDoc/SiteSetting/Lead) and runtime secrets live as Worker
+  secrets — a deploy cannot touch either.
 - **Rollback:** the previous static site still serves at
   **intactic.pages.dev** (Pages project `intactic`, last good deploy
   20e457b); moving intactic.tech back to it is one domain re-attach.
@@ -3617,3 +3633,15 @@ cut edges); hero at 390 (centered 46px pair, 28px chevron gap) and 320
 (one line, no wrap); desktop 1440 re-probed — tab tiles still the
 148×99 reference spec, panel row layout intact, fold bar pb 20px; PC
 hero cluster byte-identical. eslint clean on all three files.
+
+**Repo move + Cloudflare connection (same day):** pushed the full
+history (112 commits, tip ebca816) to abumdselim/Intactic — force
+replaced its license-only auto-init commit after confirming the AGPL
+LICENSE was identical to the in-tree one. Set CLOUDFLARE_API_TOKEN /
+CLOUDFLARE_ACCOUNT_ID on the new repo first (sealed-box API script),
+so CI run #1 (48926766303) completed SUCCESS and the mobile fixes
+verified live on intactic.net (new CSS rules present in the served
+bundle; /, /admin/login, /case-studies, /case-studies/chattametro,
+/products/shamlai all HTTP 200). origin now points at
+abumdselim/Intactic; 1drr/i renamed to remote `legacy` (its CI should
+be disabled there to keep one deploy pipeline).
