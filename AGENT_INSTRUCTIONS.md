@@ -3741,8 +3741,8 @@ scrapers see the warning and back off.
     license warning before anything else), then the brand header,
     flagship product table, what's-inside summary, strict license
     section and contact. Description, homepage https://intactic.net
-    and topics set via the GitHub API; stale dependabot branches
-    deleted.
+    and topics set via the GitHub API; stale dependabot branches were
+    verified absent (GitHub auto-cleans them at PR merge time).
   • LICENSE — the AGPL-3.0 text (the auto-init license carried over
     from the legacy 1drr/i repo, never how this business treats its
     code) is REPLACED by the Intactic Proprietary Source License:
