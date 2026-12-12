@@ -3672,3 +3672,37 @@ Pushed (abb446d) → CI run #3 (push trigger, main) completed SUCCESS;
 live check on intactic.net: the served hero anchors contain zero
 `<svg>` (both pills, mobile compact + PC), agent-browser at the iPhone
 viewport screenshots a clean text-only pair above the chevron.
+
+## Work log 79 — AI-Driven Development Excellence: marked accents ride the brand deep navy (client request, 2026-12-12)
+
+Client report (Bangla, two marked screenshots): "AI-Driven Development
+Excellence সেকশনের নিচের বোল্ড সংখ্যা ও পারসেন্টিহ গুলো এবং এর ও নিচের
+আইকন … সব আমাদের ব্রান্ডকালার ডীপ নেভি তে করতে হবে" — the marked
+elements all become the brand deep navy.
+
+**Scope — exactly the marked elements (globals.css + icon markup):**
+
+  • Stat digits (70% / 99.9% / 40% / 90%): the 2026-12-08 brand-orange
+    fill retires — .ai-exc-stat-num now reads var(--navy-deep)
+    #070f20; bold 700 and the pale #e6eff5 underline stay.
+  • The "/ label" beside each digit: it rode INSIDE the marked boxes,
+    so it joins the navy (.ai-exc-stat-label; the reference's #4992c1
+    steel blue retires here).
+  • "10X Faster Delivery" left rule: 2px #4992c1 → var(--navy-deep)
+    (.ai-exc-tenx).
+  • Badge icons (shield-lock, medal): strokes moved to
+    stroke="currentColor" and .ai-exc-badge-icon paints them with
+    color: var(--navy-deep) — same house pattern as the 2026-12-08
+    .op-card__svg conversion.
+
+**Untouched on purpose:** the pale underlines/dividers (#e6eff5),
+headings (#11172c), body copy (#496d7c), the orange Let's Talk pill and
+every accent outside this section.
+
+**Verification:** eslint clean on the tsx (globals.css is outside the
+eslint config); tsc --noEmit — zero src/ errors. Pushed (d6fce09) →
+CI run #5 SUCCESS; live on intactic.net the computed styles of
+.ai-exc-stat-num, .ai-exc-stat-label, .ai-exc-tenx border-left,
+.ai-exc-badge-icon path stroke and the icon color all read
+rgb(7, 15, 32) — iPhone-viewport screenshots of both marked areas
+confirm the navy render.
