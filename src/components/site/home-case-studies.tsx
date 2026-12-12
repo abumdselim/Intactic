@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { motion, useReducedMotion } from "framer-motion";
 
 /**
@@ -37,6 +37,22 @@ import { motion, useReducedMotion } from "framer-motion";
  *     panels swap without animation cost; fully disabled under
  *     prefers-reduced-motion. Buttons carry the site's standard focus
  *     ring; tabs are a real ARIA tablist with arrow-key support.
+ *   • REVEAL LINE (2026-12-12, client report: "pc ভিউতে এখনো Explore
+ *     Our Flagship Products সেকশন এর নিচে Case Studies সেকশন টা
+ *     দেখতে পাচ্ছিনা") — whileInView hands the gating to
+ *     IntersectionObserver, and the Lenis wheel glide on PCs can hop
+ *     a whole frame past these small header elements (measured live:
+ *     one fast wheel burst left the h2, the lead, the pill and the
+ *     tab strip stuck at opacity 0 FOREVER after — a blank white
+ *     band where the section should be; phones never skip because
+ *     touch scrolling is native and gradual). The entrance now runs
+ *     on a self-managed reveal line: one rAF-throttled scroll/resize
+ *     measure flips an element to "show" the moment its top crosses
+ *     its old whileInView margin (−80/−60px) into the viewport — the
+ *     exact same variants, delays and easing, so the approved
+ *     entrance is untouched — and anything a fast glide jumped past
+ *     is backfilled to shown the very next frame, so no element can
+ *     ever stick invisible.
  */
 
 const EASE = [0.22, 1, 0.36, 1] as const;
@@ -49,6 +65,13 @@ const reveal = {
     transition: { delay: i * 0.08, duration: 0.65, ease: EASE },
   }),
 };
+
+/** Per-slot reveal margins, in reveal order — the exact whileInView
+    values this section originally shipped with (−80px h2/lead,
+    −60px pill/tabs/panel). An element reveals the frame its top
+    crosses (viewport height + margin), i.e. |margin| pixels inside
+    the viewport — identical to the old IntersectionObserver rootMargin. */
+const REVEAL_MARGINS = [-80, -80, -60, -60, -60] as const;
 
 type CaseStory = {
   /** blue kicker over the title — the reference's "AI & ML, LMS" slot */
@@ -121,7 +144,49 @@ export function HomeCaseStudies() {
   const reduce = useReducedMotion();
   const [active, setActive] = useState(0);
   const tabRefs = useRef<(HTMLButtonElement | null)[]>([]);
+  /** reveal-line slots, in reveal order — [h2, lead, pill, tabs, panel]. */
+  const revealRefs = useRef<(HTMLElement | null)[]>([]);
+  const [shown, setShown] = useState<boolean[]>(() =>
+    REVEAL_MARGINS.map(() => false),
+  );
   const story = CASES[active];
+
+  /* The reveal-line controller (see the header comment): passive,
+     rAF-throttled, one listener pair for the whole section; runs once
+     at mount too, so a reload with a restored deep scroll position
+     shows everything above the fold instead of a blank band. */
+  useEffect(() => {
+    if (reduce) return;
+    let raf = 0;
+    const measure = () => {
+      raf = 0;
+      const vh = window.innerHeight;
+      setShown((prev) => {
+        let changed = false;
+        const next = prev.map((was, i) => {
+          if (was) return was;
+          const el = revealRefs.current[i];
+          if (el && el.getBoundingClientRect().top < vh + REVEAL_MARGINS[i]) {
+            changed = true;
+            return true;
+          }
+          return was;
+        });
+        return changed ? next : prev;
+      });
+    };
+    const onScroll = () => {
+      if (!raf) raf = requestAnimationFrame(measure);
+    };
+    measure();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll);
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+      if (raf) cancelAnimationFrame(raf);
+    };
+  }, [reduce]);
 
   const onTabKeyDown = (e: React.KeyboardEvent, i: number) => {
     if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
@@ -141,20 +206,24 @@ export function HomeCaseStudies() {
         <div className="cs-rep-head">
           <div>
             <motion.h2
+              ref={(el) => {
+                revealRefs.current[0] = el;
+              }}
               variants={reduce ? undefined : reveal}
               initial={reduce ? "show" : "hidden"}
-              whileInView="show"
-              viewport={{ once: true, margin: "-80px" }}
+              animate={reduce || shown[0] ? "show" : "hidden"}
               custom={0}
               className="cs-rep-h2"
             >
               Case Studies
             </motion.h2>
             <motion.p
+              ref={(el) => {
+                revealRefs.current[1] = el;
+              }}
               variants={reduce ? undefined : reveal}
               initial={reduce ? "show" : "hidden"}
-              whileInView="show"
-              viewport={{ once: true, margin: "-80px" }}
+              animate={reduce || shown[1] ? "show" : "hidden"}
               custom={1}
               className="cs-rep-lead"
             >
@@ -163,10 +232,12 @@ export function HomeCaseStudies() {
             </motion.p>
           </div>
           <motion.div
+            ref={(el) => {
+              revealRefs.current[2] = el;
+            }}
             variants={reduce ? undefined : reveal}
             initial={reduce ? "show" : "hidden"}
-            whileInView="show"
-            viewport={{ once: true, margin: "-60px" }}
+            animate={reduce || shown[2] ? "show" : "hidden"}
             custom={2}
           >
             <Link href="/case-studies" className="cs-rep-pill">
@@ -177,10 +248,12 @@ export function HomeCaseStudies() {
 
         {/* client-logo tab strip — the selected tile rides a 3px blue rule */}
         <motion.div
+          ref={(el) => {
+            revealRefs.current[3] = el;
+          }}
           variants={reduce ? undefined : reveal}
           initial={reduce ? "show" : "hidden"}
-          whileInView="show"
-          viewport={{ once: true, margin: "-60px" }}
+          animate={reduce || shown[3] ? "show" : "hidden"}
           custom={3}
           className="cs-rep-tabs-wrap"
         >
@@ -216,10 +289,12 @@ export function HomeCaseStudies() {
         {/* the featured panel — image left, story right (80px gap) */}
         <motion.div
           key={story.href}
+          ref={(el) => {
+            revealRefs.current[4] = el;
+          }}
           variants={reduce ? undefined : reveal}
           initial={reduce ? "show" : "hidden"}
-          whileInView="show"
-          viewport={{ once: true, margin: "-60px" }}
+          animate={reduce || shown[4] ? "show" : "hidden"}
           custom={4}
           className="cs-rep-panel"
           role="tabpanel"
