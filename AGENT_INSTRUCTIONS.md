@@ -3563,3 +3563,57 @@ the built worker locally and the section was screenshot-audited at
 1440 (full section + both tab states) and 390 (stacked layout) — zero
 horizontal overflow at 390 (docOverflow 0, no offenders). Deploy via
 the usual CI pipeline; live check follows the push.
+
+## Work log 77 — mobile pass: Case Studies display, bigger/higher hero
+## CTAs, 320 header collision (client request, 2026-12-12)
+
+Client report (Bangla): two problems — (1) the Case Studies section
+doesn't display properly on mobile; (2) the two hero CTA buttons must
+be shown responsively BIGGER on mobile, closer to each other, and a
+bit higher up. Plus infrastructure asks (separate commits this session):
+push the whole project to abumdselim/Intactic and connect Cloudflare.
+
+**Fix 1 — Case Studies on mobile (globals.css, the ≤767px block only;**
+**PC keeps the approved desktop spec):**
+
+  • Root cause A (featured panel): the Shamlai/Ainangon featured images
+    are 1280×800 (1.6:1) app screenshots rendered `object-cover` inside
+    the 554/493 (1.12:1) box — cover sliced ~30% off BOTH sides at full
+    mobile width, cutting nav bars and mid-word copy ("ঠিকভাবে
+    দেখাচ্ছে না"). `.cs-rep-media img { object-fit: contain }` now shows
+    the whole screen letterboxed on the #f8f8f8 canvas; Chatta Metro's
+    1.11 artwork still fills the box.
+  • Root cause B (tab strip): fixed 148px tiles + 20px gaps overflowed
+    every phone width, hanging the third tile as a cut-off sliver.
+    Tiles are now a fluid 3-up strip — width calc((100% - 24px)/3),
+    height 74, images 84×56, gap 12 — flush at 360+; min-width 96 keeps
+    logos legible at 320 (strip scrolls ~20px there instead of cramming).
+
+**Fix 2 — hero mobile CTAs (hero.tsx compact branch + fold bar):**
+
+  • Sizing: the compact pills grow in three responsive steps while
+    still sharing one line — base 12px/px-2.5/py-2.5 (320's exact
+    overflow-free footprint), min-[360px] px-3.5/py-3/13px, min-[420px]
+    px-4/13.5px; TrailArrow h-2.5 w-5 → h-3 w-6 from 360. Measured at
+    390: button height 46px (was ~34px) — a real touch target.
+  • Closer + centered: the fold row dropped `justify-between` (which
+    pinned the pills to opposite edges) for `justify-center` with the
+    8px pair gap — leftGap 37 == rightGap 37 at 390.
+  • Higher: fold bar pb-5→pb-7 (+8px) and gap-4→gap-7 (+12px) — the CTA
+    pair sits 20px higher on phones; `sm:pb-5` guards the PC fold bar
+    to its approved 20px (verified computed style at 1920).
+
+**Fix 3 (bonus, found in the 320 audit): header logo↔MENU collision.**
+Below 360px the enlarged free-state cluster (logo 1.4×, MENU 1.22×)
+overflows the h-16 row — measured 34px overlap at 320 ("IntacticMENU").
+HeaderMobile now tracks a `tinyFree` matchMedia flag (max-width: 359px)
+and keeps the free state at scale 1 there, restoring a ~36px gap; ≥360
+and the pill state are untouched.
+
+**Verification (local dev, agent-browser):** zero horizontal overflow
+and docWidth == viewport at 320/360/390/430/768/1024/1440; case-studies
+panel screenshotted at 390 for all three tabs (full screenshots, no
+cut edges); hero at 390 (centered 46px pair, 28px chevron gap) and 320
+(one line, no wrap); desktop 1440 re-probed — tab tiles still the
+148×99 reference spec, panel row layout intact, fold bar pb 20px; PC
+hero cluster byte-identical. eslint clean on all three files.
