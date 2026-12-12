@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { JsonLd } from "@/components/site/json-ld";
 import { breadcrumbLd, finalizeMetadata } from "@/lib/seo";
+import { applyMetaOverride } from "@/lib/meta";
 import { notFound } from "next/navigation";
 import { CaseDetailPage } from "@/components/site/case-studies/case-detail-page";
 import { getCaseStudy } from "@/lib/content";
@@ -22,7 +23,7 @@ export async function generateMetadata({
     heroImage?: { src?: string; width?: number; height?: number };
   } | null;
   if (!c?.meta) return {};
-  return finalizeMetadata({
+  return applyMetaOverride(`/case-studies/${slug}`, finalizeMetadata({
     title: c.meta.title,
     description: c.meta.description,
     alternates: { canonical: `/case-studies/${slug}` },
@@ -39,7 +40,7 @@ export async function generateMetadata({
           ],
         }
       : undefined,
-  });
+  }));
 }
 
 export default async function CaseStudyRoute({

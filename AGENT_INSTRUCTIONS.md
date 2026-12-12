@@ -4351,3 +4351,54 @@ a deploy red, and the bucket self-creates on the first run.
 first production deploy creates the bucket; the /media route and
 binding ship in the same bundle. If the client reports an upload error
 on production, check the IMAGES binding in the deployed worker.
+
+## Work log 92 — /admin/seo: per-route meta overrides (audit P11, Phase 4)
+
+**Trigger:** client (phase 4 permission: "হ্যাঁ চালিয়ে যাও").
+
+**Scope note:** the SEO FLOOR was already strong (work log 87:
+finalizeMetadata everywhere, 24-route audit green). P11 therefore adds
+the RUNTIME layer on top of those code defaults, not a repair.
+
+**Architecture** (src/lib/meta.ts — new seam beside db.ts/media.ts):
+an override is a `seo:<path>` ContentDoc row
+`{title?, description?, ogImage?, noindex?}`. applyMetaOverride(path,
+metadata) merges the DB override into the page's code default and THEN
+finalizes — an override can never reintroduce the missing-og:site_name
+class of bugs. getMetaOverrides() is React-cache-deduped (page +
+sitemap share one read per request) and DB-failure-safe ({} → code
+defaults serve; the SEO layer can never take the site down). KEY_PATTERN
+gained "/" so route paths are legal doc keys ("seo:" prefix was
+pre-allowed by the P3 guard).
+
+**Applied to all 16 metadata-defining surfaces:** 7 static pages
+converted to generateMetadata, 6 dynamic pages' returns wrapped, the
+homepage got a hook that returns {} (layout defaults inherited
+untouched) unless an override exists, industries/case-studies detail
+routes override by slug.
+
+**Sitemap:** force-static → force-dynamic — the output:"export"
+requirement died with the static export itself; now a noindex toggle
+drops a route from sitemap.xml on the next crawl, no rebuild. The
+homepage can never be excluded (guarded).
+
+**Editor** (/admin/seo, nav "SEO"): one card per route (registry =
+sitemap's route set + the 8 industries) — title & description with
+live length meters (120/320 caps), OG image with checkerboard preview +
+P10 pipeline upload or paste, noindex toggle, Custom/Default/Noindex
+badges. Saving an EMPTY everything deletes the row — the route returns
+to its code default. saveSeoMetaAction validates field-by-field (the
+values flow straight into <head>).
+
+**Verification (dev + Playwright, all real):** editor renders 24 route
+cards; /about override title → live <title> (template intact) ✓;
+noindex → meta robots "noindex, follow" AND /about missing from
+sitemap.xml (24→23) ✓; OG upload → live og:image URL ✓; clearing every
+field → row deleted, title/robots/og/sitemap ALL restored to code
+defaults ✓. tsc + eslint + prod build green; dev DB left with zero
+seo: rows.
+
+**NOT live-tested:** production D1 behavior of the new findMany (the
+sandbox has no production admin password). First production request
+after deploy exercises it; the failure mode is the code default, so a
+D1 hiccup cannot break <head>.

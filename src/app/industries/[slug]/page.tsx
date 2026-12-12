@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { JsonLd } from "@/components/site/json-ld";
 import { breadcrumbLd, finalizeMetadata } from "@/lib/seo";
+import { applyMetaOverride } from "@/lib/meta";
 import { notFound } from "next/navigation";
 import { IndustryPage } from "@/components/site/industries/page-shell";
 import { getIndustry } from "@/lib/content";
@@ -31,7 +32,7 @@ export async function generateMetadata({
   const { slug } = await params;
   const industry = await getIndustry(slug);
   if (!industry) return {};
-  return finalizeMetadata({
+  return applyMetaOverride(`/industries/${slug}`, finalizeMetadata({
     title: industry.metaTitle,
     description: industry.metaDescription,
     alternates: { canonical: `/industries/${industry.slug}` },
@@ -52,7 +53,7 @@ export async function generateMetadata({
             },
       ],
     },
-  });
+  }));
 }
 
 export default async function IndustryDetailPage({

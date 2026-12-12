@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { JsonLd } from "@/components/site/json-ld";
 import { breadcrumbLd, finalizeMetadata } from "@/lib/seo";
+import { applyMetaOverride } from "@/lib/meta";
 import { PharmasysProductPage } from "@/components/site/products/pharmasys-page";
 import { getPharmasys } from "@/lib/content";
 
@@ -15,7 +16,7 @@ export async function generateMetadata(): Promise<Metadata> {
   const description =
     p.meta?.description ??
     "Pharmasys — the AI-driven, offline-first pharmacy management system by Intactic, live at pharmasys.app.";
-  return finalizeMetadata({
+  return applyMetaOverride("/products/pharmasys", finalizeMetadata({
     title,
     description,
     alternates: { canonical: "/products/pharmasys" },
@@ -24,7 +25,7 @@ export async function generateMetadata(): Promise<Metadata> {
       description,
       images: [{ url: "/products/pharmasys/home.png", width: 1280, height: 800 }],
     },
-  });
+  }));
 }
 
 export default async function PharmasysProductRoute() {

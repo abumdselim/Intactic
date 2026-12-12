@@ -1,8 +1,15 @@
 import type { MetadataRoute } from "next";
 import { INDUSTRIES } from "@/components/site/industries/data";
+import { getMetaOverrides } from "@/lib/meta";
 
-/** Required for output:"export" — the sitemap is generated at build time. */
-export const dynamic = "force-static";
+/**
+ * force-DYNAMIC since the Workers migration (audit P11, work log 92):
+ * the old output:"export" requirement is gone — the site runs as a
+ * Next server now, so the sitemap re-evaluates per request and a
+ * noindex toggle in /admin/seo drops the route from it on the very
+ * next crawl, with no rebuild.
+ */
+export const dynamic = "force-dynamic";
 
 /**
  * Sitemap (SEO suite, client request 2026-12-03) — every indexable route
@@ -13,7 +20,7 @@ export const dynamic = "force-static";
  */
 const SITE_URL = "https://intactic.net";
 
-export default function sitemap(): MetadataRoute.Sitemap {
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const routes: { path: string; priority: number; changeFrequency: "monthly" | "yearly" }[] = [
     { path: "", priority: 1, changeFrequency: "monthly" },
     { path: "/about", priority: 0.8, changeFrequency: "monthly" },
@@ -46,10 +53,23 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { path: "/cookies", priority: 0.3, changeFrequency: "yearly" },
   ];
 
-  return routes.map((r) => ({
-    url: `${SITE_URL}${r.path}`,
-    lastModified: new Date(),
-    changeFrequency: r.changeFrequency,
-    priority: r.priority,
-  }));
+  // /admin/seo noindex toggles remove routes from the sitemap (P11).
+  // The homepage itself can never be excluded — a site whose only
+  // indexable page opts out of the index is always a mistake.
+  const overrides = await getMetaOverrides();
+  const noindex = new Set(
+    Object.entries(overrides)
+      .filter(([, o]) => o.noindex)
+      .map(([path]) => path)
+      .filter((path) => path !== "/")
+  );
+
+  return routes
+    .filter((r) => !noindex.has(r.path))
+    .map((r) => ({
+      url: `${SITE_URL}${r.path}`,
+      lastModified: new Date(),
+      changeFrequency: r.changeFrequency,
+      priority: r.priority,
+    }));
 }

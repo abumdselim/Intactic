@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { finalizeMetadata } from "@/lib/seo";
+import { applyMetaOverride } from "@/lib/meta";
 import { getPageDoc } from "@/lib/content";
 import {
   OfficialPageDocView,
@@ -12,12 +13,14 @@ import {
     (audit P8): the copy rides page:about — hidden means 404. */
 export const dynamic = "force-dynamic";
 
-export const metadata: Metadata = finalizeMetadata({
+export async function generateMetadata(): Promise<Metadata> {
+  return applyMetaOverride("/about", finalizeMetadata({
   title: "About us",
   alternates: { canonical: "/about" },
   description:
     "Intactic is a design-led software company working from Dhaka and Singapore — design, engineering and scale under one roof, for businesses worldwide.",
-});
+  }));
+}
 
 /** About us — only facts the site already states; nothing invented. */
 export default async function AboutPage() {

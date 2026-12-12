@@ -56,7 +56,7 @@ const ALLOWED_KEY_PREFIXES = [
 ] as const;
 
 /** Character whitelist + length cap — the key is a DB id AND a UI label. */
-const KEY_PATTERN = /^[a-z0-9:_-]{1,80}$/;
+const KEY_PATTERN = /^[a-z0-9:_/-]{1,80}$/; // "/" for route-path keys (seo:/products/x, work log 92)
 
 /** Hard cap on a saved document (512KB) — D1 rows stay lean. */
 const MAX_DOC_BYTES = 512 * 1024;
@@ -434,4 +434,85 @@ export async function uploadImageAction(formData: FormData) {
     Buffer.from(await file.arrayBuffer())
   );
   return { url: `/uploads/${rand}.${ext}`, dev: true };
+}
+
+/**
+ * Save a per-route SEO override (audit P11, work log 92) — the runtime
+ * half of /admin/seo. Stricter than saveDocAction: values are validated
+ * FIELD BY FIELD (length caps, og-image URL shape) because they flow
+ * straight into <head>. Stored as a seo:<path> ContentDoc row; LIVE()
+ * flushes the cache so the change is on the next request. An EMPTY
+ * object deletes the row — clearing every field returns the route to
+ * its code default.
+ */
+export async function saveSeoMetaAction(path: string, dataJson: string) {
+  const db = getDb();
+  await assertAdmin();
+
+  const cleanPath = String(path ?? "").trim();
+  if (!/^\/[a-z0-9/-]*$/.test(cleanPath) || cleanPath.length > 80) {
+    throw new Error(`Invalid route path: ${path}`);
+  }
+  if (typeof dataJson !== "string" || dataJson.length > 4096) {
+    throw new Error("Override payload too large.");
+  }
+  let parsed: Record<string, unknown>;
+  try {
+    parsed = JSON.parse(dataJson) as Record<string, unknown>;
+  } catch {
+    throw new Error("Invalid JSON payload.");
+  }
+
+  const {
+    META_TITLE_MAX,
+    META_DESCRIPTION_MAX,
+    seoKeyFor,
+  } = await import("@/lib/meta");
+  const out: Record<string, unknown> = {};
+  if (parsed.title !== undefined && String(parsed.title).trim() !== "") {
+    const t = String(parsed.title).trim();
+    if (t.length > META_TITLE_MAX) {
+      throw new Error(`Title too long — max ${META_TITLE_MAX} characters.`);
+    }
+    out.title = t;
+  }
+  if (
+    parsed.description !== undefined &&
+    String(parsed.description).trim() !== ""
+  ) {
+    const d = String(parsed.description).trim();
+    if (d.length > META_DESCRIPTION_MAX) {
+      throw new Error(
+        `Description too long — max ${META_DESCRIPTION_MAX} characters.`
+      );
+    }
+    out.description = d;
+  }
+  if (parsed.ogImage !== undefined && String(parsed.ogImage).trim() !== "") {
+    const img = String(parsed.ogImage).trim();
+    const okShape =
+      (img.startsWith("/") || img.startsWith("https://")) &&
+      /\.(png|jpe?g|webp|gif|avif)(\?.*)?$/i.test(img);
+    if (!okShape) {
+      throw new Error(
+        "OG image must be a site path or https URL to a PNG/JPEG/WebP/GIF/AVIF."
+      );
+    }
+    out.ogImage = img;
+  }
+  if (parsed.noindex === true) out.noindex = true;
+
+  const key = seoKeyFor(cleanPath);
+  if (Object.keys(out).length === 0) {
+    // everything cleared → back to the code default
+    await db.contentDoc.deleteMany({ where: { key } });
+  } else {
+    await db.contentDoc.upsert({
+      where: { key },
+      create: { key, dataJson: JSON.stringify(out), published: true },
+      update: { dataJson: JSON.stringify(out), published: true },
+    });
+  }
+  LIVE();
+  return { ok: true };
 }

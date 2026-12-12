@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { finalizeMetadata } from "@/lib/seo";
+import { applyMetaOverride } from "@/lib/meta";
 import { Header } from "@/components/site/header";
 import { Footer } from "@/components/site/footer";
 import { ContactForm } from "@/components/site/contact/contact-form";
@@ -16,12 +17,14 @@ import type { ContactPageDoc } from "@/components/site/pages/contact-data";
     while the form and the direct lines stay Settings-driven. */
 export const dynamic = "force-dynamic";
 
-export const metadata: Metadata = finalizeMetadata({
+export async function generateMetadata(): Promise<Metadata> {
+  return applyMetaOverride("/contact", finalizeMetadata({
   title: "Contact — Start a project",
   alternates: { canonical: "/contact" },
   description:
     "Talk to Intactic about design, engineering and scaling your product. One team across time zones — reachable 10:00 AM to 12:00 AM GMT+6, every day.",
-});
+  }));
+}
 
 export default async function ContactPage() {
   // SiteControl (2026-12-03): direct lines are admin-editable settings —

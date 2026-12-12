@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { finalizeMetadata } from "@/lib/seo";
+import { applyMetaOverride } from "@/lib/meta";
 import { OfficialPage, OfficialSection } from "@/components/site/official/page-shell";
 import { getPageDoc } from "@/lib/content";
 import { RichParagraph } from "@/components/site/pages/page-doc";
@@ -12,7 +13,8 @@ import { SELIM_PAGE_DOC, type SelimPageDoc } from "@/components/site/pages/selim
     portrait block, Person JSON-LD and closing band stay code-owned. */
 export const dynamic = "force-dynamic";
 
-export const metadata: Metadata = finalizeMetadata({
+export async function generateMetadata(): Promise<Metadata> {
+  return applyMetaOverride("/selim", finalizeMetadata({
   title: { absolute: "Abu Md. Selim — Founder of Intactic" },
   alternates: { canonical: "/selim" },
   description:
@@ -40,7 +42,8 @@ export const metadata: Metadata = finalizeMetadata({
       "The visionary lead behind the Intactic team — one accountable roof over strategy, design, engineering and AI.",
     images: ["/images/team/selim-portrait-og.png"],
   },
-});
+  }));
+}
 
 /** JSON-LD — the Person node behind the page, wired to the Organization
     declared in layout.tsx. Only verifiable facts. */

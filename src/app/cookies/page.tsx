@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { finalizeMetadata } from "@/lib/seo";
+import { applyMetaOverride } from "@/lib/meta";
 import { getPageDoc } from "@/lib/content";
 import {
   OfficialPageDocView,
@@ -12,12 +13,14 @@ import {
     (audit P8): the copy rides page:cookies — hidden means 404. */
 export const dynamic = "force-dynamic";
 
-export const metadata: Metadata = finalizeMetadata({
+export async function generateMetadata(): Promise<Metadata> {
+  return applyMetaOverride("/cookies", finalizeMetadata({
   title: "Cookies Policy",
   alternates: { canonical: "/cookies" },
   description:
     "Everything intactic.net stores in your browser: one local-storage preference, no trackers — the full list, in plain language.",
-});
+  }));
+}
 
 /** Cookies Policy — the honest, complete storage list. */
 export default async function CookiesPage() {

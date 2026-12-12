@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { finalizeMetadata } from "@/lib/seo";
+import { applyMetaOverride } from "@/lib/meta";
 import { getPageDoc } from "@/lib/content";
 import {
   OfficialPageDocView,
@@ -12,12 +13,14 @@ import {
     (audit P8): the copy rides page:terms — hidden means 404. */
 export const dynamic = "force-dynamic";
 
-export const metadata: Metadata = finalizeMetadata({
+export async function generateMetadata(): Promise<Metadata> {
+  return applyMetaOverride("/terms", finalizeMetadata({
   title: "Terms & Conditions",
   alternates: { canonical: "/terms" },
   description:
     "The terms that govern the use of intactic.net and the basis on which Intactic Group takes on client work.",
-});
+  }));
+}
 
 /** Terms & Conditions — plain-language corporate terms. */
 export default async function TermsPage() {

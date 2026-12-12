@@ -15,6 +15,7 @@ import {
   Package,
   Settings2,
   X,
+  Search,
 } from "lucide-react";
 import { LogoMark } from "@/components/site/logo";
 import { logoutAction } from "@/app/admin/actions";
@@ -34,6 +35,7 @@ const NAV = [
   { href: "/admin/case-studies", label: "Case studies", Icon: FileText },
   { href: "/admin/homepage", label: "Homepage", Icon: Home },
   { href: "/admin/pages", label: "Pages", Icon: FileText },
+  { href: "/admin/seo", label: "SEO", Icon: Search },
   { href: "/admin/settings", label: "Settings", Icon: Settings2 },
 ];
 

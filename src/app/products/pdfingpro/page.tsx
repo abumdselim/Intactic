@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { JsonLd } from "@/components/site/json-ld";
 import { breadcrumbLd, finalizeMetadata } from "@/lib/seo";
+import { applyMetaOverride } from "@/lib/meta";
 import { PdfingProProductPage } from "@/components/site/products/pdfingpro-page";
 import { getPdfingpro } from "@/lib/content";
 
@@ -15,7 +16,7 @@ export async function generateMetadata(): Promise<Metadata> {
   const description =
     p.meta?.description ??
     "Pdfing Pro — the privacy-focused PDF suite by Intactic, live at pdfingpro.intactic.net.";
-  return finalizeMetadata({
+  return applyMetaOverride("/products/pdfingpro", finalizeMetadata({
     title,
     description,
     alternates: { canonical: "/products/pdfingpro" },
@@ -24,7 +25,7 @@ export async function generateMetadata(): Promise<Metadata> {
       description,
       images: [{ url: "/products/pdfingpro/home.png", width: 1280, height: 800 }],
     },
-  });
+  }));
 }
 
 export default async function PdfingProProductRoute() {

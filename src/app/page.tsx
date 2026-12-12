@@ -1,3 +1,38 @@
+import type { Metadata } from "next";
+import { finalizeMetadata } from "@/lib/seo";
+import { applyMetaOverride } from "@/lib/meta";
+
+/**
+ * Homepage SEO override hook (audit P11, work log 92): with NO saved
+ * override this returns {} so the root layout's calibrated default
+ * metadata (title/OG/twitter, layout.tsx) is inherited UNTOUCHED —
+ * an empty page-level object must not blank the default title. When
+ * /admin/seo has a saved override, applyMetaOverride builds the full
+ * finalized set from the layout's home defaults + the override.
+ */
+export async function generateMetadata(): Promise<Metadata> {
+  const overrides = (await import("@/lib/meta")).getMetaOverrides;
+  if (!Object.keys(await overrides()).includes("/")) return {};
+  return applyMetaOverride(
+    "/",
+    finalizeMetadata({
+      title: {
+        absolute: "Intactic — Software Design & Development Company",
+      },
+      description:
+        "Intactic is a design-led software company in Dhaka, Bangladesh. We design, engineer and scale digital products, SaaS platforms, mobile apps and custom software for ambitious teams worldwide.",
+      alternates: { canonical: "/" },
+      openGraph: {
+        type: "website",
+        url: "/",
+        title: "Intactic — Software Design & Development Company",
+        description:
+          "A design-led software company crafting end-to-end digital products — strategy, experience design, engineering and AI, from first sketch to production and beyond.",
+      },
+    })
+  );
+}
+
 import { Header } from "@/components/site/header";
 import { Hero } from "@/components/site/hero";
 import type { HeroSectionData } from "@/components/site/home/hero-data";
