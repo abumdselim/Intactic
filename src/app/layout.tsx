@@ -4,6 +4,8 @@ import "./globals.css";
 import { Toaster } from "@/components/ui/toaster";
 import { SmoothScroll } from "@/components/site/smooth-scroll";
 import { CookieNotice } from "@/components/site/cookie-notice";
+import { LogoIntroOverlay } from "@/components/site/logo-mark-animated";
+import { PageTransitionLoader } from "@/components/site/page-transition-overlay";
 import { SettingsProvider } from "@/components/site/settings-context";
 import { getSettings } from "@/lib/content";
 import { PARITY_SHIM } from "@/lib/parity-shim";
@@ -219,6 +221,12 @@ export default async function RootLayout({
           <SmoothScroll />
           <Toaster />
           <CookieNotice />
+          {/* Animated brand mark (client request, 2026-12-12) — the
+              session's first entry plays the blueprint draw-in intro,
+              and every client-side navigation shows the same mark as a
+              momentary loader. Both skip /admin* (internal tool). */}
+          <LogoIntroOverlay />
+          <PageTransitionLoader />
         </SettingsProvider>
       </body>
     </html>

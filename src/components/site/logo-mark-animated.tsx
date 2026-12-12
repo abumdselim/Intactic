@@ -1,0 +1,216 @@
+"use client";
+
+import * as React from "react";
+import { motion, type Transition } from "framer-motion";
+import { usePathname } from "next/navigation";
+import { cn } from "@/lib/utils";
+
+/* ==================================================================
+   INTACTIC ICON — "BLUEPRINT DRAW-IN" ANIMATION (site integration)
+
+   Source: the client's handoff package (AnimatedLogoforweb.zip,
+   2026-12-12) — IntacticLogo.tsx + intactic-logo-animation.html +
+   handoff md. The path data, viewBox, stroke width and the 3-beat
+   timing are copied EXACTLY as delivered (handoff HARD REQUIREMENT
+   #1: the mark is official brand geometry — never redraw or
+   "optimize").
+
+   The 3 beats (~2.2s):
+     1. DRAW-IN (0 → 1.5s)  — the outline sketches itself like a
+        technical draft (pathLength 0 → 1 via pathLength="1").
+     2. FILL-IN (1.15 → 2.05s) — the official solid shape fades in.
+     3. MELT-AWAY (1.35 → 2.05s) — the draft stroke melts out,
+        leaving the clean solid mark.
+
+   COLOR: single-color mark — `color` prop (default currentColor).
+   Dark surface → white icon; light surface → brand navy/ink icon.
+   (handoff rule: never the same tone as the background.)
+
+   FORCED MOTION (handoff requirement #4): deliberately NOT gated on
+   prefers-reduced-motion — the brand draw-in plays on every device.
+
+   TRIGGER NOTE (handoff pitfall #1): never attach whileInView / an
+   observer to the <path> or <svg> — desktop Chromium never reports
+   SVG targets as intersecting. This integration only ever mounts
+   the mark in a viewport-centered overlay, so it animates directly
+   on mount via `play` — no observer anywhere.
+   ================================================================== */
+
+/** Official Intactic icon path (single connected outline, y: 0–1000, x: 0–910.21) */
+const INTACTIC_ICON_PATH =
+  "M0 89.49H218.86V259.44A33.38 33.38 0 0 0 252.24 292.82H537.36A33.38 33.38 0 0 0 570.74 259.44V0H883.41V309.04H621.59A33.38 33.38 0 0 0 588.2 342.43V627.33A33.38 33.38 0 0 0 621.59 660.71H910.21V1000H570.74V708.03A33.38 33.38 0 0 0 537.36 674.65H252.24A33.38 33.38 0 0 0 218.86 708.03V818.35H60.41V660.71H170.81A33.38 33.38 0 0 0 204.2 627.33V342.43A33.38 33.38 0 0 0 170.81 309.04H0Z";
+
+/** Geometry bounds plus 24 units of breathing room for the draft stroke */
+const INTACTIC_ICON_VIEWBOX = "-24 -24 958.21 1048";
+
+/* ── Timing constants (seconds) — one shared source of truth ──── */
+
+/** One beat of the 3-voice choreography (draw / fill / melt). */
+export type MarkBeat = {
+  pathLength: Transition;
+  fillOpacity: Transition;
+  strokeOpacity: Transition;
+};
+
+/** The handoff recipe verbatim (used by the intro overlay). */
+export const INTRO_BEAT: MarkBeat = {
+  pathLength: { duration: 1.5, delay: 0, ease: "easeInOut" },
+  fillOpacity: { duration: 0.9, delay: 1.15, ease: "easeOut" },
+  strokeOpacity: { duration: 0.7, delay: 1.35, ease: "easeOut" },
+} as const;
+
+/** Total length of the intro: melt/fill both settle at 2.05s. */
+export const INTRO_DRAW_MS = 2050;
+
+/**
+ * The animated brand mark. `play` starts the draw-in (framer re-runs
+ * the beat every time play flips to true — the page-transition loader
+ * relies on that). `color` picks the single ink color.
+ */
+export function AnimatedLogoMark({
+  className,
+  color = "currentColor",
+  play = true,
+  beat = INTRO_BEAT,
+}: {
+  className?: string;
+  /** any CSS color; defaults to inheriting the surrounding text color */
+  color?: string;
+  /** false renders the undrawn draft state; flipping to true plays the beat */
+  play?: boolean;
+  /** timing recipe — intro (handoff verbatim) or the loader's faster beat */
+  beat?: MarkBeat;
+}) {
+  return (
+    <div className={cn("select-none", className)}>
+      <svg
+        viewBox={INTACTIC_ICON_VIEWBOX}
+        className="h-auto w-full"
+        aria-hidden="true"
+      >
+        <motion.path
+          d={INTACTIC_ICON_PATH}
+          fill={color}
+          stroke={color}
+          fillRule="evenodd"
+          strokeWidth={14}
+          strokeLinejoin="round"
+          initial={{
+            fillOpacity: 0,
+            pathLength: 0,
+            strokeOpacity: 0.85,
+          }}
+          animate={
+            play
+              ? {
+                  fillOpacity: 1,
+                  pathLength: 1,
+                  strokeOpacity: 0,
+                }
+              : undefined
+          }
+          transition={{
+            pathLength: beat.pathLength,
+            fillOpacity: beat.fillOpacity,
+            strokeOpacity: beat.strokeOpacity,
+          }}
+        />
+      </svg>
+    </div>
+  );
+}
+
+/* ── Entry intro overlay ───────────────────────────────────────── */
+
+/** One intro per browser session (client request, 2026-12-12: the mark
+ *  shows "একদম প্রথমে যখন আমাদের সাইটে প্রবেশ করা হবে" — the FIRST
+ *  entry; subsequent in-site arrivals go straight to the page). */
+const INTRO_SHOWN_KEY = "intactic:intro:v1";
+
+/** Hold the finished mark a beat, then lift the veil. */
+const INTRO_HOLD_MS = 150;
+const INTRO_FADE_MS = 500;
+/** The scroll lock covers draw + hold; the fade runs over the live page. */
+const INTRO_UNLOCK_MS = INTRO_DRAW_MS + INTRO_HOLD_MS;
+
+/**
+ * LogoIntroOverlay — the site's front door. On the session's first
+ * entry it covers the page with the brand deep-navy canvas (plus the
+ * house noise overlay) while the mark draws itself in, then melts away
+ * to reveal the page. Skipped entirely on /admin* (internal tool — the
+ * brand moment belongs to the public site).
+ *
+ * Forced motion per the handoff; a click anywhere skips to the reveal.
+ */
+export function LogoIntroOverlay() {
+  const pathname = usePathname();
+  // null = "not yet decided" (first paint — show while deciding),
+  // false = intro playing, true = done/skipped → render nothing.
+  const [shown, setShown] = React.useState<boolean | null>(null);
+  const [lift, setLift] = React.useState(false);
+
+  React.useEffect(() => {
+    // /admin never gets the intro (nor does it in the loader below).
+    if (pathname?.startsWith("/admin")) {
+      setShown(true);
+      return;
+    }
+    if (sessionStorage.getItem(INTRO_SHOWN_KEY)) {
+      setShown(true);
+      return;
+    }
+    sessionStorage.setItem(INTRO_SHOWN_KEY, "1");
+
+    // Lock scroll WITHOUT layout shift — the house recipe (mobile.tsx):
+    // hide overflow and compensate the scrollbar width.
+    const scrollbar = window.innerWidth - document.documentElement.clientWidth;
+    document.body.style.overflow = "hidden";
+    if (scrollbar > 0) document.body.style.paddingRight = `${scrollbar}px`;
+
+    const unlock = () => {
+      document.body.style.overflow = "";
+      document.body.style.paddingRight = "";
+    };
+    const hideTimer = window.setTimeout(() => {
+      unlock();
+      setLift(true);
+    }, INTRO_UNLOCK_MS);
+    const goneTimer = window.setTimeout(() => setShown(true), INTRO_UNLOCK_MS + INTRO_FADE_MS);
+    const skip = () => {
+      // Escape hatch: click/Escape lifts the veil immediately.
+      window.clearTimeout(hideTimer);
+      unlock();
+      setLift(true);
+    };
+    window.addEventListener("keydown", skip);
+    return () => {
+      window.clearTimeout(hideTimer);
+      window.clearTimeout(goneTimer);
+      window.removeEventListener("keydown", skip);
+      unlock();
+    };
+  }, [pathname]);
+
+  if (shown === true) return null;
+
+  return (
+    <motion.div
+      // z-[100]: above the header (z-50) and every page surface.
+      className="fixed inset-0 z-[100] flex items-center justify-center bg-navy-deep transition-opacity"
+      initial={{ opacity: 1 }}
+      animate={{ opacity: lift ? 0 : 1 }}
+      transition={{ duration: INTRO_FADE_MS / 1000, ease: "easeOut" }}
+      onAnimationComplete={() => {
+        if (lift) setShown(true);
+      }}
+      aria-hidden="true"
+    >
+      {/* the house film-grain — the same .noise-overlay the heroes use */}
+      <span className="noise-overlay" aria-hidden="true" />
+      <AnimatedLogoMark
+        color="#FFFFFF"
+        className="w-[clamp(180px,30vw,320px)]"
+      />
+    </motion.div>
+  );
+}

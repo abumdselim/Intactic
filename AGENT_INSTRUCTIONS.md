@@ -398,6 +398,15 @@ src/
                           Email-us row + Start-a-conversation CTA (Call-us & Based-in rows
                           removed, log 41), credit line; FLAT navy, zero gradient decoration (log 39)
     logo.tsx            — Logo + LogoMark (inline SVG, traced 1:1 geometry)
+    logo-mark-animated.tsx — AnimatedLogoMark (the client's official
+                          animated mark, handoff 2026-12-12: 3-beat
+                          blueprint draw-in, single-color `color` prop,
+                          forced motion) + LogoIntroOverlay (session-first
+                          entry veil, once per sessionStorage key
+                          `intactic:intro:v1`)
+    page-transition-overlay.tsx — PageTransitionLoader (the same mark as
+                          a momentary veil on client-side navigations;
+                          700ms hard cap; admin exempt)
     icons.tsx           — ORIGINAL brand icon set (add new icons here, follow §2.1.6)
     smooth-scroll.tsx   — Lenis butter-smooth scrolling + anchor glide (reduced-motion safe)
 public/brand/           — intactic-logo.svg / intactic-logo-dark.svg / intactic-mark.svg
@@ -3893,3 +3902,70 @@ both render complete at the correct aspect with no distortion at
 either breakpoint, and both sections read corporate-grade professional
 with the photos sitting naturally on the light canvas. Only overlay
 seen in shots: the standard cookie-consent banner — not a defect.
+
+## Work log 83 — animated brand mark: entry intro + page-transition
+## loader (client request, 2026-12-12)
+
+Client request (Bangla): "এইখানের মধ্যে তুমি আমাদের লোগো মার্কের একটা
+এনিমেটেড ভার্সন পাবে যা প্রয়োজন মতো কালারে চেইঞ্জ করে নেয়া যায়। আমি চাই
+এই এনিমেটেড লোগোমার্ক টা আমাদের সাইটে ব্যবহার করতে… একদম প্রথমে যখন
+আমাদের সাইটে প্রবেশ করা হবে তখন আমাদের এই লোগো মার্ক টা দেখানো হবে
+এনিমেটেড করে তারপর সাইটের ভেতরে প্রবেশ হবে… এবং আরোও চাই সাইটের
+ভেতরে এক পেইজ থেকে আরেক পেইজে যাওয়ার মুহূর্তে যখন হালকা লোডীং হবে
+সেখানেও আমাদের এই এনিমেটেড লোগোমার্ক টাঈ দেখাবে" — with the
+AnimatedLogoforweb.zip handoff package (IntacticLogo.tsx,
+intactic-logo-animation.html, handoff md, Prompt.txt).
+
+**Source package honored to the letter:** path data, viewBox
+"-24 -24 958.21 1048", strokeWidth 14 and the 3-beat timing are copied
+EXACTLY (handoff HARD REQUIREMENT: official brand geometry, never
+redrawn); single-color `currentColor` architecture kept via a `color`
+prop; FORCED motion (no reduced-motion gate — owner's requirement);
+no IntersectionObserver anywhere (the handoff's desktop-Chromium SVG
+pitfall is moot because both integrations mount the mark
+viewport-centered and play on mount/`play`).
+
+**Integration (2 new files, 1 line-level mount):**
+  • `src/components/site/logo-mark-animated.tsx` — `AnimatedLogoMark`
+    (the reusable mark + beat system; INTRO_BEAT is the handoff recipe
+    verbatim) and `LogoIntroOverlay` (the front door): the session's
+    FIRST entry covers the page with bg-navy-deep + the house
+    .noise-overlay while the mark draws in (2.05s) + 150ms hold, then
+    the veil fades 500ms over the live page. sessionStorage key
+    `intactic:intro:v1` guarantees once per session; scroll is locked
+    with the house recipe (overflow hidden + scrollbar-width
+    compensation, same as the mobile menu); click/Escape skips; /admin*
+    is exempt. Mark width: clamp(180px, 30vw, 320px).
+  • `src/components/site/page-transition-overlay.tsx` —
+    `PageTransitionLoader`: on client-side navigation the veil drops
+    in (120ms) with a compact mark (clamp(96px,16vw,160px)) at a 1.5×
+    faster beat; the moment the new tree paints (pathname settles +
+    2 rAF) it melts away (250ms), hard cap 700ms. Admin exempt; the
+    first paint after the session intro is never double-veiled.
+  • `src/app/layout.tsx` — both overlays mounted inside
+    SettingsProvider (client components; root layout stays a server
+    component).
+
+**Why no observer (design note):** the handoff's trigger contract
+(observe the wrapper DIV) exists for scroll-reveal placements; both
+of OUR placements are viewport-centered overlays that own the whole
+screen while playing, so mount-time playback is strictly more
+reliable — and it sidesteps the whileInView skip class of bugs
+entirely (the same family work log 81 fixed for Case Studies).
+
+**Verification:** tsc --noEmit zero src/ errors; eslint clean on both
+files + layout. Dev-server probes (headless Chromium 158): intro —
+overlay present at T+0.3s (stroke 0.85, fill 0), draw-in sampled by
+rAF (visible dasharray 0.56→0.99→1 over 1.5s, fill 0→1 by ~2.05s,
+stroke→0 melt), scroll locked during playback, veil gone by T+2.2s,
+sessionStorage key set → second load shows NO intro (once per
+session confirmed); transition — real next/link click to
+/products/ainangon sampled 91 frames: veil visible t=412–667ms then
+the new page, inside the 700ms cap; /admin/login — no overlay
+(exemption confirmed); overflow scan (repo's own
+scripts/overflow-scan.js) at 1440×900 and 390×844 on /, /products,
+/case-studies, /contact, /about — no overflow, no clipped text, no
+console errors; 320×568 — one pre-existing clip (P:100%) verified
+present on unmodified main via git stash (NOT introduced by this
+change). Production `next build` — passing.
+
