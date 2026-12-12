@@ -286,10 +286,15 @@ function Photo({ reduce, k }: { reduce: boolean | null; k: number }) {
     >
       {/* our own generated image in the reference's slot — the
           reference's office photo is their brand asset (987×1024,
-          the reference image's own 0.9635 ratio) */}
+          the reference image's own 0.9635 ratio); 2026-12-12, round 3:
+          whiteboard-presenter concept retired per client report —
+          brainstation-23.com places authentic candid corporate
+          photography, so the slot now carries the reference's own
+          hero-2 recipe: overhead sprint-planning tabletop with hands,
+          wireframe notebook, sticky notes and a laptop */}
       <img
         src="/images/our-process-team.webp"
-        alt="Intactic team member presenting to colleagues in the office"
+        alt="Overhead view of hands sketching wireframes beside a laptop during an Intactic sprint planning session on the office table"
         width={987}
         height={1024}
         loading="lazy"

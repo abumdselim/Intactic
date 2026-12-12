@@ -22,8 +22,8 @@ import { motion, useReducedMotion } from "framer-motion";
  *   • LEFT — display heading (Manrope 500, fluid clamp 36→62px,
  *     letter-spacing -2.48px, #11172c, wraps to 3 lines), lead
  *     paragraph (#496d7c, 18→20px), the orange "Let's Talk" pill
- *     (#fbaf32, black 16/700, 12×20 padding, radius 40) and the
- *     AI-robot photo (800×830, full column width).
+ *     (#fbaf32, black 16/700, 12×20 padding, radius 40) and the team
+ *     photo (800×830, full column width).
  *   • RIGHT — four stat groups: the huge number (40→72px, 700 weight)
  *     carrying a 3px #e6eff5 underline under the digits, the "/ label"
  *     beside it (16/700), then the info title (#11172c, 28→36px,
@@ -46,10 +46,14 @@ import { motion, useReducedMotion } from "framer-motion";
  *     #f5f8fb — literally invisible on the live site — and is
  *     therefore not replicated.
  *
- * House deviations (recorded): the robot photo is OUR OWN generated
+ * House deviations (recorded): the team photo is OUR OWN generated
  * image (the reference's office photo is their brand asset — never
- * copied), and the two badges are house-drawn line icons in the
- * reference's visual language (48-grid, 2.5 stroke, #4992c1). The
+ * copied; 2026-12-12, round 3: the humanoid-robot concept was retired
+ * per client report — brainstation-23.com places authentic candid
+ * corporate photography, so the slot now carries two real engineers
+ * around an analytics dashboard, natural window light), and the two
+ * badges are house-drawn line icons in the reference's visual
+ * language (48-grid, 2.5 stroke, #4992c1). The
  * "Let's Talk" pill links to /contact and gains the site's standard
  * focus ring + a quiet hover (the reference has no hover state).
  */
@@ -244,10 +248,13 @@ export function AIExcellence() {
               className="ai-exc-figure"
             >
               {/* our own generated image in the reference's slot — the
-                  reference's office photo is their brand asset (800×830) */}
+                  reference's office photo is their brand asset (800×830);
+                  2026-12-12: engineers + AI dashboard replace the retired
+                  humanoid-robot concept (client: brainstation-23.com is the
+                  style reference — authentic candid corporate photography) */}
               <img
-                src="/images/ai-excellence-robot.webp"
-                alt="White humanoid AI robot working beside software engineers in a modern office"
+                src="/images/ai-excellence-team.webp"
+                alt="Software engineer pointing at an analytics dashboard on a monitor while a colleague looks on in a bright modern office"
                 width={800}
                 height={830}
                 loading="lazy"
