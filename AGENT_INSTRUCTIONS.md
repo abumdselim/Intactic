@@ -4007,3 +4007,31 @@ remain; tsc --noEmit clean; eslint src clean (full-repo eslint OOMs
 in this 4GB sandbox — src/ is the meaningful surface); prisma
 generate OK; npm run build:worker (exact CI path incl. terser minify)
 OK; CI run for 4b25a1c success; intactic.net 200 with intro markup.
+
+## Work log 85 — intro: full playback before reveal (client smoothness fix)
+
+**Trigger:** client (2026-12-12): the veil lifted 150ms after the fill
+settled — the site "ধুম ধাপ" entered before the choreography was ever
+seen. Request: the animation must play out fully and comfortably;
+the site is entered only after it has been shown perfectly.
+
+**Root causes (commit 43071ce, beats untouched — HARD REQUIREMENT #1):**
+1. INTRO_HOLD_MS was 150 — fill settled 2.05s, fade began 2.2s: the
+   finished mark had no moment at all.
+2. The veil carried Tailwind's `transition-opacity` — a CSS transition
+   stacked on framer's frame-by-frame opacity compounds the easing
+   (the actual snap the client saw).
+3. Reveal was an all-at-once cross-fade (canvas + mark together).
+
+**Fix:** hold 150→1100ms (finished mark owns the canvas, unlock now
+3.15s); removed the transition-* class; staggered reveal — canvas
+melts 800ms easeInOut while the mark lingers 250ms then fades 550ms:
+the page emerges, THEN the mark lifts. Skip-on-Esc retained.
+
+**Verification:** dev probes 390/768/1440 — bg 1.000 and scroll locked
+through draw+fill+hold, unlock exactly at fade start, mid-fade
+bg 0.721 / mark 0.988 (stagger), monotonic to 0 (no snap), unmount +
+session key; overflow scans unchanged (pre-existing tablet clips
+only); no console errors; prod build passing. LIVE post-deploy
+(intactic.net, fresh session, 390×844): opaque+locked through ~3.4s,
+reveal bg 0.523 / mark 0.867 at ~4.0s, unmounted+key by ~4.7s.
