@@ -14,6 +14,7 @@ import { Logo, LogoLink } from "../logo";
 import { ChevronDown, PixelGrid, TrailArrow } from "../icons";
 import { cn } from "@/lib/utils";
 import { NAV_LINKS } from "./nav-data";
+import { useSettings } from "../settings-context";
 import { MENU_ICONS } from "./menu-icons";
 import { useHeaderState } from "./state";
 import { useHeaderTheme } from "./theme";
@@ -157,6 +158,8 @@ export function HeaderDesktop({ pinned = false }: { pinned?: boolean }) {
   const pathname = usePathname();
   const at = (href: string) =>
     href.startsWith("#") && pathname !== "/" ? `/${href}` : href;
+  // Work log 90 (audit P9): the CTA label is admin-editable (Settings).
+  const ctaLabel = useSettings()?.navbarCtaLabel ?? "Contact us";
 
   const activeLink = NAV_LINKS.find((l) => l.label === active) ?? null;
   const pillAlive = scrolled || pinned;
@@ -491,7 +494,7 @@ export function HeaderDesktop({ pinned = false }: { pinned?: boolean }) {
               className="bg-orange-brand relative z-10 inline-flex shrink-0 items-center gap-2.5 rounded-full px-5 py-3 text-[14px] font-bold text-black transition-transform duration-200 hover:scale-[1.03] xl:px-6 xl:text-[15px]"
             >
               <TrailArrow className="h-3 w-[26px]" />
-              Contact us
+              {ctaLabel}
             </a>
           </div>
         </div>

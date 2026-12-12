@@ -1,15 +1,19 @@
 import type { Metadata } from "next";
+import { notFound } from "next/navigation";
 import { finalizeMetadata } from "@/lib/seo";
 import { Header } from "@/components/site/header";
 import { Footer } from "@/components/site/footer";
 import { ContactForm } from "@/components/site/contact/contact-form";
 import { AvailabilityWorldwide } from "@/components/site/contact/availability";
 import { Eyebrow } from "@/components/site/official/page-shell";
-import { getSettings } from "@/lib/content";
-import { SETTINGS_DEFAULTS } from "@/lib/content";
+import { getSettings, getPageDoc, SETTINGS_DEFAULTS } from "@/lib/content";
+import { RichParagraph } from "@/components/site/pages/page-doc";
+import type { ContactPageDoc } from "@/components/site/pages/contact-data";
 
 /** Server mode (SiteControl, 2026-12-03): renders per request so the
-    footer/contact settings follow the admin panel live. */
+    footer/contact settings follow the admin panel live. Work log 90
+    (audit P8): the page COPY rides page:contact — hidden means 404 —
+    while the form and the direct lines stay Settings-driven. */
 export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = finalizeMetadata({
@@ -19,25 +23,13 @@ export const metadata: Metadata = finalizeMetadata({
     "Talk to Intactic about design, engineering and scaling your product. One team across time zones — reachable 10:00 AM to 12:00 AM GMT+6, every day.",
 });
 
-/** Light link on the #d9eaf3 canvas — navy + underline, brand-orange hover
-    decoration (orange TEXT measures low contrast on this surface, so it is
-    decoration-only). */
-const lightLink =
-  "text-navy underline decoration-navy/30 underline-offset-[3px] transition-colors hover:decoration-orange-brand";
-
-/**
- * Contact page (client request, 2026-12-03) — brand-inspired structure
- * in our brand language, WITHOUT the co-founder quote and WITHOUT their
- * office-card branch layout. Instead: the inquiry form, direct lines,
- * and a live worldwide availability board computed per city timezone.
- * 2026-12-03 (client request): the canvas is the light brand surface
- * #d9eaf3 and the header pill is the SCROLLED ink pill, pinned and frozen
- * from first paint (no header functionality on this page).
- */
 export default async function ContactPage() {
   // SiteControl (2026-12-03): direct lines are admin-editable settings —
   // they hit this page on the very next request after a save.
   const settings = { ...SETTINGS_DEFAULTS, ...(await getSettings()) };
+  const doc = (await getPageDoc("contact")) as ContactPageDoc | null;
+  if (!doc) notFound();
+
   return (
     <div className="flex min-h-screen flex-col bg-[#d9eaf3] text-ink">
       <Header />
@@ -54,17 +46,13 @@ export default async function ContactPage() {
             }}
           />
           <div className="relative mx-auto max-w-[1200px] px-5 pb-10 pt-32 md:px-10 md:pb-14 md:pt-44">
-            <Eyebrow>Contact</Eyebrow>
-            {/* Client request (2026-12-03): BOLD (700) + BIGGER, same unified
-                ramp as every official page. */}
+            <Eyebrow>{doc.eyebrow}</Eyebrow>
             <h1 className="font-heading mt-4 max-w-[20ch] text-[2.6rem] font-bold leading-[1.05] tracking-tight text-ink sm:text-6xl md:text-7xl">
-              Let&apos;s start the{" "}
-              <span className="font-accent text-navy">conversation.</span>
+              {doc.title}{" "}
+              <span className="font-accent text-navy">{doc.accent}</span>
             </h1>
             <p className="mt-5 max-w-[58ch] leading-relaxed text-ink/65 md:text-lg">
-              Tell us where your business is headed — we&apos;ll bring the
-              design and engineering to get it there. One form, one email or
-              one call: every path reaches the same senior team.
+              {doc.intro}
             </p>
           </div>
         </section>
@@ -84,8 +72,6 @@ export default async function ContactPage() {
                 <p className="text-[10px] font-medium uppercase tracking-[0.2em] text-ink/60">
                   Email
                 </p>
-                {/* Client request (2026-12-03): links are REGULAR size (15px) —
-                    mirrors the footer contact values exactly. */}
                 <p className="font-heading mt-2 break-all text-[15px] font-medium text-ink transition-colors group-hover:text-orange-brand">
                   {settings.email}
                 </p>
@@ -116,8 +102,8 @@ export default async function ContactPage() {
                   Working hours
                 </p>
                 <p className="tabular-clock mt-2 text-[15px] font-medium text-ink">
-                  10:00 AM – 12:00 AM{" "}
-                  <span className="text-sm text-ink/60">GMT+6, daily</span>
+                  {doc.workingHours}{" "}
+                  <span className="text-sm text-ink/60">{doc.workingHoursNote}</span>
                 </p>
                 <p className="mt-1 text-xs leading-relaxed text-ink/60">
                   {settings.locations} · Remote-first, working across time
@@ -125,10 +111,9 @@ export default async function ContactPage() {
                 </p>
               </div>
 
-              <p className="mt-1 text-xs leading-relaxed text-ink/60">
-                We reply to every inquiry — the more context you share, the
-                sharper our first response.
-              </p>
+              <div className="mt-1 text-xs leading-relaxed text-ink/60">
+                <RichParagraph text={doc.replyNote} />
+              </div>
             </aside>
           </div>
         </section>
@@ -148,21 +133,17 @@ export default async function ContactPage() {
               }}
             />
             <h2 className="font-heading relative text-3xl font-bold tracking-tight text-ink md:text-5xl">
-              Ready when{" "}
-              <span className="font-accent text-navy">you are.</span>
+              {doc.closing.title}{" "}
+              <span className="font-accent text-navy">{doc.closing.accent}</span>
             </h2>
             <p className="relative mx-auto mt-4 max-w-[52ch] leading-relaxed text-ink/65">
-              Book no slots, fill no funnels — a single email starts the
-              project conversation.
+              {doc.closing.body}
             </p>
-            {/* Client request (2026-12-08): CTA = the ONE brand orange,
-                SOLID (no gradient), bigger bright-black bold label for
-                maximum contrast on the light canvas. */}
             <a
               href={`mailto:${settings.email}?subject=${encodeURIComponent("Project inquiry")}`}
               className="relative mt-7 inline-flex items-center gap-2.5 rounded-full bg-orange-brand px-8 py-4 text-[16px] font-bold text-black transition-transform duration-200 hover:scale-[1.03] active:scale-[0.98]"
             >
-              Write to {settings.email}
+              {doc.closing.ctaPrefix} {settings.email}
             </a>
           </div>
         </section>

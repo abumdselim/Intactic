@@ -18,6 +18,13 @@ export type PublicSettings = {
   phoneFooter: string;
   phoneFooterHref: string;
   locations: string;
+  navbarCtaLabel: string;
+  footerBlurb: string;
+  copyrightLine: string;
+  facebookHref: string;
+  linkedinHref: string;
+  footerSitemapJson: string;
+  footerCompanyJson: string;
 };
 
 const SettingsContext = createContext<PublicSettings | null>(null);

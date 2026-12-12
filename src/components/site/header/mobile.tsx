@@ -14,6 +14,7 @@ import { Logo, LogoLink } from "../logo";
 import { ChevronDown, PixelGrid, TrailArrow } from "../icons";
 import { cn } from "@/lib/utils";
 import { NAV_LINKS } from "./nav-data";
+import { useSettings } from "../settings-context";
 import { MENU_ICONS } from "./menu-icons";
 import { useHeaderState } from "./state";
 import { useHeaderTheme } from "./theme";
@@ -96,6 +97,8 @@ const CONTENTS_INVERT_FOLLOW = { duration: 0.17, ease: EXPO_OUT, delay: 0.05 } a
  * Scroll state: shared store in state.ts; section theme: theme.ts.
  */
 export function HeaderMobile({ pinned = false }: { pinned?: boolean }) {
+  // Work log 90 (audit P9): the CTA label is admin-editable (Settings).
+  const ctaLabel = useSettings()?.navbarCtaLabel ?? "Contact us";
   const { hidden, scrolled, atTop } = useHeaderState();
   const overLight = useHeaderTheme();
   const reduced = useReducedMotion();
@@ -318,7 +321,7 @@ export function HeaderMobile({ pinned = false }: { pinned?: boolean }) {
                 className="bg-orange-brand hidden items-center gap-2 rounded-full px-5 py-2.5 text-[14px] font-bold text-black transition-transform duration-200 hover:scale-[1.03] sm:inline-flex"
               >
                 <TrailArrow className="h-2.5 w-[22px]" />
-                Contact us
+                {ctaLabel}
               </a>
               <motion.button
                 onClick={() => setOpen(true)}
@@ -560,7 +563,7 @@ export function HeaderMobile({ pinned = false }: { pinned?: boolean }) {
                       className="bg-orange-brand inline-flex w-full items-center justify-center gap-2.5 rounded-full px-5 py-4 text-[16px] font-bold text-black transition-transform duration-200 hover:scale-[1.02] active:scale-[0.99]"
                     >
                       <TrailArrow className="h-3 w-[24px]" />
-                      Contact us
+                      {ctaLabel}
                     </a>
                   </div>
                 </div>

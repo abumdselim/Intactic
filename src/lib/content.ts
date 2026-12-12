@@ -12,7 +12,6 @@ import {
   AINANGON_CASE,
 } from "@/components/site/case-studies/data";
 import { CONTACT } from "@/components/site/header/nav-data";
-
 /**
  * Content readers — the git-independent LIVE pipeline (client request,
  * 2026-12-03: admin panel changes must hit the public site instantly,
@@ -240,6 +239,49 @@ export async function getHomepageSection(
   }
 }
 
+/* ── Static pages (about/selim/contact/legal) ────────────────── */
+
+import { ABOUT_PAGE_DOC } from "@/components/site/pages/about-data";
+import { SELIM_PAGE_DOC } from "@/components/site/pages/selim-data";
+import { CONTACT_PAGE_DOC } from "@/components/site/pages/contact-data";
+import { PRIVACY_PAGE_DOC } from "@/components/site/pages/privacy-data";
+import { TERMS_PAGE_DOC } from "@/components/site/pages/terms-data";
+import { COOKIES_PAGE_DOC } from "@/components/site/pages/cookies-data";
+
+export const PAGE_DOC_DEFAULTS: Record<string, unknown> = {
+  about: ABOUT_PAGE_DOC,
+  selim: SELIM_PAGE_DOC,
+  contact: CONTACT_PAGE_DOC,
+  privacy: PRIVACY_PAGE_DOC,
+  terms: TERMS_PAGE_DOC,
+  cookies: COOKIES_PAGE_DOC,
+};
+
+/**
+ * page:<name> reader (work log 90, audit P8) — DB FIRST, CODE AS
+ * SAFETY NET, same as every other reader. published=false returns null:
+ * the route renders notFound, so a hidden legal page 404s (the admin
+ * manager warns against hiding those).
+ */
+export async function getPageDoc(page: string): Promise<unknown | null> {
+  const fallback = PAGE_DOC_DEFAULTS[page] ?? null;
+  const db = getDb();
+  try {
+    const row = await db.contentDoc.findUnique({
+      where: { key: `page:${page}` },
+    });
+    if (!row) return fallback;
+    if (!row.published) return null;
+    try {
+      return JSON.parse(row.dataJson);
+    } catch {
+      return fallback;
+    }
+  } catch {
+    return fallback;
+  }
+}
+
 /* ── Site settings ───────────────────────────────────────────── */
 
 export type SiteSettings = {
@@ -253,6 +295,34 @@ export type SiteSettings = {
   phoneFooter: string;
   phoneFooterHref: string;
   locations: string;
+  /* Work log 90 (audit P9): footer + navbar copy surface. The link
+     columns ride as JSON strings (arrays of {label, href}) so the scalar
+     SiteSetting model holds them without a new table; the SettingsForm
+     validates the JSON + every href. */
+  navbarCtaLabel: string;
+  footerBlurb: string;
+  copyrightLine: string;
+  facebookHref: string;
+  linkedinHref: string;
+  footerSitemapJson: string;
+  footerCompanyJson: string;
+};
+
+const JSON_DEFAULTS = {
+  footerSitemap: [
+    { label: "Capabilities", href: "#capabilities" },
+    { label: "Services", href: "#services" },
+    { label: "Products", href: "/products" },
+    { label: "Case Studies", href: "/case-studies" },
+    { label: "Insights", href: "#blog" },
+  ],
+  footerCompany: [
+    { label: "About us", href: "/about" },
+    { label: "Contact", href: "/contact" },
+    { label: "Privacy Policy", href: "/privacy" },
+    { label: "Cookies Policy", href: "/cookies" },
+    { label: "Terms & Conditions", href: "/terms" },
+  ],
 };
 
 export const SETTINGS_DEFAULTS: SiteSettings = {
@@ -264,7 +334,39 @@ export const SETTINGS_DEFAULTS: SiteSettings = {
   phoneFooter: "096 7879 1213",
   phoneFooterHref: "tel:09678791213",
   locations: CONTACT.locations,
+  navbarCtaLabel: "Contact us",
+  footerBlurb:
+    "A design-led software company crafting end-to-end digital products — from first sketch to production and beyond.",
+  copyrightLine: "© Intactic Group 2026. All rights reserved.",
+  facebookHref: "https://www.facebook.com/getintactic",
+  linkedinHref: "https://www.linkedin.com/company/intacticgroup",
+  footerSitemapJson: JSON.stringify(JSON_DEFAULTS.footerSitemap, null, 2),
+  footerCompanyJson: JSON.stringify(JSON_DEFAULTS.footerCompany, null, 2),
 };
+
+/** Parse one of the footer link-column JSON settings; ANY problem
+    (missing key, bad href shape) falls back to the shipped column. */
+export function parseFooterLinks(
+  json: string,
+  fallback: { label: string; href: string }[]
+): { label: string; href: string }[] {
+  try {
+    const parsed = JSON.parse(json);
+    if (!Array.isArray(parsed) || !parsed.length) return fallback;
+    const ok = parsed.every(
+      (p) =>
+        typeof p?.label === "string" &&
+        p.label.trim() &&
+        typeof p?.href === "string" &&
+        /^([/#]|https?:|mailto:)/.test(p.href)
+    );
+    return ok
+      ? parsed.map((p) => ({ label: p.label, href: p.href }))
+      : fallback;
+  } catch {
+    return fallback;
+  }
+}
 
 export async function getSettings(): Promise<SiteSettings> {
   const db = getDb();

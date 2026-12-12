@@ -4230,3 +4230,77 @@ against the code before work started (all confirmed).
   d1_ratelimit.sql on remote D1 (see §7); (2) confirm /admin/login 200
   on intactic.net and that a real password log-in works (secret epoch
   rollout: every existing session re-logs once).
+
+## Work log 90 — SiteControl CRUD coverage (audit P4-P9, Phase 2)
+
+**Trigger:** client directive: phase 2 of the admin-panel-prompt-series —
+every piece of site content editable from the admin panel, git-free.
+Verified against the audit before starting; two real bugs were found and
+fixed along the way (below).
+
+**P4 — content registry + 4 product editors:** `src/lib/admin-content.ts`
+is the single typed registry ({kind, docKey, title, publicPath, reader});
+/admin/products lists all FOUR products + overview (row design =
+industries manager's); /admin/products/[key] is registry-driven; the
+dashboard Products stat shows the real count.
+
+**P5 — case studies:** /admin/case-studies manager (overview + code
+studies + admin-created rows with delete); inline "Add case study"
+(slug auto-suggested, blankLike template from CHATTA_METRO_CASE, starts
+UNPUBLISHED); editor helpNote explains the overview grid. The public
+side moved from 3 static routes to ONE dynamic /case-studies/[slug]
+(force-dynamic, getCaseStudy, notFound on unknown/hidden) — new studies
+publish straight to /case-studies/<slug>.
+
+**P6 — industries:** manager = code 8 + DB-only rows ("created in admin"
+badge + generic DeleteDocButton — confirm names the page-leaves-site
+consequence); "Add industry" inline form; editors read UNPUBLISHED rows
+via readDocRaw so a fresh doc opens while the public page stays hidden.
+
+**P7 — homepage:** all 9 sections' copy extracted verbatim to
+src/components/site/home/*-data.ts; section components accept an
+optional data prop (code defaults unchanged — render bit-identical;
+icons mapped back by index); getHomepageSection reader (published=false
+= section HIDDEN, page skips it entirely); /admin/homepage manager +
+per-section editors; sidebar gains Homepage/Pages/Case studies.
+
+**P8 — pages:** about/selim/contact-copy/privacy/terms/cookies extracted
+to src/components/site/pages/*-data.ts with ONE doc shape + a
+server-safe RichParagraph renderer ({email} tokens, [label](href)
+links, **bold**, `code`); getPageDoc reader (hidden = 404; the manager
+warns "legal — hiding takes the page offline"); /admin/pages manager +
+editors. Contact's form and direct lines stay Settings-driven.
+
+**P9 — settings expansion:** footer is now admin-editable — sitemap +
+company link columns ride TWO JSON SiteSettings (validated in
+SettingsForm: JSON parse + every href must start with /, #, http(s)://,
+mailto:, tel: — a broken value is BLOCKED before save), plus footer
+blurb, copyright line, Facebook/LinkedIn URLs. Navbar: the CTA label is
+editable; top-nav link structure stays CODE-controlled deliberately —
+desktop's mega-menu is label-keyed and the audit itself warns broken
+hrefs take navigation down (deviation from the prompt's letter,
+disclosed). Theme untouched per audit decision.
+
+**BUGFIX — publish toggle seeding {} (found by the P7 browser probe):**
+toggleDocPublishedAction created missing rows as dataJson:"{}", so
+hide→re-publish served an EMPTY document to the live page. Now first
+toggle seeds the CODE default (homepage defaults / getIndustry /
+registry reader) and re-publish repairs legacy "{}" rows.
+
+**BUGFIX — add-forms swallowing redirects (found by the phase probe):**
+the Add forms caught the NEXT_REDIRECT throw from the create actions —
+the editor redirect never fired. Digest-bearing errors are rethrown.
+
+**Verification (all real, dev server + Playwright/curl):**
+- Public: /, /about, /selim, /contact, /privacy, /terms, /cookies,
+  /products, /products/ainangon, /case-studies, /case-studies/shamlai
+  → 200 + signature copy; unknown case slug → 404.
+- Admin: products manager 5 rows; case study create→publish→LIVE at
+  /case-studies/probe-study (then removed); industry create→editor;
+  pages manager 6 rows; FAQ edit→live→reset→hide→re-show (with full
+  data, post-bugfix); settings bad JSON BLOCKED, valid JSON live on the
+  footer, then restored.
+- Homepage overflow scan 390/768/1440 clean (scrollW == docW); ALL 8
+  admin pages clean at 390px.
+- tsc --noEmit, eslint src, npm run build all passing.
+- Probe rows/keys cleaned from db afterwards.

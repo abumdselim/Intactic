@@ -34,6 +34,9 @@ export function AddIndustryForm() {
           try {
             await createIndustryDocAction(s, name);
           } catch (err) {
+            // redirect() throws NEXT_REDIRECT — let it through (the
+            // action redirects into the new editor on success)
+            if (err && typeof err === "object" && "digest" in err) throw err;
             setError(err instanceof Error ? err.message : "Failed to create.");
           }
         });

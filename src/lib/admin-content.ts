@@ -8,7 +8,7 @@ import {
   getCaseStudy,
 } from "@/lib/content";
 import { getDb } from "@/lib/db";
-import { getHomepageSection } from "@/lib/content";
+import { getHomepageSection, getPageDoc } from "@/lib/content";
 import {
   CHATTA_METRO_CASE,
   SHAMLAI_CASE,
@@ -42,6 +42,8 @@ export type AdminDocEntry = {
   title: string;
   publicPath: string;
   reader: () => Promise<unknown>;
+  /** Legal pages: hiding them 404s a required page — the manager warns. */
+  legal?: boolean;
 };
 
 /* ── Products ─────────────────────────────────────────────────── */
@@ -164,11 +166,32 @@ export const HOMEPAGE_SECTION_ENTRIES: AdminDocEntry[] = HOMEPAGE_SECTIONS.map(
   })
 );
 
+/* ── Static pages (work log 90, audit P8) ────────────────────── */
+
+const STATIC_PAGES: { key: string; title: string; path: string; legal?: boolean }[] = [
+  { key: "about", title: "About us", path: "/about" },
+  { key: "selim", title: "Founder (Selim)", path: "/selim" },
+  { key: "contact", title: "Contact (copy)", path: "/contact" },
+  { key: "privacy", title: "Privacy Policy", path: "/privacy", legal: true },
+  { key: "terms", title: "Terms & Conditions", path: "/terms", legal: true },
+  { key: "cookies", title: "Cookies Policy", path: "/cookies", legal: true },
+];
+
+export const PAGE_ENTRIES: AdminDocEntry[] = STATIC_PAGES.map((p) => ({
+  kind: "page" as const,
+  docKey: `page:${p.key}`,
+  title: p.title,
+  publicPath: p.path,
+  legal: p.legal,
+  reader: () => getPageDoc(p.key),
+}));
+
 /** All registry entries (managers merge the lists they need). */
 export const ALL_ENTRIES: AdminDocEntry[] = [
   ...PRODUCT_ENTRIES,
   ...CASE_STUDY_ENTRIES,
   ...HOMEPAGE_SECTION_ENTRIES,
+  ...PAGE_ENTRIES,
 ];
 
 /** Look up an entry by its exact ContentDoc key. */
@@ -220,5 +243,11 @@ export function findHomepageSectionEntry(
 ): AdminDocEntry | undefined {
   return HOMEPAGE_SECTION_ENTRIES.find(
     (e) => e.docKey === `homepage:${key}` || e.docKey === key
+  );
+}
+
+export function findPageEntry(key: string): AdminDocEntry | undefined {
+  return PAGE_ENTRIES.find(
+    (e) => e.docKey === `page:${key}` || e.docKey === key
   );
 }

@@ -3,6 +3,7 @@
 import { usePathname } from "next/navigation";
 import { Logo, LogoLink } from "./logo";
 import { useSettings } from "./settings-context";
+import { parseFooterLinks } from "@/lib/content";
 import {
   IconDownload,
   IconFacebookF,
@@ -12,6 +13,9 @@ import {
   TrailArrow,
 } from "./icons";
 
+/* Link columns (work log 90, audit P9): the ADMIN EDITABLE copies ride
+   the settings JSON; these code arrays are the safety net when the
+   setting is absent or malformed (parseFooterLinks falls back). */
 const SITEMAP = [
   { label: "Capabilities", href: "#capabilities" },
   { label: "Services", href: "#services" },
@@ -125,12 +129,29 @@ export function Footer() {
   const email = ctx?.email ?? "hello@intactic.net";
   const phoneFooter = ctx?.phoneFooter ?? "096 7879 1213";
   const phoneFooterHref = ctx?.phoneFooterHref ?? "tel:09678791213";
-  // socials list: the email entry follows the admin setting
-  const socials = SOCIALS.map((s) =>
-    s.href.startsWith("mailto:")
-      ? { ...s, label: `Email — ${email}`, href: `mailto:${email}` }
-      : s
+  // Work log 90 (audit P9): columns, socials, blurb and copyright are
+  // admin-editable; malformed JSON falls back to the code columns.
+  const sitemapLinks = parseFooterLinks(
+    ctx?.footerSitemapJson ?? "",
+    SITEMAP
   );
+  const companyLinks = parseFooterLinks(
+    ctx?.footerCompanyJson ?? "",
+    COMPANY
+  );
+  const blurb = ctx?.footerBlurb ?? "A design-led software company crafting end-to-end digital products — from first sketch to production and beyond.";
+  const copyright = ctx?.copyrightLine ?? "© Intactic Group 2026. All rights reserved.";
+  // socials list: email entry follows the admin setting; the two platform
+  // chips follow their settings hrefs
+  const socials = SOCIALS.map((s) => {
+    if (s.href.startsWith("mailto:"))
+      return { ...s, label: `Email — ${email}`, href: `mailto:${email}` };
+    if (s.Icon === IconFacebookF && ctx?.facebookHref)
+      return { ...s, href: ctx.facebookHref };
+    if (s.Icon === IconLinkedInIn && ctx?.linkedinHref)
+      return { ...s, href: ctx.linkedinHref };
+    return s;
+  });
   // Home-section anchors only resolve on the home page; from the official
   // pages they navigate home first ("/#capabilities" lands flush).
   const at = (href: string) =>
@@ -160,8 +181,7 @@ export function Footer() {
               <Logo className="h-12 w-auto sm:h-12 md:h-14 lg:h-14" />
             </LogoLink>
             <p className="mt-6 max-w-[38ch] text-sm leading-relaxed text-white/90">
-              A design-led software company crafting end-to-end digital
-              products — from first sketch to production and beyond.
+              {blurb}
             </p>
             <div className="mt-7 flex gap-3">
               {socials.map(({ label, href, Icon }) => (
@@ -208,7 +228,7 @@ export function Footer() {
             <div>
               <ColumnHeading>Sitemap</ColumnHeading>
               <ul className="mt-6 flex flex-col gap-3">
-                {SITEMAP.map((link) => (
+                {sitemapLinks.map((link) => (
                   <li key={link.label}>
                     <a
                       href={at(link.href)}
@@ -224,7 +244,7 @@ export function Footer() {
             <div>
               <ColumnHeading>Company</ColumnHeading>
               <ul className="mt-6 flex flex-col gap-3">
-                {COMPANY.map((link) => (
+                {companyLinks.map((link) => (
                   <li key={link.label}>
                     <a
                       href={link.href}
@@ -272,7 +292,7 @@ export function Footer() {
         </div>
 
         <div className="mt-14 flex flex-wrap items-center justify-between gap-4 border-t border-white/10 pb-2 pt-6 text-xs text-white/85">
-          <p>© Intactic Group 2026. All rights reserved.</p>
+          <p>{copyright}</p>
           <a href={at("#top")} className="transition-colors hover:text-orange-brand">
             Back to top ↑
           </a>

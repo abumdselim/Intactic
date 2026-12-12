@@ -1,29 +1,17 @@
 import type { Metadata } from "next";
+import { notFound } from "next/navigation";
 import { finalizeMetadata } from "@/lib/seo";
-import {
-  OfficialPage,
-  OfficialSection,
-} from "@/components/site/official/page-shell";
+import { OfficialPage, OfficialSection } from "@/components/site/official/page-shell";
+import { getPageDoc } from "@/lib/content";
+import { RichParagraph } from "@/components/site/pages/page-doc";
+import { SELIM_PAGE_DOC, type SelimPageDoc } from "@/components/site/pages/selim-data";
 
 /** Server mode (SiteControl, 2026-12-03): renders per request so the
-    footer/contact settings follow the admin panel live. */
+    footer/contact settings follow the admin panel live. Work log 90
+    (audit P8): the copy rides page:selim — hidden means 404. The
+    portrait block, Person JSON-LD and closing band stay code-owned. */
 export const dynamic = "force-dynamic";
 
-/**
- * The founder page — Abu Md. Selim (client request, 2026-12-08:
- * "Create a page intactic.net/selim — this is the page for its Founder
- * ABU MD. SELIM, the visionary lead behind the Intactic team. Added one
- * of his picture also here").
- *
- * Design: the official-page system verbatim (light #d9eaf3 canvas,
- * pinned ink pill via header/index.tsx `pinned`, OfficialPage shell,
- * card sections) so /selim reads as a sibling of /about and /contact.
- * The portrait section is the ONE signature element; everything else
- * stays quiet. Copy follows §2.1.3 (honest data only): it reuses the
- * facts the site already states — 04 live products, 98% client return,
- * 05 industries, 100% in-house, Shamlai live — and invents nothing
- * about the founder (no years, no history, no fabricated quotes).
- */
 export const metadata: Metadata = finalizeMetadata({
   title: { absolute: "Abu Md. Selim — Founder of Intactic" },
   alternates: { canonical: "/selim" },
@@ -66,43 +54,17 @@ const founderJsonLd = {
   worksFor: { "@id": "https://intactic.net/#organization" },
 };
 
-/** "What he leads" — the REAL approved facts (§2.1.3), same numbers the
-    Capabilities section shows on the home page. No invented metrics. */
-const STATS = [
-  { value: "04", label: "Live products" },
-  { value: "98%", label: "Clients return" },
-  { value: "05", label: "Industries in focus" },
-  { value: "100%", label: "In-house team" },
-];
+export default async function SelimPage() {
+  const doc = (await getPageDoc("selim")) as SelimPageDoc | null;
+  if (!doc) notFound();
+  const d = { ...SELIM_PAGE_DOC, ...doc }; // new optional fields keep defaults
 
-/** "How he works" — leadership principles stated in the site's existing
-    voice (about-page language), qualitative only. */
-const PRINCIPLES = [
-  {
-    title: "One roof, one team",
-    body: "No agency-to-vendor relay — the people you meet on the first call stay in the work until the end.",
-  },
-  {
-    title: "Design-led, engineering-grade",
-    body: "Every product starts at the sketch and ships as production-grade software — calm, deliberate, built to last.",
-  },
-  {
-    title: "Honest numbers",
-    body: "The company is new and says so: no invented experience, no borrowed metrics — the evidence is what runs in production.",
-  },
-  {
-    title: "Built, then operated",
-    body: "Intactic doesn't just deliver; it runs what it builds. Every product in the portfolio is live and maintained in-house.",
-  },
-];
-
-export default function SelimPage() {
   return (
     <OfficialPage
-      eyebrow="The founder"
-      title="Abu Md. Selim,"
-      accent="the visionary lead."
-      intro="Founder of Intactic. He leads the team that designs, engineers and operates everything the company puts its name on — one accountable roof over strategy, design, engineering and AI, from first sketch to production and beyond."
+      eyebrow={d.eyebrow}
+      title={d.title}
+      accent={d.accent}
+      intro={d.intro}
     >
       <script
         type="application/ld+json"
@@ -128,7 +90,7 @@ export default function SelimPage() {
               className="w-full max-w-[420px] select-none rounded-xl border border-navy/10 object-cover"
             />
             <figcaption className="px-1 pb-1 pt-3 text-xs leading-relaxed text-ink/60">
-              Abu Md. Selim — Founder, Intactic Group
+              {d.portraitCaption}
             </figcaption>
           </div>
         </figure>
@@ -137,71 +99,48 @@ export default function SelimPage() {
           <h2 className="font-heading text-2xl font-semibold tracking-tight text-ink md:text-3xl">
             The founder
           </h2>
-          <p>
-            Selim founded Intactic on a simple conviction: a business
-            shouldn&apos;t need five vendors to ship one product. Strategy,
-            design, engineering and AI sit under one accountable roof — the
-            same senior team that sketches the first flow carries the work
-            through the production release and the growth phase.
-          </p>
-          <p>
-            Under his lead the company designs, builds and operates its own
-            portfolio — four live products, headlined by{" "}
-            <a
-              href="/products/shamlai"
-              className="text-navy underline decoration-navy/30 underline-offset-[3px] transition-colors hover:decoration-orange-brand"
-            >
-              Shamlai
-            </a>
-            , the AI shop-management flagship running real stores today —
-            alongside client engagements in the industries Intactic knows
-            best.
-          </p>
-          <p>
-            The standard he holds the team to is one you can verify: real
-            products in production, a 100% in-house team from first call to
-            final release, and only numbers the company can stand behind —
-            like the 98% of clients who return for the next build.
-          </p>
+          {d.story.map((p, i) => (
+            <RichParagraph key={i} text={p} />
+          ))}
         </div>
       </section>
 
-      <OfficialSection title="What he leads">
-        <p>
-          He keeps the portfolio and the client work on one stack and one
-          standard — nothing outsourced, nothing handed off. The current
-          state of that standard:
-        </p>
-        <div className="mt-3 grid grid-cols-2 gap-x-6 gap-y-6 sm:grid-cols-4">
-          {STATS.map((s) => (
-            <div key={s.label} className="flex flex-col gap-2">
-              <span className="font-heading text-3xl font-bold tracking-tight text-ink tabular-nums">
-                {s.value}
-              </span>
-              <span className="bg-orange-brand h-px w-4" aria-hidden="true" />
-              <span className="text-sm text-ink/60">{s.label}</span>
+      {/* the doc's OfficialSections (What he leads / How he works) */}
+      {d.sections.map((s) => (
+        <OfficialSection key={s.title} title={s.title}>
+          {s.paragraphs?.map((p, i) => (
+            <RichParagraph key={i} text={p} />
+          ))}
+          {s.stats && (
+            <div className="mt-3 grid grid-cols-2 gap-x-6 gap-y-6 sm:grid-cols-4">
+              {s.stats.map((st) => (
+                <div key={st.label} className="flex flex-col gap-2">
+                  <span className="font-heading text-3xl font-bold tracking-tight text-ink tabular-nums">
+                    {st.value}
+                  </span>
+                  <span className="bg-orange-brand h-px w-4" aria-hidden="true" />
+                  <span className="text-sm text-ink/60">{st.label}</span>
+                </div>
+              ))}
             </div>
-          ))}
-        </div>
-      </OfficialSection>
+          )}
+          {s.list && (
+            <ul className="flex flex-col gap-2.5">
+              {s.list.map((p) => (
+                <li key={p.label} className="flex items-start gap-3">
+                  <span className="bg-orange-brand mt-2.5 h-px w-4 shrink-0" aria-hidden="true" />
+                  <span>
+                    <span className="font-medium text-ink">{p.label}</span>
+                    <span className="block text-sm text-ink/60">{p.tagline}</span>
+                  </span>
+                </li>
+              ))}
+            </ul>
+          )}
+        </OfficialSection>
+      ))}
 
-      <OfficialSection title="How he works">
-        <ul className="flex flex-col gap-2.5">
-          {PRINCIPLES.map((p) => (
-            <li key={p.title} className="flex items-start gap-3">
-              <span className="bg-orange-brand mt-2.5 h-px w-4 shrink-0" aria-hidden="true" />
-              <span>
-                <span className="font-medium text-ink">{p.title}</span>
-                <span className="block text-sm text-ink/60">{p.body}</span>
-              </span>
-            </li>
-          ))}
-        </ul>
-      </OfficialSection>
-
-      {/* closing band — the contact page's approved closing language
-          (rounded-3xl card, soft bloom, solid-orange pill) pointing at
-          /contact, the one action of this page */}
+      {/* closing band — the contact page's approved closing language */}
       <section className="relative overflow-hidden rounded-3xl border border-navy/10 bg-white/70 px-6 py-10 text-center shadow-[0_18px_50px_-30px_rgba(12,22,44,0.18)] md:py-14">
         <div
           aria-hidden="true"
@@ -212,18 +151,17 @@ export default function SelimPage() {
           }}
         />
         <h2 className="font-heading relative text-3xl font-bold tracking-tight text-ink md:text-5xl">
-          Meet the team he{" "}
-          <span className="font-accent text-navy">leads.</span>
+          {d.closing.title}{" "}
+          <span className="font-accent text-navy">{d.closing.accent}</span>
         </h2>
         <p className="relative mx-auto mt-4 max-w-[52ch] leading-relaxed text-ink/65">
-          One form or one email is enough — it reaches the same senior team
-          Selim leads, and it takes it from there.
+          {d.closing.body}
         </p>
         <a
           href="/contact"
           className="relative mt-7 inline-flex items-center gap-2.5 rounded-full bg-orange-brand px-8 py-4 text-[16px] font-bold text-black transition-transform duration-200 hover:scale-[1.03] active:scale-[0.98]"
         >
-          Start a conversation
+          {d.closing.cta}
         </a>
       </section>
     </OfficialPage>
