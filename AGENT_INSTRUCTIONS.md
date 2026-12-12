@@ -4035,3 +4035,28 @@ session key; overflow scans unchanged (pre-existing tablet clips
 only); no console errors; prod build passing. LIVE post-deploy
 (intactic.net, fresh session, 390×844): opaque+locked through ~3.4s,
 reveal bg 0.523 / mark 0.867 at ~4.0s, unmounted+key by ~4.7s.
+
+## Work log 86 — intro replays on every refresh (session gate removed)
+
+**Trigger:** client (2026-12-12): "প্রতি রিফ্রেসেই এনিমেশনটা দেখিয়ে
+তারপর সাইট খুলবে" — make the front-door choreography play on EVERY
+entry, not once per session.
+
+**Change (commit 1916170):** removed the sessionStorage gate
+(intactic:intro:v1 — read, write, and constant). Every entry and full
+reload now runs the full sequence (draw -> fill -> 1.1s hold ->
+staggered 800ms reveal); /admin* stays exempt; Escape still skips.
+The transition loader is untouched (mid-journey veils keep the 700ms
+cap — they were never session-gated).
+
+**Verification:** three consecutive dev loads each play + unmount
+(bg 1.000 + scroll locked through hold, unmount ~4s); /admin/login
+never veils; overflow scan on / clean; no console errors; tsc +
+eslint + prod build passing. LIVE (intactic.net, 390×844): load plays
++ unmounts, reload plays again, second reload plays again.
+
+**Accepted trade-off (noted for the client):** every full load costs
+~4s before content; returning users hit it on each visit. If it ever
+feels heavy the one-line revert is the sessionStorage gate (work log
+83-era behavior), or a compromise: localStorage TTL (e.g. once per
+N hours) or a shortened repeat variant (fill-only, no draw).
