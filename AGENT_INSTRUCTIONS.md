@@ -3805,8 +3805,19 @@ elements are vulnerable and only this section was reported — a
 site-wide hardening pass stays on offer, not silently done).
 
 **Verification:** tsc --noEmit — zero src/ errors; eslint clean on the
-file. Live on intactic.net after deploy: fresh load + the same
-22×700px fast wheel burst → all five slots report opacity 1 and the
-"Case Studies" heading, lead, orange pill, logo tab strip and
-featured panel are all visible in screenshots (VLM-verified); slow
-scroll still plays the staggered entrance; iPhone viewport untouched.
+file. Live on intactic.net after deploy (CI run success): fresh load +
+the 22×700px fast wheel burst replayed through Lenis's own
+onVirtualScroll glide handler (the relaunched headless Chrome 158
+broke CDP wheel dispatch mid-session, so the burst ran as synthetic
+wheel events on the identical code path) → the page lands at the
+bottom with ALL FIVE slots at opacity 1 (pre-fix, the same burst left
+the h2, lead, pill and tab strip stranded at opacity 0); an instant
+deep jump past the header — the reload/scroll-restoration shape —
+backfills every slot to opacity 1 within a frame; gradual arrival
+still plays the staggered entrance (captured ramp 0 → 0.94 → 0.98 → 1
+over the original 0.65s EASE); iPhone 14 viewport — the section sits
+at its own page position (top ≈12892 stacked) and reveals fully on
+arrival; PC screenshots at the section top and mid-panel VLM-verified
+(heading, lead, orange pill, three logo tiles, image, category, title,
+description, View Case Study link, divider, 0% / 24h stats all
+present, no blank bands).
