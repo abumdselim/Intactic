@@ -289,9 +289,9 @@ export async function getPageDoc(page: string): Promise<unknown | null> {
 /* ── Service detail pages ────────────────────────────────────── */
 
 /**
- * service:<slug> reader (work logs 95–96) — DB FIRST, CODE AS SAFETY
- * NET, the same contract as industries/products. The code data (design
- * + development categories, services/detail-data.ts) is the default; an
+ * service:<slug> reader (work logs 95–97) — DB FIRST, CODE AS SAFETY
+ * NET, the same contract as industries/products. The code data (all
+ * three categories, services/detail-data.ts) is the default; an
  * admin-published `service:<slug>` ContentDoc row overrides it;
  * published=false hides the page (404). The /admin editor for service
  * docs is future CRUD work — the reader is wired now so that phase

@@ -44,8 +44,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     // and cross-linked detail pages that were missing from the sitemap.
     { path: "/products/pdfingpro", priority: 0.9, changeFrequency: "monthly" },
     { path: "/products/pharmasys", priority: 0.9, changeFrequency: "monthly" },
-    // Service detail pages (work logs 95–96, client order 2026-12-13:
-    // Design + Development ship pages; AI joins when its pages are built).
+    // Service detail pages (work logs 95–97, client order 2026-12-13:
+    // all three categories — Design, Development, AI — ship pages).
     ...ALL_SERVICE_DETAILS.map((s) => ({
       path: `/services/${s.slug}`,
       priority: 0.8,

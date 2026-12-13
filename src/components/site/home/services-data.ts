@@ -3,11 +3,9 @@
  * from services.tsx for homepage:services. Tab/service icons stay in
  * the component (mapped by category key + index); pure JSON-safe here.
  *
- * hrefs (work logs 95–96, client order 2026-12-13: Design's pages
- * first, then Development's): the design and development rows link to
- * their /services/<slug> pages; AI rows still fall back to /contact
- * until their own detail pages ship (the pre-detail-page pattern from
- * logs 44/45/68).
+ * hrefs (work logs 95–97, client order 2026-12-13: Design → Develop-
+ * ment → AI): every row now links to its dedicated /services/<slug>
+ * page — all three categories ship detail pages.
  */
 export type ServiceItem = { title: string; body: string; href: string };
 
@@ -124,32 +122,32 @@ export const SERVICES_SECTION_DATA: ServicesSectionData = {
         {
           title: "Artificial Intelligence",
           body: "Intelligent solutions that improve experiences, automate tasks, and drive business value.",
-          href: "/contact",
+          href: "/services/artificial-intelligence",
         },
         {
           title: "AI Product Development",
           body: "Take AI products from first idea to a launched, usable product.",
-          href: "/contact",
+          href: "/services/ai-product-development",
         },
         {
           title: "AI Strategy Consulting",
           body: "Identify high-value AI opportunities and build actionable roadmaps for adoption.",
-          href: "/contact",
+          href: "/services/ai-strategy-consulting",
         },
         {
           title: "AI Workflow Automation",
           body: "Connect your tools so routine work runs itself, end to end.",
-          href: "/contact",
+          href: "/services/ai-workflow-automation",
         },
         {
           title: "AI Integration",
           body: "Embed AI into existing products and systems to improve functionality and efficiency.",
-          href: "/contact",
+          href: "/services/ai-integration",
         },
         {
           title: "Enterprise AI",
           body: "Scalable AI solutions that streamline complex operations and support business growth.",
-          href: "/contact",
+          href: "/services/enterprise-ai",
         },
       ],
     },

@@ -12,9 +12,9 @@ import { getService } from "@/lib/content";
     overrides the code data; missing/corrupt rows fall back to code. */
 export const dynamic = "force-dynamic";
 
-/** Design (work log 95) and Development (work log 96) ship detail
-    pages; AI joins later (the client's stated order). One route, one
-    slug space across categories. */
+/** All three categories ship detail pages (work logs 95–97 — the
+    client's stated Design → Development → AI order, complete). One
+    route, one slug space across categories. */
 export async function generateMetadata({
   params,
 }: {

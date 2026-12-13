@@ -4,8 +4,14 @@ import { Header } from "@/components/site/header";
 import { Footer } from "@/components/site/footer";
 import { TrailArrow } from "@/components/site/icons";
 import {
+  IconAi,
+  IconAiIntegration,
+  IconAiProduct,
+  IconAiStrategy,
+  IconAiWorkflow,
   IconBrand,
   IconEcommerce,
+  IconEnterpriseAi,
   IconFlutter,
   IconGraphics,
   IconIosDev,
@@ -64,6 +70,13 @@ const SERVICE_GLYPHS: Record<string, ComponentType<{ className?: string }>> = {
   "webflow-development": IconWebflow,
   "shopify-development": IconShopify,
   "ecommerce-development": IconEcommerce,
+  /* Artificial Intelligence (log 97) */
+  "artificial-intelligence": IconAi,
+  "ai-product-development": IconAiProduct,
+  "ai-strategy-consulting": IconAiStrategy,
+  "ai-workflow-automation": IconAiWorkflow,
+  "ai-integration": IconAiIntegration,
+  "enterprise-ai": IconEnterpriseAi,
 };
 
 /** Related-chips label per category. */
@@ -593,16 +606,6 @@ function CtaSection({ service }: { service: ServiceDetail }) {
               );
             })}
           </div>
-          <p className="mt-6 text-sm text-white/45">
-            AI service pages are on the way —{" "}
-            <Link
-              href="/#services"
-              className="text-white/70 underline decoration-white/25 underline-offset-4 transition-colors hover:text-white"
-            >
-              see the full service list
-            </Link>
-            .
-          </p>
         </div>
       </div>
     </section>

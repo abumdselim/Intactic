@@ -1,10 +1,11 @@
 /**
- * Service detail pages data — the Design (work log 95) and Development
- * (work log 96) categories, one entry per /services/[slug] route.
- * Client request 2026-12-13: "musemind.com এর অনুকরণে … প্রথমে Design
- * সেকশনের সব গুলা সার্ভিস এর ভেতরের পেইজ বানাতে হবে" — then, same day:
- * "এইবার পরের সেকশন Development এর সার্ভিস গুলার জন্যে নিজস্ব পেইজ বানাতে
- * হবে".
+ * Service detail pages data — all three categories, one entry per
+ * /services/[slug] route: Design (work log 95), Development (log 96)
+ * and Artificial Intelligence (log 97). Client request 2026-12-13:
+ * "musemind.com এর অনুকরণে … প্রথমে Design সেকশনের সব গুলা সার্ভিস এর
+ * ভেতরের পেইজ বানাতে হবে" — then, same day: "এইবার পরের সেকশন
+ * Development এর সার্ভিস গুলার জন্যে নিজস্ব পেইজ বানাতে হবে" — and:
+ * "এইবার পরের সেকশন টার সব পেজ গুলাও ডীজাইন করে ফেলো" (the AI shelf).
  *
  * SPINE — musemind.com's service pages were studied live (ui-ux-design,
  * brand-design, website-redesign, 2026-12-13) for STRUCTURE only:
@@ -18,16 +19,16 @@
  * Metro, Shamlai, Ainangon) and the site's standing facts (98% client
  * return rate, 100% in-house team, 4 live products). Claims are
  * qualitative where a number would be invented — notably, several
- * Development pages frame our PWA products as the honest proof of
- * mobile/commerce engineering; none claim App Store or Shopify
- * histories the company does not have.
+ * Development and AI pages frame our own PWA products (and Ainangon,
+ * the Legal AI platform we built and run) as the honest proof of
+ * mobile/commerce/AI engineering; none claim App Store, Shopify or
+ * enterprise-AI client histories the company does not have.
  *
  * The pages these drive live at /services/[slug] (template:
  * ./page-shell.tsx). Rows in the home Services section link here via
- * home/services-data.ts hrefs — Design (log 95) and Development
- * (log 96) ship dedicated pages; AI rows keep /contact until their own
- * detail pages are built (the client's stated order: Design →
- * Development → AI).
+ * home/services-data.ts hrefs — all three categories now ship dedicated
+ * pages: Design (log 95), Development (log 96), Artificial Intelligence
+ * (log 97, the client's stated order completed).
  */
 
 export type ServiceDetailItem = { title: string; body: string };
@@ -2346,13 +2347,879 @@ export const DEVELOPMENT_SERVICE_DETAILS: ServiceDetail[] = [
   },
 ];
 
-/** Every shipped service page — design + development for now (AI joins
- *  when its own pages are built). Drives the route, sitemap and the
- *  category-scoped related-services chips. */
+/* ════════════════════════════════════════════════════════════════
+   ARTIFICIAL INTELLIGENCE category (work log 97) — same spine, same
+   voice, the practical-AI shelf. HONESTY: Ainangon (our own live Legal
+   AI platform) is the only real AI proof the company has, so every AI
+   page cites it — and says plainly that one shipped platform is the
+   reference. No invented enterprise client stories.
+   ════════════════════════════════════════════════════════════════ */
+
+export const AI_SERVICE_DETAILS: ServiceDetail[] = [
+  {
+    slug: "artificial-intelligence",
+    category: "ai",
+    name: "Artificial Intelligence",
+    metaTitle: "Artificial Intelligence Services",
+    metaDescription:
+      "Practical AI built around real business use cases: use-case selection, guardrails, evaluation and production operations — by the team that runs its own Legal AI platform.",
+    hero: {
+      eyebrow: "Artificial intelligence services",
+      headline: "AI that works,",
+      accent: "not AI that wows.",
+      intro:
+        "The AI market is full of demos that never survive contact with a real workflow. Intactic builds the other kind — AI scoped to a use case that pays, wrapped in guardrails and evaluation, operated like the software it is. We run our own Legal AI platform in production, so the advice and the engineering both come from shipping.",
+      chips: [
+        "Use-case first",
+        "Guardrails & evaluation",
+        "Built into real workflows",
+        "Runs in production",
+      ],
+    },
+    problems: {
+      eyebrow: "The problem space",
+      title: "Why AI projects stall.",
+      intro:
+        "Four familiar failures separate the demos from the platforms that earn their keep.",
+      items: [
+        {
+          title: "AI theater",
+          body: "A dazzling demo built on cherry-picked inputs — the first real user's messy data breaks it in a week.",
+        },
+        {
+          title: "Hallucination in the wild",
+          body: "Output shipped straight to users with no guardrails, no evaluation and no way to catch the confident wrong answer.",
+        },
+        {
+          title: "Orphaned models",
+          body: "The prototype works, then nobody owns the cost, the drift or the updates — accuracy quietly rots.",
+        },
+        {
+          title: "Pilot purgatory",
+          body: "Endless proof-of-concepts that never integrate with the tools the work actually lives in.",
+        },
+      ],
+    },
+    scope: {
+      eyebrow: "Scope of work",
+      title: "What the engagement includes.",
+      intro:
+        "The full path from use case to production AI — engineering and operations, not just a model call.",
+      items: [
+        {
+          title: "Use-case selection",
+          body: "Where AI pays in your operation — scored on value, data readiness and risk — and where a script would do.",
+        },
+        {
+          title: "Data foundations",
+          body: "The pipeline the model needs: collection, cleanup, boundaries and the access rules your data demands.",
+        },
+        {
+          title: "Model strategy",
+          body: "Frontier APIs, open weights or classical ML — chosen per task on capability, cost and privacy, not fashion.",
+        },
+        {
+          title: "Guardrails & evaluation",
+          body: "Output validation, refusal paths and a test set the system must pass — quality measured, not assumed.",
+        },
+        {
+          title: "Workflow integration",
+          body: "AI embedded where the work happens — the tools your team already runs, not another tab to check.",
+        },
+        {
+          title: "Operations & monitoring",
+          body: "Cost, latency and quality watched in production — the same 24/7 discipline our own AI platform runs under.",
+        },
+      ],
+    },
+    process: {
+      eyebrow: "Our approach",
+      title: "How an AI build runs.",
+      intro: "Five phases — evaluation starts before the model does.",
+      steps: [
+        {
+          title: "Use-case discovery",
+          body: "The operation mapped to find the tasks worth automating — and the honesty to skip the ones that aren't.",
+        },
+        {
+          title: "Evaluation setup",
+          body: "Test data and success criteria agreed before building — so quality is a number, not a feeling.",
+        },
+        {
+          title: "Prototype with guardrails",
+          body: "A working slice on real data, wrapped in validation from the first week — not bolted on later.",
+        },
+        {
+          title: "Production hardening",
+          body: "Cost, latency, failure paths and adversarial inputs tested deliberately before users arrive.",
+        },
+        {
+          title: "Operate & improve",
+          body: "Monitoring and a feedback loop in production — the system keeps improving because someone owns it.",
+        },
+      ],
+    },
+    proof: {
+      eyebrow: "Proof, in production",
+      title: "The AI platform we run ourselves.",
+      intro:
+        "One shipped platform beats three slideware claims — Ainangon is our own Legal AI product, built by this team, serving a real chamber's daily work.",
+      caseSlugs: ["ainangon"],
+    },
+    faq: {
+      eyebrow: "Questions",
+      title: "Frequently asked questions.",
+      intro: "Before starting an AI engagement.",
+      items: [
+        {
+          q: "Do we need our own custom model?",
+          a: "Usually no — most value comes from well-scoped workflows on existing models. Where a custom model truly earns its keep, we build and evaluate one honestly.",
+        },
+        {
+          q: "How do you stop hallucinations?",
+          a: "Guardrails: output validation, source grounding, refusal paths and a measured test set — the system either passes the bar or doesn't ship.",
+        },
+        {
+          q: "Is our data safe?",
+          a: "Data boundaries are designed first — what leaves, what stays, who sees what. Self-hosted open models are an option when the data can't leave at all.",
+        },
+        {
+          q: "Can you work with our existing systems?",
+          a: "That is the integration discipline — AI embedded into the tools the work already lives in, without a rewrite.",
+        },
+        {
+          q: "What does an AI project take?",
+          a: "Scoped engagements run weeks to months — use-case and evaluation first, then guarded sprints on real data, then production hardening.",
+        },
+      ],
+    },
+    cta: {
+      title: "A use case AI should carry?",
+      body: "Bring the workflow, not the hype — the first call scores where AI pays in your operation, and the proposal starts only where it does.",
+    },
+  },
+
+  {
+    slug: "ai-product-development",
+    category: "ai",
+    name: "AI Product Development",
+    metaTitle: "AI Product Development Services",
+    metaDescription:
+      "AI products taken from idea to launch: model-agnostic architecture, evaluation harnesses, trust-first UX and production operations — proven on our own Legal AI platform.",
+    hero: {
+      eyebrow: "AI product development services",
+      headline: "AI products taken",
+      accent: "from idea to launch.",
+      intro:
+        "Shipping an AI product is product engineering with extra physics — uncertainty, cost and trust. Intactic takes AI products the whole way, because we did: Ainangon went from first workflow interview to a platform a real chamber runs on daily.",
+      chips: [
+        "Model-agnostic architecture",
+        "Evaluation harness",
+        "Trust-first UX",
+        "We shipped our own",
+      ],
+    },
+    problems: {
+      eyebrow: "The problem space",
+      title: "Where AI products die young.",
+      intro:
+        "AI products fail for product reasons more than model reasons — the same four, mostly.",
+      items: [
+        {
+          title: "Demo-first products",
+          body: "The demo becomes the roadmap — and the product ships without the boring parts that make it usable at all.",
+        },
+        {
+          title: "No evaluation loop",
+          body: "Quality is whatever the team saw last — no test set, no regression tracking, no way to know if a change helped.",
+        },
+        {
+          title: "Distrust by design",
+          body: "AI output dropped on users with no sources, no correction, no streaming — one bad answer and trust never returns.",
+        },
+        {
+          title: "Model coupling",
+          body: "The product is welded to one provider's quirks — the next pricing or behavior change breaks it at the seams.",
+        },
+      ],
+    },
+    scope: {
+      eyebrow: "Scope of work",
+      title: "What the engagement includes.",
+      intro:
+        "Product engineering for the AI age — from feature definition to the operations that keep the product honest.",
+      items: [
+        {
+          title: "AI feature definition",
+          body: "What the product does with AI — scoped to jobs users actually have, with the fallback paths designed in.",
+        },
+        {
+          title: "Model-agnostic architecture",
+          body: "Provider boundaries and typed interfaces — models swappable, prompts versioned, costs visible.",
+        },
+        {
+          title: "Evaluation harness",
+          body: "The test set, scoring and regression loop the product must pass — quality tracked release over release.",
+        },
+        {
+          title: "Trust-first UX",
+          body: "Sources shown, corrections accepted, uncertainty communicated — output design that earns the user's confidence.",
+        },
+        {
+          title: "Data pipeline",
+          body: "Ingestion, indexing and retrieval engineered as a real system — the quality behind every answer.",
+        },
+        {
+          title: "Launch & operations",
+          body: "Monitoring, cost control and the improvement loop — the same discipline our own platform runs under.",
+        },
+      ],
+    },
+    process: {
+      eyebrow: "Our approach",
+      title: "How an AI product gets built.",
+      intro: "Five phases — the evaluation loop closes before launch.",
+      steps: [
+        {
+          title: "Product discovery",
+          body: "Users, jobs and the AI's role defined — including where AI should stay out of the way.",
+        },
+        {
+          title: "Architecture & evaluation",
+          body: "The model-agnostic skeleton and the test harness built first — the parts too late to add later.",
+        },
+        {
+          title: "Build sprints",
+          body: "Feature slices shipped with their evaluation — every sprint lands with quality numbers attached.",
+        },
+        {
+          title: "Trust hardening",
+          body: "Failure paths, adversarial inputs and the correction experience verified with real users' real data.",
+        },
+        {
+          title: "Launch & operate",
+          body: "Staged rollout, monitoring and the feedback loop — then we stay on, as we do for our own.",
+        },
+      ],
+    },
+    proof: {
+      eyebrow: "Proof, in production",
+      title: "An AI product we shipped ourselves.",
+      intro:
+        "Ainangon is the reference build — a Legal AI platform for a real chamber, from workflow discovery to daily production use.",
+      caseSlugs: ["ainangon"],
+    },
+    faq: {
+      eyebrow: "Questions",
+      title: "Frequently asked questions.",
+      intro: "Before building an AI product.",
+      items: [
+        {
+          q: "Which models do you build on?",
+          a: "Whatever the task, cost and privacy call for — behind a model-agnostic boundary, so the product survives provider changes.",
+        },
+        {
+          q: "How do you measure AI quality?",
+          a: "With the evaluation harness — a test set scored every release, so quality is tracked, not remembered.",
+        },
+        {
+          q: "Can you take over our AI prototype?",
+          a: "Yes — audit first, then the architecture and evaluation discipline restored in phases while the product keeps running.",
+        },
+        {
+          q: "What if providers change pricing or behavior?",
+          a: "The typed boundary holds — swap or split models without a rewrite, and costs are visible per feature.",
+        },
+        {
+          q: "What does an AI product take?",
+          a: "Scoped products run weeks to months — discovery and evaluation setup first, then guarded build sprints, then launch and operations.",
+        },
+      ],
+    },
+    cta: {
+      title: "An AI product to take all the way?",
+      body: "Bring the idea and its users — the first call scopes the AI's real job, and the proposal builds the trust parts in from day one.",
+    },
+  },
+
+  {
+    slug: "ai-strategy-consulting",
+    category: "ai",
+    name: "AI Strategy Consulting",
+    metaTitle: "AI Strategy Consulting Services",
+    metaDescription:
+      "AI strategy from a team that ships: opportunity mapping, feasibility and data-readiness assessment, build-vs-buy calls and a roadmap in plain language.",
+    hero: {
+      eyebrow: "AI strategy consulting services",
+      headline: "AI strategy built on",
+      accent: "shipping, not slideware.",
+      intro:
+        "Most AI advice is written by people who have never run AI in production. Intactic's comes from operating our own Legal AI platform — where AI pays, where it doesn't, and a sequenced roadmap you can actually execute.",
+      chips: [
+        "Opportunity mapping",
+        "Feasibility & data readiness",
+        "Build-vs-buy honesty",
+        "An executable roadmap",
+      ],
+    },
+    problems: {
+      eyebrow: "The problem space",
+      title: "Where AI strategy goes wrong.",
+      intro:
+        "Strategy fails before engineering ever starts — in the same four ways.",
+      items: [
+        {
+          title: "Hype-driven roadmaps",
+          body: "Every buzzword gets a workstream — and the roadmap is a press release nobody can execute.",
+        },
+        {
+          title: "Pilot sprawl",
+          body: "Ten unconnected experiments, no owner, no metrics — activity mistaken for progress.",
+        },
+        {
+          title: "Build-vs-buy paralysis",
+          body: "Months debating platforms while the data readiness question — the one that decides everything — goes unasked.",
+        },
+        {
+          title: "No measurement",
+          body: "Success defined as 'adopting AI' — so nobody can say what any of it returned.",
+        },
+      ],
+    },
+    scope: {
+      eyebrow: "Scope of work",
+      title: "What the engagement includes.",
+      intro:
+        "The strategy work that survives contact with engineering — grounded in what it takes to run AI for real.",
+      items: [
+        {
+          title: "Opportunity mapping",
+          body: "Your operation walked end to end — candidate use cases scored on value, data readiness and risk.",
+        },
+        {
+          title: "Feasibility & data assessment",
+          body: "Whether each use case can actually work today — the data, the tooling and the honesty to defer the rest.",
+        },
+        {
+          title: "Build-vs-buy calls",
+          body: "Per use case, with the total cost of ownership stated — including the option of buying nothing.",
+        },
+        {
+          title: "Sequenced roadmap",
+          body: "What ships first, what waits and why — ordered by value and dependency, sized in realistic phases.",
+        },
+        {
+          title: "Governance & risk basics",
+          body: "Data boundaries, human oversight and accountability — the guardrails set before the builds start.",
+        },
+        {
+          title: "Team enablement",
+          body: "Who owns what after the engagement — the skills, roles and rhythm that keep the roadmap moving.",
+        },
+      ],
+    },
+    process: {
+      eyebrow: "Our approach",
+      title: "How the engagement runs.",
+      intro: "Four phases — every recommendation carries its evidence.",
+      steps: [
+        {
+          title: "Operation walkthrough",
+          body: "How the work actually gets done — processes, tools, data and the spreadsheets holding it together.",
+        },
+        {
+          title: "Opportunity scoring",
+          body: "Candidates scored on value, feasibility and risk — with the scoring shown, so the priorities are yours.",
+        },
+        {
+          title: "Feasibility probes",
+          body: "The top candidates tested against real data — small, fast experiments that settle the can-it-work question.",
+        },
+        {
+          title: "Roadmap & handover",
+          body: "The sequenced plan with costs, owners and metrics — presented in plain language, yours to run.",
+        },
+      ],
+    },
+    proof: {
+      eyebrow: "Proof, in production",
+      title: "Advice from operators, not observers.",
+      intro:
+        "Ainangon is the strategy we executed ourselves — scoped, built and run in production, and the reason the advice here has scar tissue.",
+      caseSlugs: ["ainangon"],
+    },
+    faq: {
+      eyebrow: "Questions",
+      title: "Frequently asked questions.",
+      intro: "Before engaging for AI strategy.",
+      items: [
+        {
+          q: "Do you also build what you recommend?",
+          a: "Yes — and that is the point: the roadmap is written by the team that would build it, so nothing gets promised that cannot ship.",
+        },
+        {
+          q: "Can you audit our current AI projects?",
+          a: "Yes — projects reviewed against evaluation, cost and ownership, with a keep/fix/stop recommendation for each.",
+        },
+        {
+          q: "What do we get at the end?",
+          a: "The scored opportunity map, feasibility findings, build-vs-buy decisions and the sequenced roadmap — documents you can act on, not a deck.",
+        },
+        {
+          q: "Do we need a data team first?",
+          a: "Not necessarily — the feasibility assessment tells you honestly what your data readiness is and what is worth building first.",
+        },
+        {
+          q: "How long does it take?",
+          a: "Scoped engagements run in weeks — walkthrough and scoring first, quick feasibility probes, then the roadmap handover.",
+        },
+      ],
+    },
+    cta: {
+      title: "An AI roadmap worth executing?",
+      body: "Walk us through the operation — the first call maps where AI pays, and the strategy is built on evidence, not fashion.",
+    },
+  },
+
+  {
+    slug: "ai-workflow-automation",
+    category: "ai",
+    name: "AI Workflow Automation",
+    metaTitle: "AI Workflow Automation Services",
+    metaDescription:
+      "Work that runs itself, end to end: deterministic automation where it suffices, AI where judgment matters, human-in-the-loop checkpoints and monitoring throughout.",
+    hero: {
+      eyebrow: "AI workflow automation services",
+      headline: "Routine work,",
+      accent: "automated end to end.",
+      intro:
+        "The point of AI in operations is the work that stops needing you — documents drafted, data reconciled, requests routed. Intactic automates the whole path: deterministic scripts where they suffice, AI where judgment matters, and a human checkpoint where it counts.",
+      chips: [
+        "End-to-end, not demos",
+        "AI only where judgment pays",
+        "Human-in-the-loop",
+        "Monitored & alerting",
+      ],
+    },
+    problems: {
+      eyebrow: "The problem space",
+      title: "Where automation lets people down.",
+      intro:
+        "Bad automation is worse than none — because now somebody trusts it. The same four failures repeat.",
+      items: [
+        {
+          title: "Silent breakage",
+          body: "The automation fails on a Saturday and nobody knows until Monday's work is wrong — no alerts, no accounting.",
+        },
+        {
+          title: "AI where a script would do",
+          body: "An LLM billed per keystroke to do arithmetic — slow, expensive and nondeterministic for no reason.",
+        },
+        {
+          title: "Brittle plumbing",
+          body: "Integrations held together by scraped screens and hope — one UI change and the pipeline dies.",
+        },
+        {
+          title: "No checkpoint design",
+          body: "Fully automatic where judgment matters — the wrong invoice paid before a human ever looked.",
+        },
+      ],
+    },
+    scope: {
+      eyebrow: "Scope of work",
+      title: "What the engagement includes.",
+      intro:
+        "Automation engineered like software — observed, tested, alerting and owned.",
+      items: [
+        {
+          title: "Workflow mapping",
+          body: "The process documented as it truly runs — including the workarounds, which are the automation's real spec.",
+        },
+        {
+          title: "Tool integration",
+          body: "Your existing systems connected on proper APIs — the pipeline built to survive change, not scrape it.",
+        },
+        {
+          title: "AI at the judgment steps",
+          body: "Classification, drafting and reconciliation where models earn their keep — deterministic logic everywhere else.",
+        },
+        {
+          title: "Human-in-the-loop design",
+          body: "Review checkpoints where the stakes demand them — approvals surfaced, overrides recorded, trust earned.",
+        },
+        {
+          title: "Monitoring & alerting",
+          body: "Every run logged, every failure alerted — the automation that whispers before it screams.",
+        },
+        {
+          title: "Error handling & fallbacks",
+          body: "Retries, dead-letter paths and the manual fallback — a failure degrades the work instead of stopping it.",
+        },
+      ],
+    },
+    process: {
+      eyebrow: "Our approach",
+      title: "How an automation build runs.",
+      intro: "Five phases — the first automation is the smallest safe one.",
+      steps: [
+        {
+          title: "Workflow discovery",
+          body: "The process walked end to end with the people doing it — volume, exceptions and stakes mapped.",
+        },
+        {
+          title: "Architecture",
+          body: "The path designed step by step — which steps are deterministic, which are AI, which keep a human.",
+        },
+        {
+          title: "Build & connect",
+          body: "One workflow automated at a time, each proven on real data before the next starts.",
+        },
+        {
+          title: "Hardening",
+          body: "Failure paths, retries and checkpoints tested deliberately — including the 'what if the AI is wrong' paths.",
+        },
+        {
+          title: "Roll out & monitor",
+          body: "The team trained, the dashboards on — and the automation reviewed as volume grows.",
+        },
+      ],
+    },
+    proof: {
+      eyebrow: "Proof, in production",
+      title: "Workflows we automated ourselves.",
+      intro:
+        "Ainangon automates real legal-chamber workflows — AI-assisted drafting and research under human checkpoints, running daily. The discipline is ours.",
+      caseSlugs: ["ainangon"],
+    },
+    faq: {
+      eyebrow: "Questions",
+      title: "Frequently asked questions.",
+      intro: "Before automating a workflow.",
+      items: [
+        {
+          q: "Which tools can you connect?",
+          a: "Anything with a proper API — and we will tell you honestly when a tool's lack of one makes automation the wrong first move.",
+        },
+        {
+          q: "What if the AI makes a mistake?",
+          a: "It happens, which is why the design has validation, checkpoints and fallbacks — mistakes get caught at the gate, not in the ledger.",
+        },
+        {
+          q: "How do we know it's working?",
+          a: "Every run logged, success rates and exceptions on a dashboard, alerts on failure — you watch the numbers, not the rumors.",
+        },
+        {
+          q: "Do we need to change our tools?",
+          a: "Usually no — the automation connects what you already run. Where a tool genuinely blocks the path, the case for changing it is made with evidence.",
+        },
+        {
+          q: "How long does it take?",
+          a: "Scoped workflows run in weeks — mapping and architecture first, then one proven workflow at a time.",
+        },
+      ],
+    },
+    cta: {
+      title: "Work that should run itself?",
+      body: "Bring the most repetitive process you own — the first call maps it step by step, and the proposal automates the safe parts first.",
+    },
+  },
+
+  {
+    slug: "ai-integration",
+    category: "ai",
+    name: "AI Integration",
+    metaTitle: "AI Integration Services",
+    metaDescription:
+      "AI embedded into the systems you already run: integration architecture, guardrails, latency and cost engineering, and feedback loops — without a rewrite.",
+    hero: {
+      eyebrow: "AI integration services",
+      headline: "AI embedded into",
+      accent: "the systems you already run.",
+      intro:
+        "Your product and operations already work — the move is adding AI capability to them, not rebuilding around a model. Intactic integrates AI the way any serious subsystem gets added: typed boundaries, guardrails, measured cost, and a feedback loop that keeps it honest.",
+      chips: [
+        "No rewrite required",
+        "Typed boundaries",
+        "Guardrails & validation",
+        "Cost per request visible",
+      ],
+    },
+    problems: {
+      eyebrow: "The problem space",
+      title: "Where AI integrations go wrong.",
+      intro:
+        "Bolted-on AI fails in production for the same four reasons.",
+      items: [
+        {
+          title: "The rewrite reflex",
+          body: "An AI feature somehow becomes a platform migration — the upgrade that costs a year and ships nothing.",
+        },
+        {
+          title: "Unguarded output",
+          body: "Model responses flow straight into the database or the UI — unvalidated, unmeasured, untrusted.",
+        },
+        {
+          title: "Latency & cost surprises",
+          body: "The feature works beautifully in testing, then the bill and the response times arrive with real traffic.",
+        },
+        {
+          title: "No feedback loop",
+          body: "Nobody captures what users corrected or rejected — so the integration never gets better than launch day.",
+        },
+      ],
+    },
+    scope: {
+      eyebrow: "Scope of work",
+      title: "What the engagement includes.",
+      intro:
+        "Production-grade integration — engineered like any other subsystem with strict interfaces.",
+      items: [
+        {
+          title: "Integration architecture",
+          body: "Where AI sits in your system, on typed boundaries — the product survives provider changes without a rewrite.",
+        },
+        {
+          title: "Model & API selection",
+          body: "Per task: capability, latency, cost and privacy weighed — open models where the data can't leave.",
+        },
+        {
+          title: "Guardrails & validation",
+          body: "Output schema validation, grounding and refusal paths — nothing reaches your data or users unverified.",
+        },
+        {
+          title: "Latency & cost engineering",
+          body: "Caching, streaming and budget caps — response times and per-request cost measured before real traffic teaches you.",
+        },
+        {
+          title: "Privacy & data boundaries",
+          body: "What is sent, stored and logged — designed to your compliance reality, documented in plain language.",
+        },
+        {
+          title: "Feedback loops",
+          body: "Corrections and rejections captured as signal — the integration improves from its first week in production.",
+        },
+      ],
+    },
+    process: {
+      eyebrow: "Our approach",
+      title: "How an integration runs.",
+      intro: "Five phases — the boundary ships before the intelligence does.",
+      steps: [
+        {
+          title: "System audit",
+          body: "Your product and data mapped — where AI adds value and where the boundaries must sit.",
+        },
+        {
+          title: "Architecture",
+          body: "The typed interface, model choice and guardrail design settled before any feature work.",
+        },
+        {
+          title: "Build & connect",
+          body: "The integration lands in slices behind the boundary — each verified against your real data.",
+        },
+        {
+          title: "Hardening",
+          body: "Latency, cost and failure paths measured under load — adversarial inputs included.",
+        },
+        {
+          title: "Ship & monitor",
+          body: "Feature-flagged rollout with feedback capture on — cost and quality watched from day one.",
+        },
+      ],
+    },
+    proof: {
+      eyebrow: "Proof, in production",
+      title: "Integration discipline, running live.",
+      intro:
+        "Ainangon embeds AI into a working chamber's document and research flows — the same bounded, guarded pattern this engagement ships.",
+      caseSlugs: ["ainangon"],
+    },
+    faq: {
+      eyebrow: "Questions",
+      title: "Frequently asked questions.",
+      intro: "Before integrating AI.",
+      items: [
+        {
+          q: "Do we have to rebuild our product?",
+          a: "No — that is the boundary architecture's whole job: AI added as a subsystem, the product untouched where it already works.",
+        },
+        {
+          q: "Which models can you integrate?",
+          a: "Frontier APIs, open-weight self-hosted or classical ML — chosen per task, swap-safe behind the typed boundary.",
+        },
+        {
+          q: "How do you handle sensitive data?",
+          a: "Boundaries designed first — self-hosted models, redaction and access rules when the data cannot leave your control.",
+        },
+        {
+          q: "What does it cost per request?",
+          a: "A number you will know before launch — caching, budgets and per-feature accounting make cost a design input, not a surprise.",
+        },
+        {
+          q: "How long does an integration take?",
+          a: "Scoped integrations run in weeks — audit and boundary first, then verified slices, then hardening under real load.",
+        },
+      ],
+    },
+    cta: {
+      title: "AI capability without the rewrite?",
+      body: "Show us the system as it runs today — the first call finds where AI adds value, and the integration lands behind clean boundaries.",
+    },
+  },
+
+  {
+    slug: "enterprise-ai",
+    category: "ai",
+    name: "Enterprise AI",
+    metaTitle: "Enterprise AI Services",
+    metaDescription:
+      "AI that scales across an operation: use-case portfolio, data foundations, governance and access design, reliability and audit, and the training that makes it stick.",
+    hero: {
+      eyebrow: "Enterprise AI services",
+      headline: "AI that scales",
+      accent: "across the whole operation.",
+      intro:
+        "One team's clever demo is not an enterprise capability. Scaling AI across departments takes a portfolio view — governance, roles, reliability and training designed for an organization. Intactic builds it the way we run our own platform: measured, owned and auditable.",
+      chips: [
+        "Portfolio, not pilots",
+        "Governance & access design",
+        "Reliability & audit",
+        "Change management included",
+      ],
+    },
+    problems: {
+      eyebrow: "The problem space",
+      title: "Where enterprise AI programs stall.",
+      intro:
+        "At organizational scale, the failure modes are structural — and predictable.",
+      items: [
+        {
+          title: "Shadow AI",
+          body: "Every team adopts its own tools with no governance — data leaves, answers contradict, nobody is accountable.",
+        },
+        {
+          title: "One-demo scalability",
+          body: "The showcase works for one team's data — and collapses the moment a second department's reality hits it.",
+        },
+        {
+          title: "Data silos",
+          body: "The knowledge is there, split across systems and inboxes — every AI initiative starts from the same wall.",
+        },
+        {
+          title: "Ownership vacuum",
+          body: "No one owns quality, cost or risk across the program — so every incident is everyone's and no one's.",
+        },
+      ],
+    },
+    scope: {
+      eyebrow: "Scope of work",
+      title: "What the engagement includes.",
+      intro:
+        "The organizational layer over the engineering — so capability scales without chaos.",
+      items: [
+        {
+          title: "Use-case portfolio",
+          body: "Across departments: candidates scored on value, readiness and risk — sequenced so early wins fund the rest.",
+        },
+        {
+          title: "Data foundations",
+          body: "The shared layer under every use case — pipelines, boundaries and quality rules built once, reused everywhere.",
+        },
+        {
+          title: "Governance & access",
+          body: "Who may use what, on which data, with whose approval — the policy made real in roles and systems.",
+        },
+        {
+          title: "Role-based AI tooling",
+          body: "Owner, manager, staff and auditor each get what their work needs — capability without chaos.",
+        },
+        {
+          title: "Reliability & audit",
+          body: "Monitoring, evaluation and audit trails across the program — every answer traceable to its source.",
+        },
+        {
+          title: "Change management",
+          body: "Training, adoption tracking and the feedback rhythm — the part that decides whether any of it sticks.",
+        },
+      ],
+    },
+    process: {
+      eyebrow: "Our approach",
+      title: "How a program runs.",
+      intro: "Five phases — foundations and governance land before scale.",
+      steps: [
+        {
+          title: "Organizational discovery",
+          body: "Departments, data and workflows mapped — the portfolio built on how the organization truly works.",
+        },
+        {
+          title: "Foundations & governance",
+          body: "The data layer, access model and oversight rules designed once — the base every use case inherits.",
+        },
+        {
+          title: "Pilot with teeth",
+          body: "The first use case shipped with full evaluation and governance — a template, not a one-off.",
+        },
+        {
+          title: "Scale in waves",
+          body: "Use cases rolled out on the shared foundations — each wave measured, each lesson folded back in.",
+        },
+        {
+          title: "Operate & train",
+          body: "Monitoring, audit and the training rhythm in place — the program owned, not just launched.",
+        },
+      ],
+    },
+    proof: {
+      eyebrow: "Proof, in production",
+      title: "A platform run to enterprise discipline.",
+      intro:
+        "Ainangon serves a real chamber's roles — owners, advocates, staff — on shared data foundations with access designed per role. The organizational pattern is ours.",
+      caseSlugs: ["ainangon"],
+    },
+    faq: {
+      eyebrow: "Questions",
+      title: "Frequently asked questions.",
+      intro: "Before starting an enterprise program.",
+      items: [
+        {
+          q: "Where should an enterprise start with AI?",
+          a: "With the portfolio view — one scored map across departments, so the first build is a template for the rest, not a demo that dies.",
+        },
+        {
+          q: "How do you handle sensitive data?",
+          a: "Governance first: data boundaries, access roles and audit trails designed before any use case — self-hosted models where the data can't leave.",
+        },
+        {
+          q: "Central team or per-department tools?",
+          a: "Shared foundations with role-based tooling on top — the pattern our own platform runs: one data layer, capability where the work happens.",
+        },
+        {
+          q: "How do you measure ROI?",
+          a: "Every use case ships with its metric — hours returned, errors caught, throughput gained — tracked from the pilot onward.",
+        },
+        {
+          q: "How long does a program take?",
+          a: "Foundations and the first governed pilot run in weeks to months; scale moves in measured waves after that.",
+        },
+      ],
+    },
+    cta: {
+      title: "AI at the scale of the whole operation?",
+      body: "Bring the departments and the data reality — the first call maps the portfolio, and the program starts with foundations that scale.",
+    },
+  },
+];
+
+/** Every shipped service page — all three categories (Design, Develop-
+ *  ment, AI). Drives the route, sitemap and the category-scoped
+ *  related-services chips. */
 export const ALL_SERVICE_DETAILS: readonly ServiceDetail[] = [
   ...DESIGN_SERVICE_DETAILS,
   ...DEVELOPMENT_SERVICE_DETAILS,
+  ...AI_SERVICE_DETAILS,
 ];
+
 
 /** Slug → detail lookup for the /services/[slug] route (all categories). */
 export const SERVICE_DETAIL_BY_SLUG: Readonly<Record<string, ServiceDetail>> =

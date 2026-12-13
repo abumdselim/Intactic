@@ -4637,3 +4637,46 @@ cards, 5 FAQ items).
 extension only; /admin CRUD editor for service:<slug> docs (reader
 wired since log 95).
 
+
+## Work log 97 — Dedicated service pages: the Artificial Intelligence category (client request, 2026-12-13)
+
+Client ask (same day, after log 96): "এইবার পরের সেকশন টার সব পেজ গুলাও
+ডীজাইন করে ফেলো" — the AI shelf, the last of the client's stated
+Design → Development → AI order. The full service detail-page family is
+now complete: 22 pages (8 design + 8 development + 6 AI).
+
+**What shipped:**
+
+- `detail-data.ts` — AI_SERVICE_DETAILS added (6 services:
+  artificial-intelligence, ai-product-development, ai-strategy-consulting,
+  ai-workflow-automation, ai-integration, enterprise-ai); ALL_SERVICE_
+  DETAILS now carries all three categories; header comment records the
+  completed order. HONESTY: Ainangon — our own live Legal AI platform —
+  is the only real AI proof, so every AI page cites it alone and says
+  plainly why ("one shipped platform beats three slideware claims").
+  No invented enterprise clients, pilots or metrics anywhere.
+- `page-shell.tsx` — SERVICE_GLYPHS extended with the 6 AI glyphs from
+  the existing house set (IconAi/IconAiProduct/IconAiStrategy/
+  IconAiWorkflow/IconAiIntegration/IconEnterpriseAi — zero new art);
+  the "AI service pages are on the way" footer note REMOVED (nothing
+  is pending anymore); CATEGORY_LABEL already covered "ai".
+- `home/services-data.ts` — the 6 AI rows link to their real pages;
+  every row of every category now has a dedicated page.
+- `sitemap.ts` / route / content.ts — comment updates only (the ALL_
+  SERVICE_DETAILS plumbing from log 96 carried AI automatically);
+  sitemap now lists 22 service routes.
+
+**Verified:** tsc clean, eslint 0 errors, prod build green; all 6 AI
+pages 200 + design/development pages still 200 + unknown slug 404;
+sitemap 22 /service routes; related chips on AI pages are the other 5
+AI services only; the "on the way" note returns 0 occurrences;
+agent-browser 1280×800 (AI hero + fact strip render on the house
+language) and 390×844 (zero overflow, sparkle/target glyphs, 5 FAQ
+items); home AI tab click shows all 6 rows × 2 anchors on the new
+hrefs (the log-96 SSR gotcha applies — only the active tab's rows are
+in the served HTML).
+
+**NOT done / next:** /admin CRUD editor for service:<slug> docs
+(reader wired since log 95). The services detail-page family itself is
+COMPLETE — no further categories pending.
+
