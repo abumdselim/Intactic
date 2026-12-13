@@ -45,7 +45,9 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { path: "/products/pdfingpro", priority: 0.9, changeFrequency: "monthly" },
     { path: "/products/pharmasys", priority: 0.9, changeFrequency: "monthly" },
     // Service detail pages (work logs 95–97, client order 2026-12-13:
-    // all three categories — Design, Development, AI — ship pages).
+    // all three categories — Design, Development, AI — ship pages) plus
+    // the /services index (log 98, the audit's front-door fix).
+    { path: "/services", priority: 0.9, changeFrequency: "monthly" },
     ...ALL_SERVICE_DETAILS.map((s) => ({
       path: `/services/${s.slug}`,
       priority: 0.8,

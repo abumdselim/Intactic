@@ -4680,3 +4680,52 @@ in the served HTML).
 (reader wired since log 95). The services detail-page family itself is
 COMPLETE — no further categories pending.
 
+
+## Work log 98 — Professional audit + voice-refine of all 22 service pages (client request, 2026-12-13)
+
+Client ask: "একবার প্রফেশনালি সব গুলা অডীট করে দেখো আরো কিভাবে আমাদের
+নিজস্বতা যোগ করে পেজগুলো কে আরো বেশি আধুনিক এবং ইউনিক এবং আমাদের নিজস্ব
+টোণ এ রিফাইন করা যায়" — full audit of the Design+Development+AI shelf,
+then a refinement pass in Intactic's own voice.
+
+**The audit (scripts/audit-service-pages.mjs — kept, rerunnable):**
+shape invariants per page, cross-page duplication, cross-references
+(home↔slug↔sitemap↔proof), recurring-phrase frequency. Found 22
+issues → fixed all → re-run CLEAN. Two near-misses the audit caught
+mid-pass (a dropped `a:` line, a dropped item title) prove its worth
+— that is exactly why it stays in scripts/.
+
+**What the audit found + what shipped:**
+
+- VOICE (the template smell): "What the engagement includes." ×20 and
+  "Frequently asked questions." ×22 were verbatim; "the same four"
+  appeared in 13 problem intros; "How the engagement runs." ×2; a
+  handful of duplicated FAQ questions and scope item titles across
+  pages. ALL varied per page — the scope titles now name what THAT
+  page ships ("What a mobile build ships."), FAQ titles carry the
+  service's name ("Mobile builds, asked and answered."), problem
+  intros each say "four" their own way.
+- SEO: 10 metaDescriptions trimmed to ≤160 chars; FAQPage JSON-LD
+  mounted on all 22 routes (faqPageLd in lib/seo.ts) next to the
+  breadcrumb schema.
+- STRUCTURAL GAP (the big one): the 22 pages had NO front door —
+  header mega-menu children still pointed at /#capabilities and
+  /services itself 404'd. Fixed both ways: new /services index page
+  (dark hero + 3 category bands, 22 cards derived from
+  ALL_SERVICE_DETAILS, house language, honest counts) + header
+  children now link to real detail pages + /services added to the
+  sitemap at 0.9.
+- SHAPE: digital-product-design hero got its 4th chip; creative-
+  graphics-design process got its 4th step (Handover & adoption);
+  one grammar bug ("they surface same four failures") fixed.
+
+**Verified:** tsc clean, eslint clean, prod build green; audit
+re-run CLEAN (0 issues); /services 200 with all 22 cards + zero
+overflow at 390px; numbered editorial spine 01–05 renders on detail
+pages; mega-menu hover shows the 4 children on real routes; FAQ
+JSON-LD parses (FAQPage, 5 questions) beside BreadcrumbList.
+
+**NOT done / next:** the /admin CRUD editor for service:<slug> docs
+(reader wired since log 95); future voice passes can reuse the
+audit's D section (phrase-frequency) as raw material.
+

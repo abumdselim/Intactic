@@ -94,7 +94,7 @@ export const DESIGN_SERVICE_DETAILS: ServiceDetail[] = [
       eyebrow: "The problem space",
       title: "Where UI/UX usually breaks.",
       intro:
-        "Most interface problems are not visual. They are structural — and they surface as the same four failures.",
+        "Most interface problems are not visual. They are structural — and they keep surfacing as the four failures below.",
       items: [
         {
           title: "Flows built around the org chart",
@@ -116,7 +116,7 @@ export const DESIGN_SERVICE_DETAILS: ServiceDetail[] = [
     },
     scope: {
       eyebrow: "Scope of work",
-      title: "What the engagement includes.",
+      title: "What a UI/UX engagement ships.",
       intro:
         "A complete design engagement — from the first research question to a system engineering can build against.",
       items: [
@@ -125,7 +125,7 @@ export const DESIGN_SERVICE_DETAILS: ServiceDetail[] = [
           body: "User interviews, task flows and success metrics, so every screen answers a real need before it gets drawn.",
         },
         {
-          title: "Information architecture",
+          title: "Navigation & content model",
           body: "Navigation, hierarchy and content structure decided on paper first — where changes are cheap.",
         },
         {
@@ -137,7 +137,7 @@ export const DESIGN_SERVICE_DETAILS: ServiceDetail[] = [
           body: "Feedback, transitions and micro-interactions specified, not improvised — subtle, fast and purposeful.",
         },
         {
-          title: "Design system & tokens",
+          title: "Tokens & component library",
           body: "Color, type, spacing and components defined as named tokens, so the product stays consistent as it grows.",
         },
         {
@@ -183,7 +183,7 @@ export const DESIGN_SERVICE_DETAILS: ServiceDetail[] = [
     },
     faq: {
       eyebrow: "Questions",
-      title: "Frequently asked questions.",
+      title: "UI/UX design, asked and answered.",
       intro: "The things clients ask before starting a UI/UX engagement.",
       items: [
         {
@@ -238,7 +238,7 @@ export const DESIGN_SERVICE_DETAILS: ServiceDetail[] = [
       eyebrow: "The problem space",
       title: "A brand rarely fails loudly. It fails as drift.",
       intro:
-        "Without a system behind the mark, the same four patterns appear — and each one quietly costs trust.",
+        "Without a system behind the mark, four patterns appear — and each one quietly costs trust.",
       items: [
         {
           title: "One logo, no system",
@@ -322,7 +322,7 @@ export const DESIGN_SERVICE_DETAILS: ServiceDetail[] = [
     },
     faq: {
       eyebrow: "Questions",
-      title: "Frequently asked questions.",
+      title: "Brand design, asked and answered.",
       intro: "What clients usually ask before brand work begins.",
       items: [
         {
@@ -370,6 +370,7 @@ export const DESIGN_SERVICE_DETAILS: ServiceDetail[] = [
         "Discovery through validation",
         "Zero-to-one and rescue",
         "Design + engineering, one roof",
+        "Decisions written down",
       ],
     },
     problems: {
@@ -415,7 +416,7 @@ export const DESIGN_SERVICE_DETAILS: ServiceDetail[] = [
           body: "The working interface: every core journey, every state, on the platforms your users actually carry.",
         },
         {
-          title: "Design system & tokens",
+          title: "Design tokens & library",
           body: "The product's visual language as named tokens and components — so feature twenty looks like it belongs.",
         },
         {
@@ -430,7 +431,7 @@ export const DESIGN_SERVICE_DETAILS: ServiceDetail[] = [
     },
     process: {
       eyebrow: "Our approach",
-      title: "How the engagement runs.",
+      title: "How a product engagement runs.",
       intro: "Five phases — the last two run alongside engineering, not before it.",
       steps: [
         {
@@ -464,7 +465,7 @@ export const DESIGN_SERVICE_DETAILS: ServiceDetail[] = [
     },
     faq: {
       eyebrow: "Questions",
-      title: "Frequently asked questions.",
+      title: "Product design, asked and answered.",
       intro: "Before starting a product design engagement.",
       items: [
         {
@@ -500,8 +501,8 @@ export const DESIGN_SERVICE_DETAILS: ServiceDetail[] = [
     category: "design",
     name: "Website Design",
     metaTitle: "Website Design Services",
-    metaDescription:
-      "Conversion-focused website design: positioning and copy structure, mobile-first UX, corporate visual language, and SEO-aware foundations — built to sell, not decorate.",
+      metaDescription:
+        "Conversion-focused website design: positioning, mobile-first UX, corporate visual language and SEO-aware foundations — built to sell, not decorate.",
     hero: {
       eyebrow: "Website design services",
       headline: "Websites that say something,",
@@ -541,7 +542,7 @@ export const DESIGN_SERVICE_DETAILS: ServiceDetail[] = [
     },
     scope: {
       eyebrow: "Scope of work",
-      title: "What the engagement includes.",
+      title: "What a website engagement ships.",
       intro:
         "From the site's argument to its foundations — everything a high-converting corporate site is built on.",
       items: [
@@ -607,7 +608,7 @@ export const DESIGN_SERVICE_DETAILS: ServiceDetail[] = [
     },
     faq: {
       eyebrow: "Questions",
-      title: "Frequently asked questions.",
+      title: "Website design, asked and answered.",
       intro: "Before commissioning a website design.",
       items: [
         {
@@ -643,8 +644,8 @@ export const DESIGN_SERVICE_DETAILS: ServiceDetail[] = [
     category: "design",
     name: "Mobile App UI UX Design",
     metaTitle: "Mobile App UI/UX Design Services",
-    metaDescription:
-      "Mobile app UI/UX designed thumb-first: native patterns for iOS and Android, offline-aware states, motion and accessibility built in — a handoff developers can ship.",
+      metaDescription:
+        "Mobile app UI/UX designed thumb-first: native patterns, offline-aware states, motion and accessibility built in — a handoff developers can ship.",
     hero: {
       eyebrow: "Mobile app UI/UX design services",
       headline: "Mobile experiences designed for",
@@ -662,7 +663,7 @@ export const DESIGN_SERVICE_DETAILS: ServiceDetail[] = [
       eyebrow: "The problem space",
       title: "Where mobile design goes wrong.",
       intro:
-        "The app store reviews tell the same four stories — all of them decided at design time, not at build time.",
+        "The app store reviews tell four stories — all of them decided at design time, not at build time.",
       items: [
         {
           title: "The desktop shrink",
@@ -684,7 +685,7 @@ export const DESIGN_SERVICE_DETAILS: ServiceDetail[] = [
     },
     scope: {
       eyebrow: "Scope of work",
-      title: "What the engagement includes.",
+      title: "What a mobile design engagement ships.",
       intro:
         "A mobile experience designed the way the platform intends — and the way your users actually hold the device.",
       items: [
@@ -746,7 +747,7 @@ export const DESIGN_SERVICE_DETAILS: ServiceDetail[] = [
     },
     faq: {
       eyebrow: "Questions",
-      title: "Frequently asked questions.",
+      title: "Mobile UI/UX, asked and answered.",
       intro: "Before starting a mobile UI/UX engagement.",
       items: [
         {
@@ -823,12 +824,12 @@ export const DESIGN_SERVICE_DETAILS: ServiceDetail[] = [
     },
     scope: {
       eyebrow: "Scope of work",
-      title: "What the engagement includes.",
+      title: "What a SaaS design engagement ships.",
       intro:
         "The working interface of a SaaS product — designed for daily use, roles and growth, not screenshots.",
       items: [
         {
-          title: "Workflow mapping",
+          title: "Routine job mapping",
           body: "The jobs your users repeat daily — mapped step by step, so the UI serves the routine, not the tour.",
         },
         {
@@ -889,7 +890,7 @@ export const DESIGN_SERVICE_DETAILS: ServiceDetail[] = [
     },
     faq: {
       eyebrow: "Questions",
-      title: "Frequently asked questions.",
+      title: "SaaS UI/UX, asked and answered.",
       intro: "Before starting a SaaS UI/UX engagement.",
       items: [
         {
@@ -944,7 +945,7 @@ export const DESIGN_SERVICE_DETAILS: ServiceDetail[] = [
       eyebrow: "The problem space",
       title: "Where campaign graphics leak brand.",
       intro:
-        "Graphics problems are rarely talent problems. They are system problems — the same four, every time.",
+        "Graphics problems are rarely talent problems. They are system problems — four of them, every time.",
       items: [
         {
           title: "One-off everything",
@@ -966,7 +967,7 @@ export const DESIGN_SERVICE_DETAILS: ServiceDetail[] = [
     },
     scope: {
       eyebrow: "Scope of work",
-      title: "What the engagement includes.",
+      title: "What a graphics engagement ships.",
       intro:
         "The visual layer of your brand, shipped as a working library — not a folder of loose files.",
       items: [
@@ -1013,6 +1014,10 @@ export const DESIGN_SERVICE_DETAILS: ServiceDetail[] = [
           title: "Production & library",
           body: "Assets produced export-clean for every destination, organized into the named library your team uses daily.",
         },
+        {
+          title: "Handover & adoption",
+          body: "The team walked through the library — naming, formats and where each asset lives — so the system survives its first deadline crunch.",
+        },
       ],
     },
     proof: {
@@ -1024,7 +1029,7 @@ export const DESIGN_SERVICE_DETAILS: ServiceDetail[] = [
     },
     faq: {
       eyebrow: "Questions",
-      title: "Frequently asked questions.",
+      title: "Graphics, asked and answered.",
       intro: "Before commissioning graphics work.",
       items: [
         {
@@ -1101,7 +1106,7 @@ export const DESIGN_SERVICE_DETAILS: ServiceDetail[] = [
     },
     scope: {
       eyebrow: "Scope of work",
-      title: "What the engagement includes.",
+      title: "What a redesign engagement ships.",
       intro:
         "A redesign with a memory — every asset counted, every risk planned, every improvement measurable.",
       items: [
@@ -1167,7 +1172,7 @@ export const DESIGN_SERVICE_DETAILS: ServiceDetail[] = [
     },
     faq: {
       eyebrow: "Questions",
-      title: "Frequently asked questions.",
+      title: "Redesign, asked and answered.",
       intro: "Before starting a redesign.",
       items: [
         {
@@ -1211,8 +1216,8 @@ export const DEVELOPMENT_SERVICE_DETAILS: ServiceDetail[] = [
     category: "development",
     name: "Mobile App Development",
     metaTitle: "Mobile App Development Services",
-    metaDescription:
-      "Mobile apps engineered for the field: offline-first data layers, tuned APIs, performance budgets and release pipelines — built by the team that runs them in production.",
+      metaDescription:
+        "Mobile apps engineered for the field: offline-first data, tuned APIs, performance budgets and release pipelines — run by us in production.",
     hero: {
       eyebrow: "Mobile app development services",
       headline: "Apps engineered for",
@@ -1230,7 +1235,7 @@ export const DEVELOPMENT_SERVICE_DETAILS: ServiceDetail[] = [
       eyebrow: "The problem space",
       title: "Where mobile builds go wrong.",
       intro:
-        "Most mobile projects fail the week after launch — for the same four engineering reasons.",
+        "Most mobile projects fail the week after launch — for four engineering reasons, none of them mysterious.",
       items: [
         {
           title: "The demo build",
@@ -1252,7 +1257,7 @@ export const DEVELOPMENT_SERVICE_DETAILS: ServiceDetail[] = [
     },
     scope: {
       eyebrow: "Scope of work",
-      title: "What the engagement includes.",
+      title: "What a mobile build ships.",
       intro:
         "The full engineering of a mobile product — from the data layer to the store listing, with the operations that keep it alive.",
       items: [
@@ -1318,7 +1323,7 @@ export const DEVELOPMENT_SERVICE_DETAILS: ServiceDetail[] = [
     },
     faq: {
       eyebrow: "Questions",
-      title: "Frequently asked questions.",
+      title: "Mobile builds, asked and answered.",
       intro: "Before starting a mobile build.",
       items: [
         {
@@ -1395,7 +1400,7 @@ export const DEVELOPMENT_SERVICE_DETAILS: ServiceDetail[] = [
     },
     scope: {
       eyebrow: "Scope of work",
-      title: "What the engagement includes.",
+      title: "What a web build ships.",
       intro:
         "Complete web engineering — architecture to operations, with the tooling that keeps the site yours.",
       items: [
@@ -1461,7 +1466,7 @@ export const DEVELOPMENT_SERVICE_DETAILS: ServiceDetail[] = [
     },
     faq: {
       eyebrow: "Questions",
-      title: "Frequently asked questions.",
+      title: "Web builds, asked and answered.",
       intro: "Before commissioning a web build.",
       items: [
         {
@@ -1497,8 +1502,8 @@ export const DEVELOPMENT_SERVICE_DETAILS: ServiceDetail[] = [
     category: "development",
     name: "iOS App Development",
     metaTitle: "iOS App Development Services",
-    metaDescription:
-      "iOS engineering to Apple's own standard: HIG-aligned implementation, Swift-first decisions, performance and battery discipline — with an honest native-vs-PWA recommendation.",
+      metaDescription:
+        "iOS engineering to Apple's standard: HIG-aligned Swift builds, performance and battery discipline — with an honest native-vs-PWA call.",
     hero: {
       eyebrow: "iOS app development services",
       headline: "iOS apps built to",
@@ -1516,7 +1521,7 @@ export const DEVELOPMENT_SERVICE_DETAILS: ServiceDetail[] = [
       eyebrow: "The problem space",
       title: "Where iOS builds betray the platform.",
       intro:
-        "iOS users are the least tolerant of seams on any platform — and the same four betray them.",
+        "iOS users are the least tolerant of seams on any platform — and four familiar ones betray them.",
       items: [
         {
           title: "The web-view shell",
@@ -1538,7 +1543,7 @@ export const DEVELOPMENT_SERVICE_DETAILS: ServiceDetail[] = [
     },
     scope: {
       eyebrow: "Scope of work",
-      title: "What the engagement includes.",
+      title: "What an iOS build ships.",
       intro:
         "iOS engineering done in the platform's idiom — from the first architecture decision to a rehearsed release.",
       items: [
@@ -1604,7 +1609,7 @@ export const DEVELOPMENT_SERVICE_DETAILS: ServiceDetail[] = [
     },
     faq: {
       eyebrow: "Questions",
-      title: "Frequently asked questions.",
+      title: "iOS builds, asked and answered.",
       intro: "Before starting an iOS build.",
       items: [
         {
@@ -1640,8 +1645,8 @@ export const DEVELOPMENT_SERVICE_DETAILS: ServiceDetail[] = [
     category: "development",
     name: "Flutter App Development",
     metaTitle: "Flutter App Development Services",
-    metaDescription:
-      "Flutter apps with native feel on both platforms: one shared design system, disciplined state architecture, offline sync and performance profiling on real devices.",
+      metaDescription:
+        "Flutter apps with native feel on both platforms: one design system, disciplined state architecture, offline sync and profiling on real devices.",
     hero: {
       eyebrow: "Flutter app development services",
       headline: "One codebase,",
@@ -1659,7 +1664,7 @@ export const DEVELOPMENT_SERVICE_DETAILS: ServiceDetail[] = [
       eyebrow: "The problem space",
       title: "Where Flutter projects drift.",
       intro:
-        "Cross-platform only pays when the discipline holds — otherwise the same four drifts eat the savings.",
+        "Cross-platform only pays when the discipline holds — otherwise four familiar drifts eat the savings.",
       items: [
         {
           title: "Two codebases in one",
@@ -1681,7 +1686,7 @@ export const DEVELOPMENT_SERVICE_DETAILS: ServiceDetail[] = [
     },
     scope: {
       eyebrow: "Scope of work",
-      title: "What the engagement includes.",
+      title: "What a Flutter build ships.",
       intro:
         "Flutter engineering that stays one product on two platforms — architecture, theming, sync and release.",
       items: [
@@ -1747,7 +1752,7 @@ export const DEVELOPMENT_SERVICE_DETAILS: ServiceDetail[] = [
     },
     faq: {
       eyebrow: "Questions",
-      title: "Frequently asked questions.",
+      title: "Flutter builds, asked and answered.",
       intro: "Before starting a Flutter build.",
       items: [
         {
@@ -1783,8 +1788,8 @@ export const DEVELOPMENT_SERVICE_DETAILS: ServiceDetail[] = [
     category: "development",
     name: "Software Development",
     metaTitle: "Custom Software Development Services",
-    metaDescription:
-      "Custom software engineered around your workflow: typed data models, role-based systems, integrations and 24/7 operations — the same discipline our own SaaS products run on.",
+      metaDescription:
+        "Custom software engineered around your workflow: typed data models, role-based systems, integrations and 24/7 operations — the discipline our own SaaS runs on.",
     hero: {
       eyebrow: "Software development services",
       headline: "Custom software built around",
@@ -1824,7 +1829,7 @@ export const DEVELOPMENT_SERVICE_DETAILS: ServiceDetail[] = [
     },
     scope: {
       eyebrow: "Scope of work",
-      title: "What the engagement includes.",
+      title: "What a software build ships.",
       intro:
         "Engineering the system as a product — from workflow truth to the operations that keep it standing.",
       items: [
@@ -1841,7 +1846,7 @@ export const DEVELOPMENT_SERVICE_DETAILS: ServiceDetail[] = [
           body: "Owner, admin, staff and auditor — what each sees and does, designed and tested as real screens.",
         },
         {
-          title: "Integrations",
+          title: "Systems & integrations",
           body: "Payments, inventory, communications and the tools you already run — connected, not appended.",
         },
         {
@@ -1890,7 +1895,7 @@ export const DEVELOPMENT_SERVICE_DETAILS: ServiceDetail[] = [
     },
     faq: {
       eyebrow: "Questions",
-      title: "Frequently asked questions.",
+      title: "Software builds, asked and answered.",
       intro: "Before commissioning custom software.",
       items: [
         {
@@ -1967,7 +1972,7 @@ export const DEVELOPMENT_SERVICE_DETAILS: ServiceDetail[] = [
     },
     scope: {
       eyebrow: "Scope of work",
-      title: "What the engagement includes.",
+      title: "What a Webflow build ships.",
       intro:
         "A Webflow build organized like a real product — and a handover that genuinely hands over.",
       items: [
@@ -2029,7 +2034,7 @@ export const DEVELOPMENT_SERVICE_DETAILS: ServiceDetail[] = [
     },
     faq: {
       eyebrow: "Questions",
-      title: "Frequently asked questions.",
+      title: "Webflow builds, asked and answered.",
       intro: "Before commissioning a Webflow build.",
       items: [
         {
@@ -2084,7 +2089,7 @@ export const DEVELOPMENT_SERVICE_DETAILS: ServiceDetail[] = [
       eyebrow: "The problem space",
       title: "Why Shopify stores underperform.",
       intro:
-        "The platform is capable — the same four build mistakes leave its money on the table.",
+        "The platform is capable — four build mistakes leave its money on the table.",
       items: [
         {
           title: "Theme soup",
@@ -2106,7 +2111,7 @@ export const DEVELOPMENT_SERVICE_DETAILS: ServiceDetail[] = [
     },
     scope: {
       eyebrow: "Scope of work",
-      title: "What the engagement includes.",
+      title: "What a Shopify build ships.",
       intro:
         "Store engineering from theme to checkout — custom only where it earns its keep.",
       items: [
@@ -2123,7 +2128,7 @@ export const DEVELOPMENT_SERVICE_DETAILS: ServiceDetail[] = [
           body: "Built only where an app cannot do it well — kept typed, tested and upgrade-safe.",
         },
         {
-          title: "Integrations",
+          title: "Commerce integrations",
           body: "Payments, logistics, accounting and inventory — connected so operations stop re-typing orders.",
         },
         {
@@ -2172,7 +2177,7 @@ export const DEVELOPMENT_SERVICE_DETAILS: ServiceDetail[] = [
     },
     faq: {
       eyebrow: "Questions",
-      title: "Frequently asked questions.",
+      title: "Shopify builds, asked and answered.",
       intro: "Before commissioning Shopify work.",
       items: [
         {
@@ -2227,7 +2232,7 @@ export const DEVELOPMENT_SERVICE_DETAILS: ServiceDetail[] = [
       eyebrow: "The problem space",
       title: "Where commerce platforms buckle.",
       intro:
-        "Commerce breaks under its own success — in the same four places, every time.",
+        "Commerce breaks under its own success — in four places, every time.",
       items: [
         {
           title: "Catalog complexity",
@@ -2249,7 +2254,7 @@ export const DEVELOPMENT_SERVICE_DETAILS: ServiceDetail[] = [
     },
     scope: {
       eyebrow: "Scope of work",
-      title: "What the engagement includes.",
+      title: "What a commerce build ships.",
       intro:
         "Commerce engineering for the weight the template cannot carry — platform, truth and scale.",
       items: [
@@ -2315,7 +2320,7 @@ export const DEVELOPMENT_SERVICE_DETAILS: ServiceDetail[] = [
     },
     faq: {
       eyebrow: "Questions",
-      title: "Frequently asked questions.",
+      title: "Commerce builds, asked and answered.",
       intro: "Before starting a commerce build.",
       items: [
         {
@@ -2361,8 +2366,8 @@ export const AI_SERVICE_DETAILS: ServiceDetail[] = [
     category: "ai",
     name: "Artificial Intelligence",
     metaTitle: "Artificial Intelligence Services",
-    metaDescription:
-      "Practical AI built around real business use cases: use-case selection, guardrails, evaluation and production operations — by the team that runs its own Legal AI platform.",
+      metaDescription:
+        "Practical AI built around real use cases: guardrails, evaluation and production operations — by the team that runs its own Legal AI platform.",
     hero: {
       eyebrow: "Artificial intelligence services",
       headline: "AI that works,",
@@ -2402,7 +2407,7 @@ export const AI_SERVICE_DETAILS: ServiceDetail[] = [
     },
     scope: {
       eyebrow: "Scope of work",
-      title: "What the engagement includes.",
+      title: "What an AI engagement ships.",
       intro:
         "The full path from use case to production AI — engineering and operations, not just a model call.",
       items: [
@@ -2468,7 +2473,7 @@ export const AI_SERVICE_DETAILS: ServiceDetail[] = [
     },
     faq: {
       eyebrow: "Questions",
-      title: "Frequently asked questions.",
+      title: "AI, asked and answered.",
       intro: "Before starting an AI engagement.",
       items: [
         {
@@ -2504,8 +2509,8 @@ export const AI_SERVICE_DETAILS: ServiceDetail[] = [
     category: "ai",
     name: "AI Product Development",
     metaTitle: "AI Product Development Services",
-    metaDescription:
-      "AI products taken from idea to launch: model-agnostic architecture, evaluation harnesses, trust-first UX and production operations — proven on our own Legal AI platform.",
+      metaDescription:
+        "AI products from idea to launch: model-agnostic architecture, evaluation harnesses, trust-first UX and production operations — proven on our own platform.",
     hero: {
       eyebrow: "AI product development services",
       headline: "AI products taken",
@@ -2523,7 +2528,7 @@ export const AI_SERVICE_DETAILS: ServiceDetail[] = [
       eyebrow: "The problem space",
       title: "Where AI products die young.",
       intro:
-        "AI products fail for product reasons more than model reasons — the same four, mostly.",
+        "AI products fail for product reasons more than model reasons — four of them, mostly.",
       items: [
         {
           title: "Demo-first products",
@@ -2545,7 +2550,7 @@ export const AI_SERVICE_DETAILS: ServiceDetail[] = [
     },
     scope: {
       eyebrow: "Scope of work",
-      title: "What the engagement includes.",
+      title: "What an AI product build ships.",
       intro:
         "Product engineering for the AI age — from feature definition to the operations that keep the product honest.",
       items: [
@@ -2611,7 +2616,7 @@ export const AI_SERVICE_DETAILS: ServiceDetail[] = [
     },
     faq: {
       eyebrow: "Questions",
-      title: "Frequently asked questions.",
+      title: "AI products, asked and answered.",
       intro: "Before building an AI product.",
       items: [
         {
@@ -2666,7 +2671,7 @@ export const AI_SERVICE_DETAILS: ServiceDetail[] = [
       eyebrow: "The problem space",
       title: "Where AI strategy goes wrong.",
       intro:
-        "Strategy fails before engineering ever starts — in the same four ways.",
+        "Strategy fails before engineering ever starts — in four predictable ways.",
       items: [
         {
           title: "Hype-driven roadmaps",
@@ -2688,7 +2693,7 @@ export const AI_SERVICE_DETAILS: ServiceDetail[] = [
     },
     scope: {
       eyebrow: "Scope of work",
-      title: "What the engagement includes.",
+      title: "What a strategy engagement ships.",
       intro:
         "The strategy work that survives contact with engineering — grounded in what it takes to run AI for real.",
       items: [
@@ -2720,7 +2725,7 @@ export const AI_SERVICE_DETAILS: ServiceDetail[] = [
     },
     process: {
       eyebrow: "Our approach",
-      title: "How the engagement runs.",
+      title: "How the strategy work runs.",
       intro: "Four phases — every recommendation carries its evidence.",
       steps: [
         {
@@ -2750,7 +2755,7 @@ export const AI_SERVICE_DETAILS: ServiceDetail[] = [
     },
     faq: {
       eyebrow: "Questions",
-      title: "Frequently asked questions.",
+      title: "AI strategy, asked and answered.",
       intro: "Before engaging for AI strategy.",
       items: [
         {
@@ -2770,7 +2775,7 @@ export const AI_SERVICE_DETAILS: ServiceDetail[] = [
           a: "Not necessarily — the feasibility assessment tells you honestly what your data readiness is and what is worth building first.",
         },
         {
-          q: "How long does it take?",
+          q: "How long does a strategy engagement take?",
           a: "Scoped engagements run in weeks — walkthrough and scoring first, quick feasibility probes, then the roadmap handover.",
         },
       ],
@@ -2786,8 +2791,8 @@ export const AI_SERVICE_DETAILS: ServiceDetail[] = [
     category: "ai",
     name: "AI Workflow Automation",
     metaTitle: "AI Workflow Automation Services",
-    metaDescription:
-      "Work that runs itself, end to end: deterministic automation where it suffices, AI where judgment matters, human-in-the-loop checkpoints and monitoring throughout.",
+      metaDescription:
+        "Work that runs itself, end to end: deterministic automation where it suffices, AI where judgment matters, human checkpoints and monitoring.",
     hero: {
       eyebrow: "AI workflow automation services",
       headline: "Routine work,",
@@ -2805,7 +2810,7 @@ export const AI_SERVICE_DETAILS: ServiceDetail[] = [
       eyebrow: "The problem space",
       title: "Where automation lets people down.",
       intro:
-        "Bad automation is worse than none — because now somebody trusts it. The same four failures repeat.",
+        "Bad automation is worse than none — because now somebody trusts it. Four failures repeat.",
       items: [
         {
           title: "Silent breakage",
@@ -2827,7 +2832,7 @@ export const AI_SERVICE_DETAILS: ServiceDetail[] = [
     },
     scope: {
       eyebrow: "Scope of work",
-      title: "What the engagement includes.",
+      title: "What an automation build ships.",
       intro:
         "Automation engineered like software — observed, tested, alerting and owned.",
       items: [
@@ -2893,7 +2898,7 @@ export const AI_SERVICE_DETAILS: ServiceDetail[] = [
     },
     faq: {
       eyebrow: "Questions",
-      title: "Frequently asked questions.",
+      title: "Automation, asked and answered.",
       intro: "Before automating a workflow.",
       items: [
         {
@@ -2913,7 +2918,7 @@ export const AI_SERVICE_DETAILS: ServiceDetail[] = [
           a: "Usually no — the automation connects what you already run. Where a tool genuinely blocks the path, the case for changing it is made with evidence.",
         },
         {
-          q: "How long does it take?",
+          q: "How long does an automation build take?",
           a: "Scoped workflows run in weeks — mapping and architecture first, then one proven workflow at a time.",
         },
       ],
@@ -2948,7 +2953,7 @@ export const AI_SERVICE_DETAILS: ServiceDetail[] = [
       eyebrow: "The problem space",
       title: "Where AI integrations go wrong.",
       intro:
-        "Bolted-on AI fails in production for the same four reasons.",
+        "Bolted-on AI fails in production for four reasons, every time.",
       items: [
         {
           title: "The rewrite reflex",
@@ -2970,7 +2975,7 @@ export const AI_SERVICE_DETAILS: ServiceDetail[] = [
     },
     scope: {
       eyebrow: "Scope of work",
-      title: "What the engagement includes.",
+      title: "What an integration build ships.",
       intro:
         "Production-grade integration — engineered like any other subsystem with strict interfaces.",
       items: [
@@ -3036,7 +3041,7 @@ export const AI_SERVICE_DETAILS: ServiceDetail[] = [
     },
     faq: {
       eyebrow: "Questions",
-      title: "Frequently asked questions.",
+      title: "AI integration, asked and answered.",
       intro: "Before integrating AI.",
       items: [
         {
@@ -3072,8 +3077,8 @@ export const AI_SERVICE_DETAILS: ServiceDetail[] = [
     category: "ai",
     name: "Enterprise AI",
     metaTitle: "Enterprise AI Services",
-    metaDescription:
-      "AI that scales across an operation: use-case portfolio, data foundations, governance and access design, reliability and audit, and the training that makes it stick.",
+      metaDescription:
+        "AI that scales across an operation: use-case portfolio, data foundations, governance, reliability and audit — plus the training that makes it stick.",
     hero: {
       eyebrow: "Enterprise AI services",
       headline: "AI that scales",
@@ -3113,7 +3118,7 @@ export const AI_SERVICE_DETAILS: ServiceDetail[] = [
     },
     scope: {
       eyebrow: "Scope of work",
-      title: "What the engagement includes.",
+      title: "What an enterprise program ships.",
       intro:
         "The organizational layer over the engineering — so capability scales without chaos.",
       items: [
@@ -3122,7 +3127,7 @@ export const AI_SERVICE_DETAILS: ServiceDetail[] = [
           body: "Across departments: candidates scored on value, readiness and risk — sequenced so early wins fund the rest.",
         },
         {
-          title: "Data foundations",
+          title: "Shared data layer",
           body: "The shared layer under every use case — pipelines, boundaries and quality rules built once, reused everywhere.",
         },
         {
@@ -3179,7 +3184,7 @@ export const AI_SERVICE_DETAILS: ServiceDetail[] = [
     },
     faq: {
       eyebrow: "Questions",
-      title: "Frequently asked questions.",
+      title: "Enterprise AI, asked and answered.",
       intro: "Before starting an enterprise program.",
       items: [
         {
@@ -3187,7 +3192,7 @@ export const AI_SERVICE_DETAILS: ServiceDetail[] = [
           a: "With the portfolio view — one scored map across departments, so the first build is a template for the rest, not a demo that dies.",
         },
         {
-          q: "How do you handle sensitive data?",
+          q: "How does sensitive data stay safe?",
           a: "Governance first: data boundaries, access roles and audit trails designed before any use case — self-hosted models where the data can't leave.",
         },
         {

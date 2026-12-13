@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { JsonLd } from "@/components/site/json-ld";
-import { breadcrumbLd, finalizeMetadata } from "@/lib/seo";
+import { breadcrumbLd, faqPageLd, finalizeMetadata } from "@/lib/seo";
 import { applyMetaOverride } from "@/lib/meta";
 import { notFound } from "next/navigation";
 import { ServicePage } from "@/components/site/services/page-shell";
@@ -47,6 +47,8 @@ export default async function ServiceDetailRoute({
           { name: service.name, path: `/services/${service.slug}` },
         ])}
       />
+      {/* FAQ rich results (log 98) — the visible accordion is the source */}
+      <JsonLd data={faqPageLd(service.faq.items)} />
       <ServicePage service={service} />
     </>
   );

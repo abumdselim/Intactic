@@ -86,6 +86,75 @@ const CATEGORY_LABEL: Record<string, string> = {
   ai: "Explore other AI services",
 };
 
+/**
+ * The page's section counter — problems/scope/process/proof/faq render
+ * as 01–05 (the modern-editorial signature this template adds over
+ * the reference spine; hero and CTA stay unnumbered).
+ */
+const SECTION_NUMBERS: Record<string, string> = {
+  problems: "01",
+  scope: "02",
+  process: "03",
+  proof: "04",
+  faq: "05",
+};
+
+/**
+ * SectionHeading signature (work log 98): the counter sits before the
+ * eyebrow dash — "01 · The problem space" — giving the long page a
+ * numbered editorial spine without changing any layout metrics.
+ */
+function SectionHeading({
+  eyebrow,
+  title,
+  intro,
+  dark = false,
+  number,
+}: {
+  eyebrow: string;
+  title: string;
+  intro: string;
+  dark?: boolean;
+  number?: string;
+}) {
+  return (
+    <div className="max-w-[720px]">
+      <p
+        className={`flex items-center gap-2.5 text-[11px] font-medium uppercase tracking-[0.22em] ${
+          dark ? "text-white/55" : "text-navy"
+        }`}
+      >
+        {number && (
+          <span
+            aria-hidden="true"
+            className={`font-heading text-xs font-bold tabular-nums ${
+              dark ? "text-white/40" : "text-navy/35"
+            }`}
+          >
+            {number}
+          </span>
+        )}
+        <span className="bg-orange-brand h-px w-4 shrink-0" aria-hidden="true" />
+        {eyebrow}
+      </p>
+      <h2
+        className={`font-heading mt-4 text-3xl font-semibold leading-[1.1] tracking-tight sm:text-4xl md:text-5xl ${
+          dark ? "text-white" : "text-ink"
+        }`}
+      >
+        {title}
+      </h2>
+      <p
+        className={`mt-5 leading-relaxed ${
+          dark ? "text-white/65" : "text-ink/65"
+        }`}
+      >
+        {intro}
+      </p>
+    </div>
+  );
+}
+
 /** The hero panel's honest instrument strip — standing company facts. */
 const FACT_STRIP = [
   { value: "4", label: "Live products, designed & run in-house" },
@@ -233,46 +302,7 @@ function HeroSection({ service }: { service: ServiceDetail }) {
   );
 }
 
-/* ── Section header (shared) ──────────────────────────────── */
-
-function SectionHeading({
-  eyebrow,
-  title,
-  intro,
-  dark = false,
-}: {
-  eyebrow: string;
-  title: string;
-  intro: string;
-  dark?: boolean;
-}) {
-  return (
-    <div className="max-w-[720px]">
-      <p
-        className={`flex items-center gap-2.5 text-[11px] font-medium uppercase tracking-[0.22em] ${
-          dark ? "text-white/55" : "text-navy"
-        }`}
-      >
-        <span className="bg-orange-brand h-px w-4 shrink-0" aria-hidden="true" />
-        {eyebrow}
-      </p>
-      <h2
-        className={`font-heading mt-4 text-3xl font-semibold leading-[1.1] tracking-tight sm:text-4xl md:text-5xl ${
-          dark ? "text-white" : "text-ink"
-        }`}
-      >
-        {title}
-      </h2>
-      <p
-        className={`mt-5 leading-relaxed ${
-          dark ? "text-white/65" : "text-ink/65"
-        }`}
-      >
-        {intro}
-      </p>
-    </div>
-  );
-}
+/* ── Section header (shared) — numbered editorial spine (log 98) ── */
 
 /* ── Problems (light) — the typographic 01–04 cards ──────── */
 
@@ -289,6 +319,7 @@ function ProblemsSection({ service }: { service: ServiceDetail }) {
           eyebrow={service.problems.eyebrow}
           title={service.problems.title}
           intro={service.problems.intro}
+          number={SECTION_NUMBERS.problems}
         />
 
         <div className="mt-12 grid gap-5 sm:grid-cols-2 md:mt-16 lg:grid-cols-4 lg:gap-6">
@@ -334,6 +365,7 @@ function ScopeSection({ service }: { service: ServiceDetail }) {
           title={service.scope.title}
           intro={service.scope.intro}
           dark
+          number={SECTION_NUMBERS.scope}
         />
 
         <div className="mt-12 grid gap-5 sm:grid-cols-2 md:mt-16 lg:grid-cols-3 lg:gap-6">
@@ -375,6 +407,7 @@ function ProcessSection({ service }: { service: ServiceDetail }) {
           eyebrow={service.process.eyebrow}
           title={service.process.title}
           intro={service.process.intro}
+          number={SECTION_NUMBERS.process}
         />
 
         <ol className="relative mt-12 flex max-w-[860px] flex-col gap-10 md:mt-16 md:gap-12 lg:ml-[calc((100%-860px)/2)]">
@@ -436,6 +469,7 @@ function ProofSection({ service }: { service: ServiceDetail }) {
           title={service.proof.title}
           intro={service.proof.intro}
           dark
+          number={SECTION_NUMBERS.proof}
         />
 
         <div className="mt-12 grid gap-5 md:mt-16 md:grid-cols-2 lg:grid-cols-3 lg:gap-6">
@@ -498,6 +532,7 @@ function FaqSection({ service }: { service: ServiceDetail }) {
           eyebrow={service.faq.eyebrow}
           title={service.faq.title}
           intro={service.faq.intro}
+          number={SECTION_NUMBERS.faq}
         />
 
         <div className="mx-auto mt-12 flex max-w-[860px] flex-col gap-3.5 md:mt-16 lg:ml-[calc((100%-860px)/2)] lg:mr-[calc((100%-860px)/2)]">

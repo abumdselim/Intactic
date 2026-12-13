@@ -82,10 +82,12 @@ export const NAV_LINKS: {
       cta: "See it live",
     },
     children: [
-      { label: "Web & SaaS development", tagline: "Streamlined digital solutions", icon: "web", href: "/#capabilities" },
-      { label: "Mobile apps", tagline: "Engaging user interaction", icon: "phone", href: "/#capabilities" },
-      { label: "UI/UX design systems", tagline: "Crafting intuitive experiences", icon: "layers", href: "/#capabilities" },
-      { label: "AI product development", tagline: "From idea to launch", icon: "spark", href: "/#capabilities" },
+      // Real detail pages (log 98 — the audit found these still pointed
+      // at /#capabilities; every service now ships its own route).
+      { label: "Web & SaaS development", tagline: "Streamlined digital solutions", icon: "web", href: "/services/web-development" },
+      { label: "Mobile apps", tagline: "Engaging user interaction", icon: "phone", href: "/services/mobile-app-development" },
+      { label: "UI/UX design systems", tagline: "Crafting intuitive experiences", icon: "layers", href: "/services/ui-ux-design" },
+      { label: "AI product development", tagline: "From idea to launch", icon: "spark", href: "/services/ai-product-development" },
     ],
   },
   {

@@ -100,3 +100,22 @@ export function breadcrumbLd(
     })),
   };
 }
+
+/**
+ * FAQPage JSON-LD (work log 98) — the schema behind Google's FAQ rich
+ * results. Rendered alongside the breadcrumb on /services/[slug];
+ * the visible accordion stays the single source (same q/a strings).
+ */
+export function faqPageLd(
+  faq: { q: string; a: string }[]
+): Record<string, unknown> {
+  return {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: faq.map((item) => ({
+      "@type": "Question",
+      name: item.q,
+      acceptedAnswer: { "@type": "Answer", text: item.a },
+    })),
+  };
+}
