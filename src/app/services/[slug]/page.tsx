@@ -4,7 +4,7 @@ import { breadcrumbLd, finalizeMetadata } from "@/lib/seo";
 import { applyMetaOverride } from "@/lib/meta";
 import { notFound } from "next/navigation";
 import { ServicePage } from "@/components/site/services/page-shell";
-import { getDesignServiceDetail } from "@/components/site/services/detail-data";
+import { getServiceDetailFromCode } from "@/components/site/services/detail-data";
 import { getService } from "@/lib/content";
 
 /** Server mode (SiteControl, 2026-12-03): rendered per request from the
@@ -12,17 +12,16 @@ import { getService } from "@/lib/content";
     overrides the code data; missing/corrupt rows fall back to code. */
 export const dynamic = "force-dynamic";
 
-/** Only the Design category ships detail pages so far (work log 95,
-    client order: Design first, then Development, then AI). The slug
-    space is shared across categories, so a future Development/AI page
-    extends the same route without re-plumbing. */
+/** Design (work log 95) and Development (work log 96) ship detail
+    pages; AI joins later (the client's stated order). One route, one
+    slug space across categories. */
 export async function generateMetadata({
   params,
 }: {
   params: Promise<{ slug: string }>;
 }): Promise<Metadata> {
   const { slug } = await params;
-  const service = (await getService(slug)) ?? getDesignServiceDetail(slug);
+  const service = (await getService(slug)) ?? getServiceDetailFromCode(slug);
   if (!service) return {};
   return applyMetaOverride(`/services/${slug}`, finalizeMetadata({
     title: service.metaTitle,
@@ -37,7 +36,7 @@ export default async function ServiceDetailRoute({
   params: Promise<{ slug: string }>;
 }) {
   const { slug } = await params;
-  const service = (await getService(slug)) ?? getDesignServiceDetail(slug);
+  const service = (await getService(slug)) ?? getServiceDetailFromCode(slug);
   if (!service) notFound();
   return (
     <>

@@ -3,10 +3,11 @@
  * from services.tsx for homepage:services. Tab/service icons stay in
  * the component (mapped by category key + index); pure JSON-safe here.
  *
- * hrefs (work log 95, client order 2026-12-13: Design's dedicated pages
- * first): the eight design rows link to their /services/<slug> pages;
- * Development + AI rows still fall back to /contact until their own
- * detail pages ship (the pre-detail-page pattern from logs 44/45/68).
+ * hrefs (work logs 95–96, client order 2026-12-13: Design's pages
+ * first, then Development's): the design and development rows link to
+ * their /services/<slug> pages; AI rows still fall back to /contact
+ * until their own detail pages ship (the pre-detail-page pattern from
+ * logs 44/45/68).
  */
 export type ServiceItem = { title: string; body: string; href: string };
 
@@ -76,42 +77,42 @@ export const SERVICES_SECTION_DATA: ServicesSectionData = {
         {
           title: "Mobile App Development",
           body: "Reliable mobile apps built for performance, growth, and scale.",
-          href: "/contact",
+          href: "/services/mobile-app-development",
         },
         {
           title: "Web Development",
           body: "Fast, scalable web experiences built for modern businesses.",
-          href: "/contact",
+          href: "/services/web-development",
         },
         {
           title: "iOS App Development",
           body: "Native iOS apps optimized for Apple devices and user standards.",
-          href: "/contact",
+          href: "/services/ios-app-development",
         },
         {
           title: "Flutter App Development",
           body: "Cross-platform apps with consistent performance across devices.",
-          href: "/contact",
+          href: "/services/flutter-app-development",
         },
         {
           title: "Software Development",
           body: "Custom software engineered around your workflows and goals.",
-          href: "/contact",
+          href: "/services/software-development",
         },
         {
           title: "Webflow Development",
           body: "Responsive Webflow builds that are flexible and easy to manage.",
-          href: "/contact",
+          href: "/services/webflow-development",
         },
         {
           title: "Shopify Development",
           body: "High-converting Shopify stores built for smooth buying journeys.",
-          href: "/contact",
+          href: "/services/shopify-development",
         },
         {
           title: "Ecommerce Development",
           body: "Scalable online stores designed for seamless shopping flows.",
-          href: "/contact",
+          href: "/services/ecommerce-development",
         },
       ],
     },

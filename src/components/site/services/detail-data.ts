@@ -1,7 +1,10 @@
 /**
- * Service detail pages data — the Design category (work log 95, client
- * request 2026-12-13: "musemind.com এর অনুকরণে … প্রথমে Design সেকশনের
- * সব গুলা সার্ভিস এর ভেতরের পেইজ বানাতে হবে").
+ * Service detail pages data — the Design (work log 95) and Development
+ * (work log 96) categories, one entry per /services/[slug] route.
+ * Client request 2026-12-13: "musemind.com এর অনুকরণে … প্রথমে Design
+ * সেকশনের সব গুলা সার্ভিস এর ভেতরের পেইজ বানাতে হবে" — then, same day:
+ * "এইবার পরের সেকশন Development এর সার্ভিস গুলার জন্যে নিজস্ব পেইজ বানাতে
+ * হবে".
  *
  * SPINE — musemind.com's service pages were studied live (ui-ux-design,
  * brand-design, website-redesign, 2026-12-13) for STRUCTURE only:
@@ -14,13 +17,17 @@
  * only proof cited is our own three published case studies (Chatta
  * Metro, Shamlai, Ainangon) and the site's standing facts (98% client
  * return rate, 100% in-house team, 4 live products). Claims are
- * qualitative where a number would be invented.
+ * qualitative where a number would be invented — notably, several
+ * Development pages frame our PWA products as the honest proof of
+ * mobile/commerce engineering; none claim App Store or Shopify
+ * histories the company does not have.
  *
  * The pages these drive live at /services/[slug] (template:
  * ./page-shell.tsx). Rows in the home Services section link here via
- * home/services-data.ts hrefs — Development + AI keep /contact until
- * their own detail pages are built (client's stated order: Design
- * first, then Development, then AI).
+ * home/services-data.ts hrefs — Design (log 95) and Development
+ * (log 96) ship dedicated pages; AI rows keep /contact until their own
+ * detail pages are built (the client's stated order: Design →
+ * Development → AI).
  */
 
 export type ServiceDetailItem = { title: string; body: string };
@@ -31,11 +38,13 @@ export type ServiceDetailSection = {
   intro: string;
 };
 
+export type ServiceCategoryKey = "design" | "development" | "ai";
+
 export type ServiceDetail = {
   /** URL slug — /services/<slug> (mirrors the home section's service name). */
   slug: string;
   /** Owning category key from home/services-data.ts. */
-  category: "design";
+  category: ServiceCategoryKey;
   /** The service's display name (the home section row label). */
   name: string;
   metaTitle: string;
@@ -1189,11 +1198,1170 @@ export const DESIGN_SERVICE_DETAILS: ServiceDetail[] = [
   },
 ];
 
-/** Slug → detail lookup for the /services/[slug] route. */
-export const SERVICE_DETAIL_BY_SLUG: Readonly<Record<string, ServiceDetail>> =
-  Object.fromEntries(DESIGN_SERVICE_DETAILS.map((s) => [s.slug, s]));
+/* ════════════════════════════════════════════════════════════════
+   DEVELOPMENT category (work log 96) — same spine, same voice, the
+   engineering half of the "From strategy to scale" section. Slugs
+   mirror musemind's URL convention for the shared services.
+   ════════════════════════════════════════════════════════════════ */
 
-export function getDesignServiceDetail(slug: string): ServiceDetail | null {
+export const DEVELOPMENT_SERVICE_DETAILS: ServiceDetail[] = [
+  {
+    slug: "mobile-app-development",
+    category: "development",
+    name: "Mobile App Development",
+    metaTitle: "Mobile App Development Services",
+    metaDescription:
+      "Mobile apps engineered for the field: offline-first data layers, tuned APIs, performance budgets and release pipelines — built by the team that runs them in production.",
+    hero: {
+      eyebrow: "Mobile app development services",
+      headline: "Apps engineered for",
+      accent: "the field, not the demo.",
+      intro:
+        "An app has to survive real networks, real interruptions and real users — not just a staged walkthrough. Intactic engineers mobile products offline-first, with the backend, release pipeline and monitoring designed as part of the app, not after it.",
+      chips: [
+        "Offline-first",
+        "Native or PWA — decided honestly",
+        "Performance budgets",
+        "Ship + operate",
+      ],
+    },
+    problems: {
+      eyebrow: "The problem space",
+      title: "Where mobile builds go wrong.",
+      intro:
+        "Most mobile projects fail the week after launch — for the same four engineering reasons.",
+      items: [
+        {
+          title: "The demo build",
+          body: "The app works on office Wi-Fi and dies on a mobile network — because connectivity was assumed, never engineered for.",
+        },
+        {
+          title: "Offline fragility",
+          body: "No local persistence, no retry, no sync strategy — one dropped signal and the user's work is gone.",
+        },
+        {
+          title: "Backend coupling",
+          body: "Every screen change needs a backend change, because the API was never designed as a product of its own.",
+        },
+        {
+          title: "Release rot",
+          body: "No pipeline, no staged rollout, no crash monitoring — updates ship by hand and regressions reach every user at once.",
+        },
+      ],
+    },
+    scope: {
+      eyebrow: "Scope of work",
+      title: "What the engagement includes.",
+      intro:
+        "The full engineering of a mobile product — from the data layer to the store listing, with the operations that keep it alive.",
+      items: [
+        {
+          title: "Platform decision, made honestly",
+          body: "Native iOS/Android, Flutter or an installable PWA — chosen against your users and budget, not against our preferences.",
+        },
+        {
+          title: "Offline-first data layer",
+          body: "Local persistence, queued writes and conflict-safe sync — the app stays useful when the network does not.",
+        },
+        {
+          title: "API design & backend",
+          body: "Typed, versioned endpoints sized for mobile traffic — the same team designs and runs the backend.",
+        },
+        {
+          title: "Performance engineering",
+          body: "Startup time, render cost and payload budgets set as numbers the build must meet — measured, not hoped.",
+        },
+        {
+          title: "Release pipeline",
+          body: "Build automation, staged rollout and over-the-air content updates where the platform allows them.",
+        },
+        {
+          title: "Monitoring & operations",
+          body: "Crash reporting, uptime and usage monitoring from day one — because our own products run 24/7 under the same rules.",
+        },
+      ],
+    },
+    process: {
+      eyebrow: "Our approach",
+      title: "How a mobile build runs.",
+      intro: "Five phases — engineering and design run together from the start.",
+      steps: [
+        {
+          title: "Technical discovery",
+          body: "Users, devices, networks and the real usage environment mapped; the platform decision made on evidence.",
+        },
+        {
+          title: "Architecture & data layer",
+          body: "The sync model, API surface and offline strategy settled before features — the parts that are expensive to change later.",
+        },
+        {
+          title: "Build sprints",
+          body: "Feature by feature, each sprint ending on a real device — not in a simulator.",
+        },
+        {
+          title: "Hardening",
+          body: "Edge states, poor networks, interruptions and battery cost tested deliberately before release.",
+        },
+        {
+          title: "Launch & operate",
+          body: "Staged rollout, monitoring and the first real weeks of usage — we stay on after the release, as we do for our own.",
+        },
+      ],
+    },
+    proof: {
+      eyebrow: "Proof, in production",
+      title: "Mobile products we run ourselves.",
+      intro:
+        "All three are installable, field-tested mobile platforms — offline-first where it matters, operated by us 24/7.",
+      caseSlugs: ["chattametro", "shamlai", "ainangon"],
+    },
+    faq: {
+      eyebrow: "Questions",
+      title: "Frequently asked questions.",
+      intro: "Before starting a mobile build.",
+      items: [
+        {
+          q: "Native or PWA — which do you recommend?",
+          a: "Whichever the usage actually demands. We run both in production: PWAs where reach and instant updates win, native or Flutter where deep platform APIs do.",
+        },
+        {
+          q: "Can you take over an existing app?",
+          a: "Yes — an audit first: codebase, pipeline, crash data and backend, then a phased stabilization plan instead of a rewrite reflex.",
+        },
+        {
+          q: "Do you build the backend too?",
+          a: "Yes — the same team designs, deploys and operates it. Our own products run serverless infrastructure with automated backups.",
+        },
+        {
+          q: "What about app store publishing?",
+          a: "We prepare the builds, listings and release pipeline. For PWA products, distribution is direct — no store review in the loop.",
+        },
+        {
+          q: "How long does a mobile app take?",
+          a: "Scoped products ship in weeks to a few months — architecture and the offline layer first, then feature sprints you review on real devices.",
+        },
+      ],
+    },
+    cta: {
+      title: "An app that has to work in the real world?",
+      body: "Bring the usage story — where and when it runs. The first call maps the technical reality; the proposal names the platform decision honestly.",
+    },
+  },
+
+  {
+    slug: "web-development",
+    category: "development",
+    name: "Web Development",
+    metaTitle: "Web Development Services",
+    metaDescription:
+      "Fast, scalable web engineering: modern frameworks, edge delivery, real admin tooling, performance budgets and 24/7 operations — built and run by one team.",
+    hero: {
+      eyebrow: "Web development services",
+      headline: "Websites engineered to",
+      accent: "stay fast at scale.",
+      intro:
+        "Intactic builds the web the way it runs it: modern frameworks on edge infrastructure, a real admin behind every page, and performance budgets the build must actually meet. This very site is the demonstration.",
+      chips: [
+        "Edge-first delivery",
+        "Real admin tooling",
+        "Performance budgets",
+        "We run what we build",
+      ],
+    },
+    problems: {
+      eyebrow: "The problem space",
+      title: "Why web builds decay.",
+      intro:
+        "Four engineering failures turn this year's modern website into next year's legacy.",
+      items: [
+        {
+          title: "Plugin pile-ups",
+          body: "Every feature lands as another plugin or script — until the page ships megabytes of code nobody can remove safely.",
+        },
+        {
+          title: "Slow under real traffic",
+          body: "Fast on the developer's machine, slow on launch day — because load, caching and payload budgets were never engineered.",
+        },
+        {
+          title: "Unmaintained dependencies",
+          body: "No update discipline, no audit trail — until one vulnerable package or breaking upgrade holds the site hostage.",
+        },
+        {
+          title: "No real admin",
+          body: "Content changes need a developer or a fragile database dash — the site's owner never actually controls it.",
+        },
+      ],
+    },
+    scope: {
+      eyebrow: "Scope of work",
+      title: "What the engagement includes.",
+      intro:
+        "Complete web engineering — architecture to operations, with the tooling that keeps the site yours.",
+      items: [
+        {
+          title: "Architecture & stack",
+          body: "Framework, rendering model and hosting chosen against your traffic and team — Next.js on the edge is our production default.",
+        },
+        {
+          title: "Frontend engineering",
+          body: "Typed components, a token-based system and motion that respects the GPU — the design system becomes real code.",
+        },
+        {
+          title: "Backend & database",
+          body: "Serverless APIs, typed data models and migrations that survive change — the same stack runs our own platforms.",
+        },
+        {
+          title: "Admin & CMS tooling",
+          body: "A real panel for content, leads and settings — live edits, not redeploy rituals. You own the controls.",
+        },
+        {
+          title: "Performance & SEO foundations",
+          body: "Image, font and script budgets, caching strategy, semantic markup and metadata — set as build gates, not wishes.",
+        },
+        {
+          title: "Operations & backups",
+          body: "Monitoring, scheduled backups and dependency discipline — the parts that keep a site healthy after launch day.",
+        },
+      ],
+    },
+    process: {
+      eyebrow: "Our approach",
+      title: "How a web build runs.",
+      intro: "Five phases — the site is runnable before it is beautiful.",
+      steps: [
+        {
+          title: "Technical discovery",
+          body: "Traffic, content model, integrations and team skills mapped; the stack decision made with you.",
+        },
+        {
+          title: "Architecture",
+          body: "Data model, rendering strategy and infrastructure designed before components — the expensive-to-change parts first.",
+        },
+        {
+          title: "Build sprints",
+          body: "Pages and systems land sprint by sprint, each reviewed live on the staging deploy.",
+        },
+        {
+          title: "Hardening",
+          body: "Performance budgets measured, accessibility checked, every form and flow verified against failure.",
+        },
+        {
+          title: "Launch & operate",
+          body: "Domain cutover, monitoring and backups on — then we stay on, because we operate what we ship.",
+        },
+      ],
+    },
+    proof: {
+      eyebrow: "Proof, in production",
+      title: "Web platforms that carry real traffic.",
+      intro:
+        "Our own platforms run this exact stack — edge delivery, typed data layers and admin tooling in production, not slideware.",
+      caseSlugs: ["chattametro", "shamlai"],
+    },
+    faq: {
+      eyebrow: "Questions",
+      title: "Frequently asked questions.",
+      intro: "Before commissioning a web build.",
+      items: [
+        {
+          q: "Which stack do you build on?",
+          a: "Next.js with TypeScript on Cloudflare's edge is our production default — the stack this site and our own platforms run. We choose per project, not per fashion.",
+        },
+        {
+          q: "Can you work with our existing site?",
+          a: "Yes — audit first, then a phased rebuild that keeps URLs, content and rankings alive. See the redesign service for the migration discipline.",
+        },
+        {
+          q: "Do we get an admin panel?",
+          a: "Yes — a real one. This site's content, leads and settings are edited live from its own admin; the same tooling ships with client builds.",
+        },
+        {
+          q: "Who hosts and maintains it?",
+          a: "We can run it fully — monitoring, backups and updates included — or hand a documented system to your team. You choose the arrangement.",
+        },
+        {
+          q: "How fast will the site be?",
+          a: "Fast as a measured budget: payloads, image and font strategy and caching are build gates, and the result is verified on production before handover.",
+        },
+      ],
+    },
+    cta: {
+      title: "A website that should be engineered better?",
+      body: "Start with a technical call. We will walk your current stack, name what it costs, and propose the build — architecture, phases and budget in plain language.",
+    },
+  },
+
+  {
+    slug: "ios-app-development",
+    category: "development",
+    name: "iOS App Development",
+    metaTitle: "iOS App Development Services",
+    metaDescription:
+      "iOS engineering to Apple's own standard: HIG-aligned implementation, Swift-first decisions, performance and battery discipline — with an honest native-vs-PWA recommendation.",
+    hero: {
+      eyebrow: "iOS app development services",
+      headline: "iOS apps built to",
+      accent: "Apple's own standard.",
+      intro:
+        "iPhone users notice the seams — the wrong back gesture, the fighting scroll, the battery cost. Intactic engineers iOS products in the platform's own language, and we will tell you honestly when a PWA is the better instrument for your product.",
+      chips: [
+        "HIG-aligned",
+        "Swift-first decisions",
+        "Battery & performance discipline",
+        "Honest native-vs-PWA call",
+      ],
+    },
+    problems: {
+      eyebrow: "The problem space",
+      title: "Where iOS builds betray the platform.",
+      intro:
+        "iOS users are the least tolerant of seams on any platform — and the same four betray them.",
+      items: [
+        {
+          title: "The web-view shell",
+          body: "A wrapped website posing as an app — wrong gestures, wrong keyboards, none of the platform's muscle.",
+        },
+        {
+          title: "HIG violations",
+          body: "Android patterns transplanted onto iOS — navigation, back behavior and controls that feel foreign on day one.",
+        },
+        {
+          title: "Performance neglect",
+          body: "Bloated startups, janky lists and silent battery drain — measured by nobody until the reviews say it aloud.",
+        },
+        {
+          title: "Review roulette",
+          body: "Submissions without rehearsal — privacy, payments and metadata surprises turning launch into a rejection loop.",
+        },
+      ],
+    },
+    scope: {
+      eyebrow: "Scope of work",
+      title: "What the engagement includes.",
+      intro:
+        "iOS engineering done in the platform's idiom — from the first architecture decision to a rehearsed release.",
+      items: [
+        {
+          title: "Platform architecture",
+          body: "Native Swift, Flutter or an installable PWA — chosen against your users, timeline and budget, stated honestly.",
+        },
+        {
+          title: "HIG-aligned implementation",
+          body: "Navigation, gestures, forms and system controls in the platform's own language — seams the users never feel.",
+        },
+        {
+          title: "Data & sync layer",
+          body: "Local persistence, background-safe sync and conflict handling — the app behaves on a train tunnel's other side.",
+        },
+        {
+          title: "Performance & battery discipline",
+          body: "Startup, memory and energy budgets measured on real devices throughout the build — not at the end.",
+        },
+        {
+          title: "Release rehearsal",
+          body: "Privacy declarations, screenshots, metadata and review guidelines walked before submission — no surprises at the door.",
+        },
+        {
+          title: "Post-launch operations",
+          body: "Crash monitoring, staged updates and the OS-release rhythm — the maintenance discipline an Apple platform demands.",
+        },
+      ],
+    },
+    process: {
+      eyebrow: "Our approach",
+      title: "How an iOS build runs.",
+      intro: "Five phases — rehearsed for the store before the store sees it.",
+      steps: [
+        {
+          title: "Platform discovery",
+          body: "Usage context, device fleet and feature demands mapped; the native-versus-PWA call made on evidence.",
+        },
+        {
+          title: "Architecture",
+          body: "Data, sync and navigation foundations set — the decisions review guidelines and performance both depend on.",
+        },
+        {
+          title: "Build sprints",
+          body: "Feature by feature on real iPhones — the oldest and newest devices in your fleet both stay in the loop.",
+        },
+        {
+          title: "Hardening",
+          body: "Interruptions, poor networks, accessibility and battery cost verified — then a full rehearsal of the store review path.",
+        },
+        {
+          title: "Release & operate",
+          body: "Staged rollout with monitoring on, and the OS-release cadence planned — an iOS product is a commitment, not a launch.",
+        },
+      ],
+    },
+    proof: {
+      eyebrow: "Proof, in production",
+      title: "Mobile platforms, built to platform standards.",
+      intro:
+        "Our own products are mobile-first and installable on iOS devices — engineered with the same state, sync and performance discipline this engagement carries.",
+      caseSlugs: ["chattametro", "shamlai"],
+    },
+    faq: {
+      eyebrow: "Questions",
+      title: "Frequently asked questions.",
+      intro: "Before starting an iOS build.",
+      items: [
+        {
+          q: "Do you always recommend native for iOS?",
+          a: "No — we recommend what the product needs. Where deep platform APIs or App Store distribution matter, Swift; where reach and instant updates win, an installable PWA like our own products.",
+        },
+        {
+          q: "Can you continue an existing Swift codebase?",
+          a: "Yes — audit first, then stabilization and feature work inside your conventions, with the pipeline brought up to standard.",
+        },
+        {
+          q: "Will the app pass review?",
+          a: "That is what the rehearsal phase is for — privacy, payments and guideline walks happen before submission, not through rejection emails.",
+        },
+        {
+          q: "Do you handle the App Store listing?",
+          a: "Yes — builds, screenshots, metadata and the release cadence are part of the engagement.",
+        },
+        {
+          q: "What does an iOS build cost in time?",
+          a: "Scoped products run weeks to a few months — architecture first, then device-tested sprints, then the rehearsed release.",
+        },
+      ],
+    },
+    cta: {
+      title: "An iOS product to build — properly?",
+      body: "Bring the product story and your users' devices. The first call settles the honest platform question; the proposal carries it through.",
+    },
+  },
+
+  {
+    slug: "flutter-app-development",
+    category: "development",
+    name: "Flutter App Development",
+    metaTitle: "Flutter App Development Services",
+    metaDescription:
+      "Flutter apps with native feel on both platforms: one shared design system, disciplined state architecture, offline sync and performance profiling on real devices.",
+    hero: {
+      eyebrow: "Flutter app development services",
+      headline: "One codebase,",
+      accent: "every phone.",
+      intro:
+        "Flutter's promise is one product on every screen — and its trap is a codebase that quietly grows two of everything. Intactic engineers Flutter apps on a shared design system and disciplined state architecture, so both platforms stay one product.",
+      chips: [
+        "Shared design system",
+        "Disciplined state",
+        "Offline sync",
+        "Profiled on real devices",
+      ],
+    },
+    problems: {
+      eyebrow: "The problem space",
+      title: "Where Flutter projects drift.",
+      intro:
+        "Cross-platform only pays when the discipline holds — otherwise the same four drifts eat the savings.",
+      items: [
+        {
+          title: "Two codebases in one",
+          body: "Platform if-statements multiply until nothing is shared but the name — every feature costs double again.",
+        },
+        {
+          title: "State spaghetti",
+          body: "No architecture, just screens — until a simple change ripples through widgets nobody can trace.",
+        },
+        {
+          title: "The uncanny valley",
+          body: "Cupertino widgets dropped on Android and Material on iOS — a build that feels foreign on both platforms at once.",
+        },
+        {
+          title: "Profiled never",
+          body: "Performance measured by the eye on one flagship phone — while older devices silently struggle.",
+        },
+      ],
+    },
+    scope: {
+      eyebrow: "Scope of work",
+      title: "What the engagement includes.",
+      intro:
+        "Flutter engineering that stays one product on two platforms — architecture, theming, sync and release.",
+      items: [
+        {
+          title: "Architecture & state discipline",
+          body: "One state pattern, one routing spine, one dependency rule — chosen for the product's lifetime, not the tutorial.",
+        },
+        {
+          title: "Shared design system",
+          body: "The tokens and components built once in Flutter, with adaptive presentation per platform — one brand, native manners.",
+        },
+        {
+          title: "Offline & sync layer",
+          body: "Local persistence and conflict-safe sync built in from the start — the app stays useful beyond signal range.",
+        },
+        {
+          title: "Native integrations",
+          body: "Camera, storage, payments and push via clean platform channels — capability without spaghetti.",
+        },
+        {
+          title: "Performance profiling",
+          body: "Jank, memory and startup measured on real devices across the fleet — older phones stay first-class users.",
+        },
+        {
+          title: "Dual-store release",
+          body: "One pipeline shipping rehearsed builds to both stores — versions, metadata and rollout kept in step.",
+        },
+      ],
+    },
+    process: {
+      eyebrow: "Our approach",
+      title: "How a Flutter build runs.",
+      intro: "Five phases — both platforms verified in every sprint.",
+      steps: [
+        {
+          title: "Discovery & decision",
+          body: "Users, devices and platform needs mapped; Flutter confirmed as the right instrument — honestly.",
+        },
+        {
+          title: "Architecture & system",
+          body: "State pattern, routing and the shared design system built first — the skeleton both platforms inherit.",
+        },
+        {
+          title: "Build sprints",
+          body: "Features land once and are verified on iOS and Android in the same sprint — drift caught while it is cheap.",
+        },
+        {
+          title: "Hardening",
+          body: "Offline paths, interruptions, permissions and performance profiled across the device fleet.",
+        },
+        {
+          title: "Release & operate",
+          body: "Dual-store rollout with monitoring — then the maintenance rhythm that keeps one codebase truly one.",
+        },
+      ],
+    },
+    proof: {
+      eyebrow: "Proof, in production",
+      title: "Cross-platform discipline, running live.",
+      intro:
+        "Our own platforms serve iOS and Android users daily from shared codebases — the state, sync and performance discipline this engagement carries.",
+      caseSlugs: ["chattametro", "ainangon"],
+    },
+    faq: {
+      eyebrow: "Questions",
+      title: "Frequently asked questions.",
+      intro: "Before starting a Flutter build.",
+      items: [
+        {
+          q: "Is Flutter right for our product?",
+          a: "Often — and honestly not always. The discovery phase makes the call on your users and platform needs; we run native and PWA too, so the recommendation has no bias to protect.",
+        },
+        {
+          q: "Will it feel native on both platforms?",
+          a: "That is the design system's job — shared tokens underneath, adaptive presentation above, verified on both devices every sprint.",
+        },
+        {
+          q: "Can you take over an existing Flutter app?",
+          a: "Yes — audit first, then the state and theming discipline restored in phases while the product keeps shipping.",
+        },
+        {
+          q: "How do you handle platform-specific features?",
+          a: "Through clean platform channels behind a shared interface — capability isolated where it belongs, never sprayed through the UI code.",
+        },
+        {
+          q: "What does a Flutter build take?",
+          a: "Scoped apps run weeks to a few months — architecture and the design system first, then sprints verified on both platforms.",
+        },
+      ],
+    },
+    cta: {
+      title: "One product for every phone?",
+      body: "Bring the platform shortlist — we will stress-test it on the first call, then architect the build so the savings actually materialize.",
+    },
+  },
+
+  {
+    slug: "software-development",
+    category: "development",
+    name: "Software Development",
+    metaTitle: "Custom Software Development Services",
+    metaDescription:
+      "Custom software engineered around your workflow: typed data models, role-based systems, integrations and 24/7 operations — the same discipline our own SaaS products run on.",
+    hero: {
+      eyebrow: "Software development services",
+      headline: "Custom software built around",
+      accent: "your actual workflow.",
+      intro:
+        "Off-the-shelf tools make the team work the way the tool thinks. Intactic engineers software around the way your operation actually runs — the same typed, tested and monitored discipline our own SaaS products live by every day.",
+      chips: [
+        "Workflow-first",
+        "Typed, tested, monitored",
+        "Integrations included",
+        "We run SaaS ourselves",
+      ],
+    },
+    problems: {
+      eyebrow: "The problem space",
+      title: "Why custom software fails its purpose.",
+      intro:
+        "Custom builds fail by drifting from the work they were meant to serve — in four familiar ways.",
+      items: [
+        {
+          title: "The generic rebuild",
+          body: "A million dollars of custom code that re-implements a template — the workflow never got analyzed, only assumed.",
+        },
+        {
+          title: "Untyped foundations",
+          body: "No data discipline — every feature guesses at the schema, and the system's truth decays one exception at a time.",
+        },
+        {
+          title: "Integration islands",
+          body: "The tool talks to nothing — accounts, inventory and staff keep working in spreadsheets around the 'system'.",
+        },
+        {
+          title: "Owner-less operations",
+          body: "Shipped without monitoring, backups or a runbook — the first real incident becomes an archaeology project.",
+        },
+      ],
+    },
+    scope: {
+      eyebrow: "Scope of work",
+      title: "What the engagement includes.",
+      intro:
+        "Engineering the system as a product — from workflow truth to the operations that keep it standing.",
+      items: [
+        {
+          title: "Workflow analysis",
+          body: "How the operation actually runs — mapped on paper, edge cases and exceptions included, before any code.",
+        },
+        {
+          title: "Architecture & data model",
+          body: "Typed schemas, migrations and access rules — the system's truth made explicit and enforceable.",
+        },
+        {
+          title: "Role-based systems",
+          body: "Owner, admin, staff and auditor — what each sees and does, designed and tested as real screens.",
+        },
+        {
+          title: "Integrations",
+          body: "Payments, inventory, communications and the tools you already run — connected, not appended.",
+        },
+        {
+          title: "Testing & hardening",
+          body: "The failure paths tested before users find them — bad data, concurrency, downtime and mistakes.",
+        },
+        {
+          title: "Deployment & operations",
+          body: "Monitoring, backups and a runbook — the same 24/7 discipline our own products operate under.",
+        },
+      ],
+    },
+    process: {
+      eyebrow: "Our approach",
+      title: "How a custom build runs.",
+      intro: "Five phases — the workflow stays the source of truth throughout.",
+      steps: [
+        {
+          title: "Workflow discovery",
+          body: "The operation documented as it truly runs — including the spreadsheet workarounds, which are requirements in disguise.",
+        },
+        {
+          title: "Architecture",
+          body: "Data model and system boundaries designed against the workflow — reviewed with you before build.",
+        },
+        {
+          title: "Build sprints",
+          body: "Working software every sprint, tried by the people whose job it will automate.",
+        },
+        {
+          title: "Hardening",
+          body: "Failure paths, load and permissions verified deliberately — the incident list handled before production.",
+        },
+        {
+          title: "Rollout & operate",
+          body: "Migration, training, monitoring and backups — then we stay on, because we operate what we build.",
+        },
+      ],
+    },
+    proof: {
+      eyebrow: "Proof, in production",
+      title: "Software we run ourselves.",
+      intro:
+        "A POS SaaS operating real shops and a Legal AI platform serving chambers — both built on this discipline, both running today.",
+      caseSlugs: ["shamlai", "ainangon"],
+    },
+    faq: {
+      eyebrow: "Questions",
+      title: "Frequently asked questions.",
+      intro: "Before commissioning custom software.",
+      items: [
+        {
+          q: "Build custom or buy off-the-shelf?",
+          a: "We answer that honestly on the first call — sometimes the shelf wins. Custom pays when the workflow is the business advantage, as it was for our own POS and Legal AI platforms.",
+        },
+        {
+          q: "Can you extend a system we already have?",
+          a: "Yes — audit first, then typed boundaries around what works while the painful parts are rebuilt in phases.",
+        },
+        {
+          q: "Who runs it after launch?",
+          a: "We can, under the same 24/7 arrangement as our own products — or hand over a documented system and runbook your team owns.",
+        },
+        {
+          q: "How do you keep the workflow accurate?",
+          a: "The people doing the work review every sprint — the workflow doc stays the source of truth, and changes to it are deliberate.",
+        },
+        {
+          q: "What does custom software take?",
+          a: "Scoped systems run weeks to months — workflow and architecture first, then sprints of working software, then hardening and rollout.",
+        },
+      ],
+    },
+    cta: {
+      title: "A workflow the software market never fit?",
+      body: "Walk us through the work as it really happens — the first call is the workflow analysis, and the proposal is built on it.",
+    },
+  },
+
+  {
+    slug: "webflow-development",
+    category: "development",
+    name: "Webflow Development",
+    metaTitle: "Webflow Development Services",
+    metaDescription:
+      "Webflow builds that stay easy to run: clean CMS architecture, component-built pages, interactions done right and a handover your team can actually edit.",
+    hero: {
+      eyebrow: "Webflow development services",
+      headline: "Webflow builds that",
+      accent: "stay easy to run.",
+      intro:
+        "Webflow wins when the build is disciplined — a clean CMS, component-built pages and a structure your team can edit without fear. Intactic builds Webflow sites that keep that promise, and hands over the keys honestly.",
+      chips: [
+        "Clean CMS architecture",
+        "Component-built pages",
+        "Editor-friendly handover",
+        "Migration discipline",
+      ],
+    },
+    problems: {
+      eyebrow: "The problem space",
+      title: "Why Webflow sites become unmanageable.",
+      intro:
+        "The tool is capable — undisciplined builds are what turn it into a trap.",
+      items: [
+        {
+          title: "CMS chaos",
+          body: "Every page a one-off collection — content updates become archaeology instead of editing.",
+        },
+        {
+          title: "Div-soup pages",
+          body: "No components, no classes discipline — one style change means rediscovering every page from scratch.",
+        },
+        {
+          title: "Interaction bloat",
+          body: "Motion stacked on motion — the site turns heavy, slow and impossible to modify safely.",
+        },
+        {
+          title: "Locked-out owners",
+          body: "Built fast, handed over never — the team needs the original freelancer for every small edit.",
+        },
+      ],
+    },
+    scope: {
+      eyebrow: "Scope of work",
+      title: "What the engagement includes.",
+      intro:
+        "A Webflow build organized like a real product — and a handover that genuinely hands over.",
+      items: [
+        {
+          title: "CMS architecture",
+          body: "Collections, references and localization planned before pages — content that edits cleanly forever.",
+        },
+        {
+          title: "Component-built pages",
+          body: "Symbols and class systems built like a design system — consistency without copy-paste drift.",
+        },
+        {
+          title: "Interactions & motion",
+          body: "Purposeful animation on the house butter curve — light, fast and documented so it stays editable.",
+        },
+        {
+          title: "Migration & redirects",
+          body: "URL mapping, 301s and metadata carried over — an existing site's equity moves with it.",
+        },
+        {
+          title: "SEO foundations",
+          body: "Semantic structure, metadata, sitemap and indexing verified inside Webflow — findability built in.",
+        },
+        {
+          title: "Editor handover",
+          body: "A recorded walkthrough and written conventions — your team runs the site, not the agency.",
+        },
+      ],
+    },
+    process: {
+      eyebrow: "Our approach",
+      title: "How a Webflow build runs.",
+      intro: "Four phases — the structure is the deliverable, pages are its proof.",
+      steps: [
+        {
+          title: "Structure first",
+          body: "Content model, page roles and the class system planned — the architecture editing lives inside.",
+        },
+        {
+          title: "Build",
+          body: "Components and pages assembled on the system, reviewed live in the Designer as they land.",
+        },
+        {
+          title: "Migration & SEO",
+          body: "Redirects, metadata and indexing verified — then performance and forms checked before cutover.",
+        },
+        {
+          title: "Handover",
+          body: "Your team trained with written conventions — the site becomes theirs on day one.",
+        },
+      ],
+    },
+    proof: {
+      eyebrow: "Proof, in production",
+      title: "Web platforms built and run by us.",
+      intro:
+        "These are our own web platforms — different stacks, the same discipline: structure first, clean handover, operations that keep the site healthy.",
+      caseSlugs: ["chattametro", "shamlai"],
+    },
+    faq: {
+      eyebrow: "Questions",
+      title: "Frequently asked questions.",
+      intro: "Before commissioning a Webflow build.",
+      items: [
+        {
+          q: "Is Webflow right for our site?",
+          a: "For marketing sites and content-driven pages, usually yes. For products with data and user accounts, we will say so — and build on our own stack instead.",
+        },
+        {
+          q: "Can you rebuild our existing site in Webflow?",
+          a: "Yes — with the migration discipline: URL mapping, redirects and metadata carried over so rankings survive the move.",
+        },
+        {
+          q: "Will our team be able to edit it?",
+          a: "That is the design of the build — clean collections and documented conventions, plus a recorded handover session.",
+        },
+        {
+          q: "Can you work from our design?",
+          a: "Yes — or design it here first. The build follows the system either way.",
+        },
+        {
+          q: "How long does a Webflow build take?",
+          a: "Marketing sites run in weeks — structure and components first, then pages, migration checks and the handover.",
+        },
+      ],
+    },
+    cta: {
+      title: "A Webflow site that should stay yours?",
+      body: "Bring the content — or the site it replaces. The first call settles structure and scope; the build hands your team the keys.",
+    },
+  },
+
+  {
+    slug: "shopify-development",
+    category: "development",
+    name: "Shopify Development",
+    metaTitle: "Shopify Development Services",
+    metaDescription:
+      "Shopify stores engineered for conversion: clean theme architecture, friction-free checkout, custom integrations and honest, measurable performance work.",
+    hero: {
+      eyebrow: "Shopify development services",
+      headline: "Stores built to",
+      accent: "sell without friction.",
+      intro:
+        "A Shopify store's job is arithmetic: fewer steps, faster pages, clearer choices — more sales from the traffic you already have. Intactic engineers stores for that arithmetic, with custom work kept exactly where it earns its keep.",
+      chips: [
+        "Conversion-first UX",
+        "Clean theme architecture",
+        "Custom where it earns",
+        "Measured performance",
+      ],
+    },
+    problems: {
+      eyebrow: "The problem space",
+      title: "Why Shopify stores underperform.",
+      intro:
+        "The platform is capable — the same four build mistakes leave its money on the table.",
+      items: [
+        {
+          title: "Theme soup",
+          body: "Sections stacked on apps stacked on hacks — slow pages nobody dares to change.",
+        },
+        {
+          title: "Checkout friction",
+          body: "Forced account walls, surprise costs and dead ends — each one a cart abandoned on principle.",
+        },
+        {
+          title: "App dependence",
+          body: "Every feature bought as a subscription — monthly fees compounding and page weight growing.",
+        },
+        {
+          title: "Unmeasured everything",
+          body: "Speed scores, conversion paths and inventory sync checked by nobody — problems discovered in the sales report.",
+        },
+      ],
+    },
+    scope: {
+      eyebrow: "Scope of work",
+      title: "What the engagement includes.",
+      intro:
+        "Store engineering from theme to checkout — custom only where it earns its keep.",
+      items: [
+        {
+          title: "Theme architecture",
+          body: "A clean, component-built theme — sections and blocks your team can rearrange without breaking the store.",
+        },
+        {
+          title: "Conversion UX",
+          body: "Product pages, cart and journey engineered around the decision to buy — clarity doing the selling.",
+        },
+        {
+          title: "Custom features, sparingly",
+          body: "Built only where an app cannot do it well — kept typed, tested and upgrade-safe.",
+        },
+        {
+          title: "Integrations",
+          body: "Payments, logistics, accounting and inventory — connected so operations stop re-typing orders.",
+        },
+        {
+          title: "Performance work",
+          body: "Payload budgets, image strategy and app-audit — speed measured against revenue, not vanity scores.",
+        },
+        {
+          title: "Analytics & handover",
+          body: "Events, funnels and dashboards verified — then documentation your team operates from.",
+        },
+      ],
+    },
+    process: {
+      eyebrow: "Our approach",
+      title: "How a Shopify build runs.",
+      intro: "Five phases — the funnel is measured before it is decorated.",
+      steps: [
+        {
+          title: "Store audit & discovery",
+          body: "Catalog, traffic and funnel mapped; what to keep, fix or retire decided on evidence.",
+        },
+        {
+          title: "Theme architecture",
+          body: "Sections, blocks and the design system built — the structure merchandising can grow inside.",
+        },
+        {
+          title: "Build & integrations",
+          body: "Pages, features and connections delivered sprint by sprint, verified against real orders.",
+        },
+        {
+          title: "Hardening",
+          body: "Performance budgets measured, checkout walked end-to-end, analytics verified on real purchases.",
+        },
+        {
+          title: "Launch & support",
+          body: "Cutover with redirects intact — then the measured rhythm of a store that keeps improving.",
+        },
+      ],
+    },
+    proof: {
+      eyebrow: "Proof, in production",
+      title: "Commerce engineering, running live.",
+      intro:
+        "Chatta Metro is a live multivendor commerce platform — vendor onboarding, storefronts and checkout flows engineered and operated by this team.",
+      caseSlugs: ["chattametro"],
+    },
+    faq: {
+      eyebrow: "Questions",
+      title: "Frequently asked questions.",
+      intro: "Before commissioning Shopify work.",
+      items: [
+        {
+          q: "Do you build custom themes or customize bought ones?",
+          a: "Both — but always on clean architecture. A bought theme gets rebuilt into components; a custom theme starts from your design system.",
+        },
+        {
+          q: "Can you reduce our app subscriptions?",
+          a: "Usually — the audit maps what each app costs in fees and page weight, and custom code replaces the ones that no longer earn it.",
+        },
+        {
+          q: "Do you handle migration from another platform?",
+          a: "Yes — products, customers, redirects and metadata moved with a verified cutover plan, so rankings and orders survive.",
+        },
+        {
+          q: "What about wholesale or multi-currency?",
+          a: "Both are engineered per store — B2B channels, markets and pricing rules set up and tested against real flows.",
+        },
+        {
+          q: "How long does a store build take?",
+          a: "Scoped stores run in weeks — audit and architecture first, then build sprints verified against real checkout flows.",
+        },
+      ],
+    },
+    cta: {
+      title: "A store with friction to spare?",
+      body: "Start with the audit — funnel, theme and app stack walked in one call. The proposal names what changes and what it earns.",
+    },
+  },
+
+  {
+    slug: "ecommerce-development",
+    category: "development",
+    name: "Ecommerce Development",
+    metaTitle: "Ecommerce Development Services",
+    metaDescription:
+      "Scalable ecommerce engineering beyond the template: catalog and vendor systems, checkout flows, inventory truth and performance under real traffic.",
+    hero: {
+      eyebrow: "Ecommerce development services",
+      headline: "Commerce platforms that",
+      accent: "carry real weight.",
+      intro:
+        "When a store's needs outgrow the template — vendors, complex catalogs, real inventory truth — it stops being a website and becomes a system. Intactic engineers commerce platforms like systems, because we run one ourselves.",
+      chips: [
+        "Multivendor-capable",
+        "Inventory as truth",
+        "Checkout engineered",
+        "Runs at edge speed",
+      ],
+    },
+    problems: {
+      eyebrow: "The problem space",
+      title: "Where commerce platforms buckle.",
+      intro:
+        "Commerce breaks under its own success — in the same four places, every time.",
+      items: [
+        {
+          title: "Catalog complexity",
+          body: "Variants, bundles and vendor catalogs fought into a template's flat model — until products and pricing lie.",
+        },
+        {
+          title: "Inventory disbelief",
+          body: "No single source of truth — stock differs by channel, oversells happen, and trust erodes with every apology.",
+        },
+        {
+          title: "Checkout decay",
+          body: "Every forced fix adds a step — until the funnel leaks at points nobody can name, let alone fix.",
+        },
+        {
+          title: "Traffic fragility",
+          body: "The platform that breezed through testing folds on campaign day — scale never engineered, only hoped.",
+        },
+      ],
+    },
+    scope: {
+      eyebrow: "Scope of work",
+      title: "What the engagement includes.",
+      intro:
+        "Commerce engineering for the weight the template cannot carry — platform, truth and scale.",
+      items: [
+        {
+          title: "Platform & architecture",
+          body: "Shopify, a custom build or a hybrid — chosen against your catalog and scale, with the data model designed for both.",
+        },
+        {
+          title: "Catalog & vendor systems",
+          body: "Variants, bundles, pricing rules and vendor onboarding modeled properly — products that stay truthful at any size.",
+        },
+        {
+          title: "Inventory as truth",
+          body: "One source of stock across channels, synced and reconciled — overselling engineered out, not apologized for.",
+        },
+        {
+          title: "Checkout & payments",
+          body: "The buying journey engineered step by step — payments, shipping logic and the edge cases money flows through.",
+        },
+        {
+          title: "Performance at scale",
+          body: "Edge delivery, caching and payload budgets sized for campaign days — the traffic spike treated as the design target.",
+        },
+        {
+          title: "Operations",
+          body: "Backups, monitoring and the order-flow runbook — commerce that keeps moving while the team sleeps.",
+        },
+      ],
+    },
+    process: {
+      eyebrow: "Our approach",
+      title: "How a commerce build runs.",
+      intro: "Five phases — truth and scale designed in before features.",
+      steps: [
+        {
+          title: "Commerce discovery",
+          body: "Catalog, channels, vendors and volume mapped — including campaign days, which set the real bar.",
+        },
+        {
+          title: "Architecture",
+          body: "Data model, inventory truth and platform boundaries designed before build — reviewed with you.",
+        },
+        {
+          title: "Build sprints",
+          body: "Catalog, cart and checkout delivered in working slices, verified against real products and orders.",
+        },
+        {
+          title: "Hardening",
+          body: "Load, failure and reconciliation tested deliberately — campaign-day traffic simulated before it arrives.",
+        },
+        {
+          title: "Launch & operate",
+          body: "Cutover with redirects and data integrity verified — then monitoring that watches the revenue path.",
+        },
+      ],
+    },
+    proof: {
+      eyebrow: "Proof, in production",
+      title: "Commerce we run ourselves.",
+      intro:
+        "A live multivendor marketplace and a retail POS SaaS — catalog systems, inventory truth and edge-speed storefronts, engineered and operated in-house.",
+      caseSlugs: ["chattametro", "shamlai"],
+    },
+    faq: {
+      eyebrow: "Questions",
+      title: "Frequently asked questions.",
+      intro: "Before starting a commerce build.",
+      items: [
+        {
+          q: "Should we stay on Shopify or go custom?",
+          a: "The audit answers it honestly — Shopify carries most stores very far; the custom platform earns its keep when vendors, catalogs or volume outgrow it. We build and run both.",
+        },
+        {
+          q: "Can you build a multivendor marketplace?",
+          a: "Yes — vendor onboarding, storefronts, commissions and payouts are exactly what our own live marketplace runs, built on edge infrastructure.",
+        },
+        {
+          q: "How do you guarantee inventory accuracy?",
+          a: "One source of truth with channel sync and reconciliation — the architecture makes overselling a bug instead of a routine apology.",
+        },
+        {
+          q: "Will the platform survive a big campaign?",
+          a: "Campaign-day traffic is the design target — load tested before launch, edge-cached and budgeted, not hoped for.",
+        },
+        {
+          q: "What does a commerce platform take?",
+          a: "Scoped builds run weeks to months — discovery and architecture first, then verified build sprints, then load hardening and cutover.",
+        },
+      ],
+    },
+    cta: {
+      title: "Commerce that outgrew its template?",
+      body: "Bring the catalog and the traffic story — the first call maps where the weight is, and the proposal engineers for it.",
+    },
+  },
+];
+
+/** Every shipped service page — design + development for now (AI joins
+ *  when its own pages are built). Drives the route, sitemap and the
+ *  category-scoped related-services chips. */
+export const ALL_SERVICE_DETAILS: readonly ServiceDetail[] = [
+  ...DESIGN_SERVICE_DETAILS,
+  ...DEVELOPMENT_SERVICE_DETAILS,
+];
+
+/** Slug → detail lookup for the /services/[slug] route (all categories). */
+export const SERVICE_DETAIL_BY_SLUG: Readonly<Record<string, ServiceDetail>> =
+  Object.fromEntries(ALL_SERVICE_DETAILS.map((s) => [s.slug, s]));
+
+/** Code-side fallback for the route's DB-first reader. */
+export function getServiceDetailFromCode(slug: string): ServiceDetail | null {
   return SERVICE_DETAIL_BY_SLUG[slug] ?? null;
 }
+
+
 

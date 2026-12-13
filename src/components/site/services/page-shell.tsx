@@ -5,16 +5,24 @@ import { Footer } from "@/components/site/footer";
 import { TrailArrow } from "@/components/site/icons";
 import {
   IconBrand,
+  IconEcommerce,
+  IconFlutter,
   IconGraphics,
+  IconIosDev,
+  IconMobileDev,
   IconMobileUi,
   IconProduct,
   IconRedesign,
   IconSaas,
+  IconShopify,
+  IconSoftware,
   IconUiUx,
   IconWeb,
+  IconWebDev,
+  IconWebflow,
 } from "@/components/site/services-icons";
 import { CASE_STUDIES_PAGE, type CaseStudyCard } from "../case-studies/data";
-import { DESIGN_SERVICE_DETAILS, type ServiceDetail } from "./detail-data";
+import { ALL_SERVICE_DETAILS, type ServiceDetail } from "./detail-data";
 
 /**
  * Service detail page template (work log 95, client request 2026-12-13):
@@ -38,6 +46,7 @@ import { DESIGN_SERVICE_DETAILS, type ServiceDetail } from "./detail-data";
 /* ── Hero glyph per service — the section's own house icon ─── */
 
 const SERVICE_GLYPHS: Record<string, ComponentType<{ className?: string }>> = {
+  /* Design (log 95) */
   "ui-ux-design": IconUiUx,
   "brand-design": IconBrand,
   "digital-product-design": IconProduct,
@@ -46,6 +55,22 @@ const SERVICE_GLYPHS: Record<string, ComponentType<{ className?: string }>> = {
   "saas-ui-ux-design": IconSaas,
   "creative-graphics-design": IconGraphics,
   "website-redesign": IconRedesign,
+  /* Development (log 96) */
+  "mobile-app-development": IconMobileDev,
+  "web-development": IconWebDev,
+  "ios-app-development": IconIosDev,
+  "flutter-app-development": IconFlutter,
+  "software-development": IconSoftware,
+  "webflow-development": IconWebflow,
+  "shopify-development": IconShopify,
+  "ecommerce-development": IconEcommerce,
+};
+
+/** Related-chips label per category. */
+const CATEGORY_LABEL: Record<string, string> = {
+  design: "Explore other design services",
+  development: "Explore other development services",
+  ai: "Explore other AI services",
 };
 
 /** The hero panel's honest instrument strip — standing company facts. */
@@ -495,8 +520,9 @@ function FaqSection({ service }: { service: ServiceDetail }) {
 /* ── CTA + related services (dark promo) ─────────────────── */
 
 function CtaSection({ service }: { service: ServiceDetail }) {
-  const others = DESIGN_SERVICE_DETAILS.filter(
-    (s) => s.slug !== service.slug
+  // related chips stay inside the page's own category shelf
+  const others = ALL_SERVICE_DETAILS.filter(
+    (s) => s.category === service.category && s.slug !== service.slug
   );
   return (
     <section
@@ -542,10 +568,11 @@ function CtaSection({ service }: { service: ServiceDetail }) {
           </div>
         </div>
 
-        {/* related services — the rest of the Design shelf, cross-linked */}
+        {/* related services — the rest of this category's shelf,
+            cross-linked */}
         <div className="mt-14 md:mt-16">
           <p className="text-[11px] font-medium uppercase tracking-[0.22em] text-white/45">
-            Explore other design services
+            {CATEGORY_LABEL[service.category] ?? CATEGORY_LABEL.design}
           </p>
           <div className="mt-5 flex flex-wrap gap-3">
             {others.map((o) => {
@@ -567,7 +594,7 @@ function CtaSection({ service }: { service: ServiceDetail }) {
             })}
           </div>
           <p className="mt-6 text-sm text-white/45">
-            Engineering and AI service pages are on the way —{" "}
+            AI service pages are on the way —{" "}
             <Link
               href="/#services"
               className="text-white/70 underline decoration-white/25 underline-offset-4 transition-colors hover:text-white"

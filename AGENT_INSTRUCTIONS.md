@@ -4580,3 +4580,60 @@ Design → Development → AI); /admin CRUD editor for service:<slug> docs
 list pointing at the new routes (left untouched — nav architecture is
 the client's iteration territory).
 
+
+## Work log 96 — Dedicated service pages: the Development category (client request, 2026-12-13)
+
+Client ask (same day, after log 95 shipped): "এইবার পরের সেকশন Development
+এর সার্ভিস গুলার জন্যে নিজস্ব পেইজ বানাতে হবে। তার আগে পূর্বের সকল কাজ সব
+যদি ঠিকঠাক থাকে তবে কমিট ও পুশ করে দেবে একইসাথে ডেপ্লয়মেন্ট চেক করবে".
+Pre-flight confirmed log 95's state: tree clean, e823d5a pushed, CI
+success, live /services/<slug> pages 200 — nothing to re-commit, so the
+Development build went straight in.
+
+**What shipped:**
+
+- `detail-data.ts` — DEVELOPMENT_SERVICE_DETAILS added (8 services:
+  mobile-app-development, web-development, ios-app-development,
+  flutter-app-development, software-development, webflow-development,
+  shopify-development, ecommerce-development), same musemind spine and
+  Intactic voice as log 95. HONESTY note: iOS/Flutter/Webflow/Shopify
+  pages frame our own PWA/commerce platforms as the honest proof —
+  none claim App Store, Webflow or Shopify client histories the company
+  does not have; every proof intro says what the cited case actually is.
+  Exports restructured: ServiceCategoryKey type ("design"|"development"
+  |"ai"), ALL_SERVICE_DETAILS, SERVICE_DETAIL_BY_SLUG over all, and the
+  code-fallback getter renamed getDesignServiceDetail →
+  getServiceDetailFromCode (route + content.ts updated to match).
+- `page-shell.tsx` — SERVICE_GLYPHS extended with the 8 dev glyphs from
+  the existing house set (IconMobileDev/IconWebDev/IconIosDev/IconFlutter/
+  IconSoftware/IconWebflow/IconShopify/IconEcommerce — zero new art);
+  related-services chips now category-scoped (a development page shows
+  its 7 development siblings, not the design shelf) via
+  ALL_SERVICE_DETAILS + CATEGORY_LABEL; the "on the way" note now reads
+  "AI service pages are on the way" (Development shipped).
+- `home/services-data.ts` — the 8 development rows link to their real
+  pages; only AI rows still fall back to /contact.
+- `sitemap.ts` — switched to ALL_SERVICE_DETAILS (16 service routes,
+  all through the /admin/seo noindex filter as before).
+- `src/lib/content.ts` — getService reader unchanged in contract; its
+  code fallback now covers both categories.
+
+**Verification gotcha worth keeping:** the homepage SSR renders only the
+ACTIVE category's rows (Design is default), so `grep href` on the served
+HTML shows design links only — the development hrefs ride the flight
+payload and hydrate on tab switch. Confirmed by clicking the Development
+tab in a real browser: 8 rows × 2 anchors (row + mobile pill) all point
+at /services/<slug>. Not a bug; noted so the next agent does not
+"fix" it.
+
+**Verified:** tsc clean, eslint 0 errors, prod build green; all 8 new
+pages 200 + design pages still 200 + unknown slug 404; sitemap lists 16
+/service routes; related chips dev-only; agent-browser 1280×800 (dev
+hero + fact strip + chips render on the house language) and 390×844
+(zero horizontal overflow, breadcrumb/eyebrow/H1/CTAs correct, 2 proof
+cards, 5 FAQ items).
+
+**NOT done / next:** the AI category (6 services) — same template, data
+extension only; /admin CRUD editor for service:<slug> docs (reader
+wired since log 95).
+
