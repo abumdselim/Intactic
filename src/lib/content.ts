@@ -12,6 +12,10 @@ import {
   AINANGON_CASE,
 } from "@/components/site/case-studies/data";
 import { CONTACT } from "@/components/site/header/nav-data";
+import {
+  getDesignServiceDetail,
+  type ServiceDetail,
+} from "@/components/site/services/detail-data";
 /**
  * Content readers — the git-independent LIVE pipeline (client request,
  * 2026-12-03: admin panel changes must hit the public site instantly,
@@ -274,6 +278,37 @@ export async function getPageDoc(page: string): Promise<unknown | null> {
     if (!row.published) return null;
     try {
       return JSON.parse(row.dataJson);
+    } catch {
+      return fallback;
+    }
+  } catch {
+    return fallback;
+  }
+}
+
+/* ── Service detail pages ────────────────────────────────────── */
+
+/**
+ * service:<slug> reader (work log 95) — DB FIRST, CODE AS SAFETY NET,
+ * the same contract as industries/products. The code data (Design
+ * category, services/detail-data.ts) is the default; an admin-published
+ * `service:<slug>` ContentDoc row overrides it; published=false hides
+ * the page (404). The /admin editor for service docs is future CRUD
+ * work — the reader is wired now so that phase needs no route change.
+ */
+export async function getService(
+  slug: string
+): Promise<ServiceDetail | null> {
+  const fallback = getDesignServiceDetail(slug);
+  const db = getDb();
+  try {
+    const row = await db.contentDoc.findUnique({
+      where: { key: `service:${slug}` },
+    });
+    if (!row) return fallback;
+    if (!row.published) return null;
+    try {
+      return JSON.parse(row.dataJson) as ServiceDetail;
     } catch {
       return fallback;
     }

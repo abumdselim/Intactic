@@ -324,3 +324,11 @@ own geometry (2 lines at every md+ width, probed); category tab labels
 state; descriptions/tab leads 400 at white/60–80; the Learn-more pill
 label 14px/600. No new weights — the replica's sizes are geometry, not a
 new type role.
+
+### Service detail pages (2026-12-13, work log 95 — /services/[slug]):
+the shared template reuses ONLY existing ladder steps — h1 700 on the
+official-page ramp `text-[2.7rem] sm:text-6xl md:text-[4.2rem]` with the
+orange accent word (the industries-hero pattern), section h2s 600 at
+3xl→5xl, eyebrow micro-labels 11px/500/0.22em, card titles 600 at
+1.15rem, body 400 (13.5–14.5px, ink|white at 60–70%), FAQ questions 500,
+CTA labels 600. No new weights, no new sizes — one detail-page family.

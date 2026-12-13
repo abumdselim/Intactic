@@ -1,5 +1,6 @@
 import type { MetadataRoute } from "next";
 import { INDUSTRIES } from "@/components/site/industries/data";
+import { DESIGN_SERVICE_DETAILS } from "@/components/site/services/detail-data";
 import { getMetaOverrides } from "@/lib/meta";
 
 /**
@@ -43,6 +44,13 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     // and cross-linked detail pages that were missing from the sitemap.
     { path: "/products/pdfingpro", priority: 0.9, changeFrequency: "monthly" },
     { path: "/products/pharmasys", priority: 0.9, changeFrequency: "monthly" },
+    // Service detail pages (work log 95, client order 2026-12-13: the
+    // Design category first; Development/AI join when their pages ship).
+    ...DESIGN_SERVICE_DETAILS.map((s) => ({
+      path: `/services/${s.slug}`,
+      priority: 0.8,
+      changeFrequency: "monthly" as const,
+    })),
     ...INDUSTRIES.map((i) => ({
       path: `/industries/${i.slug}`,
       priority: 0.8,

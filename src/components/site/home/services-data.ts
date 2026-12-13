@@ -2,6 +2,11 @@
  * Services section data (work log 90, audit P7) — extracted verbatim
  * from services.tsx for homepage:services. Tab/service icons stay in
  * the component (mapped by category key + index); pure JSON-safe here.
+ *
+ * hrefs (work log 95, client order 2026-12-13: Design's dedicated pages
+ * first): the eight design rows link to their /services/<slug> pages;
+ * Development + AI rows still fall back to /contact until their own
+ * detail pages ship (the pre-detail-page pattern from logs 44/45/68).
  */
 export type ServiceItem = { title: string; body: string; href: string };
 
@@ -24,42 +29,42 @@ export const SERVICES_SECTION_DATA: ServicesSectionData = {
         {
           title: "UI/UX Design",
           body: "Intuitive interfaces shaped around real users and business goals.",
-          href: "/contact",
+          href: "/services/ui-ux-design",
         },
         {
           title: "Brand Design",
           body: "Distinct brand systems built to stay consistent across channels.",
-          href: "/contact",
+          href: "/services/brand-design",
         },
         {
           title: "Digital Product Design",
           body: "End-to-end product design from discovery through validation.",
-          href: "/contact",
+          href: "/services/digital-product-design",
         },
         {
           title: "Website Design",
           body: "Conversion-focused websites built around user needs and goals.",
-          href: "/contact",
+          href: "/services/website-design",
         },
         {
           title: "Mobile App UI UX Design",
           body: "Mobile experiences designed for clarity, speed, and daily use.",
-          href: "/contact",
+          href: "/services/mobile-app-ui-ux-design",
         },
         {
           title: "SaaS UI UX Design",
           body: "Scalable SaaS experiences that simplify complex product workflows.",
-          href: "/contact",
+          href: "/services/saas-ui-ux-design",
         },
         {
           title: "Creative Graphics Design",
           body: "Visual assets that keep campaigns clear, cohesive, and on-brand.",
-          href: "/contact",
+          href: "/services/creative-graphics-design",
         },
         {
           title: "Website Redesign",
           body: "Modernize dated websites with stronger UX, visuals, and flows.",
-          href: "/contact",
+          href: "/services/website-redesign",
         },
       ],
     },

@@ -4494,3 +4494,89 @@ with counts, correct on an empty inbox, never throws. Verified in dev
 (probe lead → All=1/New=1). Live production had 1 real submission at
 audit time ("Healthcheck" probe-style lead, left untouched for the
 client to triage).
+
+## Work log 95 — Dedicated service pages: the Design category, musemind-spine template (client request, 2026-12-13)
+
+Client ask: "musemind.com এর অনুকরণে আমি আমাদের From strategy to scale &
+everything in between. সেকশনটা সাজিয়েছিলা। কিন্তু প্রত্যেকটা সার্ভিসের ভেতরের
+পেইজ তৈরি করা হয়নাই। … প্রথমে Design সেকশনের সব গুলা সার্ভিস এর ভেতরের
+পেইজ বানাতে হবে" — inspired by musemind.com, never copied, with the
+site's own identity. This is the pre-detail-page placeholder pattern's
+payoff (log 68: rows pointed at /contact "until dedicated service pages
+exist"; the client's stated delivery order was Design first, then
+Development, then AI).
+
+**Reference study (structure only):** musemind.com's service pages were
+fetched and mapped live (ui-ux-design, brand-design, website-redesign,
+2026-12-13). Their shared spine: hero → trust bar → problem agitation →
+scope grid → process → proof/cases → benefits → FAQ → final CTA → form.
+The TRUST BAR (350+ brands, Clutch badges), invented stats and client
+logos were deliberately NOT carried over — §2.1.3 honest-data rule; the
+only proof cited anywhere is our own three published case studies.
+
+**What shipped:**
+
+- `src/components/site/services/detail-data.ts` — rich content for ALL
+  8 design services (ui-ux-design, brand-design, digital-product-design,
+  website-design, mobile-app-ui-ux-design, saas-ui-ux-design,
+  creative-graphics-design, website-redesign; slugs mirror musemind's
+  URL convention for the shared services). Each carries: metaTitle/
+  metaDescription, hero (eyebrow/headline/accent/intro/chips), 4
+  problems, 6 scope items, 4–5 process steps, proof caseSlugs, 5 FAQs,
+  CTA — all 100% Intactic voice, zero musemind copy.
+- `src/components/site/services/page-shell.tsx` — ONE server-rendered
+  template for every /services/[slug] route, in the industries
+  detail-page family language: dark navy hero (breadcrumb → orange-dash
+  eyebrow + the section's own house glyph → h1 700 with orange accent →
+  chips → orange CTA + secondary) with an instrument panel carrying the
+  HONEST fact strip (4 live products · 98% client return · 100%
+  in-house — the standing company facts); alternating rhythm
+  Problems(light #d9eaf3, typographic 01–04 cards) → Scope(dark,
+  deliverables-style cards with the orange hover bar) → Process(light,
+  numbered spine, light variant) → Proof(dark, real case-study cards
+  with logo band) → FAQ(light, CSS-only <details> accordion, plus→×
+  signature) → CTA(dark promo card) + related-services chips (the other
+  7 design services cross-linked). Header rides `<Header live />` (the
+  industries-page pill behavior).
+- `src/app/services/[slug]/page.tsx` — force-dynamic route; metadata via
+  applyMetaOverride + finalizeMetadata; BreadcrumbList JSON-LD; unknown
+  slug → 404.
+- `src/lib/content.ts` — `getService(slug)` reader wired (service:<slug>
+  ContentDoc row overrides code data; published=false hides; missing/
+  corrupt/unreachable → code fallback). The /admin editor for service
+  docs is future CRUD work — the reader is ready so that phase needs no
+  route change.
+- `src/components/site/home/services-data.ts` — the Design rows' hrefs
+  now point at their real pages (Development + AI rows keep /contact
+  until their detail pages ship, per the client's stated order).
+- `src/app/sitemap.ts` — the 8 service routes added at 0.8/monthly,
+  flowing through the /admin/seo noindex filter automatically.
+- Proof-card fix: the Ainangon wordmark is white — its logo band gets a
+  dark canvas (PROOF_BAND_BG map → `bg-[#0a1428]`), light logos keep the
+  white band. (First attempt stored the class in a module-level Record —
+  Tailwind generated the rule but the served page didn't pick it up
+  cleanly during verification; same lesson as log 68's gradient constants:
+  full class literals live inline. Also re-learned the §5 pitfall —
+  pkill "next start" alone leaves the `next-server (v1)` listener serving
+  the OLD build; kill by name too and curl a new-build marker.)
+
+**Typography** — ladder steps only (h1 700 on the official ramp, h2 600,
+eyebrow/body per §6); FONT_SYSTEM.md §6 note appended in the same commit.
+
+**Verified:** `tsc --noEmit` clean; eslint 0 errors on all new/changed
+files; `next build` green (route ƒ /services/[slug] registered); all 8
+pages → 200, unknown slug → 404; sitemap.xml lists all 8 /services/<slug>
+routes; home section HTML carries each href twice (row + mobile pill);
+agent-browser at 1280×800 and 390×844: hero, problems, scope, process,
+proof (dark Ainangon band confirmed rgb(10,20,40)), FAQ accordion
+(open/close works, 5 items), zero horizontal overflow, header pill free
+at top / born-and-ink when scrolled (device isolation respected — no
+cross-view leakage). Screenshots: /tmp/svc-*.png (session-scoped).
+
+**NOT done / next:** Development (8 services) and AI (6 services) detail
+pages — same template, data file extension only (client's stated order:
+Design → Development → AI); /admin CRUD editor for service:<slug> docs
+(reader already wired); header mega-menu could grow a Services children
+list pointing at the new routes (left untouched — nav architecture is
+the client's iteration territory).
+
