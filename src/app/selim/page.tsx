@@ -18,7 +18,7 @@ export async function generateMetadata(): Promise<Metadata> {
   title: { absolute: "Abu Md. Selim — Founder of Intactic" },
   alternates: { canonical: "/selim" },
   description:
-    "Abu Md. Selim is the founder of Intactic and the visionary lead behind the Intactic team — one accountable roof over strategy, design, engineering and AI, from first sketch to production and beyond.",
+    "Abu Md. Selim founded Intactic to give clients one accountable roof over strategy, design, engineering and AI — from first sketch to production and beyond.",
   openGraph: {
     type: "profile",
     url: "/selim",

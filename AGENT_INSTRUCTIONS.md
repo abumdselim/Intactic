@@ -5031,3 +5031,63 @@ an image-pipeline pass could halve it, noted as deferred).
 an earlier build) survived `fuser -k` and kept serving an old build —
 silent restarts are a footgun; always verify the serving PID/BUILD_ID
 after restart (ss -tlnp + curl probes).
+
+## Work log 103 — DevTools-grade polish + SEO 100% sweep + the /industries fix
+
+**Trigger (client, Bangla):** F12 চেপে দেখলেও সব প্রফেশনাল দেখাবে; সব পেজে
+SEO ১০০% নিশ্চিত; Industries সেকশন ডেস্কটপে প্রফেশনাল গোছানো — অডিট, ফিক্স, পুশ.
+
+**New tooling (committed):**
+- `scripts/devtools_audit.mjs` — the FULL console spectrum (error/warning/
+  log/info) on every route in prod Chromium + favicon.ico/manifest icons/
+  apple-touch-icon/robots/sitemap/webmanifest resolution + sourcemap-ref
+  scan of shipped chunks + mixed-content probe.
+- `scripts/seo_sweep.py` — regex/tag-string based (deterministic; bs4's
+  html.parser tree corrupted nondeterministically on Next's RSC flight
+  payload — the payload echoes head markup as escaped strings, so runs
+  flagged a DIFFERENT page each time; scrubbing scripts + regex extraction
+  fixed it). Checks per route: title/desc length + SITE-WIDE uniqueness,
+  canonical exact match, full OG/Twitter set, robots meta, exactly-one-h1,
+  heading-order, img alts, JSON-LD parse incl. @graph nodes, sitemap ↔
+  routes identity, og-image dimensions, and (added after the /industries
+  incident) HTTP status per sitemap URL — dead routes can't hide again.
+
+**Findings → fixes:**
+1. HIGH — `/industries` was advertised in sitemap.xml but the ROUTE NEVER
+   EXISTED (no page.tsx ever committed) → real HTTP 404 with a sitemap
+   URL (Google Search Console error class; nobody had ever audited it —
+   the turn-101 crawl list missed it too). FIX: built the index page in
+   the house language (dark hero + breadcrumb + live stats → the approved
+   "+" shelf-lattice, DB-driven via getIndustries() → honest CTA band →
+   Footer), metadata via finalizeMetadata (title WITHOUT the manual
+   "| Intactic" — finalize appends it; first render doubled the brand),
+   copy says EIGHT sectors (the real count; hero stat chips dynamic).
+   Footer SITEMAP column gained an Industries link (code safety-net
+   array; the admin JSON overrides only the COMPANY column).
+2. /selim meta description 198 → 155 chars (same message).
+3. /case-studies heading order h1→h3→h2 → card titles are h2 now
+   (list.tsx renders only for the index shell — verified single consumer).
+4. Icon surface verified: favicon.ico/apple-icon.png/icon-192/512 all 200;
+   manifest well-formed; probe list corrected to referenced URLs only.
+5. The homepage industries section + /industries detail pages re-checked
+   on desktop with scroll-through captures — shelf lattice, emblems,
+   ordinals, CTA all render correctly (full-page capture blanks are the
+   whileInView reveal artifact; slow-scroll probe shows every section at
+   opacity 1). The giant-logo frame in one capture = the site's page-load
+   intro overlay mid-fade (opacity 0.02) — capture artifact, not a bug.
+
+**Audit coverage note (important):** turn-101's route list (31) missed 16
+real pages — founder /selim, the /services index, and 14 service pages.
+All audits are now SITEMAP-DRIVEN (the live truth), not list-driven:
+47 routes covered end-to-end.
+
+**Final state (local prod build, all rerunnable):**
+- devtools: 0 console errors/warnings across 47 routes; network clean
+  (only standard Next prefetch aborts); no sourcemap noise; icons/manifest
+  200; no mixed content.
+- SEO sweep: 0 problems ×3 consecutive runs (47 routes).
+- Browser audit: HIGH 1 = the facebook bot-wall false positive (verified
+  302→login with browser UA; admin-managed URL — client to confirm the
+  page exists), MEDIUM 1 = shamlai.app bot wall (200 with browser UA).
+  Everything else clean: no hydration errors, no overflow, no duplicate
+  ids, no unnamed controls, all routes <1.1s local.

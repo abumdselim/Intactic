@@ -1,0 +1,581 @@
+[
+  {
+    "route": "/",
+    "title": "Intactic | Intelligence for the Next Move",
+    "desc": "Design-led software development company in Dhaka, Bangladesh \u2014 custom software, SaaS platforms, mobile apps and AI products for clients in Bangladesh and worldwide.",
+    "robots": "index, follow",
+    "ld_types": [
+      "None",
+      "Organization",
+      "SoftwareApplication",
+      "WebSite"
+    ]
+  },
+  {
+    "route": "/about",
+    "title": "About Us \u2014 Software Company in Bangladesh | Intactic",
+    "desc": "Meet Intactic \u2014 a design-led software development company from Dhaka, Bangladesh and Singapore. Strategy, design, engineering and AI under one roof.",
+    "robots": "index, follow",
+    "ld_types": [
+      "None",
+      "Organization",
+      "WebSite"
+    ]
+  },
+  {
+    "route": "/contact",
+    "title": "Contact \u2014 Start a project | Intactic",
+    "desc": "Talk to Intactic about design, engineering and scaling your product. One team across time zones \u2014 reachable 10:00 AM to 12:00 AM GMT+6, every day.",
+    "robots": "index, follow",
+    "ld_types": [
+      "None",
+      "Organization",
+      "WebSite"
+    ]
+  },
+  {
+    "route": "/selim",
+    "title": "Abu Md. Selim \u2014 Founder of Intactic",
+    "desc": "Abu Md. Selim founded Intactic to give clients one accountable roof over strategy, design, engineering and AI \u2014 from first sketch to production and beyond.",
+    "robots": "index, follow",
+    "ld_types": [
+      "None",
+      "Organization",
+      "Person",
+      "WebSite"
+    ]
+  },
+  {
+    "route": "/products",
+    "title": "Products \u2014 SaaS Platforms Built &amp; Run In-House | Intactic",
+    "desc": "Intactic builds and operates its own products \u2014 AI-native platforms designed, engineered and scaled end-to-end.",
+    "robots": "index, follow",
+    "ld_types": [
+      "None",
+      "Organization",
+      "WebSite"
+    ]
+  },
+  {
+    "route": "/case-studies",
+    "title": "Case Studies \u2014 The evidence, in production | Intactic",
+    "desc": "How Intactic designs, builds and operates real platforms \u2014 one case study at a time: multivendor e-commerce, edge infrastructure, offline-first AI.",
+    "robots": "index, follow",
+    "ld_types": [
+      "None",
+      "Organization",
+      "WebSite"
+    ]
+  },
+  {
+    "route": "/case-studies/chattametro",
+    "title": "Chatta Metro \u2014 multivendor e-commerce, case study | Intactic",
+    "desc": "How Intactic built Chatta Metro: multivendor e-commerce for Chattogram \u2014 0% commission vendor onboarding, Cloudflare Workers edge delivery, Neon Postgres.",
+    "robots": "index, follow",
+    "ld_types": [
+      "BreadcrumbList",
+      "None",
+      "Organization",
+      "WebSite"
+    ]
+  },
+  {
+    "route": "/case-studies/shamlai",
+    "title": "Shamlai \u2014 offline-first Bengali POS, case study | Intactic",
+    "desc": "How Intactic built Shamlai: an offline-first Bengali POS and \u09ac\u09be\u0995\u09bf\u09b0-\u0996\u09be\u09a4\u09be SaaS for Bangladesh&#x27;s small shops \u2014 atomic transactions, shop-data-grounded AI.",
+    "robots": "index, follow",
+    "ld_types": [
+      "BreadcrumbList",
+      "None",
+      "Organization",
+      "WebSite"
+    ]
+  },
+  {
+    "route": "/case-studies/ainangon",
+    "title": "Ainangon \u2014 AI chamber management, case study | Intactic",
+    "desc": "How Intactic built Ainangon: Bangladesh&#x27;s first AI-driven chamber management system and Legal AI \u2014 a 1,687-law corpus in Bangla and English, offline-first.",
+    "robots": "index, follow",
+    "ld_types": [
+      "BreadcrumbList",
+      "None",
+      "Organization",
+      "WebSite"
+    ]
+  },
+  {
+    "route": "/products/ainangon",
+    "title": "Ainangon \u2014 AI chamber management &amp; Legal AI | Intactic",
+    "desc": "Ainangon: Bangladesh&#x27;s first AI chamber management and Legal AI by Intactic \u2014 cause lists, judgment synthesis, statute-true calculators. Live at ainangon.com.",
+    "robots": "index, follow",
+    "ld_types": [
+      "BreadcrumbList",
+      "None",
+      "Organization",
+      "SoftwareApplication",
+      "WebSite"
+    ]
+  },
+  {
+    "route": "/products/shamlai",
+    "title": "Shamlai \u2014 AI-powered shop management | Intactic",
+    "desc": "Shamlai: AI-native shop management for Bangladeshi retail \u2014 Bengali-first POS, baki khata credit ledger, inventory ERP, offline-first. Live at shamlai.app.",
+    "robots": "index, follow",
+    "ld_types": [
+      "BreadcrumbList",
+      "None",
+      "Organization",
+      "WebSite"
+    ]
+  },
+  {
+    "route": "/products/pdfingpro",
+    "title": "Pdfing Pro \u2014 privacy-focused PDF tools | Intactic",
+    "desc": "109 free privacy-focused PDF tools by Intactic \u2014 merge, split, convert, compress, OCR and sign in your browser; your files never leave your device.",
+    "robots": "index, follow",
+    "ld_types": [
+      "BreadcrumbList",
+      "None",
+      "Organization",
+      "WebSite"
+    ]
+  },
+  {
+    "route": "/products/pharmasys",
+    "title": "Pharmasys \u2014 AI-driven pharmacy management | Intactic",
+    "desc": "Pharmasys: AI-driven, offline-first pharmacy management by Intactic \u2014 25,929-medicine Bangladeshi database, DGDA regulatory shield, unit-fraction billing.",
+    "robots": "index, follow",
+    "ld_types": [
+      "BreadcrumbList",
+      "None",
+      "Organization",
+      "WebSite"
+    ]
+  },
+  {
+    "route": "/services",
+    "title": "Services \u2014 Design, Development &amp; AI | Intactic",
+    "desc": "Intactic&#x27;s full service shelf: 8 design, 8 development and 6 AI services \u2014 every one with a dedicated page, delivered by one in-house team.",
+    "robots": "index, follow",
+    "ld_types": [
+      "None",
+      "Organization",
+      "WebSite"
+    ]
+  },
+  {
+    "route": "/services/ui-ux-design",
+    "title": "UI/UX Design Services | Intactic",
+    "desc": "Discovery-led UI/UX design: flows, wireframes, high-fidelity UI and a token-based design system \u2014 every state designed, every handoff developer-ready.",
+    "robots": "index, follow",
+    "ld_types": [
+      "BreadcrumbList",
+      "FAQPage",
+      "None",
+      "Organization",
+      "WebSite"
+    ]
+  },
+  {
+    "route": "/services/brand-design",
+    "title": "Brand Design Services | Intactic",
+    "desc": "Strategy-first brand design: positioning, identity systems, tokens and guidelines \u2014 a brand built to stay consistent across product, site and campaign.",
+    "robots": "index, follow",
+    "ld_types": [
+      "BreadcrumbList",
+      "FAQPage",
+      "None",
+      "Organization",
+      "WebSite"
+    ]
+  },
+  {
+    "route": "/services/digital-product-design",
+    "title": "Digital Product Design Services | Intactic",
+    "desc": "End-to-end product design: discovery, architecture, interface systems, validation and engineering partnership \u2014 from zero-to-one to rescuing live products.",
+    "robots": "index, follow",
+    "ld_types": [
+      "BreadcrumbList",
+      "FAQPage",
+      "None",
+      "Organization",
+      "WebSite"
+    ]
+  },
+  {
+    "route": "/services/website-design",
+    "title": "Website Design Services | Intactic",
+    "desc": "Conversion-focused website design: positioning, mobile-first UX, corporate visual language and SEO-aware foundations \u2014 built to sell, not decorate.",
+    "robots": "index, follow",
+    "ld_types": [
+      "BreadcrumbList",
+      "FAQPage",
+      "None",
+      "Organization",
+      "WebSite"
+    ]
+  },
+  {
+    "route": "/services/mobile-app-ui-ux-design",
+    "title": "Mobile App UI/UX Design Services | Intactic",
+    "desc": "Mobile app UI/UX designed thumb-first: native patterns, offline-aware states, motion and accessibility built in \u2014 a handoff developers can ship.",
+    "robots": "index, follow",
+    "ld_types": [
+      "BreadcrumbList",
+      "FAQPage",
+      "None",
+      "Organization",
+      "WebSite"
+    ]
+  },
+  {
+    "route": "/services/saas-ui-ux-design",
+    "title": "SaaS UI/UX Design Services | Intactic",
+    "desc": "SaaS UI/UX that survives real usage: workflow-first design, data-dense screens, role-aware states and a token-based system your product team can extend.",
+    "robots": "index, follow",
+    "ld_types": [
+      "BreadcrumbList",
+      "FAQPage",
+      "None",
+      "Organization",
+      "WebSite"
+    ]
+  },
+  {
+    "route": "/services/creative-graphics-design",
+    "title": "Creative Graphics Design Services | Intactic",
+    "desc": "Campaign and collateral graphics built from your brand system: social templates, decks, print and iconography \u2014 cohesive, reusable and on-brand everywhere.",
+    "robots": "index, follow",
+    "ld_types": [
+      "BreadcrumbList",
+      "FAQPage",
+      "None",
+      "Organization",
+      "WebSite"
+    ]
+  },
+  {
+    "route": "/services/website-redesign",
+    "title": "Website Redesign Services | Intactic",
+    "desc": "Audit-led website redesign: keep what the site earned, rebuild what it costs \u2014 UX re-architecture, modernized UI and an SEO-safe migration plan.",
+    "robots": "index, follow",
+    "ld_types": [
+      "BreadcrumbList",
+      "FAQPage",
+      "None",
+      "Organization",
+      "WebSite"
+    ]
+  },
+  {
+    "route": "/services/mobile-app-development",
+    "title": "Mobile App Development Services | Intactic",
+    "desc": "Mobile apps engineered for the field: offline-first data, tuned APIs, performance budgets and release pipelines \u2014 run by us in production.",
+    "robots": "index, follow",
+    "ld_types": [
+      "BreadcrumbList",
+      "FAQPage",
+      "None",
+      "Organization",
+      "WebSite"
+    ]
+  },
+  {
+    "route": "/services/web-development",
+    "title": "Web Development Services | Intactic",
+    "desc": "Fast, scalable web engineering: modern frameworks, edge delivery, real admin tooling, performance budgets and 24/7 operations \u2014 built and run by one team.",
+    "robots": "index, follow",
+    "ld_types": [
+      "BreadcrumbList",
+      "FAQPage",
+      "None",
+      "Organization",
+      "WebSite"
+    ]
+  },
+  {
+    "route": "/services/ios-app-development",
+    "title": "iOS App Development Services | Intactic",
+    "desc": "iOS engineering to Apple&#x27;s standard: HIG-aligned Swift builds, performance and battery discipline \u2014 with an honest native-vs-PWA call.",
+    "robots": "index, follow",
+    "ld_types": [
+      "BreadcrumbList",
+      "FAQPage",
+      "None",
+      "Organization",
+      "WebSite"
+    ]
+  },
+  {
+    "route": "/services/flutter-app-development",
+    "title": "Flutter App Development Services | Intactic",
+    "desc": "Flutter apps with native feel on both platforms: one design system, disciplined state architecture, offline sync and profiling on real devices.",
+    "robots": "index, follow",
+    "ld_types": [
+      "BreadcrumbList",
+      "FAQPage",
+      "None",
+      "Organization",
+      "WebSite"
+    ]
+  },
+  {
+    "route": "/services/software-development",
+    "title": "Custom Software Development Services | Intactic",
+    "desc": "Custom software engineered around your workflow: typed data models, role-based systems, integrations and 24/7 operations \u2014 the discipline our own SaaS runs on.",
+    "robots": "index, follow",
+    "ld_types": [
+      "BreadcrumbList",
+      "FAQPage",
+      "None",
+      "Organization",
+      "WebSite"
+    ]
+  },
+  {
+    "route": "/services/webflow-development",
+    "title": "Webflow Development Services | Intactic",
+    "desc": "Webflow builds that stay easy to run: clean CMS architecture, component-built pages, interactions done right and a handover your team can actually edit.",
+    "robots": "index, follow",
+    "ld_types": [
+      "BreadcrumbList",
+      "FAQPage",
+      "None",
+      "Organization",
+      "WebSite"
+    ]
+  },
+  {
+    "route": "/services/shopify-development",
+    "title": "Shopify Development Services | Intactic",
+    "desc": "Shopify stores engineered for conversion: clean theme architecture, friction-free checkout, custom integrations and honest, measurable performance work.",
+    "robots": "index, follow",
+    "ld_types": [
+      "BreadcrumbList",
+      "FAQPage",
+      "None",
+      "Organization",
+      "WebSite"
+    ]
+  },
+  {
+    "route": "/services/ecommerce-development",
+    "title": "Ecommerce Development Services | Intactic",
+    "desc": "Scalable ecommerce engineering beyond the template: catalog and vendor systems, checkout flows, inventory truth and performance under real traffic.",
+    "robots": "index, follow",
+    "ld_types": [
+      "BreadcrumbList",
+      "FAQPage",
+      "None",
+      "Organization",
+      "WebSite"
+    ]
+  },
+  {
+    "route": "/services/artificial-intelligence",
+    "title": "Artificial Intelligence Services | Intactic",
+    "desc": "Practical AI built around real use cases: guardrails, evaluation and production operations \u2014 by the team that runs its own Legal AI platform.",
+    "robots": "index, follow",
+    "ld_types": [
+      "BreadcrumbList",
+      "FAQPage",
+      "None",
+      "Organization",
+      "WebSite"
+    ]
+  },
+  {
+    "route": "/services/ai-product-development",
+    "title": "AI Product Development Services | Intactic",
+    "desc": "AI products from idea to launch: model-agnostic architecture, evaluation harnesses, trust-first UX and production operations \u2014 proven on our own platform.",
+    "robots": "index, follow",
+    "ld_types": [
+      "BreadcrumbList",
+      "FAQPage",
+      "None",
+      "Organization",
+      "WebSite"
+    ]
+  },
+  {
+    "route": "/services/ai-strategy-consulting",
+    "title": "AI Strategy Consulting Services | Intactic",
+    "desc": "AI strategy from a team that ships: opportunity mapping, feasibility and data-readiness assessment, build-vs-buy calls and a roadmap in plain language.",
+    "robots": "index, follow",
+    "ld_types": [
+      "BreadcrumbList",
+      "FAQPage",
+      "None",
+      "Organization",
+      "WebSite"
+    ]
+  },
+  {
+    "route": "/services/ai-workflow-automation",
+    "title": "AI Workflow Automation Services | Intactic",
+    "desc": "Work that runs itself, end to end: deterministic automation where it suffices, AI where judgment matters, human checkpoints and monitoring.",
+    "robots": "index, follow",
+    "ld_types": [
+      "BreadcrumbList",
+      "FAQPage",
+      "None",
+      "Organization",
+      "WebSite"
+    ]
+  },
+  {
+    "route": "/services/ai-integration",
+    "title": "AI Integration Services | Intactic",
+    "desc": "AI embedded into the systems you already run: integration architecture, guardrails, latency and cost engineering, and feedback loops \u2014 without a rewrite.",
+    "robots": "index, follow",
+    "ld_types": [
+      "BreadcrumbList",
+      "FAQPage",
+      "None",
+      "Organization",
+      "WebSite"
+    ]
+  },
+  {
+    "route": "/services/enterprise-ai",
+    "title": "Enterprise AI Services | Intactic",
+    "desc": "AI that scales across an operation: use-case portfolio, data foundations, governance, reliability and audit \u2014 plus the training that makes it stick.",
+    "robots": "index, follow",
+    "ld_types": [
+      "BreadcrumbList",
+      "FAQPage",
+      "None",
+      "Organization",
+      "WebSite"
+    ]
+  },
+  {
+    "route": "/industries/edtech",
+    "title": "EdTech software &amp; product design | Intactic",
+    "desc": "Intactic builds EdTech products \u2014 learning platforms, course delivery, assessments and institutional tools \u2014 that keep students engaged and administration light.",
+    "robots": "index, follow",
+    "ld_types": [
+      "BreadcrumbList",
+      "None",
+      "Organization",
+      "WebSite"
+    ]
+  },
+  {
+    "route": "/industries/ecommerce",
+    "title": "E-commerce software &amp; product design | Intactic",
+    "desc": "Intactic builds e-commerce products \u2014 storefronts, checkouts, inventory and omnichannel tools \u2014 engineered for conversion, speed and scale.",
+    "robots": "index, follow",
+    "ld_types": [
+      "BreadcrumbList",
+      "None",
+      "Organization",
+      "WebSite"
+    ]
+  },
+  {
+    "route": "/industries/legaltech",
+    "title": "Legal tech software &amp; product design | Intactic",
+    "desc": "Intactic builds legal technology \u2014 matter management, contract automation, document intelligence and client portals \u2014 engineered for accuracy and confidentiality.",
+    "robots": "index, follow",
+    "ld_types": [
+      "BreadcrumbList",
+      "None",
+      "Organization",
+      "WebSite"
+    ]
+  },
+  {
+    "route": "/industries/pharma",
+    "title": "Pharma software &amp; product design | Intactic",
+    "desc": "Intactic builds pharma software \u2014 research data systems, trial support, batch traceability and compliance-ready operations with data integrity engineered in.",
+    "robots": "index, follow",
+    "ld_types": [
+      "BreadcrumbList",
+      "None",
+      "Organization",
+      "WebSite"
+    ]
+  },
+  {
+    "route": "/industries/telecom",
+    "title": "Telecom software &amp; product design | Intactic",
+    "desc": "Intactic builds telecom products \u2014 self-service portals, plan configurators, account management and support tools \u2014 that cut call-center volume and customer churn.",
+    "robots": "index, follow",
+    "ld_types": [
+      "BreadcrumbList",
+      "None",
+      "Organization",
+      "WebSite"
+    ]
+  },
+  {
+    "route": "/industries/retail",
+    "title": "Retail software &amp; product design | Intactic",
+    "desc": "Intactic builds retail technology \u2014 POS experiences, omnichannel inventory, store operations and staff tools \u2014 that make every location run like the flagship.",
+    "robots": "index, follow",
+    "ld_types": [
+      "BreadcrumbList",
+      "None",
+      "Organization",
+      "WebSite"
+    ]
+  },
+  {
+    "route": "/industries/software-ites",
+    "title": "Software &amp; ITES engineering | Intactic",
+    "desc": "Intactic partners with software companies and ITES providers \u2014 product engineering, platform modernization and API systems under one senior team.",
+    "robots": "index, follow",
+    "ld_types": [
+      "BreadcrumbList",
+      "None",
+      "Organization",
+      "WebSite"
+    ]
+  },
+  {
+    "route": "/industries/startups",
+    "title": "Startup software &amp; product design | Intactic",
+    "desc": "Intactic builds with founders \u2014 MVPs, investor-ready prototypes and production platforms \u2014 with one senior team from first sketch to launch and beyond.",
+    "robots": "index, follow",
+    "ld_types": [
+      "BreadcrumbList",
+      "None",
+      "Organization",
+      "WebSite"
+    ]
+  },
+  {
+    "route": "/privacy",
+    "title": "Privacy Policy | Intactic",
+    "desc": "How Intactic handles the data you share through this website: the contact form, the cookie preference, and the principles we hold ourselves to.",
+    "robots": "index, follow",
+    "ld_types": [
+      "None",
+      "Organization",
+      "WebSite"
+    ]
+  },
+  {
+    "route": "/terms",
+    "title": "Terms &amp; Conditions | Intactic",
+    "desc": "The terms that govern the use of intactic.net and the basis on which Intactic Group takes on client work.",
+    "robots": "index, follow",
+    "ld_types": [
+      "None",
+      "Organization",
+      "WebSite"
+    ]
+  },
+  {
+    "route": "/cookies",
+    "title": "Cookies Policy | Intactic",
+    "desc": "Everything intactic.net stores in your browser: one local-storage preference, no trackers \u2014 the full list, in plain language.",
+    "robots": "index, follow",
+    "ld_types": [
+      "None",
+      "Organization",
+      "WebSite"
+    ]
+  }
+]

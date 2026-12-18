@@ -24,6 +24,9 @@ const SITEMAP = [
   // Real route (client request, 2026-12-08) — the case-study index is a
   // page at /case-studies, same rule as Products above.
   { label: "Case Studies", href: "/case-studies" },
+  // Real route (work log 103) — the industries index exists now; the shelf
+  // on the homepage links the ten sector pages, this links the front door.
+  { label: "Industries", href: "/industries" },
   { label: "Insights", href: "#blog" },
 ];
 

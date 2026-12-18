@@ -133,9 +133,11 @@ export function CaseStudyList({ cases }: { cases: CaseStudyCard[] }) {
                 <span aria-hidden="true">·</span>
                 <span className="font-medium text-navy/70">{c.industry}</span>
               </div>
-              <h3 className="font-heading mt-2 text-xl font-semibold leading-snug text-ink transition-colors group-hover:text-navy md:text-2xl">
+              {/* h2: the index page's only section level under the h1 title —
+                  heading order audit (work log 103) flagged an h1→h3 skip */}
+              <h2 className="font-heading mt-2 text-xl font-semibold leading-snug text-ink transition-colors group-hover:text-navy md:text-2xl">
                 {c.title}
-              </h3>
+              </h2>
               <p className="mt-2 max-w-[720px] text-[14.5px] leading-relaxed text-ink/60">
                 {c.description}
               </p>

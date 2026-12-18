@@ -19,9 +19,11 @@ const BASE = process.env.BASE_URL || "http://localhost:3000";
 const SHOTS = "/tmp/shots";
 mkdirSync(SHOTS, { recursive: true });
 
-const { pages } = JSON.parse(
-  (await import("node:fs")).readFileSync("docs/design/sections/seo-audit-2026-12-18.json", "utf8"));
-const routes = pages.map((p) => p.route);
+/* routes = the live sitemap (work log 103): the audit list missed 16 real
+   pages (founder /selim, /services index, 14 service pages) */
+const sm = await (await fetch(BASE + "/sitemap.xml")).text();
+const routes = [...new Set([...sm.matchAll(/<loc>([^<]+)<\/loc>/g)]
+  .map((m) => m[1].replace("https://intactic.net", "") || "/"))];
 const SHOT_ROUTES = new Set(["/", "/about", "/products", "/products/ainangon",
   "/case-studies", "/case-studies/chattametro", "/industries/legaltech", "/contact"]);
 

@@ -1,5 +1,21 @@
 # Changelog
 
+## 2026-12-18 — DevTools-grade polish + SEO 100% sweep (work log 103)
+
+### Fixed
+- /industries: sitemap advertised a route that never existed (real 404) →
+  professional index page built (hero + DB-driven sector shelf + CTA),
+  title/copy correct (8 sectors, single brand suffix), footer link added.
+- /selim meta description 198 → 155 chars.
+- /case-studies heading order (h1→h3 skip) → card titles now h2.
+
+### Added
+- scripts/devtools_audit.mjs — full console spectrum + icon/manifest/
+  sourcemap/mixed-content surfaces per route.
+- scripts/seo_sweep.py — deterministic per-route SEO check (47 sitemap
+  routes): metadata, uniqueness, canonical, OG/Twitter, JSON-LD, headings,
+  alts, sitemap↔route identity, HTTP status (dead-route guard).
+
 ## 2026-12-18 — Corporate-grade browser/security/HTML audit (work log 102)
 
 ### Fixed

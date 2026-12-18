@@ -13,92 +13,32 @@
     {
       "route": "/case-studies",
       "sev": "med",
-      "m": "3 aborted RSC prefetch(es) (standard Next behavior — informational)"
-    },
-    {
-      "route": "/services/ui-ux-design",
-      "sev": "med",
-      "m": "3 aborted RSC prefetch(es) (standard Next behavior — informational)"
-    },
-    {
-      "route": "/services/brand-design",
-      "sev": "med",
-      "m": "3 aborted RSC prefetch(es) (standard Next behavior — informational)"
-    },
-    {
-      "route": "/services/digital-product-design",
-      "sev": "med",
       "m": "4 aborted RSC prefetch(es) (standard Next behavior — informational)"
     },
     {
-      "route": "/services/website-design",
-      "sev": "med",
-      "m": "4 aborted RSC prefetch(es) (standard Next behavior — informational)"
-    },
-    {
-      "route": "/services/mobile-app-ui-ux-design",
-      "sev": "med",
-      "m": "3 aborted RSC prefetch(es) (standard Next behavior — informational)"
-    },
-    {
-      "route": "/services/saas-ui-ux-design",
-      "sev": "med",
-      "m": "3 aborted RSC prefetch(es) (standard Next behavior — informational)"
-    },
-    {
-      "route": "/services/creative-graphics-design",
-      "sev": "med",
-      "m": "4 aborted RSC prefetch(es) (standard Next behavior — informational)"
-    },
-    {
-      "route": "/services/website-redesign",
-      "sev": "med",
-      "m": "4 aborted RSC prefetch(es) (standard Next behavior — informational)"
-    },
-    {
-      "route": "/industries/edtech",
+      "route": "/case-studies",
       "sev": "med",
       "m": "2 aborted RSC prefetch(es) (standard Next behavior — informational)"
     },
     {
-      "route": "/industries/ecommerce",
+      "route": "/case-studies/chattametro",
+      "sev": "med",
+      "m": "3 aborted RSC prefetch(es) (standard Next behavior — informational)"
+    },
+    {
+      "route": "/case-studies/chattametro",
       "sev": "med",
       "m": "4 aborted RSC prefetch(es) (standard Next behavior — informational)"
     },
     {
-      "route": "/industries/legaltech",
-      "sev": "med",
-      "m": "2 aborted RSC prefetch(es) (standard Next behavior — informational)"
-    },
-    {
-      "route": "/industries/legaltech",
+      "route": "/case-studies/shamlai",
       "sev": "med",
       "m": "4 aborted RSC prefetch(es) (standard Next behavior — informational)"
     },
     {
-      "route": "/industries/pharma",
+      "route": "/case-studies/ainangon",
       "sev": "med",
-      "m": "3 aborted RSC prefetch(es) (standard Next behavior — informational)"
-    },
-    {
-      "route": "/industries/telecom",
-      "sev": "med",
-      "m": "3 aborted RSC prefetch(es) (standard Next behavior — informational)"
-    },
-    {
-      "route": "/industries/retail",
-      "sev": "med",
-      "m": "3 aborted RSC prefetch(es) (standard Next behavior — informational)"
-    },
-    {
-      "route": "/industries/software-ites",
-      "sev": "med",
-      "m": "4 aborted RSC prefetch(es) (standard Next behavior — informational)"
-    },
-    {
-      "route": "/industries/startups",
-      "sev": "med",
-      "m": "3 aborted RSC prefetch(es) (standard Next behavior — informational)"
+      "m": "6 aborted RSC prefetch(es) (standard Next behavior — informational)"
     },
     {
       "route": "/products/ainangon",
@@ -118,32 +58,167 @@
     {
       "route": "/products/pdfingpro",
       "sev": "med",
-      "m": "6 aborted RSC prefetch(es) (standard Next behavior — informational)"
+      "m": "3 aborted RSC prefetch(es) (standard Next behavior — informational)"
     },
     {
       "route": "/products/pharmasys",
       "sev": "med",
-      "m": "6 aborted RSC prefetch(es) (standard Next behavior — informational)"
+      "m": "5 aborted RSC prefetch(es) (standard Next behavior — informational)"
     },
     {
-      "route": "/case-studies/chattametro",
+      "route": "/services",
+      "sev": "med",
+      "m": "12 aborted RSC prefetch(es) (standard Next behavior — informational)"
+    },
+    {
+      "route": "/services/ui-ux-design",
+      "sev": "med",
+      "m": "2 aborted RSC prefetch(es) (standard Next behavior — informational)"
+    },
+    {
+      "route": "/services/brand-design",
+      "sev": "med",
+      "m": "2 aborted RSC prefetch(es) (standard Next behavior — informational)"
+    },
+    {
+      "route": "/services/digital-product-design",
+      "sev": "med",
+      "m": "3 aborted RSC prefetch(es) (standard Next behavior — informational)"
+    },
+    {
+      "route": "/services/website-design",
+      "sev": "med",
+      "m": "2 aborted RSC prefetch(es) (standard Next behavior — informational)"
+    },
+    {
+      "route": "/services/mobile-app-ui-ux-design",
       "sev": "med",
       "m": "4 aborted RSC prefetch(es) (standard Next behavior — informational)"
     },
     {
-      "route": "/case-studies/chattametro",
+      "route": "/services/creative-graphics-design",
       "sev": "med",
-      "m": "5 aborted RSC prefetch(es) (standard Next behavior — informational)"
+      "m": "2 aborted RSC prefetch(es) (standard Next behavior — informational)"
     },
     {
-      "route": "/case-studies/shamlai",
+      "route": "/services/website-redesign",
       "sev": "med",
-      "m": "6 aborted RSC prefetch(es) (standard Next behavior — informational)"
+      "m": "4 aborted RSC prefetch(es) (standard Next behavior — informational)"
     },
     {
-      "route": "/case-studies/ainangon",
+      "route": "/services/mobile-app-development",
       "sev": "med",
-      "m": "6 aborted RSC prefetch(es) (standard Next behavior — informational)"
+      "m": "2 aborted RSC prefetch(es) (standard Next behavior — informational)"
+    },
+    {
+      "route": "/services/web-development",
+      "sev": "med",
+      "m": "2 aborted RSC prefetch(es) (standard Next behavior — informational)"
+    },
+    {
+      "route": "/services/ios-app-development",
+      "sev": "med",
+      "m": "4 aborted RSC prefetch(es) (standard Next behavior — informational)"
+    },
+    {
+      "route": "/services/flutter-app-development",
+      "sev": "med",
+      "m": "2 aborted RSC prefetch(es) (standard Next behavior — informational)"
+    },
+    {
+      "route": "/services/software-development",
+      "sev": "med",
+      "m": "2 aborted RSC prefetch(es) (standard Next behavior — informational)"
+    },
+    {
+      "route": "/services/webflow-development",
+      "sev": "med",
+      "m": "4 aborted RSC prefetch(es) (standard Next behavior — informational)"
+    },
+    {
+      "route": "/services/shopify-development",
+      "sev": "med",
+      "m": "1 aborted RSC prefetch(es) (standard Next behavior — informational)"
+    },
+    {
+      "route": "/services/ecommerce-development",
+      "sev": "med",
+      "m": "2 aborted RSC prefetch(es) (standard Next behavior — informational)"
+    },
+    {
+      "route": "/services/artificial-intelligence",
+      "sev": "med",
+      "m": "2 aborted RSC prefetch(es) (standard Next behavior — informational)"
+    },
+    {
+      "route": "/services/ai-product-development",
+      "sev": "med",
+      "m": "2 aborted RSC prefetch(es) (standard Next behavior — informational)"
+    },
+    {
+      "route": "/services/ai-strategy-consulting",
+      "sev": "med",
+      "m": "2 aborted RSC prefetch(es) (standard Next behavior — informational)"
+    },
+    {
+      "route": "/services/ai-workflow-automation",
+      "sev": "med",
+      "m": "4 aborted RSC prefetch(es) (standard Next behavior — informational)"
+    },
+    {
+      "route": "/services/ai-integration",
+      "sev": "med",
+      "m": "4 aborted RSC prefetch(es) (standard Next behavior — informational)"
+    },
+    {
+      "route": "/services/enterprise-ai",
+      "sev": "med",
+      "m": "2 aborted RSC prefetch(es) (standard Next behavior — informational)"
+    },
+    {
+      "route": "/industries/edtech",
+      "sev": "med",
+      "m": "3 aborted RSC prefetch(es) (standard Next behavior — informational)"
+    },
+    {
+      "route": "/industries/ecommerce",
+      "sev": "med",
+      "m": "4 aborted RSC prefetch(es) (standard Next behavior — informational)"
+    },
+    {
+      "route": "/industries/legaltech",
+      "sev": "med",
+      "m": "3 aborted RSC prefetch(es) (standard Next behavior — informational)"
+    },
+    {
+      "route": "/industries/legaltech",
+      "sev": "med",
+      "m": "4 aborted RSC prefetch(es) (standard Next behavior — informational)"
+    },
+    {
+      "route": "/industries/pharma",
+      "sev": "med",
+      "m": "4 aborted RSC prefetch(es) (standard Next behavior — informational)"
+    },
+    {
+      "route": "/industries/telecom",
+      "sev": "med",
+      "m": "4 aborted RSC prefetch(es) (standard Next behavior — informational)"
+    },
+    {
+      "route": "/industries/retail",
+      "sev": "med",
+      "m": "2 aborted RSC prefetch(es) (standard Next behavior — informational)"
+    },
+    {
+      "route": "/industries/software-ites",
+      "sev": "med",
+      "m": "2 aborted RSC prefetch(es) (standard Next behavior — informational)"
+    },
+    {
+      "route": "/industries/startups",
+      "sev": "med",
+      "m": "2 aborted RSC prefetch(es) (standard Next behavior — informational)"
     },
     {
       "route": "https://www.facebook.com/getintactic",
@@ -170,6 +245,18 @@
       "wall": false
     },
     {
+      "url": "https://chattametro.com",
+      "status": 200,
+      "ok": true,
+      "wall": false
+    },
+    {
+      "url": "https://shamlai.app",
+      "status": 403,
+      "ok": false,
+      "wall": true
+    },
+    {
       "url": "https://ainangon.com",
       "status": 200,
       "ok": true,
@@ -182,19 +269,7 @@
       "wall": false
     },
     {
-      "url": "https://shamlai.app",
-      "status": 403,
-      "ok": false,
-      "wall": true
-    },
-    {
       "url": "https://pharmasys.app",
-      "status": 200,
-      "ok": true,
-      "wall": false
-    },
-    {
-      "url": "https://chattametro.com",
       "status": 200,
       "ok": true,
       "wall": false
@@ -203,189 +278,285 @@
   "perf": [
     {
       "route": "/",
-      "ms": 1105,
+      "ms": 1221,
       "count": 21,
       "kb": 467
     },
     {
+      "route": "/about",
+      "ms": 673,
+      "count": 18,
+      "kb": 366
+    },
+    {
+      "route": "/contact",
+      "ms": 751,
+      "count": 19,
+      "kb": 373
+    },
+    {
+      "route": "/selim",
+      "ms": 679,
+      "count": 19,
+      "kb": 394
+    },
+    {
       "route": "/products",
-      "ms": 963,
+      "ms": 998,
       "count": 24,
       "kb": 373
     },
     {
       "route": "/case-studies",
-      "ms": 1000,
+      "ms": 1038,
       "count": 25,
       "kb": 730
     },
     {
-      "route": "/contact",
-      "ms": 752,
-      "count": 19,
-      "kb": 373
-    },
-    {
-      "route": "/services/ui-ux-design",
-      "ms": 997,
-      "count": 25,
-      "kb": 728
-    },
-    {
-      "route": "/services/brand-design",
-      "ms": 955,
-      "count": 25,
-      "kb": 728
-    },
-    {
-      "route": "/services/digital-product-design",
-      "ms": 970,
-      "count": 22,
-      "kb": 370
-    },
-    {
-      "route": "/services/website-design",
-      "ms": 907,
-      "count": 24,
-      "kb": 676
-    },
-    {
-      "route": "/services/mobile-app-ui-ux-design",
-      "ms": 984,
-      "count": 25,
-      "kb": 728
-    },
-    {
-      "route": "/services/saas-ui-ux-design",
-      "ms": 890,
-      "count": 24,
-      "kb": 440
-    },
-    {
-      "route": "/services/creative-graphics-design",
-      "ms": 889,
-      "count": 24,
-      "kb": 712
-    },
-    {
-      "route": "/services/website-redesign",
-      "ms": 902,
-      "count": 24,
-      "kb": 676
-    },
-    {
-      "route": "/industries/edtech",
-      "ms": 989,
-      "count": 23,
-      "kb": 402
-    },
-    {
-      "route": "/industries/ecommerce",
-      "ms": 976,
-      "count": 23,
-      "kb": 396
-    },
-    {
-      "route": "/industries/legaltech",
-      "ms": 1011,
-      "count": 23,
-      "kb": 402
-    },
-    {
-      "route": "/industries/pharma",
-      "ms": 976,
-      "count": 23,
-      "kb": 399
-    },
-    {
-      "route": "/industries/telecom",
-      "ms": 953,
-      "count": 23,
-      "kb": 410
-    },
-    {
-      "route": "/industries/retail",
-      "ms": 963,
-      "count": 23,
-      "kb": 401
-    },
-    {
-      "route": "/industries/software-ites",
-      "ms": 926,
-      "count": 23,
-      "kb": 407
-    },
-    {
-      "route": "/industries/startups",
-      "ms": 955,
-      "count": 23,
-      "kb": 401
-    },
-    {
-      "route": "/products/ainangon",
-      "ms": 956,
-      "count": 30,
-      "kb": 797
-    },
-    {
-      "route": "/products/shamlai",
-      "ms": 1000,
-      "count": 35,
-      "kb": 1239
-    },
-    {
-      "route": "/products/pdfingpro",
-      "ms": 903,
-      "count": 28,
-      "kb": 698
-    },
-    {
-      "route": "/products/pharmasys",
-      "ms": 926,
-      "count": 28,
-      "kb": 841
-    },
-    {
       "route": "/case-studies/chattametro",
-      "ms": 947,
+      "ms": 992,
       "count": 25,
       "kb": 661
     },
     {
-      "route": "/about",
-      "ms": 699,
-      "count": 18,
-      "kb": 366
-    },
-    {
-      "route": "/privacy",
-      "ms": 651,
-      "count": 18,
-      "kb": 366
-    },
-    {
-      "route": "/cookies",
-      "ms": 650,
-      "count": 18,
-      "kb": 366
-    },
-    {
-      "route": "/terms",
-      "ms": 710,
-      "count": 18,
-      "kb": 366
-    },
-    {
       "route": "/case-studies/shamlai",
-      "ms": 898,
+      "ms": 908,
       "count": 25,
       "kb": 389
     },
     {
       "route": "/case-studies/ainangon",
-      "ms": 950,
+      "ms": 951,
       "count": 25,
       "kb": 426
+    },
+    {
+      "route": "/products/ainangon",
+      "ms": 955,
+      "count": 30,
+      "kb": 797
+    },
+    {
+      "route": "/products/shamlai",
+      "ms": 1100,
+      "count": 35,
+      "kb": 1239
+    },
+    {
+      "route": "/products/pdfingpro",
+      "ms": 941,
+      "count": 28,
+      "kb": 698
+    },
+    {
+      "route": "/products/pharmasys",
+      "ms": 993,
+      "count": 28,
+      "kb": 841
+    },
+    {
+      "route": "/services",
+      "ms": 1045,
+      "count": 32,
+      "kb": 385
+    },
+    {
+      "route": "/services/ui-ux-design",
+      "ms": 979,
+      "count": 25,
+      "kb": 728
+    },
+    {
+      "route": "/services/brand-design",
+      "ms": 901,
+      "count": 25,
+      "kb": 728
+    },
+    {
+      "route": "/services/digital-product-design",
+      "ms": 1001,
+      "count": 22,
+      "kb": 370
+    },
+    {
+      "route": "/services/website-design",
+      "ms": 924,
+      "count": 24,
+      "kb": 676
+    },
+    {
+      "route": "/services/mobile-app-ui-ux-design",
+      "ms": 991,
+      "count": 25,
+      "kb": 728
+    },
+    {
+      "route": "/services/saas-ui-ux-design",
+      "ms": 953,
+      "count": 24,
+      "kb": 440
+    },
+    {
+      "route": "/services/creative-graphics-design",
+      "ms": 922,
+      "count": 24,
+      "kb": 712
+    },
+    {
+      "route": "/services/website-redesign",
+      "ms": 1014,
+      "count": 24,
+      "kb": 676
+    },
+    {
+      "route": "/services/mobile-app-development",
+      "ms": 913,
+      "count": 25,
+      "kb": 728
+    },
+    {
+      "route": "/services/web-development",
+      "ms": 920,
+      "count": 24,
+      "kb": 676
+    },
+    {
+      "route": "/services/ios-app-development",
+      "ms": 944,
+      "count": 24,
+      "kb": 676
+    },
+    {
+      "route": "/services/flutter-app-development",
+      "ms": 935,
+      "count": 24,
+      "kb": 712
+    },
+    {
+      "route": "/services/software-development",
+      "ms": 995,
+      "count": 24,
+      "kb": 440
+    },
+    {
+      "route": "/services/webflow-development",
+      "ms": 973,
+      "count": 24,
+      "kb": 676
+    },
+    {
+      "route": "/services/shopify-development",
+      "ms": 956,
+      "count": 23,
+      "kb": 659
+    },
+    {
+      "route": "/services/ecommerce-development",
+      "ms": 963,
+      "count": 24,
+      "kb": 676
+    },
+    {
+      "route": "/services/artificial-intelligence",
+      "ms": 903,
+      "count": 23,
+      "kb": 423
+    },
+    {
+      "route": "/services/ai-product-development",
+      "ms": 925,
+      "count": 23,
+      "kb": 423
+    },
+    {
+      "route": "/services/ai-strategy-consulting",
+      "ms": 900,
+      "count": 23,
+      "kb": 423
+    },
+    {
+      "route": "/services/ai-workflow-automation",
+      "ms": 953,
+      "count": 23,
+      "kb": 423
+    },
+    {
+      "route": "/services/ai-integration",
+      "ms": 944,
+      "count": 23,
+      "kb": 423
+    },
+    {
+      "route": "/services/enterprise-ai",
+      "ms": 950,
+      "count": 23,
+      "kb": 423
+    },
+    {
+      "route": "/industries/edtech",
+      "ms": 935,
+      "count": 23,
+      "kb": 402
+    },
+    {
+      "route": "/industries/ecommerce",
+      "ms": 957,
+      "count": 23,
+      "kb": 396
+    },
+    {
+      "route": "/industries/legaltech",
+      "ms": 954,
+      "count": 23,
+      "kb": 402
+    },
+    {
+      "route": "/industries/pharma",
+      "ms": 973,
+      "count": 23,
+      "kb": 399
+    },
+    {
+      "route": "/industries/telecom",
+      "ms": 923,
+      "count": 23,
+      "kb": 410
+    },
+    {
+      "route": "/industries/retail",
+      "ms": 927,
+      "count": 23,
+      "kb": 401
+    },
+    {
+      "route": "/industries/software-ites",
+      "ms": 939,
+      "count": 23,
+      "kb": 407
+    },
+    {
+      "route": "/industries/startups",
+      "ms": 961,
+      "count": 23,
+      "kb": 401
+    },
+    {
+      "route": "/privacy",
+      "ms": 659,
+      "count": 18,
+      "kb": 366
+    },
+    {
+      "route": "/terms",
+      "ms": 667,
+      "count": 18,
+      "kb": 366
+    },
+    {
+      "route": "/cookies",
+      "ms": 661,
+      "count": 18,
+      "kb": 366
     }
   ]
 }

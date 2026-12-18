@@ -1,0 +1,22 @@
+{
+  "uniqConsoleIssues": [],
+  "perRoute": [],
+  "favicon": {
+    "/favicon.ico": 200,
+    "/icon-192.png": 200,
+    "/icon-512.png": 200,
+    "/apple-icon.png": 200,
+    "/robots.txt": 200,
+    "/sitemap.xml": 200,
+    "/manifest.webmanifest": 200
+  },
+  "manifestIcons": [
+    "200 /icon-192.png",
+    "200 /icon-512.png",
+    "200 /icon-512.png"
+  ],
+  "sourcemap": {
+    "checked": 12,
+    "withSourceMap": 0
+  }
+}
