@@ -10,6 +10,13 @@
 - Full site (Next.js 16 + OpenNext/Workers + D1/Prisma SiteControl admin):
   home (9 sections), 8 industry pages, 22 service pages, products, case
   studies, official pages, /selim, 404, admin, CI.
+- **Main OG + site-wide title contract (work log 100)**: the brand lockup is
+  the site's main OG image (1200×630, 18 KB palette PNG, rebuilt from the
+  traced vectors via `scripts/build-og-image.mjs`); main title
+  "Intactic | Intelligence for the Next Move" + "%s | Intactic" template;
+  off-spec dedicated OGs (product dashboards, case-study logos) retired to
+  the main-OG fallback; Bangladesh/global keyword pass + JSON-LD slogan.
+  Verified live on intactic.net (25-route probe: `scripts/verify_seo_head.mjs`).
 - **Industries emblem redesign (work log 99, prompts 0–6)**: the home shelf's
   raster layer replaced by the in-house 128-grid emblem system (8 sectors +
   generic fallback); cells recomposed as container-query zones (ordinal ·
