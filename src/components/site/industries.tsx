@@ -126,16 +126,23 @@ function useRevealLine(count: number, margins: number[]) {
 function IndustryCell({
   ind,
   index,
+  total,
   shown,
   setRef,
 }: {
   ind: Industry;
   index: number;
+  total: number;
   shown: boolean;
   setRef: (el: HTMLElement | null) => void;
 }) {
   const reduce = useReducedMotion();
   const state = reduce || shown ? "show" : "hidden";
+  /* last-row membership per breakpoint (2-col phones / 4-col PC) — the
+     count-agnostic hook for the "+" lattice's bl marks (globals.css);
+     with fewer cells than a row every cell IS the last row */
+  const lastRow2 = index >= total - 2 ? "ind-last-row-2" : "";
+  const lastRow4 = index >= total - 4 ? "ind-last-row-4" : "";
 
   return (
     <motion.div
@@ -144,7 +151,7 @@ function IndustryCell({
       initial={state}
       animate={state}
       custom={index}
-      className="industry-slot relative w-full"
+      className={`industry-slot relative w-full ${lastRow2} ${lastRow4}`.trim()}
     >
       {/* the cell — a size container: NO box, NO radius, NO background,
           NO border (F-1); emblem / ordinal / copy live in flex zones so
@@ -257,6 +264,7 @@ export function Industries({ items = INDUSTRIES }: { items?: Industry[] }) {
               key={ind.slug}
               ind={ind}
               index={i}
+              total={items.length}
               shown={isShown(i + 2)}
               setRef={setRef(i + 2)}
             />

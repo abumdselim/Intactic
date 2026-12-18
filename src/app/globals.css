@@ -324,7 +324,14 @@
     margin-top: 40px;
     flex: 1 1 0%;
     min-height: 0;
-    grid-template-rows: repeat(2, minmax(0, 1fr));
+    /* every row is a fr row — COUNT-AGNOSTIC (hostile-review fix,
+       Prompt 5): the pinned shelf used to hardcode two rows, which broke
+       the moment admin-created industries pushed the grid past 8 cells
+       (rows 3+ collapsed and the emblems overflowed). auto-rows keeps
+       8 cells = 2 equal rows (byte-identical) and any 9–12+ count as
+       equal rows inside the same one-page shell. */
+    grid-template-rows: none;
+    grid-auto-rows: minmax(0, 1fr);
   }
   .industries-shell .industry-cell {
     aspect-ratio: auto;
@@ -392,7 +399,14 @@
 .ind-plus-tr { top: 0; right: 0; transform: translate(50%, -50%); }
 .ind-plus-bl { bottom: 0; left: 0; transform: translate(-50%, 50%); }
 .ind-plus-br { bottom: 0; right: 0; transform: translate(50%, 50%); }
-/* every lattice point exactly once: default = tl only */
+/* every lattice point exactly once: default = tl only; the LAST-ROW
+   membership is count-agnostic — the component marks the cells that
+   sit in the final row per breakpoint (ind-last-row-2 = 2-col phones,
+   ind-last-row-4 = the 1200px 4-col floor), so admin-created
+   industries past 8 keep a correct shelf (hostile-review fix,
+   Prompt 5 — the old nth-child(n + 7) / (n + 5) rules assumed exactly
+   8 cells). TR stays nth-child (last COLUMN is count-agnostic) and BR
+   rides the final cell. */
 .industries-grid .ind-plus-tr,
 .industries-grid .ind-plus-bl,
 .industries-grid .ind-plus-br {
@@ -402,13 +416,13 @@
    the final cell closes the bottom-right point */
 @media (max-width: 1199.98px) {
   .industries-grid > *:nth-child(2n) .ind-plus-tr { display: block; }
-  .industries-grid > *:nth-child(n + 7) .ind-plus-bl { display: block; }
+  .industries-grid > .ind-last-row-2 .ind-plus-bl { display: block; }
   .industries-grid > *:last-child .ind-plus-br { display: block; }
 }
-/* ≥1200px — 4 columns × 2 rows */
+/* ≥1200px — 4 columns */
 @media (min-width: 1200px) {
   .industries-grid > *:nth-child(4n) .ind-plus-tr { display: block; }
-  .industries-grid > *:nth-child(n + 5) .ind-plus-bl { display: block; }
+  .industries-grid > .ind-last-row-4 .ind-plus-bl { display: block; }
   .industries-grid > *:last-child .ind-plus-br { display: block; }
 }
 
