@@ -408,6 +408,13 @@ src/
                           loader; no pathname dependency, no session
                           gate; /admin* exempt)
     icons.tsx           — ORIGINAL brand icon set (add new icons here, follow §2.1.6)
+    industries/          — "Personalized for every industry." + the 8 detail pages:
+                           industries.tsx (home shelf: EMBLEM cells, see work log 99),
+                           emblems.tsx (128-grid emblem system), emblem-keys.ts (plain
+                           keys/labels/allow-list shared with the admin), data.ts,
+                           icons.tsx (24px pictograms, still serving the detail pages),
+                           page-shell.tsx, visuals.tsx; spec + lab in
+                           docs/design/sections/ (work log 99)
     smooth-scroll.tsx   — Lenis butter-smooth scrolling + anchor glide (reduced-motion safe)
 public/brand/           — intactic-logo.svg / intactic-logo-dark.svg / intactic-mark.svg
                           (canonical traced assets; logo.tsx inlines its own copy)
@@ -4729,3 +4736,107 @@ JSON-LD parses (FAQPage, 5 questions) beside BreadcrumbList.
 (reader wired since log 95); future voice passes can reuse the
 audit's D section (phrase-frequency) as raw material.
 
+
+## Work log 99 — Industries section: emblem system + recomposition (client request, 2026-12-14 series, executed 2026-12-18)
+
+Client request (Bangla, session brief): read the master charter, clone
+`abumdselim/Intactic`, and run the "Personalized for every industry." redesign
+prompt series step by step — a takeover audit, a design direction, an in-house
+vector emblem system replacing the raster artwork, a section recomposition,
+integration/a11y/admin work, QA, and docs — pushing to GitHub after every
+completed step so nothing is lost. The series' seven gates were executed as
+push checkpoints (0_MASTER.md > prompt series per authority order); the D1–D10
+decisions adopted the series' R recommendations (D6 = keep 100% white "+" marks,
+recorded in the lab) and are documented for the client to override.
+
+**REQUEST BRIEF → what shipped (per prompt):**
+- Prompt 0 (audit): `docs/agent/DISCOVERY.md` — coverage ledger, F1–F11
+  verification (all Verified or Verified-superseded with file:line evidence,
+  five new findings incl. the `font-light` FONT_SYSTEM violation in this
+  section), consumer map, out-of-scope risks.
+- Prompt 1 (design): `docs/design/sections/industries-emblem-spec.md` —
+  concept ("eight engineered emblems on a drafting sheet"), seed critique,
+  Icon Language Spec v1, emblem briefs, D1–D10 record.
+- Prompt 2 (emblems): `src/components/site/industries/emblems.tsx` — 8 sector
+  emblems + EmblemGeneric on the 128 drafting grid (tiers `.p/.s/.t` 2.25/1.5/
+  1.25 @ 100/50/30%, round caps, ONE 9×9 rx2.6 orange pixel each, ≤14 elements,
+  ≤500 B raw each, metaphors = the 24px INDUSTRY_ICONS family); the CSS
+  contract block in globals.css (tiers via `--emb-k`, `.emb-sm` ≤80px bracket,
+  per-emblem hover snap vectors, reduced-motion guards); the lab contact sheet
+  generated FROM SOURCE (`scripts/build-emblem-lab.mjs` → docs/design/sections/
+  industries-emblem-lab.html) and gated in a real headless Chromium
+  (`scripts/verify_emblems.mjs`): G1–G7 all measured PASS (bbox centres within
+  ±4 units of (64,64), live-area clean, inversion on white, hover snap 2px,
+  reduced-motion 0s). Startups is drawn PRE-ROTATED 24° about (64,60) because
+  Chromium's getBBox() maps a live `<g transform>`'s bbox RECT corners, which
+  over-inflates G3.
+- Prompt 3 (recomposition): `industries.tsx` rewritten + the industries block
+  of globals.css — cells are SIZE CONTAINERS with three flex zones (ordinal ·
+  emblem · copy), the emblem sized FROM its zone (`clamp(56px, min(72cqh,
+  44cqw), 152px)` under @supports with an 84px no-cq fallback — the zone
+  reference frame is a measured correction of the spec's cell-based formula,
+  which grazed the copy on short pinned cells); ordinals 01–08 (D8); names
+  container-fitted `clamp(19px, min(10.5cqw, 18cqh), 30px)` (D5); CTA arrow-
+  always + label revealed on hover/focus, always visible under `(hover:none)`
+  (D4); canvas unified to `--navy-deep` (D7, incl. the header mega-veil token
+  swap); the raster layer (img/veil/CARD_ALTS/zoom rules) retired; the intro's
+  `font-light` fixed to ladder 400. The one-page PC pin carries the D3 height
+  floor: pin only at `(min-width:1200px) and (min-height:700px)`; shorter
+  laptops flow naturally. AND the log-81 reveal-line hardening: whileInView
+  was replaced by ONE rAF-throttled scroll controller for the whole section
+  after the Lenis fast-glide skip was REPRODUCED on the section heading at 390
+  (h2 stuck at opacity 0 with top −123px; backfilled shown the next frame now,
+  approved entrance look unchanged).
+- Prompt 4 (integration): the D10 admin emblem picker (`EmblemControl` in
+  doc-editor.tsx — nine choices for `industry:*` docs, legacy custom values
+  preserved as an option) + the server allow-list in `saveDocAction`
+  (`emblem-keys.ts` = one plain-data source for registry, picker and server);
+  verified end-to-end on the real admin (login → select → save → planted
+  `bogus-key` save REJECTED before reaching the site → reset-to-code clean;
+  prod note: Next redacts server-action error text — the red banner shows a
+  generic message in prod, the friendly wording in dev — same as every other
+  editor validation). A11y matrix verified (keyboard focus ring + label
+  reveal, touch label always visible, reduced-motion snap, forced-colors
+  emblems visible via currentColor, JS-off SSR renders 8 emblems, names in
+  the a11y tree). Performance: the section's 221 KB of card WebPs → 0
+  requests (≈3 KB inline SVG); CLS structurally 0 (no async media).
+- Prompt 5 (QA): `scripts/verify_industries_qa.mjs` — the hostile matrix
+  caught a REAL BUG: admin-created industries past 8 broke the pinned shelf
+  (grid rows hardcoded to 2; "+" last-row marks assumed 8 cells). Fixed
+  count-agnostically (pin rows = `grid-auto-rows: minmax(0,1fr)`; last-row
+  membership per breakpoint via `ind-last-row-2/4` slot classes replacing the
+  nth-child rules; TR/BR stay count-free). Final matrix ALL PASS: 17 widths,
+  7 heights at 1920 (D3 floor verified: 600/650 flow, 700+ pinned, 1440 capped
+  1200), DSF 1.25/1.5, 200% zoom, a 12-cell admin-created set including a
+  missing icon key (generic renders; marks 20/21 matching the formula), and
+  BOTH neighbouring sections pixel-identical to the live site (mean-abs diff
+  0.00 at 1440).
+- Prompt 6 (docs): this entry, `docs/design/sections/industries.md`,
+  `docs/design/DESIGN_SYSTEM.md` (emblem language), `docs/agent/
+  MASTER_PROMPT.md` (charter copy), `docs/agent/PROJECT_STATE.md`,
+  CHANGELOG.md, the AGENTS.md read-first pointer, the FONT_SYSTEM §6 note,
+  and the asset-retirement list (`industries-integration-report.md`).
+
+**Files:** created `src/components/site/industries/emblems.tsx`,
+`emblem-keys.ts`, `docs/design/sections/{industries-emblem-spec.md,
+industries-emblem-lab.html,industries-emblem-lab.png,-2x,-squint,
+industries-integration-report.md,industries.md,industries-recompose-probe.json,
+industries-qa-results.json,industries-redesign-before|after-1920|390.png}`,
+`docs/design/DESIGN_SYSTEM.md`, `docs/agent/{DISCOVERY.md,MASTER_PROMPT.md,
+PROJECT_STATE.md}`, `scripts/{build-emblem-lab.mjs,verify_emblems.mjs,
+verify_industries_recompose.mjs,verify_industries_qa.mjs}`, `CHANGELOG.md`;
+changed `industries.tsx`, `globals.css`, `header/desktop.tsx` (one line),
+`doc-editor.tsx`, `admin/actions.ts`, `FONT_SYSTEM.md`, this §3 map.
+**NOT deleted** (list-only, ≈2.47 MB): the 8 card WebPs + 8 card SVGs + all 16
+legacy `public/industries/*.jpg` — zero code references remain; the `-hero`
+WebPs and `-hero-og` JPEGs stay (detail pages + OG, phase 2 / D9).
+**Unverified / notes:** WebKit not run (no binary here — container-query +
+`:has()` behaviour on real Safari needs the client's device check); CWV/LCP
+numbers not lab-measured (no Lighthouse in the sandbox); production deploy
+follows the normal CI on push — the live site still serves the pre-redesign
+section until this merge's CI run lands, after which
+`scripts/verify_live_industries.py` (35 checks, written for the raster
+design) must be updated to the emblem contract.
+**Next steps (client's call):** D9 phase 2 (detail-page heroes restyle +
+OG), approve the retirement list (≈2.47 MB), override any D1–D10 answer,
+and the standing admin-CRUD editor for `service:<slug>` docs (log 95).

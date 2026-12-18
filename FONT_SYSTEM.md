@@ -332,3 +332,12 @@ orange accent word (the industries-hero pattern), section h2s 600 at
 3xl→5xl, eyebrow micro-labels 11px/500/0.22em, card titles 600 at
 1.15rem, body 400 (13.5–14.5px, ink|white at 60–70%), FAQ questions 500,
 CTA labels 600. No new weights, no new sizes — one detail-page family.
+
+### Industries section (2026-12-18, work log 99 — the emblem recomposition):
+industry card NAMES are weight **600** on a container-fitted size
+`clamp(19px, min(10.5cqw, 18cqh), 30px)` (replacing the 19/25/32 ramp — same
+ladder step, measured to the cell); the drafting ordinals ("01"…) are the
+eyebrow step (11px/500/0.18em, white/50); the section's intro paragraph is
+400 (the retired `font-light` was a FONT_SYSTEM violation, caught in the
+Prompt 0 audit); the Explore CTA stays 600 at 11–13px. The emblems themselves
+are SVG (not text). No new weights.

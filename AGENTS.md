@@ -15,3 +15,19 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 Upgrade reminders emitted by this project's installed Next.js CLI during `next dev` or `next build` are part of the `experimental.agentUpgrade` workflow. Follow these reminders' instructions while respecting user instructions declining upgrades.
 
 <!-- END:nextjs-agent-upgrade -->
+
+<!-- The two generated blocks above are re-written by `next dev` — do not
+     edit them. Everything below is human/agent-maintained. -->
+
+## Read first (project memory — before ANY design or copy change)
+
+1. `AGENT_INSTRUCTIONS.md` — the project constitution: design philosophy,
+   device-isolation Golden Rule, the full work log (1–99), deployment model.
+2. `FONT_SYSTEM.md` — typography law (Plus Jakarta Sans only; the weight
+   ladder; never bypassed).
+3. `docs/agent/MASTER_PROMPT.md` — the binding agent charter (verbatim copy).
+4. `docs/agent/PROJECT_STATE.md` — the living snapshot: done / next /
+   blockers / warnings.
+5. Design specs + section guides live in `docs/design/` (e.g.
+   `docs/design/sections/industries.md` — the emblem shelf, its customisation
+   guide and verification suites).
