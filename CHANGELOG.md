@@ -1,5 +1,31 @@
 # Changelog
 
+## 2026-12-18 — Intro plays once per browser + page-flash fix (work log 104)
+
+### Changed
+- The blueprint draw-in brand intro now plays EXACTLY ONCE per browser — the
+  client's first entry into the public site, on the first screen — per client
+  request 2026-12-18 ("শুধু প্রথমবার, একবার"). Never again on refresh, on any
+  navigation (the header nav is real `<a>` navigation) or on return visits.
+  Exempt surfaces: /admin, /privacy, /terms, /cookies (+ /api, /media).
+  Choreography, timings and the handoff geometry are untouched.
+
+### Fixed
+- Page flash under the intro veil ("এনিমেশন লোড হওয়ার সময় মূল পেইজের একটুখানি
+  এক ঝলকে দেখা"): the veil sat at the END of the streamed body (~58% into the
+  325 KB home HTML), so streamed page chunks painted before the veil arrived.
+  A pre-paint gate script (`src/lib/intro-gate.ts`, first inline `<script>` of
+  `<body>`) stamps `html[data-intro]` before anything parses; globals.css
+  hides page content from the first frame during play and keeps the SSR'd veil
+  `display:none` from the first frame on every skip. Fail-open for blocked
+  storage; 9s CSS fail-safe if hydration never lands.
+- Dev-only hydration attribute-mismatch diff on `<html>` →
+  `suppressHydrationWarning` (same pattern as next-themes).
+
+### Files
+- NEW `src/lib/intro-gate.ts`; `src/app/layout.tsx`; `src/app/globals.css`
+  (INTRO GATE block); `src/components/site/logo-mark-animated.tsx`.
+
 ## 2026-12-18 — DevTools-grade polish + SEO 100% sweep (work log 103)
 
 ### Fixed

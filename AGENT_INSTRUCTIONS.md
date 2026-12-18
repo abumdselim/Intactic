@@ -5091,3 +5091,82 @@ All audits are now SITEMAP-DRIVEN (the live truth), not list-driven:
   page exists), MEDIUM 1 = shamlai.app bot wall (200 with browser UA).
   Everything else clean: no hydration errors, no overflow, no duplicate
   ids, no unnamed controls, all routes <1.1s local.
+
+## Work log 104 — Intro gate: the brand intro plays ONCE per browser · page-flash under the veil eliminated (client request, 2026-12-18)
+
+**Client brief (verbatim intent):** the blueprint draw-in intro must play ONLY on
+the client's FIRST entry into the main site — exactly once; it must never fire
+again on page navigation or refresh ("যেকোনো পেজে যেতেই এনিমেশন দেখানো" retired
+as annoying); and during the animation the live page must never glimpse through
+("এনিমেশন লোড হওয়ার সময় মূল পেইজের একটুখানি এক ঝলকে দেখা যাচ্ছিল").
+
+### Root causes (both found, both fixed)
+
+1. **Replay on every navigation.** The header nav is real `<a>` navigation
+   (`motion.a` in header/desktop.tsx — NOT next/link), so every click is a full
+   page load, and `LogoIntroOverlay` re-mounted fresh each load with the old
+   "every entry plays" contract (work log comment of 2026-12-12). The overlay's
+   mount-only `[]` effect could never help: every navigation re-mounts the app.
+2. **Page flash before the veil.** The veil is the LAST element of the streamed
+   `<body>` (after children, SmoothScroll, Toaster, CookieNotice). The home
+   page's SSR HTML is ~325 KB — the browser paints streamed chunks
+   progressively, so hundreds of KB of page rendered before the veil's chunk
+   arrived at ~58% into the HTML. On any real network that paints as "a glimpse
+   of the page, then the veil".
+
+### The fix — ONE pre-paint decision, CSS-enforced
+
+- **`src/lib/intro-gate.ts` (NEW)** — single source of truth: `INTRO_SEEN_KEY`
+  (`intactic:intro-seen:v1`), the skip-list (`/admin`, `/api`, `/media`,
+  `/privacy`, `/terms`, `/cookies` — everything else is a legitimate first
+  screen), and `INTRO_GATE_SCRIPT` — a tiny inline script injected as the first
+  inline `<script>` of `<body>` (same pattern as PARITY_SHIM). It runs BEFORE
+  any body markup is parsed and stamps `<html data-intro="play"|"skip">`:
+  seen (localStorage) → skip; skip-list path → skip (flag NOT written, so a
+  later brand-page entry still gets the one intro); otherwise write the flag
+  NOW (a refresh mid-animation must not replay) → play. Storage failure →
+  no attribute → fail-open, no intro, page always visible.
+- **`src/app/globals.css` — INTRO GATE block (before "Intactic utilities"):**
+  `html[data-intro="play"] body { visibility: hidden }` (page content hidden
+  from the very first frame — the flash is structurally impossible) with the
+  veil subtree re-shown (`html[data-intro="play"] [data-intro-veil]
+  { visibility: visible }`); `html:not([data-intro]) / html[data-intro="skip"]
+  [data-intro-veil] { display: none !important }` (a returning client never
+  sees a navy flash); CSS-only 9s fail-safe (`intro-failsafe-page` /
+  `intro-failsafe-veil`) reveals the page and fades the veil if the app never
+  hydrates. At lift the attribute flips to "done" (`markIntroDone`) so the CSS
+  releases the page under the 800 ms cinematic fade (framer's choreography,
+  timings and handoff geometry untouched).
+- **`src/app/layout.tsx`** — gate script injected after PARITY_SHIM; contract
+  comments rewritten; `<html suppressHydrationWarning>` (the gate mutates
+  `<html>` pre-hydration by design — same pattern as next-themes; kills the
+  dev-only attribute-mismatch diff).
+- **`src/components/site/logo-mark-animated.tsx`** — the overlay now reads the
+  SAME gate attribute post-hydration (`readIntroGate`): play → choreography
+  exactly as before; skip → unmount the SSR'd veil at once. Escape skip and
+  the scroll-lock recipe unchanged.
+
+### Verification (all rerunnable, dev server + agent-browser)
+
+- `npx tsc --noEmit` clean; eslint clean on all four touched files; prod build
+  green (bun run build).
+- Desktop 1920×1080 AND mobile 390×844 (Golden Rule): fresh first visit →
+  `data-intro="play"`, `body visibility: hidden`, veil `display: flex`, flag
+  written; ~4 s later → `"done"`, veil unmounted, page visible. Reload →
+  `"skip"`, veil `display:none` from the first frame, body visible instantly.
+  Header click → `/contact` full load → `"skip"` (no replay — THE client
+  complaint, verified). `/privacy` and `/admin/login` → `"skip"`. Escape
+  mid-intro → instant `"done"` + reveal. First-frame mobile screenshot: clean
+  brand-navy canvas, zero page content. Console: zero errors/warnings across
+  the whole matrix.
+- Device isolation: the gate is attribute+CSS based and identical on both
+  views; 1920 and 390 both probed above.
+
+### Customisation guide
+
+- Replay the intro for everyone after a redesign: bump
+  `INTRO_SEEN_KEY` to `v2` in `src/lib/intro-gate.ts`.
+- Never play on more surfaces: extend `INTRO_SKIP_PATHS` (one string).
+- The veil sits last in body and that is now safe BY CONTRACT — the CSS gate
+  decides the first frame, not the stream order. Do not "fix" the flash by
+  moving the veil; the gate is the mechanism.

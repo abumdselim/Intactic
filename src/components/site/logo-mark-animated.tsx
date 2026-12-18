@@ -3,6 +3,7 @@
 import * as React from "react";
 import { motion, type Transition } from "framer-motion";
 import { cn } from "@/lib/utils";
+import { markIntroDone, readIntroGate } from "@/lib/intro-gate";
 
 /* ==================================================================
    INTACTIC ICON — "BLUEPRINT DRAW-IN" ANIMATION (site integration)
@@ -137,20 +138,42 @@ const INTRO_MARK_FADE_MS = 550;
 const INTRO_UNLOCK_MS = INTRO_DRAW_MS + INTRO_HOLD_MS;
 
 /**
- * LogoIntroOverlay — the site's front door. On EVERY entry and refresh
- * (client request, 2026-12-12: "প্রতি রিফ্রেশেই এনিমেশনটা দেখিয়ে তারপর
- * সাইট খুলবে") it covers the page with the brand deep-navy canvas
- * (plus the house noise overlay) while the mark draws itself in, then
- * melts away to reveal the page. Skipped entirely on /admin* (internal
- * tool — the brand moment belongs to the public site).
+ * LogoIntroOverlay — the site's front door, PLAYED ONCE PER BROWSER
+ * (client request, 2026-12-18: "ক্লায়েন্ট প্রথমবার ঢুকলে একবার দেখবেন").
+ * It covers the page with the brand deep-navy canvas (plus the house
+ * noise overlay) while the mark draws itself in, then melts away to
+ * reveal the page.
  *
- * CLIENT REQUEST, 2026-12-12 (retiring the page-transition loader):
- * the mark must play ONLY on site entry — never between pages. So this
- * effect runs ONCE on mount ([]) and no longer reacts to pathname: a
- * client-side navigation never re-locks scroll or re-runs the intro.
- * Admin exemption is decided by a ref at mount time — the overlay is
- * rendered from the root layout for every route, so the ONE mount
- * decision covers the whole session.
+ * WHEN it plays — decided BEFORE the first paint by INTRO_GATE_SCRIPT
+ * (src/lib/intro-gate.ts, injected as the first inline <script> of
+ * <body> by the root layout) and stamped on <html> as data-intro:
+ *   • "play" — this browser has never seen the intro and the route is
+ *     a public brand surface → the choreography runs below.
+ *   • "skip" — seen before (refresh, ANY navigation — the header nav
+ *     is real <a> navigation, so every page change is a full load; the
+ *     old every-entry contract fired the intro on every click and was
+ *     retired as annoying), a return visit, /admin, /privacy, /terms,
+ *     /cookies, or storage unavailable → this component unmounts its
+ *     SSR'd veil at once; globals.css already kept it display:none
+ *     from the very first frame.
+ *   • absent — the gate script itself was blocked (hardened browser):
+ *     fail-open, no intro ever, page always visible.
+ * This effect runs ONCE on mount ([]): client-side navigations never
+ * re-run the intro, and after it has played the overlay is gone for
+ * the session — no mid-journey veil, ever.
+ *
+ * THE PRE-PAINT CONTRACT (the "এক ঝলকে পেজ দেখা" flash fix,
+ * 2026-12-18): while data-intro is "play", globals.css hides the page
+ * content behind the veil from the very first frame
+ * (html[data-intro='play'] body { visibility: hidden }) — the streamed
+ * page can no longer flash before the veil paints (the veil sits at
+ * the END of the streamed body; the 325 KB home page used to paint
+ * long before its veil chunk arrived). On lift we flip the attribute
+ * to "done" (markIntroDone) so the CSS releases the page and the veil
+ * melts over the live page exactly as designed.
+ *
+ * Fail-safe: if the app never hydrates, the CSS-only 9s failsafe in
+ * globals.css reveals the page and fades the veil on its own.
  *
  * Forced motion per the handoff; Escape skips to the reveal.
  */
@@ -161,14 +184,13 @@ export function LogoIntroOverlay() {
   const [lift, setLift] = React.useState(false);
 
   React.useEffect(() => {
-    // /admin never gets the intro (decided once, at the session's
-    // first mount — the root layout renders this overlay on all
-    // routes, so there is exactly one mount per full page load).
-    if (window.location.pathname.startsWith("/admin")) {
+    // ONE mount decision per full page load, read from the same
+    // pre-paint gate the CSS used — there is no second decision that
+    // could disagree with the first paint.
+    if (readIntroGate() !== "play") {
       setShown(true);
       return;
     }
-    // Every entry plays — no session gate (client request, 2026-12-12).
 
     // Lock scroll WITHOUT layout shift — the house recipe (mobile.tsx):
     // hide overflow and compensate the scrollbar width.
@@ -180,8 +202,16 @@ export function LogoIntroOverlay() {
       document.body.style.overflow = "";
       document.body.style.paddingRight = "";
     };
+    const releaseGate = () => {
+      // data-intro: "play" → "done" — the pre-paint CSS releases the
+      // page content and the veil now fades over the LIVE page (the
+      // cinematic reveal); the 9s fail-safe rules stand down with it.
+      // Idempotent: unmount/HMR cleanup may call it again.
+      markIntroDone();
+    };
     const hideTimer = window.setTimeout(() => {
       unlock();
+      releaseGate();
       setLift(true);
     }, INTRO_UNLOCK_MS);
     const goneTimer = window.setTimeout(() => setShown(true), INTRO_UNLOCK_MS + INTRO_FADE_MS);
@@ -189,6 +219,7 @@ export function LogoIntroOverlay() {
       // Escape hatch: click/Escape lifts the veil immediately.
       window.clearTimeout(hideTimer);
       unlock();
+      releaseGate();
       setLift(true);
     };
     window.addEventListener("keydown", skip);
@@ -197,9 +228,10 @@ export function LogoIntroOverlay() {
       window.clearTimeout(goneTimer);
       window.removeEventListener("keydown", skip);
       unlock();
+      releaseGate();
     };
-    // Mount-only by design ([]): the intro belongs to the full page
-    // load, not to any particular route (client request, 2026-12-12).
+    // Mount-only by design ([]): the intro belongs to the first full
+    // page load of the session, never to a route change.
   }, []);
 
   if (shown === true) return null;
@@ -210,6 +242,9 @@ export function LogoIntroOverlay() {
       // NO Tailwind transition-* class here: framer owns this opacity
       // frame-by-frame — a CSS transition on top compounds the easing
       // and produces exactly the "ধুম ধাপ" snap the client reported.
+      // data-intro-veil is the CSS hook the intro gate rules in
+      // globals.css key on (pre-paint show/hide, fail-safe).
+      data-intro-veil=""
       className="fixed inset-0 z-[100] flex items-center justify-center bg-navy-deep"
       initial={{ opacity: 1 }}
       animate={{ opacity: lift ? 0 : 1 }}

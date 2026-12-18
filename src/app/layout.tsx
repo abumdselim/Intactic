@@ -6,6 +6,7 @@ import { SmoothScroll } from "@/components/site/smooth-scroll";
 import { CookieNotice } from "@/components/site/cookie-notice";
 import { LogoIntroOverlay } from "@/components/site/logo-mark-animated";
 import { SettingsProvider } from "@/components/site/settings-context";
+import { INTRO_GATE_SCRIPT } from "@/lib/intro-gate";
 import { getSettings } from "@/lib/content";
 import { PARITY_SHIM } from "@/lib/parity-shim";
 
@@ -219,13 +220,35 @@ export default async function RootLayout({
   // the footer's email/phones follow the admin panel live.
   const settings = await getSettings();
   return (
-    <html lang="en" className="scroll-smooth">
+    <html
+      lang="en"
+      className="scroll-smooth"
+      // The intro gate script (first inline <script> of <body>) stamps
+      // data-intro="play"|"skip" on <html> BEFORE hydration — by design,
+      // so the very first paint already honors the decision. React sees
+      // an attribute the server never rendered and would log a hydration
+      // attribute-mismatch diff in dev (next-themes ships the same
+      // suppressHydrationWarning for the same reason). Nothing else on
+      // <html> is mutated; children are NOT suppressed.
+      suppressHydrationWarning
+    >
       <body
         className={`${plusJakartaSans.variable} ${manrope.variable} font-body antialiased`}
       >
         {/* Tag-manager bootstrap (origin parity) — runs before any tag
             or beacon so reporting never fragments across mirror hosts */}
         <script dangerouslySetInnerHTML={{ __html: PARITY_SHIM }} />
+        {/* Intro gate (src/lib/intro-gate.ts) — the FIRST-PAINT decision
+            for the brand intro: this browser's first visit to the public
+            site → data-intro="play"; every later load (refresh, any <a>
+            navigation, return visit) and exempt surfaces (/admin, legal
+            pages) → data-intro="skip". It runs before ANY body markup is
+            parsed, so nothing can paint before the decision; globals.css
+            turns the attribute into the pre-paint rules that keep the
+            page invisible under the intro and keep the veil off for
+            every skip (no navy flash, no page glimpse — the "এক ঝলকে
+            পেজ দেখা" bug is structurally impossible now). */}
+        <script dangerouslySetInnerHTML={{ __html: INTRO_GATE_SCRIPT }} />
         <script
           type="application/ld+json"
           // structured data for search engines — Organization + WebSite
@@ -236,11 +259,14 @@ export default async function RootLayout({
           <SmoothScroll />
           <Toaster />
           <CookieNotice />
-          {/* Animated brand mark (client request, 2026-12-12) — the
-              blueprint draw-in intro plays ONLY on site entry and on
-              every full load/refresh; client-side page navigations
-              show no veil at all (client request, 2026-12-12: the
-              mid-journey loader was retired). /admin* is exempt. */}
+          {/* Animated brand mark (client request, 2026-12-12; gate
+              contract 2026-12-18: "শুধু প্রথমবার, একবার") — the
+              blueprint draw-in intro plays ONCE per browser, on the
+              first screen of the first visit, and never again: no
+              replay between pages, no replay on refresh, no replay on
+              return visits. /admin + utility pages are exempt. The
+              pre-paint gate above owns the decision; this component
+              only executes it. */}
           <LogoIntroOverlay />
         </SettingsProvider>
       </body>

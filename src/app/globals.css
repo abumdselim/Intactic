@@ -165,6 +165,56 @@
   }
 }
 
+/* ──────────────────────────────────────────────────────────────
+   INTRO GATE — pre-paint contract (client request, 2026-12-18)
+
+   The root layout injects INTRO_GATE_SCRIPT (src/lib/intro-gate.ts)
+   as the first inline <script> of <body>; it runs BEFORE any body
+   markup is parsed and stamps the decision on <html> as
+   data-intro="play" | "skip".
+
+   "play" → the brand intro plays ONCE per browser (first entry).
+            Page content is hidden from the very first frame so the
+            streamed page can never flash under the veil — the veil
+            sits at the END of the streamed body, and the old
+            contract let hundreds of KB of page paint before the
+            veil's chunk arrived (the "এক ঝলকে পেজ দেখা" bug). The
+            veil subtree itself is re-shown below.
+   "skip" → seen before (refresh / any navigation / return visit) or
+            an exempt surface (/admin, /privacy, /terms, /cookies):
+            the SSR'd veil is display:none from the first frame — a
+            returning client never sees a navy flash.
+   absent → gate script blocked (hardened browser, storage throws):
+            fail-open — veil off, page visible. The intro can never
+            brick the site.
+
+   Fail-safe: if the app never hydrates, the 9s CSS-only animations
+   below reveal the page and fade the veil on their own.
+   ────────────────────────────────────────────────────────────── */
+html[data-intro="play"] body {
+  visibility: hidden;
+  animation: intro-failsafe-page 0s 9s forwards;
+}
+html[data-intro="play"] [data-intro-veil] {
+  visibility: visible;
+  animation: intro-failsafe-veil 0.8s 9s forwards;
+}
+html:not([data-intro]) [data-intro-veil],
+html[data-intro="skip"] [data-intro-veil] {
+  display: none !important;
+}
+@keyframes intro-failsafe-page {
+  to {
+    visibility: visible;
+  }
+}
+@keyframes intro-failsafe-veil {
+  to {
+    opacity: 0;
+    visibility: hidden;
+  }
+}
+
 /* ── Intactic utilities ─────────────────────────────────── */
 
 .font-heading {

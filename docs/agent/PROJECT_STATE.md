@@ -1,7 +1,7 @@
 # PROJECT STATE — Intactic (intactic.net)
 
-> Living snapshot for a fresh agent (work log 99, 2026-12-18). The full memory
-> lives in `AGENT_INSTRUCTIONS.md` (§0–§8 + work logs 1–99) and
+> Living snapshot for a fresh agent (work log 104, 2026-12-18). The full memory
+> lives in `AGENT_INSTRUCTIONS.md` (§0–§8 + work logs 1–104) and
 > `FONT_SYSTEM.md` — read both before touching anything; the binding charter
 > is `docs/agent/MASTER_PROMPT.md`.
 
@@ -10,6 +10,21 @@
 - Full site (Next.js 16 + OpenNext/Workers + D1/Prisma SiteControl admin):
   home (9 sections), 8 industry pages, 22 service pages, products, case
   studies, official pages, /selim, 404, admin, CI.
+- **Intro gate (work log 104, client request 2026-12-18)**: the blueprint
+  draw-in intro plays ONCE per browser — first entry into the public site,
+  on the first screen — and never again (no replay on refresh, on any `<a>`
+  navigation, or on return visits). The pre-paint gate (`src/lib/intro-gate.ts`
+  + first inline `<script>` of `<body>` + `html[data-intro]` CSS rules in
+  globals.css) also kills the page-flash-under-the-veil bug structurally:
+  during "play" the page content is `visibility: hidden` from the very first
+  frame; during "skip" the SSR'd veil is `display: none` from the first frame;
+  storage-blocked browsers fail open (no intro, page visible); a 9s CSS-only
+  fail-safe reveals the page if hydration never happens. Exempt surfaces:
+  /admin, /privacy, /terms, /cookies (+ /api, /media). Verified on 1920 and
+  390 viewports with agent-browser (play/skip/done matrix, Escape skip,
+  clean console, tsc/eslint/prod-build green). Customisation: bump
+  `INTRO_SEEN_KEY` to v2 to replay for everyone; extend `INTRO_SKIP_PATHS`
+  to exempt more surfaces.
 - **Main OG + site-wide title contract (work log 100)**: the brand lockup is
   the site's main OG image (1200×630, 18 KB palette PNG, rebuilt from the
   traced vectors via `scripts/build-og-image.mjs`); main title
@@ -29,7 +44,9 @@
 
 ## In progress
 
-- Nothing mid-flight; the working tree is clean after the Prompt 6 push.
+- Nothing mid-flight. Work log 104 (intro gate) is complete and verified in
+  the sandbox; NOT yet committed/pushed — the client reviews first (push to
+  `main` deploys via CI, so it waits for explicit OK).
 
 ## Next (client's call)
 
