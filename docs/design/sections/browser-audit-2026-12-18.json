@@ -1,0 +1,391 @@
+{
+  "issues": [
+    {
+      "route": "/products",
+      "sev": "med",
+      "m": "6 aborted RSC prefetch(es) (standard Next behavior — informational)"
+    },
+    {
+      "route": "/products",
+      "sev": "med",
+      "m": "5 aborted RSC prefetch(es) (standard Next behavior — informational)"
+    },
+    {
+      "route": "/case-studies",
+      "sev": "med",
+      "m": "3 aborted RSC prefetch(es) (standard Next behavior — informational)"
+    },
+    {
+      "route": "/services/ui-ux-design",
+      "sev": "med",
+      "m": "3 aborted RSC prefetch(es) (standard Next behavior — informational)"
+    },
+    {
+      "route": "/services/brand-design",
+      "sev": "med",
+      "m": "3 aborted RSC prefetch(es) (standard Next behavior — informational)"
+    },
+    {
+      "route": "/services/digital-product-design",
+      "sev": "med",
+      "m": "4 aborted RSC prefetch(es) (standard Next behavior — informational)"
+    },
+    {
+      "route": "/services/website-design",
+      "sev": "med",
+      "m": "4 aborted RSC prefetch(es) (standard Next behavior — informational)"
+    },
+    {
+      "route": "/services/mobile-app-ui-ux-design",
+      "sev": "med",
+      "m": "3 aborted RSC prefetch(es) (standard Next behavior — informational)"
+    },
+    {
+      "route": "/services/saas-ui-ux-design",
+      "sev": "med",
+      "m": "3 aborted RSC prefetch(es) (standard Next behavior — informational)"
+    },
+    {
+      "route": "/services/creative-graphics-design",
+      "sev": "med",
+      "m": "4 aborted RSC prefetch(es) (standard Next behavior — informational)"
+    },
+    {
+      "route": "/services/website-redesign",
+      "sev": "med",
+      "m": "4 aborted RSC prefetch(es) (standard Next behavior — informational)"
+    },
+    {
+      "route": "/industries/edtech",
+      "sev": "med",
+      "m": "2 aborted RSC prefetch(es) (standard Next behavior — informational)"
+    },
+    {
+      "route": "/industries/ecommerce",
+      "sev": "med",
+      "m": "4 aborted RSC prefetch(es) (standard Next behavior — informational)"
+    },
+    {
+      "route": "/industries/legaltech",
+      "sev": "med",
+      "m": "2 aborted RSC prefetch(es) (standard Next behavior — informational)"
+    },
+    {
+      "route": "/industries/legaltech",
+      "sev": "med",
+      "m": "4 aborted RSC prefetch(es) (standard Next behavior — informational)"
+    },
+    {
+      "route": "/industries/pharma",
+      "sev": "med",
+      "m": "3 aborted RSC prefetch(es) (standard Next behavior — informational)"
+    },
+    {
+      "route": "/industries/telecom",
+      "sev": "med",
+      "m": "3 aborted RSC prefetch(es) (standard Next behavior — informational)"
+    },
+    {
+      "route": "/industries/retail",
+      "sev": "med",
+      "m": "3 aborted RSC prefetch(es) (standard Next behavior — informational)"
+    },
+    {
+      "route": "/industries/software-ites",
+      "sev": "med",
+      "m": "4 aborted RSC prefetch(es) (standard Next behavior — informational)"
+    },
+    {
+      "route": "/industries/startups",
+      "sev": "med",
+      "m": "3 aborted RSC prefetch(es) (standard Next behavior — informational)"
+    },
+    {
+      "route": "/products/ainangon",
+      "sev": "med",
+      "m": "6 aborted RSC prefetch(es) (standard Next behavior — informational)"
+    },
+    {
+      "route": "/products/ainangon",
+      "sev": "med",
+      "m": "6 aborted RSC prefetch(es) (standard Next behavior — informational)"
+    },
+    {
+      "route": "/products/shamlai",
+      "sev": "med",
+      "m": "6 aborted RSC prefetch(es) (standard Next behavior — informational)"
+    },
+    {
+      "route": "/products/pdfingpro",
+      "sev": "med",
+      "m": "6 aborted RSC prefetch(es) (standard Next behavior — informational)"
+    },
+    {
+      "route": "/products/pharmasys",
+      "sev": "med",
+      "m": "6 aborted RSC prefetch(es) (standard Next behavior — informational)"
+    },
+    {
+      "route": "/case-studies/chattametro",
+      "sev": "med",
+      "m": "4 aborted RSC prefetch(es) (standard Next behavior — informational)"
+    },
+    {
+      "route": "/case-studies/chattametro",
+      "sev": "med",
+      "m": "5 aborted RSC prefetch(es) (standard Next behavior — informational)"
+    },
+    {
+      "route": "/case-studies/shamlai",
+      "sev": "med",
+      "m": "6 aborted RSC prefetch(es) (standard Next behavior — informational)"
+    },
+    {
+      "route": "/case-studies/ainangon",
+      "sev": "med",
+      "m": "6 aborted RSC prefetch(es) (standard Next behavior — informational)"
+    },
+    {
+      "route": "https://www.facebook.com/getintactic",
+      "sev": "HIGH",
+      "m": "outbound link HTTP 400"
+    },
+    {
+      "route": "https://shamlai.app",
+      "sev": "med",
+      "m": "outbound link 403 (bot wall — verify manually)"
+    }
+  ],
+  "outbound": [
+    {
+      "url": "https://www.facebook.com/getintactic",
+      "status": 400,
+      "ok": false,
+      "wall": false
+    },
+    {
+      "url": "https://www.linkedin.com/company/intacticgroup",
+      "status": 200,
+      "ok": true,
+      "wall": false
+    },
+    {
+      "url": "https://ainangon.com",
+      "status": 200,
+      "ok": true,
+      "wall": false
+    },
+    {
+      "url": "https://ainangon.com/ainangon-live/app",
+      "status": 200,
+      "ok": true,
+      "wall": false
+    },
+    {
+      "url": "https://shamlai.app",
+      "status": 403,
+      "ok": false,
+      "wall": true
+    },
+    {
+      "url": "https://pharmasys.app",
+      "status": 200,
+      "ok": true,
+      "wall": false
+    },
+    {
+      "url": "https://chattametro.com",
+      "status": 200,
+      "ok": true,
+      "wall": false
+    }
+  ],
+  "perf": [
+    {
+      "route": "/",
+      "ms": 1105,
+      "count": 21,
+      "kb": 467
+    },
+    {
+      "route": "/products",
+      "ms": 963,
+      "count": 24,
+      "kb": 373
+    },
+    {
+      "route": "/case-studies",
+      "ms": 1000,
+      "count": 25,
+      "kb": 730
+    },
+    {
+      "route": "/contact",
+      "ms": 752,
+      "count": 19,
+      "kb": 373
+    },
+    {
+      "route": "/services/ui-ux-design",
+      "ms": 997,
+      "count": 25,
+      "kb": 728
+    },
+    {
+      "route": "/services/brand-design",
+      "ms": 955,
+      "count": 25,
+      "kb": 728
+    },
+    {
+      "route": "/services/digital-product-design",
+      "ms": 970,
+      "count": 22,
+      "kb": 370
+    },
+    {
+      "route": "/services/website-design",
+      "ms": 907,
+      "count": 24,
+      "kb": 676
+    },
+    {
+      "route": "/services/mobile-app-ui-ux-design",
+      "ms": 984,
+      "count": 25,
+      "kb": 728
+    },
+    {
+      "route": "/services/saas-ui-ux-design",
+      "ms": 890,
+      "count": 24,
+      "kb": 440
+    },
+    {
+      "route": "/services/creative-graphics-design",
+      "ms": 889,
+      "count": 24,
+      "kb": 712
+    },
+    {
+      "route": "/services/website-redesign",
+      "ms": 902,
+      "count": 24,
+      "kb": 676
+    },
+    {
+      "route": "/industries/edtech",
+      "ms": 989,
+      "count": 23,
+      "kb": 402
+    },
+    {
+      "route": "/industries/ecommerce",
+      "ms": 976,
+      "count": 23,
+      "kb": 396
+    },
+    {
+      "route": "/industries/legaltech",
+      "ms": 1011,
+      "count": 23,
+      "kb": 402
+    },
+    {
+      "route": "/industries/pharma",
+      "ms": 976,
+      "count": 23,
+      "kb": 399
+    },
+    {
+      "route": "/industries/telecom",
+      "ms": 953,
+      "count": 23,
+      "kb": 410
+    },
+    {
+      "route": "/industries/retail",
+      "ms": 963,
+      "count": 23,
+      "kb": 401
+    },
+    {
+      "route": "/industries/software-ites",
+      "ms": 926,
+      "count": 23,
+      "kb": 407
+    },
+    {
+      "route": "/industries/startups",
+      "ms": 955,
+      "count": 23,
+      "kb": 401
+    },
+    {
+      "route": "/products/ainangon",
+      "ms": 956,
+      "count": 30,
+      "kb": 797
+    },
+    {
+      "route": "/products/shamlai",
+      "ms": 1000,
+      "count": 35,
+      "kb": 1239
+    },
+    {
+      "route": "/products/pdfingpro",
+      "ms": 903,
+      "count": 28,
+      "kb": 698
+    },
+    {
+      "route": "/products/pharmasys",
+      "ms": 926,
+      "count": 28,
+      "kb": 841
+    },
+    {
+      "route": "/case-studies/chattametro",
+      "ms": 947,
+      "count": 25,
+      "kb": 661
+    },
+    {
+      "route": "/about",
+      "ms": 699,
+      "count": 18,
+      "kb": 366
+    },
+    {
+      "route": "/privacy",
+      "ms": 651,
+      "count": 18,
+      "kb": 366
+    },
+    {
+      "route": "/cookies",
+      "ms": 650,
+      "count": 18,
+      "kb": 366
+    },
+    {
+      "route": "/terms",
+      "ms": 710,
+      "count": 18,
+      "kb": 366
+    },
+    {
+      "route": "/case-studies/shamlai",
+      "ms": 898,
+      "count": 25,
+      "kb": 389
+    },
+    {
+      "route": "/case-studies/ainangon",
+      "ms": 950,
+      "count": 25,
+      "kb": 426
+    }
+  ]
+}

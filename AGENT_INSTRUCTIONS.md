@@ -4964,3 +4964,70 @@ are the ones the audit enforces (162/158 ≤ 165) ✓. Production D1 industry
 descriptions were patched BEFORE this deploy (scripts/fix_db_meta.py) and
 are already live — force-dynamic + DB-first means admin-grade DB edits take
 effect on the next request, no deploy needed.
+
+## Work log 102 — corporate-grade browser/HTML/security audit (client request, 2026-12-18)
+
+**Trigger (client, Bangla):** "আবারো অডিট — কর্পোরেট গ্রেড সাইট, কোনো নূন্যতম
+বাগ বা ক্ষুদ্র সমস্যাও যেনো না থাকে, সবকিছু খুবই প্রফেশনাল হোক".
+
+**Tooling (committed, rerunnable):** `scripts/browser_audit.mjs` — real
+headless Chromium over every public route ×(desktop 1440 + mobile 390):
+console/hydration errors, uncaught page errors, failed requests, subresource
+4xx/5xx, duplicate ids, interactive elements without accessible names,
+horizontal overflow with offender list, per-route req/KB/latency, full-page
+shots, and every outbound link re-fetched. Plus `html-validate` over the
+rendered HTML of all 31 routes (React-SSR idioms excluded as false
+positives — self-closing void tags, charSet case, async="" are valid HTML5).
+
+**Findings → fixes (all verified by re-running):**
+1. HIGH — /products/ainangon embedded the live demo via the same-origin
+   /ainangon-live mount that does not exist on intactic.net → hard 404 +
+   console error on EVERY visit (all previous audits missed it; it needs a
+   real browser). And framing ainangon.com directly is impossible: it ships
+   `frame-ancestors 'self'` (verified → ERR_BLOCKED_BY_RESPONSE).
+   FIX: ScaledDemoShot — the device frames now show REAL captures
+   (app-tablet.png 1024×768 fits the iPad chassis exactly; app-dashboard.png
+   1280×800 has the desktop frame's 1.6 aspect) with the same scale engine,
+   the whole frame links out to the running demo (new tab, noopener), and
+   the section copy was rewritten to stay truthful ("real captures", not
+   "the live system, live").
+2. HIGH — CSP caught it: `frame-src 'self'` restored (no cross-origin frame
+   remains anywhere on the site).
+3. HIGH — security headers were entirely absent. Added via next.config
+   headers(): CSP (default-src 'self'; script/style unsafe-inline — the
+   only way to hydrate RSC; frame-ancestors 'none'; object-src 'none'),
+   X-Content-Type-Options, X-Frame-Options DENY, Referrer-Policy
+   strict-origin-when-cross-origin, Permissions-Policy (camera/mic/geo/
+   payment/usb/interest-cohort off), HSTS 2y + includeSubDomains, COOP
+   same-origin. The asset-layer PDF gets XCTO + XFO via public/_headers.
+4. HTML validity — the timeline <ol> blocks carried a decorative <span>
+   (hairline spine) as a DIRECT child in four shells (products, services,
+   industries, shamlai) → <ol> permits only <li>. Fixed with a positioning
+   wrapper <div>: spine inside the wrapper, <ol> a pure list. First patch
+   attempt was incomplete (span stayed the first child); v2 moved it above
+   the ol — re-validated: 0 violations.
+5. a11y — availability.tsx put aria-label on a decorative icon <span>;
+   the label text is already visible right below the icon → span is
+   aria-hidden now.
+6. Outbound links: ainangon.com / pharmasys.app / chattametro.com /
+   linkedin 200 ✓; shamlai.app 403 = Cloudflare bot wall (200 with browser
+   UA — verified); facebook.com/getintactic 400 = FB bot wall (302→login
+   with browser UA — cannot verify existence from here; URL is
+   admin-managed via the facebookHref SiteSetting — flag to the client).
+7. FALSE ALARMS understood: net::ERR_ABORTED ?_rsc= requests are standard
+   Next Link prefetch aborts (viewport prefetch, aborted at context close)
+   — counted as info, not bugs. The blank blocks in full-page screenshots
+   are whileInView reveal animations not yet triggered — a slow-scroll
+   probe confirmed every section reaches opacity 1 with full text.
+
+**Verification state:** structural html-validate violations 0; browser
+HIGH 0 (only the facebook bot-wall note), MEDIUM 0; hydration/console
+errors 0; overflow 0; duplicate ids 0; accessibility names complete;
+all routes < 1.1 s networkidle local; heaviest page shamlai 1238 KB
+(10 real app screenshots, 66–138 KB each — legitimate content weight;
+an image-pipeline pass could halve it, noted as deferred).
+
+**Ops note:** during verification a stale `next start` process (PID from
+an earlier build) survived `fuser -k` and kept serving an old build —
+silent restarts are a footgun; always verify the serving PID/BUILD_ID
+after restart (ss -tlnp + curl probes).

@@ -314,12 +314,13 @@ function ApproachSection({ industry }: { industry: Industry }) {
           dark
         />
 
-        <ol className="relative mt-12 flex max-w-[860px] flex-col gap-10 md:mt-16 md:gap-12 lg:ml-[calc((100%-860px)/2)]">
+        <div className="relative mt-12 max-w-[860px] md:mt-16 lg:ml-[calc((100%-860px)/2)]">
           {/* hairline spine on the left of the steps */}
           <span
             aria-hidden="true"
             className="absolute bottom-4 left-[19px] top-4 w-px bg-gradient-to-b from-white/25 via-white/12 to-transparent md:left-[23px]"
           />
+          <ol className="flex flex-col gap-10 md:gap-12">
           {industry.approach.map((step, i) => (
             <li key={step.title} className="relative flex gap-5 md:gap-7">
               <span
@@ -339,6 +340,7 @@ function ApproachSection({ industry }: { industry: Industry }) {
             </li>
           ))}
         </ol>
+        </div>
       </div>
     </section>
   );

@@ -35,6 +35,46 @@ const nextConfig: NextConfig = {
   // link equity). The canonical tags already pointed at the apex; this 308
   // collapses every www request onto one host. permanent → cacheable by
   // browsers/CDN, and the `has` host condition keeps apex traffic untouched.
+  // ── Security headers (corporate browser audit, work log 102): the site
+  // shipped zero hardening headers. This set is safe for a fully
+  // self-hosted Next build: RSC payload + styled JSX need 'unsafe-inline'
+  // script/style; every asset (chunks, fonts, images) is same-origin, so
+  // the CSP adds real isolation (no remote code, no framing, no objects)
+  // without breaking hydration.
+  async headers() {
+    const csp = [
+      "default-src 'self'",
+      "script-src 'self' 'unsafe-inline'",
+      "style-src 'self' 'unsafe-inline'",
+      "img-src 'self' data: blob:",
+      "font-src 'self' data:",
+      "connect-src 'self'",
+      "media-src 'self'",
+      "object-src 'none'",
+      "base-uri 'self'",
+      "form-action 'self'",
+      // No cross-origin frames remain: the ainangon demo is screenshots +
+      // a link-out (work log 102 — ainangon.com refuses framing anyway).
+      "frame-src 'self'",
+      "frame-ancestors 'none'",
+      "upgrade-insecure-requests",
+    ].join("; ");
+    return [
+      {
+        source: "/:path*",
+        headers: [
+          { key: "Content-Security-Policy", value: csp },
+          { key: "X-Content-Type-Options", value: "nosniff" },
+          { key: "X-Frame-Options", value: "DENY" },
+          { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
+          { key: "Permissions-Policy",
+            value: "camera=(), microphone=(), geolocation=(), payment=(), usb=(), interest-cohort=()" },
+          { key: "Strict-Transport-Security", value: "max-age=63072000; includeSubDomains" },
+          { key: "Cross-Origin-Opener-Policy", value: "same-origin" },
+        ],
+      },
+    ];
+  },
   async redirects() {
     return [
       {

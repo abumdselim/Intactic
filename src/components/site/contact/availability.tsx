@@ -214,7 +214,7 @@ export function AvailabilityWorldwide() {
               <div className="flex items-start gap-4">
                 <span
                   className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-orange-brand/40 bg-white text-orange-brand"
-                  aria-label={meta.label}
+                  aria-hidden="true"
                 >
                   <Icon className="h-[22px] w-[22px]" />
                 </span>

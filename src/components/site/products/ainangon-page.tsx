@@ -74,50 +74,32 @@ const blockReveal = {
 
 type AinangonProductData = typeof AINANGON_PRODUCT;
 
-/* ── ScaledLivePreview — the live-app iframe engine ─────────────────────────
-   Ported from the Ainangon landing (src/components/marketing/
-   ScaledLivePreview.tsx): the iframe renders at the NATIVE device viewport
-   and the whole document is scaled to the container width via a
-   ResizeObserver, so true device breakpoints behave as on real hardware.
+/* ── ScaledDemoShot — the demo showcase (work log 102) ──────────────────
+   Was ScaledLivePreview: an iframe to the same-origin /ainangon-live mount.
+   The corporate browser audit caught two hard problems: that mount does not
+   exist on intactic.net (404 on every visit), and ainangon.com refuses
+   cross-origin framing (frame-ancestors 'self' → ERR_BLOCKED_BY_RESPONSE).
+   The showcase now renders REAL captures of the demo chamber at the device's
+   native viewport with the identical scale engine, and the whole frame is
+   one click from the running system at ainangon.com (new tab, noopener).
    origin-top-left scale → never a horizontal scrollbar; reserved height =
-   nativeHeight × scale → nothing below ever jumps; the Bengali/English
-   skeleton stays until the frame reports load (React onLoad + a
-   readyState poll for the bfcache case). */
+   nativeHeight × scale → nothing below ever jumps. */
 
-function ScaledLivePreview({
-  src,
+function ScaledDemoShot({
+  image,
+  href,
   nativeWidth,
   nativeHeight,
   title,
 }: {
-  src: string;
+  image: string;
+  href: string;
   nativeWidth: number;
   nativeHeight: number;
   title: string;
 }) {
   const containerRef = React.useRef<HTMLDivElement>(null);
   const [scale, setScale] = React.useState(1);
-  const [isLoaded, setIsLoaded] = React.useState(false);
-  const iframeRef = React.useRef<HTMLIFrameElement>(null);
-
-  // Belt-and-braces load detection: React's onLoad can be missed when the
-  // document finishes before the handler attaches (warm connection /
-  // bfcache) — a short readyState poll catches that case.
-  React.useEffect(() => {
-    if (isLoaded) return;
-    const id = window.setInterval(() => {
-      const frame = iframeRef.current;
-      try {
-        if (frame?.contentDocument?.readyState === "complete") {
-          window.clearInterval(id);
-          setIsLoaded(true);
-        }
-      } catch {
-        /* cross-origin — onLoad remains the signal */
-      }
-    }, 400);
-    return () => window.clearInterval(id);
-  }, [isLoaded]);
 
   React.useEffect(() => {
     const el = containerRef.current;
@@ -138,31 +120,30 @@ function ScaledLivePreview({
       className="relative w-full overflow-hidden bg-white"
       style={{ height: `${Math.round(nativeHeight * scale)}px` }}
     >
-      {!isLoaded && (
-        <div className="absolute inset-0 z-10 flex flex-col items-center justify-center bg-[#f8fafc] text-slate-400">
-          <div className="border-orange-brand mb-3 h-8 w-8 animate-spin rounded-full border-[3px] border-t-transparent" />
-          <span className="font-serif text-xs text-slate-500">
-            Ainangon loading — the live system, not a screenshot…
-          </span>
-        </div>
-      )}
-      <iframe
-        sandbox="allow-scripts allow-same-origin"
-        ref={iframeRef}
-        src={src}
-        title={title}
-        loading="lazy"
-        onLoad={() => setIsLoaded(true)}
-        className={`absolute left-0 top-0 origin-top-left border-0 transition-opacity duration-500 ${
-          isLoaded ? "opacity-100" : "opacity-0"
-        }`}
+      <a
+        href={href}
+        target="_blank"
+        rel="noopener noreferrer"
+        className="group absolute left-0 top-0 block origin-top-left"
         style={{
           width: `${nativeWidth}px`,
           height: `${nativeHeight}px`,
           transform: `scale(${scale})`,
           transformOrigin: "top left",
         }}
-      />
+        title="Open the live demo at ainangon.com (opens in a new tab)"
+      >
+        <img
+          src={image}
+          alt={title}
+          width={nativeWidth}
+          height={nativeHeight}
+          loading="lazy"
+        />
+        <span className="bg-orange-brand absolute bottom-5 right-5 flex items-center gap-2 rounded-full px-4 py-2 text-[12px] font-semibold text-white opacity-0 shadow-lg transition-opacity duration-300 group-hover:opacity-100 focus-within:opacity-100 max-sm:opacity-100">
+          Open live demo ↗
+        </span>
+      </a>
     </div>
   );
 }
@@ -184,11 +165,12 @@ function IpadLiveFrame() {
           <span className="absolute inset-[2px] rounded-full bg-[radial-gradient(circle_at_40%_35%,#2c3a52_30%,#05070d_75%)]" />
         </span>
         <div className="relative overflow-hidden rounded-[20px] border border-slate-900/40 bg-white sm:rounded-[24px]">
-          <ScaledLivePreview
-            src={DEMO_SRC}
+          <ScaledDemoShot
+            image={AINANGON_PRODUCT.demoShotTablet}
+            href={DEMO_SRC}
             nativeWidth={1024}
             nativeHeight={768}
-            title="Ainangon panel — live tablet view"
+            title="Ainangon panel — real tablet capture"
           />
         </div>
       </div>
@@ -229,11 +211,12 @@ function DesktopBrowserLiveFrame() {
             </div>
           </div>
         </div>
-        <ScaledLivePreview
-          src={DEMO_SRC}
-          nativeWidth={1440}
-          nativeHeight={900}
-          title="Ainangon panel — live desktop view"
+        <ScaledDemoShot
+          image={AINANGON_PRODUCT.demoShotDesktop}
+          href={DEMO_SRC}
+          nativeWidth={1280}
+          nativeHeight={800}
+          title="Ainangon panel — real desktop capture"
         />
       </div>
     </div>

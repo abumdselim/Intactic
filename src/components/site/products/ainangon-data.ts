@@ -65,15 +65,21 @@ export const AINANGON_PRODUCT = {
 
   /* ── LIVE DEMO — the device showcase (client brief: bring the iframe
         multi-device view feature from the ainangon.com landing here) ── */
-  demoTitle: "Not a screenshot —",
-  demoAccent: "the running system.",
+  demoTitle: "The running system —",
+  demoAccent: "in real captures.",
   demoIntro:
-    "The frames below host Ainangon exactly as an advocate meets it: the courtroom iPad in the morning, the chamber PC in the afternoon. Both run the real system, live — the same build that serves ainangon.com, on a demo walkthrough session with synthetic data.",
+    "The frames below show Ainangon exactly as an advocate meets it: the courtroom iPad in the morning, the chamber PC in the afternoon. Both are real captures from the same build that serves ainangon.com, running a demo walkthrough session with synthetic data — and one tap on a frame opens the live demo in a new tab.",
   demoNote:
-    "Switch the view below; the app renders at the device's true CSS width, so what you see is the genuine interface — real dockets, real Noto Serif Bengali typography, never an imitation.",
+    "Switch the view below; each frame renders the genuine interface at the device's true proportions — real dockets, real Noto Serif Bengali typography, never an imitation. The badge inside a frame opens the live demo at ainangon.com.",
   demoCaption:
     "The demo chamber of Advocate Tahirul Islam Sikdar — synthetic data inside the real system.",
-  demoSrc: "/ainangon-live/app?preview=demo&theme=light",
+  /* Live-demo URL (work log 102): served by ainangon.com (verified 200).
+   * The old same-origin /ainangon-live path was a hard 404, and a direct
+   * embed is impossible anyway — ainangon.com ships frame-ancestors 'self',
+   * so the device frames show REAL captures (below) and link out here. */
+  demoSrc: "https://ainangon.com/ainangon-live/app?preview=demo&theme=light",
+  demoShotTablet: "/products/ainangon/app-tablet.png",
+  demoShotDesktop: "/products/ainangon/app-dashboard.png",
 
   devices: [
     {
@@ -103,7 +109,7 @@ export const AINANGON_PRODUCT = {
   tourTitle: "Inside the product,",
   tourAccent: "with real captures.",
   tourIntro:
-    "Every capture below is a live screenshot of the running demo chamber — the real dashboard, the real cause list, nothing staged. The frames above carry the rest of the system, live.",
+    "Every capture below is a live screenshot of the running demo chamber — the real dashboard, the real cause list, nothing staged. The device frames above carry the rest of the system as real captures — the live demo is one click from each.",
 
   featureTour: [
     {

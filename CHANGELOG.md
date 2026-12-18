@@ -1,5 +1,23 @@
 # Changelog
 
+## 2026-12-18 — Corporate-grade browser/security/HTML audit (work log 102)
+
+### Fixed
+- ainangon live-demo embed: dead same-origin mount 404'd on every visit
+  (cross-origin framing also blocked by ainangon.com's CSP) → real-capture
+  device frames + link-out to the running demo; honest section copy.
+- Security headers (none before): CSP with frame-ancestors 'none',
+  XCTO, X-Frame-Options DENY, Referrer-Policy, Permissions-Policy,
+  HSTS 2y, COOP — via next.config headers(); PDF hardened in _headers.
+- HTML5 validity: decorative spine <span> as direct <ol> child in four
+  page shells → positioning wrapper; <ol> now a pure list. 0 violations.
+- a11y: aria-label removed from a decorative icon span (label already
+  visible next to it).
+
+### Added
+- scripts/browser_audit.mjs — headless Chromium audit: console/hydration
+  errors, failed requests, overflow, accessible names, outbound links,
+  per-route perf, screenshots (desktop + mobile).
 ## 2026-12-18 — Whole-site SEO audit + cache contract (work log 101)
 
 ### Added

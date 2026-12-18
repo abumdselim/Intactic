@@ -36,3 +36,9 @@
   Cache-Control: public, max-age=86400, must-revalidate
 /case-studies/*
   Cache-Control: public, max-age=86400, must-revalidate
+
+# 4. Hardening for asset-layer responses (the PDF is served by the assets
+#    layer, outside the worker's security headers).
+/company-profile.pdf
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: DENY

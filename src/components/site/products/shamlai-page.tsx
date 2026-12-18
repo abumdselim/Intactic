@@ -437,12 +437,13 @@ function AiSection({ p }: { p: ShamlaiProductData }) {
         />
 
         <div className="mt-12 grid items-start gap-12 md:mt-16 md:grid-cols-[1.05fr_0.95fr] lg:gap-14">
-          <ol className="relative flex flex-col gap-10 md:gap-12">
+          <div className="relative">
             {/* hairline spine on the left of the steps */}
             <span
               aria-hidden="true"
               className="absolute bottom-4 left-[19px] top-4 w-px bg-gradient-to-b from-white/25 via-white/12 to-transparent md:left-[23px]"
             />
+            <ol className="flex flex-col gap-10 md:gap-12">
             {p.aiSteps.map((step, i) => (
               <li key={step.title} className="relative flex gap-5 md:gap-7">
                 <span
@@ -462,6 +463,7 @@ function AiSection({ p }: { p: ShamlaiProductData }) {
               </li>
             ))}
           </ol>
+          </div>
 
           {/* the real assistant — desktop window + phone, sticky beside the steps */}
           <div className="md:sticky md:top-24">
