@@ -1,24 +1,159 @@
 {
   "issues": [
     {
+      "route": "/",
+      "sev": "HIGH",
+      "m": "console: error: Loading the script 'https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092' violates the following Content Security Policy directive: \"script-src 'self' 'unsafe-inline'\". Note "
+    },
+    {
+      "route": "/",
+      "sev": "HIGH",
+      "m": "requestfailed: csp https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092"
+    },
+    {
+      "route": "/",
+      "sev": "HIGH",
+      "m": "console: error: Loading the script 'https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092' violates the following Content Security Policy directive: \"script-src 'self' 'unsafe-inline'\". Note "
+    },
+    {
+      "route": "/",
+      "sev": "HIGH",
+      "m": "requestfailed: csp https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092"
+    },
+    {
+      "route": "/about",
+      "sev": "HIGH",
+      "m": "console: error: Loading the script 'https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092' violates the following Content Security Policy directive: \"script-src 'self' 'unsafe-inline'\". Note "
+    },
+    {
+      "route": "/about",
+      "sev": "HIGH",
+      "m": "requestfailed: csp https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092"
+    },
+    {
+      "route": "/about",
+      "sev": "HIGH",
+      "m": "console: error: Loading the script 'https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092' violates the following Content Security Policy directive: \"script-src 'self' 'unsafe-inline'\". Note "
+    },
+    {
+      "route": "/about",
+      "sev": "HIGH",
+      "m": "requestfailed: csp https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092"
+    },
+    {
+      "route": "/contact",
+      "sev": "HIGH",
+      "m": "console: error: Loading the script 'https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092' violates the following Content Security Policy directive: \"script-src 'self' 'unsafe-inline'\". Note "
+    },
+    {
+      "route": "/contact",
+      "sev": "HIGH",
+      "m": "requestfailed: csp https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092"
+    },
+    {
+      "route": "/contact",
+      "sev": "HIGH",
+      "m": "console: error: Loading the script 'https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092' violates the following Content Security Policy directive: \"script-src 'self' 'unsafe-inline'\". Note "
+    },
+    {
+      "route": "/contact",
+      "sev": "HIGH",
+      "m": "requestfailed: csp https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092"
+    },
+    {
+      "route": "/selim",
+      "sev": "HIGH",
+      "m": "console: error: Loading the script 'https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092' violates the following Content Security Policy directive: \"script-src 'self' 'unsafe-inline'\". Note "
+    },
+    {
+      "route": "/selim",
+      "sev": "HIGH",
+      "m": "requestfailed: csp https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092"
+    },
+    {
+      "route": "/products",
+      "sev": "HIGH",
+      "m": "console: error: Loading the script 'https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092' violates the following Content Security Policy directive: \"script-src 'self' 'unsafe-inline'\". Note "
+    },
+    {
+      "route": "/products",
+      "sev": "HIGH",
+      "m": "requestfailed: csp https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092"
+    },
+    {
       "route": "/products",
       "sev": "med",
       "m": "6 aborted RSC prefetch(es) (standard Next behavior — informational)"
     },
     {
       "route": "/products",
+      "sev": "HIGH",
+      "m": "console: error: Loading the script 'https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092' violates the following Content Security Policy directive: \"script-src 'self' 'unsafe-inline'\". Note "
+    },
+    {
+      "route": "/products",
+      "sev": "HIGH",
+      "m": "requestfailed: csp https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092"
+    },
+    {
+      "route": "/products",
       "sev": "med",
-      "m": "6 aborted RSC prefetch(es) (standard Next behavior — informational)"
+      "m": "5 aborted RSC prefetch(es) (standard Next behavior — informational)"
+    },
+    {
+      "route": "/case-studies",
+      "sev": "HIGH",
+      "m": "console: error: Loading the script 'https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092' violates the following Content Security Policy directive: \"script-src 'self' 'unsafe-inline'\". Note "
+    },
+    {
+      "route": "/case-studies",
+      "sev": "HIGH",
+      "m": "requestfailed: csp https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092"
     },
     {
       "route": "/case-studies",
       "sev": "med",
-      "m": "4 aborted RSC prefetch(es) (standard Next behavior — informational)"
+      "m": "5 aborted RSC prefetch(es) (standard Next behavior — informational)"
+    },
+    {
+      "route": "/case-studies",
+      "sev": "HIGH",
+      "m": "console: error: Loading the script 'https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092' violates the following Content Security Policy directive: \"script-src 'self' 'unsafe-inline'\". Note "
+    },
+    {
+      "route": "/case-studies",
+      "sev": "HIGH",
+      "m": "requestfailed: csp https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092"
+    },
+    {
+      "route": "/case-studies",
+      "sev": "med",
+      "m": "2 aborted RSC prefetch(es) (standard Next behavior — informational)"
+    },
+    {
+      "route": "/case-studies/chattametro",
+      "sev": "HIGH",
+      "m": "console: error: Loading the script 'https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092' violates the following Content Security Policy directive: \"script-src 'self' 'unsafe-inline'\". Note "
+    },
+    {
+      "route": "/case-studies/chattametro",
+      "sev": "HIGH",
+      "m": "requestfailed: csp https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092"
     },
     {
       "route": "/case-studies/chattametro",
       "sev": "med",
-      "m": "5 aborted RSC prefetch(es) (standard Next behavior — informational)"
+      "m": "3 aborted RSC prefetch(es) (standard Next behavior — informational)"
+    },
+    {
+      "route": "/case-studies/chattametro",
+      "sev": "HIGH",
+      "m": "console: error: Loading the script 'https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092' violates the following Content Security Policy directive: \"script-src 'self' 'unsafe-inline'\". Note "
+    },
+    {
+      "route": "/case-studies/chattametro",
+      "sev": "HIGH",
+      "m": "requestfailed: csp https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092"
     },
     {
       "route": "/case-studies/chattametro",
@@ -27,8 +162,28 @@
     },
     {
       "route": "/case-studies/shamlai",
+      "sev": "HIGH",
+      "m": "console: error: Loading the script 'https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092' violates the following Content Security Policy directive: \"script-src 'self' 'unsafe-inline'\". Note "
+    },
+    {
+      "route": "/case-studies/shamlai",
+      "sev": "HIGH",
+      "m": "requestfailed: csp https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092"
+    },
+    {
+      "route": "/case-studies/shamlai",
       "sev": "med",
       "m": "5 aborted RSC prefetch(es) (standard Next behavior — informational)"
+    },
+    {
+      "route": "/case-studies/ainangon",
+      "sev": "HIGH",
+      "m": "console: error: Loading the script 'https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092' violates the following Content Security Policy directive: \"script-src 'self' 'unsafe-inline'\". Note "
+    },
+    {
+      "route": "/case-studies/ainangon",
+      "sev": "HIGH",
+      "m": "requestfailed: csp https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092"
     },
     {
       "route": "/case-studies/ainangon",
@@ -37,13 +192,43 @@
     },
     {
       "route": "/products/ainangon",
-      "sev": "med",
-      "m": "3 aborted RSC prefetch(es) (standard Next behavior — informational)"
+      "sev": "HIGH",
+      "m": "console: error: Loading the script 'https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092' violates the following Content Security Policy directive: \"script-src 'self' 'unsafe-inline'\". Note "
+    },
+    {
+      "route": "/products/ainangon",
+      "sev": "HIGH",
+      "m": "requestfailed: csp https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092"
     },
     {
       "route": "/products/ainangon",
       "sev": "med",
       "m": "6 aborted RSC prefetch(es) (standard Next behavior — informational)"
+    },
+    {
+      "route": "/products/ainangon",
+      "sev": "HIGH",
+      "m": "console: error: Loading the script 'https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092' violates the following Content Security Policy directive: \"script-src 'self' 'unsafe-inline'\". Note "
+    },
+    {
+      "route": "/products/ainangon",
+      "sev": "HIGH",
+      "m": "requestfailed: csp https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092"
+    },
+    {
+      "route": "/products/ainangon",
+      "sev": "med",
+      "m": "7 aborted RSC prefetch(es) (standard Next behavior — informational)"
+    },
+    {
+      "route": "/products/shamlai",
+      "sev": "HIGH",
+      "m": "console: error: Loading the script 'https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092' violates the following Content Security Policy directive: \"script-src 'self' 'unsafe-inline'\". Note "
+    },
+    {
+      "route": "/products/shamlai",
+      "sev": "HIGH",
+      "m": "requestfailed: csp https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092"
     },
     {
       "route": "/products/shamlai",
@@ -52,43 +237,128 @@
     },
     {
       "route": "/products/pdfingpro",
+      "sev": "HIGH",
+      "m": "console: error: Loading the script 'https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092' violates the following Content Security Policy directive: \"script-src 'self' 'unsafe-inline'\". Note "
+    },
+    {
+      "route": "/products/pdfingpro",
+      "sev": "HIGH",
+      "m": "requestfailed: csp https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092"
+    },
+    {
+      "route": "/products/pdfingpro",
       "sev": "med",
-      "m": "2 aborted RSC prefetch(es) (standard Next behavior — informational)"
+      "m": "6 aborted RSC prefetch(es) (standard Next behavior — informational)"
+    },
+    {
+      "route": "/products/pharmasys",
+      "sev": "HIGH",
+      "m": "console: error: Loading the script 'https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092' violates the following Content Security Policy directive: \"script-src 'self' 'unsafe-inline'\". Note "
+    },
+    {
+      "route": "/products/pharmasys",
+      "sev": "HIGH",
+      "m": "requestfailed: csp https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092"
     },
     {
       "route": "/products/pharmasys",
       "sev": "med",
-      "m": "4 aborted RSC prefetch(es) (standard Next behavior — informational)"
+      "m": "7 aborted RSC prefetch(es) (standard Next behavior — informational)"
+    },
+    {
+      "route": "/services",
+      "sev": "HIGH",
+      "m": "console: error: Loading the script 'https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092' violates the following Content Security Policy directive: \"script-src 'self' 'unsafe-inline'\". Note "
+    },
+    {
+      "route": "/services",
+      "sev": "HIGH",
+      "m": "requestfailed: csp https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092"
     },
     {
       "route": "/services",
       "sev": "med",
-      "m": "14 aborted RSC prefetch(es) (standard Next behavior — informational)"
+      "m": "10 aborted RSC prefetch(es) (standard Next behavior — informational)"
+    },
+    {
+      "route": "/services/ui-ux-design",
+      "sev": "HIGH",
+      "m": "console: error: Loading the script 'https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092' violates the following Content Security Policy directive: \"script-src 'self' 'unsafe-inline'\". Note "
+    },
+    {
+      "route": "/services/ui-ux-design",
+      "sev": "HIGH",
+      "m": "requestfailed: csp https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092"
     },
     {
       "route": "/services/ui-ux-design",
       "sev": "med",
-      "m": "3 aborted RSC prefetch(es) (standard Next behavior — informational)"
+      "m": "6 aborted RSC prefetch(es) (standard Next behavior — informational)"
+    },
+    {
+      "route": "/services/brand-design",
+      "sev": "HIGH",
+      "m": "console: error: Loading the script 'https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092' violates the following Content Security Policy directive: \"script-src 'self' 'unsafe-inline'\". Note "
+    },
+    {
+      "route": "/services/brand-design",
+      "sev": "HIGH",
+      "m": "requestfailed: csp https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092"
     },
     {
       "route": "/services/brand-design",
       "sev": "med",
-      "m": "4 aborted RSC prefetch(es) (standard Next behavior — informational)"
+      "m": "3 aborted RSC prefetch(es) (standard Next behavior — informational)"
+    },
+    {
+      "route": "/services/digital-product-design",
+      "sev": "HIGH",
+      "m": "console: error: Loading the script 'https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092' violates the following Content Security Policy directive: \"script-src 'self' 'unsafe-inline'\". Note "
+    },
+    {
+      "route": "/services/digital-product-design",
+      "sev": "HIGH",
+      "m": "requestfailed: csp https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092"
     },
     {
       "route": "/services/digital-product-design",
       "sev": "med",
-      "m": "4 aborted RSC prefetch(es) (standard Next behavior — informational)"
+      "m": "6 aborted RSC prefetch(es) (standard Next behavior — informational)"
     },
     {
       "route": "/services/website-design",
-      "sev": "med",
-      "m": "3 aborted RSC prefetch(es) (standard Next behavior — informational)"
+      "sev": "HIGH",
+      "m": "console: error: Loading the script 'https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092' violates the following Content Security Policy directive: \"script-src 'self' 'unsafe-inline'\". Note "
+    },
+    {
+      "route": "/services/website-design",
+      "sev": "HIGH",
+      "m": "requestfailed: csp https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092"
+    },
+    {
+      "route": "/services/mobile-app-ui-ux-design",
+      "sev": "HIGH",
+      "m": "console: error: Loading the script 'https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092' violates the following Content Security Policy directive: \"script-src 'self' 'unsafe-inline'\". Note "
+    },
+    {
+      "route": "/services/mobile-app-ui-ux-design",
+      "sev": "HIGH",
+      "m": "requestfailed: csp https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092"
     },
     {
       "route": "/services/mobile-app-ui-ux-design",
       "sev": "med",
-      "m": "2 aborted RSC prefetch(es) (standard Next behavior — informational)"
+      "m": "3 aborted RSC prefetch(es) (standard Next behavior — informational)"
+    },
+    {
+      "route": "/services/saas-ui-ux-design",
+      "sev": "HIGH",
+      "m": "console: error: Loading the script 'https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092' violates the following Content Security Policy directive: \"script-src 'self' 'unsafe-inline'\". Note "
+    },
+    {
+      "route": "/services/saas-ui-ux-design",
+      "sev": "HIGH",
+      "m": "requestfailed: csp https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092"
     },
     {
       "route": "/services/saas-ui-ux-design",
@@ -97,13 +367,43 @@
     },
     {
       "route": "/services/creative-graphics-design",
+      "sev": "HIGH",
+      "m": "console: error: Loading the script 'https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092' violates the following Content Security Policy directive: \"script-src 'self' 'unsafe-inline'\". Note "
+    },
+    {
+      "route": "/services/creative-graphics-design",
+      "sev": "HIGH",
+      "m": "requestfailed: csp https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092"
+    },
+    {
+      "route": "/services/creative-graphics-design",
       "sev": "med",
       "m": "3 aborted RSC prefetch(es) (standard Next behavior — informational)"
     },
     {
       "route": "/services/website-redesign",
+      "sev": "HIGH",
+      "m": "console: error: Loading the script 'https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092' violates the following Content Security Policy directive: \"script-src 'self' 'unsafe-inline'\". Note "
+    },
+    {
+      "route": "/services/website-redesign",
+      "sev": "HIGH",
+      "m": "requestfailed: csp https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092"
+    },
+    {
+      "route": "/services/website-redesign",
       "sev": "med",
-      "m": "2 aborted RSC prefetch(es) (standard Next behavior — informational)"
+      "m": "6 aborted RSC prefetch(es) (standard Next behavior — informational)"
+    },
+    {
+      "route": "/services/mobile-app-development",
+      "sev": "HIGH",
+      "m": "console: error: Loading the script 'https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092' violates the following Content Security Policy directive: \"script-src 'self' 'unsafe-inline'\". Note "
+    },
+    {
+      "route": "/services/mobile-app-development",
+      "sev": "HIGH",
+      "m": "requestfailed: csp https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092"
     },
     {
       "route": "/services/mobile-app-development",
@@ -112,8 +412,28 @@
     },
     {
       "route": "/services/web-development",
+      "sev": "HIGH",
+      "m": "console: error: Loading the script 'https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092' violates the following Content Security Policy directive: \"script-src 'self' 'unsafe-inline'\". Note "
+    },
+    {
+      "route": "/services/web-development",
+      "sev": "HIGH",
+      "m": "requestfailed: csp https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092"
+    },
+    {
+      "route": "/services/web-development",
       "sev": "med",
-      "m": "3 aborted RSC prefetch(es) (standard Next behavior — informational)"
+      "m": "5 aborted RSC prefetch(es) (standard Next behavior — informational)"
+    },
+    {
+      "route": "/services/ios-app-development",
+      "sev": "HIGH",
+      "m": "console: error: Loading the script 'https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092' violates the following Content Security Policy directive: \"script-src 'self' 'unsafe-inline'\". Note "
+    },
+    {
+      "route": "/services/ios-app-development",
+      "sev": "HIGH",
+      "m": "requestfailed: csp https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092"
     },
     {
       "route": "/services/ios-app-development",
@@ -122,23 +442,73 @@
     },
     {
       "route": "/services/flutter-app-development",
-      "sev": "med",
-      "m": "3 aborted RSC prefetch(es) (standard Next behavior — informational)"
+      "sev": "HIGH",
+      "m": "console: error: Loading the script 'https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092' violates the following Content Security Policy directive: \"script-src 'self' 'unsafe-inline'\". Note "
     },
     {
-      "route": "/services/software-development",
+      "route": "/services/flutter-app-development",
+      "sev": "HIGH",
+      "m": "requestfailed: csp https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092"
+    },
+    {
+      "route": "/services/flutter-app-development",
       "sev": "med",
       "m": "2 aborted RSC prefetch(es) (standard Next behavior — informational)"
     },
     {
-      "route": "/services/webflow-development",
+      "route": "/services/software-development",
+      "sev": "HIGH",
+      "m": "console: error: Loading the script 'https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092' violates the following Content Security Policy directive: \"script-src 'self' 'unsafe-inline'\". Note "
+    },
+    {
+      "route": "/services/software-development",
+      "sev": "HIGH",
+      "m": "requestfailed: csp https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092"
+    },
+    {
+      "route": "/services/software-development",
       "sev": "med",
       "m": "3 aborted RSC prefetch(es) (standard Next behavior — informational)"
     },
     {
+      "route": "/services/webflow-development",
+      "sev": "HIGH",
+      "m": "console: error: Loading the script 'https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092' violates the following Content Security Policy directive: \"script-src 'self' 'unsafe-inline'\". Note "
+    },
+    {
+      "route": "/services/webflow-development",
+      "sev": "HIGH",
+      "m": "requestfailed: csp https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092"
+    },
+    {
+      "route": "/services/webflow-development",
+      "sev": "med",
+      "m": "1 aborted RSC prefetch(es) (standard Next behavior — informational)"
+    },
+    {
+      "route": "/services/shopify-development",
+      "sev": "HIGH",
+      "m": "console: error: Loading the script 'https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092' violates the following Content Security Policy directive: \"script-src 'self' 'unsafe-inline'\". Note "
+    },
+    {
+      "route": "/services/shopify-development",
+      "sev": "HIGH",
+      "m": "requestfailed: csp https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092"
+    },
+    {
       "route": "/services/shopify-development",
       "sev": "med",
-      "m": "4 aborted RSC prefetch(es) (standard Next behavior — informational)"
+      "m": "6 aborted RSC prefetch(es) (standard Next behavior — informational)"
+    },
+    {
+      "route": "/services/ecommerce-development",
+      "sev": "HIGH",
+      "m": "console: error: Loading the script 'https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092' violates the following Content Security Policy directive: \"script-src 'self' 'unsafe-inline'\". Note "
+    },
+    {
+      "route": "/services/ecommerce-development",
+      "sev": "HIGH",
+      "m": "requestfailed: csp https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092"
     },
     {
       "route": "/services/ecommerce-development",
@@ -147,13 +517,43 @@
     },
     {
       "route": "/services/artificial-intelligence",
+      "sev": "HIGH",
+      "m": "console: error: Loading the script 'https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092' violates the following Content Security Policy directive: \"script-src 'self' 'unsafe-inline'\". Note "
+    },
+    {
+      "route": "/services/artificial-intelligence",
+      "sev": "HIGH",
+      "m": "requestfailed: csp https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092"
+    },
+    {
+      "route": "/services/artificial-intelligence",
       "sev": "med",
-      "m": "3 aborted RSC prefetch(es) (standard Next behavior — informational)"
+      "m": "5 aborted RSC prefetch(es) (standard Next behavior — informational)"
+    },
+    {
+      "route": "/services/ai-product-development",
+      "sev": "HIGH",
+      "m": "console: error: Loading the script 'https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092' violates the following Content Security Policy directive: \"script-src 'self' 'unsafe-inline'\". Note "
+    },
+    {
+      "route": "/services/ai-product-development",
+      "sev": "HIGH",
+      "m": "requestfailed: csp https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092"
     },
     {
       "route": "/services/ai-product-development",
       "sev": "med",
-      "m": "3 aborted RSC prefetch(es) (standard Next behavior — informational)"
+      "m": "2 aborted RSC prefetch(es) (standard Next behavior — informational)"
+    },
+    {
+      "route": "/services/ai-strategy-consulting",
+      "sev": "HIGH",
+      "m": "console: error: Loading the script 'https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092' violates the following Content Security Policy directive: \"script-src 'self' 'unsafe-inline'\". Note "
+    },
+    {
+      "route": "/services/ai-strategy-consulting",
+      "sev": "HIGH",
+      "m": "requestfailed: csp https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092"
     },
     {
       "route": "/services/ai-strategy-consulting",
@@ -162,8 +562,28 @@
     },
     {
       "route": "/services/ai-workflow-automation",
+      "sev": "HIGH",
+      "m": "console: error: Loading the script 'https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092' violates the following Content Security Policy directive: \"script-src 'self' 'unsafe-inline'\". Note "
+    },
+    {
+      "route": "/services/ai-workflow-automation",
+      "sev": "HIGH",
+      "m": "requestfailed: csp https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092"
+    },
+    {
+      "route": "/services/ai-workflow-automation",
       "sev": "med",
       "m": "3 aborted RSC prefetch(es) (standard Next behavior — informational)"
+    },
+    {
+      "route": "/services/ai-integration",
+      "sev": "HIGH",
+      "m": "console: error: Loading the script 'https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092' violates the following Content Security Policy directive: \"script-src 'self' 'unsafe-inline'\". Note "
+    },
+    {
+      "route": "/services/ai-integration",
+      "sev": "HIGH",
+      "m": "requestfailed: csp https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092"
     },
     {
       "route": "/services/ai-integration",
@@ -172,13 +592,43 @@
     },
     {
       "route": "/services/enterprise-ai",
+      "sev": "HIGH",
+      "m": "console: error: Loading the script 'https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092' violates the following Content Security Policy directive: \"script-src 'self' 'unsafe-inline'\". Note "
+    },
+    {
+      "route": "/services/enterprise-ai",
+      "sev": "HIGH",
+      "m": "requestfailed: csp https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092"
+    },
+    {
+      "route": "/services/enterprise-ai",
       "sev": "med",
       "m": "2 aborted RSC prefetch(es) (standard Next behavior — informational)"
     },
     {
       "route": "/industries/edtech",
+      "sev": "HIGH",
+      "m": "console: error: Loading the script 'https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092' violates the following Content Security Policy directive: \"script-src 'self' 'unsafe-inline'\". Note "
+    },
+    {
+      "route": "/industries/edtech",
+      "sev": "HIGH",
+      "m": "requestfailed: csp https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092"
+    },
+    {
+      "route": "/industries/edtech",
       "sev": "med",
-      "m": "2 aborted RSC prefetch(es) (standard Next behavior — informational)"
+      "m": "1 aborted RSC prefetch(es) (standard Next behavior — informational)"
+    },
+    {
+      "route": "/industries/ecommerce",
+      "sev": "HIGH",
+      "m": "console: error: Loading the script 'https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092' violates the following Content Security Policy directive: \"script-src 'self' 'unsafe-inline'\". Note "
+    },
+    {
+      "route": "/industries/ecommerce",
+      "sev": "HIGH",
+      "m": "requestfailed: csp https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092"
     },
     {
       "route": "/industries/ecommerce",
@@ -187,8 +637,28 @@
     },
     {
       "route": "/industries/legaltech",
+      "sev": "HIGH",
+      "m": "console: error: Loading the script 'https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092' violates the following Content Security Policy directive: \"script-src 'self' 'unsafe-inline'\". Note "
+    },
+    {
+      "route": "/industries/legaltech",
+      "sev": "HIGH",
+      "m": "requestfailed: csp https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092"
+    },
+    {
+      "route": "/industries/legaltech",
       "sev": "med",
       "m": "2 aborted RSC prefetch(es) (standard Next behavior — informational)"
+    },
+    {
+      "route": "/industries/legaltech",
+      "sev": "HIGH",
+      "m": "console: error: Loading the script 'https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092' violates the following Content Security Policy directive: \"script-src 'self' 'unsafe-inline'\". Note "
+    },
+    {
+      "route": "/industries/legaltech",
+      "sev": "HIGH",
+      "m": "requestfailed: csp https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092"
     },
     {
       "route": "/industries/legaltech",
@@ -197,28 +667,108 @@
     },
     {
       "route": "/industries/pharma",
+      "sev": "HIGH",
+      "m": "console: error: Loading the script 'https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092' violates the following Content Security Policy directive: \"script-src 'self' 'unsafe-inline'\". Note "
+    },
+    {
+      "route": "/industries/pharma",
+      "sev": "HIGH",
+      "m": "requestfailed: csp https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092"
+    },
+    {
+      "route": "/industries/pharma",
       "sev": "med",
-      "m": "4 aborted RSC prefetch(es) (standard Next behavior — informational)"
+      "m": "2 aborted RSC prefetch(es) (standard Next behavior — informational)"
+    },
+    {
+      "route": "/industries/telecom",
+      "sev": "HIGH",
+      "m": "console: error: Loading the script 'https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092' violates the following Content Security Policy directive: \"script-src 'self' 'unsafe-inline'\". Note "
+    },
+    {
+      "route": "/industries/telecom",
+      "sev": "HIGH",
+      "m": "requestfailed: csp https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092"
     },
     {
       "route": "/industries/telecom",
       "sev": "med",
-      "m": "3 aborted RSC prefetch(es) (standard Next behavior — informational)"
+      "m": "4 aborted RSC prefetch(es) (standard Next behavior — informational)"
+    },
+    {
+      "route": "/industries/retail",
+      "sev": "HIGH",
+      "m": "console: error: Loading the script 'https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092' violates the following Content Security Policy directive: \"script-src 'self' 'unsafe-inline'\". Note "
+    },
+    {
+      "route": "/industries/retail",
+      "sev": "HIGH",
+      "m": "requestfailed: csp https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092"
     },
     {
       "route": "/industries/retail",
       "sev": "med",
-      "m": "3 aborted RSC prefetch(es) (standard Next behavior — informational)"
+      "m": "5 aborted RSC prefetch(es) (standard Next behavior — informational)"
+    },
+    {
+      "route": "/industries/software-ites",
+      "sev": "HIGH",
+      "m": "console: error: Loading the script 'https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092' violates the following Content Security Policy directive: \"script-src 'self' 'unsafe-inline'\". Note "
+    },
+    {
+      "route": "/industries/software-ites",
+      "sev": "HIGH",
+      "m": "requestfailed: csp https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092"
     },
     {
       "route": "/industries/software-ites",
       "sev": "med",
-      "m": "4 aborted RSC prefetch(es) (standard Next behavior — informational)"
+      "m": "2 aborted RSC prefetch(es) (standard Next behavior — informational)"
+    },
+    {
+      "route": "/industries/startups",
+      "sev": "HIGH",
+      "m": "console: error: Loading the script 'https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092' violates the following Content Security Policy directive: \"script-src 'self' 'unsafe-inline'\". Note "
+    },
+    {
+      "route": "/industries/startups",
+      "sev": "HIGH",
+      "m": "requestfailed: csp https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092"
     },
     {
       "route": "/industries/startups",
       "sev": "med",
-      "m": "4 aborted RSC prefetch(es) (standard Next behavior — informational)"
+      "m": "3 aborted RSC prefetch(es) (standard Next behavior — informational)"
+    },
+    {
+      "route": "/privacy",
+      "sev": "HIGH",
+      "m": "console: error: Loading the script 'https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092' violates the following Content Security Policy directive: \"script-src 'self' 'unsafe-inline'\". Note "
+    },
+    {
+      "route": "/privacy",
+      "sev": "HIGH",
+      "m": "requestfailed: csp https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092"
+    },
+    {
+      "route": "/terms",
+      "sev": "HIGH",
+      "m": "console: error: Loading the script 'https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092' violates the following Content Security Policy directive: \"script-src 'self' 'unsafe-inline'\". Note "
+    },
+    {
+      "route": "/terms",
+      "sev": "HIGH",
+      "m": "requestfailed: csp https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092"
+    },
+    {
+      "route": "/cookies",
+      "sev": "HIGH",
+      "m": "console: error: Loading the script 'https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092' violates the following Content Security Policy directive: \"script-src 'self' 'unsafe-inline'\". Note "
+    },
+    {
+      "route": "/cookies",
+      "sev": "HIGH",
+      "m": "requestfailed: csp https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092"
     },
     {
       "route": "https://www.facebook.com/getintactic",
@@ -278,285 +828,285 @@
   "perf": [
     {
       "route": "/",
-      "ms": 866,
-      "count": 21,
-      "kb": 467
+      "ms": 1214,
+      "count": 23,
+      "kb": 480
     },
     {
       "route": "/about",
-      "ms": 677,
-      "count": 18,
-      "kb": 366
+      "ms": 1058,
+      "count": 20,
+      "kb": 377
     },
     {
       "route": "/contact",
-      "ms": 748,
-      "count": 19,
-      "kb": 373
-    },
-    {
-      "route": "/selim",
-      "ms": 707,
-      "count": 19,
-      "kb": 394
-    },
-    {
-      "route": "/products",
-      "ms": 962,
-      "count": 24,
-      "kb": 373
-    },
-    {
-      "route": "/case-studies",
-      "ms": 952,
-      "count": 25,
-      "kb": 730
-    },
-    {
-      "route": "/case-studies/chattametro",
-      "ms": 933,
-      "count": 25,
-      "kb": 661
-    },
-    {
-      "route": "/case-studies/shamlai",
-      "ms": 994,
-      "count": 25,
-      "kb": 389
-    },
-    {
-      "route": "/case-studies/ainangon",
-      "ms": 918,
-      "count": 25,
-      "kb": 426
-    },
-    {
-      "route": "/products/ainangon",
-      "ms": 936,
-      "count": 30,
-      "kb": 797
-    },
-    {
-      "route": "/products/shamlai",
-      "ms": 979,
-      "count": 35,
-      "kb": 1239
-    },
-    {
-      "route": "/products/pdfingpro",
-      "ms": 920,
-      "count": 28,
-      "kb": 698
-    },
-    {
-      "route": "/products/pharmasys",
-      "ms": 971,
-      "count": 28,
-      "kb": 841
-    },
-    {
-      "route": "/services",
-      "ms": 986,
-      "count": 32,
+      "ms": 1158,
+      "count": 21,
       "kb": 385
     },
     {
+      "route": "/selim",
+      "ms": 1391,
+      "count": 21,
+      "kb": 405
+    },
+    {
+      "route": "/products",
+      "ms": 2230,
+      "count": 28,
+      "kb": 386
+    },
+    {
+      "route": "/case-studies",
+      "ms": 2475,
+      "count": 29,
+      "kb": 744
+    },
+    {
+      "route": "/case-studies/chattametro",
+      "ms": 2168,
+      "count": 29,
+      "kb": 675
+    },
+    {
+      "route": "/case-studies/shamlai",
+      "ms": 2252,
+      "count": 29,
+      "kb": 403
+    },
+    {
+      "route": "/case-studies/ainangon",
+      "ms": 2295,
+      "count": 29,
+      "kb": 439
+    },
+    {
+      "route": "/products/ainangon",
+      "ms": 2317,
+      "count": 34,
+      "kb": 811
+    },
+    {
+      "route": "/products/shamlai",
+      "ms": 2402,
+      "count": 39,
+      "kb": 1252
+    },
+    {
+      "route": "/products/pdfingpro",
+      "ms": 2241,
+      "count": 32,
+      "kb": 712
+    },
+    {
+      "route": "/products/pharmasys",
+      "ms": 2104,
+      "count": 32,
+      "kb": 854
+    },
+    {
+      "route": "/services",
+      "ms": 2233,
+      "count": 36,
+      "kb": 398
+    },
+    {
       "route": "/services/ui-ux-design",
-      "ms": 968,
-      "count": 25,
-      "kb": 728
+      "ms": 2337,
+      "count": 29,
+      "kb": 742
     },
     {
       "route": "/services/brand-design",
-      "ms": 946,
-      "count": 25,
-      "kb": 728
+      "ms": 1785,
+      "count": 27,
+      "kb": 740
     },
     {
       "route": "/services/digital-product-design",
-      "ms": 942,
-      "count": 22,
-      "kb": 370
+      "ms": 2335,
+      "count": 26,
+      "kb": 384
     },
     {
       "route": "/services/website-design",
-      "ms": 952,
-      "count": 24,
-      "kb": 676
+      "ms": 1058,
+      "count": 22,
+      "kb": 682
     },
     {
       "route": "/services/mobile-app-ui-ux-design",
-      "ms": 903,
-      "count": 25,
-      "kb": 728
+      "ms": 1652,
+      "count": 27,
+      "kb": 740
     },
     {
       "route": "/services/saas-ui-ux-design",
-      "ms": 912,
-      "count": 24,
-      "kb": 440
+      "ms": 1620,
+      "count": 26,
+      "kb": 451
     },
     {
       "route": "/services/creative-graphics-design",
-      "ms": 942,
-      "count": 24,
-      "kb": 712
+      "ms": 2279,
+      "count": 28,
+      "kb": 726
     },
     {
       "route": "/services/website-redesign",
-      "ms": 894,
-      "count": 24,
-      "kb": 676
+      "ms": 2149,
+      "count": 28,
+      "kb": 689
     },
     {
       "route": "/services/mobile-app-development",
-      "ms": 963,
-      "count": 25,
-      "kb": 728
+      "ms": 1773,
+      "count": 27,
+      "kb": 740
     },
     {
       "route": "/services/web-development",
-      "ms": 965,
-      "count": 24,
-      "kb": 676
+      "ms": 2315,
+      "count": 28,
+      "kb": 689
     },
     {
       "route": "/services/ios-app-development",
-      "ms": 928,
-      "count": 24,
-      "kb": 676
+      "ms": 2023,
+      "count": 28,
+      "kb": 689
     },
     {
       "route": "/services/flutter-app-development",
-      "ms": 921,
-      "count": 24,
-      "kb": 712
+      "ms": 1461,
+      "count": 26,
+      "kb": 723
     },
     {
       "route": "/services/software-development",
-      "ms": 975,
-      "count": 24,
-      "kb": 440
+      "ms": 2070,
+      "count": 28,
+      "kb": 453
     },
     {
       "route": "/services/webflow-development",
-      "ms": 903,
-      "count": 24,
-      "kb": 676
+      "ms": 1345,
+      "count": 26,
+      "kb": 687
     },
     {
       "route": "/services/shopify-development",
-      "ms": 925,
-      "count": 23,
-      "kb": 659
+      "ms": 1995,
+      "count": 27,
+      "kb": 673
     },
     {
       "route": "/services/ecommerce-development",
-      "ms": 981,
-      "count": 24,
-      "kb": 676
+      "ms": 1113,
+      "count": 26,
+      "kb": 687
     },
     {
       "route": "/services/artificial-intelligence",
-      "ms": 890,
-      "count": 23,
-      "kb": 423
+      "ms": 2048,
+      "count": 27,
+      "kb": 437
     },
     {
       "route": "/services/ai-product-development",
-      "ms": 934,
-      "count": 23,
-      "kb": 423
+      "ms": 1933,
+      "count": 27,
+      "kb": 437
     },
     {
       "route": "/services/ai-strategy-consulting",
-      "ms": 954,
-      "count": 23,
-      "kb": 423
+      "ms": 1927,
+      "count": 27,
+      "kb": 437
     },
     {
       "route": "/services/ai-workflow-automation",
-      "ms": 930,
-      "count": 23,
-      "kb": 423
+      "ms": 1991,
+      "count": 27,
+      "kb": 437
     },
     {
       "route": "/services/ai-integration",
-      "ms": 915,
-      "count": 23,
-      "kb": 423
+      "ms": 1490,
+      "count": 25,
+      "kb": 435
     },
     {
       "route": "/services/enterprise-ai",
-      "ms": 981,
-      "count": 23,
-      "kb": 423
+      "ms": 1341,
+      "count": 25,
+      "kb": 435
     },
     {
       "route": "/industries/edtech",
-      "ms": 961,
-      "count": 23,
-      "kb": 402
+      "ms": 1107,
+      "count": 25,
+      "kb": 413
     },
     {
       "route": "/industries/ecommerce",
-      "ms": 938,
-      "count": 23,
-      "kb": 396
-    },
-    {
-      "route": "/industries/legaltech",
-      "ms": 999,
-      "count": 23,
-      "kb": 402
-    },
-    {
-      "route": "/industries/pharma",
-      "ms": 905,
-      "count": 23,
-      "kb": 399
-    },
-    {
-      "route": "/industries/telecom",
-      "ms": 954,
-      "count": 23,
-      "kb": 410
-    },
-    {
-      "route": "/industries/retail",
-      "ms": 1007,
-      "count": 23,
-      "kb": 401
-    },
-    {
-      "route": "/industries/software-ites",
-      "ms": 1038,
-      "count": 23,
+      "ms": 1189,
+      "count": 25,
       "kb": 407
     },
     {
+      "route": "/industries/legaltech",
+      "ms": 1936,
+      "count": 27,
+      "kb": 415
+    },
+    {
+      "route": "/industries/pharma",
+      "ms": 1620,
+      "count": 25,
+      "kb": 411
+    },
+    {
+      "route": "/industries/telecom",
+      "ms": 1359,
+      "count": 25,
+      "kb": 421
+    },
+    {
+      "route": "/industries/retail",
+      "ms": 2399,
+      "count": 27,
+      "kb": 414
+    },
+    {
+      "route": "/industries/software-ites",
+      "ms": 2499,
+      "count": 27,
+      "kb": 420
+    },
+    {
       "route": "/industries/startups",
-      "ms": 995,
-      "count": 23,
-      "kb": 401
+      "ms": 1345,
+      "count": 25,
+      "kb": 413
     },
     {
       "route": "/privacy",
-      "ms": 635,
-      "count": 18,
-      "kb": 366
+      "ms": 994,
+      "count": 20,
+      "kb": 377
     },
     {
       "route": "/terms",
-      "ms": 657,
-      "count": 18,
-      "kb": 366
+      "ms": 955,
+      "count": 20,
+      "kb": 377
     },
     {
       "route": "/cookies",
-      "ms": 653,
-      "count": 18,
-      "kb": 366
+      "ms": 840,
+      "count": 20,
+      "kb": 377
     }
   ]
 }

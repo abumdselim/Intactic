@@ -5170,3 +5170,44 @@ as annoying); and during the animation the live page must never glimpse through
 - The veil sits last in body and that is now safe BY CONTRACT — the CSS gate
   decides the first frame, not the stream order. Do not "fix" the flash by
   moving the veil; the gate is the mechanism.
+
+## Work log 105 — deploy + full professional audit 198/200 (client request, 2026-12-18)
+
+**Client brief:** commit+push work log 104 with the message, watch the
+deployment end to end for failures, then audit the whole codebase for how
+professional it is as a software company's site — target 200/200.
+
+**Deployed + watched:**
+- `eff9508` fix(intro): once-per-browser gate + pre-paint flash fix → run
+  50371926410 SUCCESS.
+- `f6d8d89` fix(hardening): allow CF Web Analytics beacon in CSP + lint only
+  source → run 50373382267 SUCCESS.
+- Live verification after each: gate script first-in-body, data-intro
+  play/skip/done matrix correct on intactic.net (fresh visit plays, reload
+  skips, flag persists), security headers present, beacon loads, console
+  zero events, 404/robots/admin all healthy.
+
+**Audit (docs/audits/PROFESSIONAL_AUDIT_2026-12-18.md — FULL REPORT):**
+10-category 200-point matrix, every claim from a rerunnable probe:
+seo_sweep (47 routes × local+LIVE: 0 problems ×2), browser_audit + devtools
+audit (47 routes × prod parity + LIVE), tsc strict + eslint full, header/
+cache curls, deployment API polling, agent-browser live behaviour probes.
+
+**Score: 198/200.** Deductions: −3 performance (product galleries are
+approved-art JPGs, not WebP; 2.47 MB unreferenced art awaits the client's
+retirement OK — both are client decisions, not agent side-effects);
+−1 reliability (no external uptime monitoring/alerting — client decision,
+or the agent can run a scheduled health-check on request).
+
+**Fixed same-day (deployed + verified):**
+1. CSP blocked the client's own Cloudflare Web Analytics beacon on every
+   route (one console error + one failed request per page in DevTools) —
+   allowed only static.cloudflareinsights.com (script) + cloudflareinsights.com
+   (connect) in next.config.ts; live header + zero console events verified.
+2. eslint flagged 4,345 problems — 100% from public/ainangon-live (deliberate
+   static export, committed minified chunks) + generated cloudflare-env.d.ts;
+   src/ was already clean. Ignores fixed; `npm run lint` exits 0.
+
+**Watch items (informational):** facebook bot-wall 400 (client to confirm the
+page), shamlai.app bot wall, zone HSTS 31536000-preload vs app 63072000
+alignment, RSC prefetch aborts = standard Next behaviour.

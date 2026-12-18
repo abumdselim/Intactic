@@ -1,7 +1,7 @@
 # PROJECT STATE — Intactic (intactic.net)
 
-> Living snapshot for a fresh agent (work log 104, 2026-12-18). The full memory
-> lives in `AGENT_INSTRUCTIONS.md` (§0–§8 + work logs 1–104) and
+> Living snapshot for a fresh agent (work log 105, 2026-12-18). The full memory
+> lives in `AGENT_INSTRUCTIONS.md` (§0–§8 + work logs 1–105) and
 > `FONT_SYSTEM.md` — read both before touching anything; the binding charter
 > is `docs/agent/MASTER_PROMPT.md`.
 
@@ -44,9 +44,9 @@
 
 ## In progress
 
-- Nothing mid-flight. Work log 104 (intro gate) is complete and verified in
-  the sandbox; NOT yet committed/pushed — the client reviews first (push to
-  `main` deploys via CI, so it waits for explicit OK).
+- Nothing mid-flight. Work logs 104 (intro gate) + 105 (professional audit
+  198/200 + CSP/lint fixes) are COMMITTED and PUSHED — CI runs
+  50371926410 + 50373382267 both SUCCESS, live-verified on intactic.net.
 
 ## Next (client's call)
 

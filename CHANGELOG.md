@@ -1,5 +1,24 @@
 # Changelog
 
+## 2026-12-18 — Deployment watch + full professional audit 198/200 (work log 105)
+
+### Fixed
+- CSP blocked the client's own Cloudflare Web Analytics beacon on every route
+  (one console error + one failed request per page, visible in DevTools) →
+  allowed only Cloudflare's beacon hosts in `next.config.ts`; live header +
+  zero console events verified after deploy.
+- `npm run lint` exited 1 with 4,345 findings — 100% from
+  `public/ainangon-live/` (deliberate static export) + generated
+  `cloudflare-env.d.ts`; `src/` clean → both ignored, lint exits 0.
+
+### Added
+- `docs/audits/PROFESSIONAL_AUDIT_2026-12-18.md` — 10-category 200-point
+  audit matrix with rerunnable evidence: SEO sweep 0 problems ×2 (local +
+  live, 47 routes), browser/devtools audits clean on both, tsc/eslint green,
+  security headers, cache contract, deployment CI runs verified. Score
+  198/200; the two deductions are client decisions (WebP conversion of
+  approved art + external uptime monitor).
+
 ## 2026-12-18 — Intro plays once per browser + page-flash fix (work log 104)
 
 ### Changed
