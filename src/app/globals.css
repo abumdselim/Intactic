@@ -346,15 +346,16 @@
    ইন্ড্রাস্ট্রি কার্ড গুলোতে যে ব্যকগ্রাউন্ড আছে সেই ব্যকগ্রাউন্ডেই করবে… আইকন
    গুলোকে একেবারে শুন্যে ভাসছে অর্থাত একেবারে ব্যাকগ্রাউন্ডলেস মনে হবে") ──
    Two moves, one visual idea:
-   1. BACKGROUNDLESS CELLS — the section canvas is painted the artwork's
-      OWN navy (#070b1a, sampled off the illustration corners) and the
-      cells sit transparent: every card melts into the canvas and the
-      glowing subjects FLOAT in the void. No box, no radius, no border,
-      no gap.
+   1. BACKGROUNDLESS CELLS — the section canvas is var(--navy-deep)
+      (#070f20 — decision D7, work log 99; the raster era's hard-coded
+      artwork navy #070b1a retired) and the cells sit transparent: every
+      emblem floats in the void. No box, no radius, no border, no gap.
    2. "+" SHELF MARKS — the boxes/lines are replaced by a lattice of
       simple bright-white "+" marks at EVERY grid point (each cell's
-      four corners; PC 4×2 = 5×3 = 15 marks, mobile 2×4 = 3×5 = 15) —
-      the shelf structure drawn with the client's "+" glyph. Each mark
+      four corners; PC 4×2 = 5×3 = 15 marks, mobile 2×4 = 3×5 = 15 —
+      count-agnostic for admin-created industries, see the last-row
+      classes below) — the shelf structure drawn with the client's "+"
+      glyph. Each mark
       is two crossing 1px bars (crisper than a font glyph at any zoom).
    Each cell renders its four corners as spans; nth-child rules show
    each lattice point EXACTLY ONCE (tl of every cell covers the
