@@ -87,7 +87,7 @@ export const metadata: Metadata = {
     template: "%s | Intactic",
   },
   description:
-    "Intactic is a design-led software development company in Dhaka, Bangladesh. We design, engineer and scale custom software, SaaS platforms, mobile apps and AI products for startups and enterprises in Bangladesh and worldwide.",
+    "Design-led software development company in Dhaka, Bangladesh — custom software, SaaS platforms, mobile apps and AI products for clients in Bangladesh and worldwide.",
   keywords: [
     "Intactic",
     "Intactic Group",

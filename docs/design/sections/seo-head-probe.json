@@ -10,8 +10,8 @@
     },
     {
       "route": "/about",
-      "title": "About Us — Design-Led Software Company in Bangladesh | Intactic",
-      "ogTitle": "About Us — Design-Led Software Company in Bangladesh",
+      "title": "About Us — Software Company in Bangladesh | Intactic",
+      "ogTitle": "About Us — Software Company in Bangladesh",
       "ogImage": "https://intactic.net/og-image.png",
       "canonical": "https://intactic.net/about",
       "probs": []
@@ -34,8 +34,8 @@
     },
     {
       "route": "/products",
-      "title": "Products — SaaS Platforms Built, Run &amp; Scaled In-House | Intactic",
-      "ogTitle": "Products — SaaS Platforms Built, Run &amp; Scaled In-House",
+      "title": "Products — SaaS Platforms Built &amp; Run In-House | Intactic",
+      "ogTitle": "Products — SaaS Platforms Built &amp; Run In-House",
       "ogImage": "https://intactic.net/og-image.png",
       "canonical": "https://intactic.net/products",
       "probs": []
@@ -98,8 +98,8 @@
     },
     {
       "route": "/case-studies/ainangon",
-      "title": "Ainangon — AI chamber management &amp; Legal AI, case study | Intactic",
-      "ogTitle": "Ainangon — AI chamber management &amp; Legal AI, case study",
+      "title": "Ainangon — AI chamber management, case study | Intactic",
+      "ogTitle": "Ainangon — AI chamber management, case study",
       "ogImage": "https://intactic.net/og-image.png",
       "canonical": "https://intactic.net/case-studies/ainangon",
       "probs": []

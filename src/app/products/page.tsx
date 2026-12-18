@@ -9,7 +9,7 @@ export const dynamic = "force-dynamic";
 
 export async function generateMetadata(): Promise<Metadata> {
   return applyMetaOverride("/products", finalizeMetadata({
-  title: "Products — SaaS Platforms Built, Run & Scaled In-House",
+  title: "Products — SaaS Platforms Built & Run In-House",
   description:
     "Intactic builds and operates its own products — AI-native platforms designed, engineered and scaled end-to-end.",
   alternates: { canonical: "/products" },

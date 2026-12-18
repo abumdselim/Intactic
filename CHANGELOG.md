@@ -1,5 +1,21 @@
 # Changelog
 
+## 2026-12-18 — Whole-site SEO audit + cache contract (work log 101)
+
+### Added
+- `scripts/seo_audit.mjs` — whole-site SEO crawler (SERP-length limits, h1s,
+  alts, JSON-LD, dead links, sitemap completeness, duplicates).
+- `scripts/fix_db_meta.py` — patches meta strings in local SQLite AND
+  production D1 (the served source for industry routes).
+- `public/_headers` — cache contract: hashed assets immutable (1y), brand
+  assets 30d, imagery 1d; HTML stays no-store → stale never served.
+
+### Changed
+- 12 meta descriptions + 3 titles trimmed inside Google's SERP limits
+  (facts kept; industry routes also patched live in production D1).
+- www.intactic.net now 308s to the apex (duplicate-content collapse).
+- manifest.webmanifest refreshed to the current brand identity.
+- apple-icon.png generated (was declared in metadata but missing → head 404).
 ## 2026-12-18 — Main OG image + site-wide title/metadata contract (work log 100)
 
 ### Added

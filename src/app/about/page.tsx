@@ -15,10 +15,10 @@ export const dynamic = "force-dynamic";
 
 export async function generateMetadata(): Promise<Metadata> {
   return applyMetaOverride("/about", finalizeMetadata({
-  title: "About Us — Design-Led Software Company in Bangladesh",
+  title: "About Us — Software Company in Bangladesh",
   alternates: { canonical: "/about" },
   description:
-    "Meet Intactic — a design-led software development company working from Dhaka, Bangladesh and Singapore. One in-house team across strategy, UI/UX design, web & mobile engineering and AI, for clients in Bangladesh and worldwide.",
+    "Meet Intactic — a design-led software development company from Dhaka, Bangladesh and Singapore. Strategy, design, engineering and AI under one roof.",
   }));
 }
 

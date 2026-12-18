@@ -4901,3 +4901,53 @@ until the client orders an on-page brand update); /selim's absolute title
 **Note:** production serves the new OG after the CI run on this push; Facebook/
 LinkedIn/WhatsApp cache OG images per URL — use their debuggers (Sharing
 Debugger / Post Inspector) to force a re-scrape if an old card shows.
+
+## Work log 101 — whole-site SEO audit + cache contract (client request, 2026-12-18)
+
+**Trigger (client, Bangla):** "SEO রিলেটেড আরোও উন্নতি কিভাবে করা যায় — পুরো
+সাইটে অডিট চালিয়ে দুর্বলতা খুঁজে ফিক্স করা শুরু কর" + "পুরোনো ক্যাশ যেনো না
+দেখায় সব সেটাপ করো".
+
+**Audit tooling (committed, rerunnable):** `scripts/seo_audit.mjs` — crawls
+the served HTML of every route (follows internal links, skips binaries):
+title/description SERP-length limits, h1 count, img alt coverage, JSON-LD
+parsability, canonical/viewport/lang/robots, dead internal links, sitemap
+completeness + reachability, duplicate titles/descriptions, HTML weight.
+First report: docs/design/sections/seo-audit-2026-12-18.json.
+
+**Findings → fixes (all verified by re-running the audit):**
+1. 12 meta descriptions 168–268 chars (Google clips ~165) and 3 titles >60:
+   trimmed to ≤165/≤60 keeping every fact — home, about, products index,
+   4 product pages, case-studies index, 3 case-studies, 3 industries.
+   Titles: About 63→52, Products 65→57, Ainangon case 66→55.
+2. The industry routes serve meta from ContentDoc rows, NOT data.ts — the
+   code trim alone would never reach production. Patched BOTH stores:
+   local SQLite + production D1 (Cloudflare REST API, parameterized) via
+   `scripts/fix_db_meta.py` (read/write modes). Prod D1 scanned for any
+   other stale meta (9 rows — nothing else). Legaltech 176→162, pharma
+   178→157, software-ites 168→145 — LIVE immediately (force-dynamic,
+   DB-first), before this deploy even ships.
+3. Stale brand identity in manifest.webmanifest → refreshed (name +
+   description to the current wording).
+4. apple-icon.png was DECLARED in layout metadata but the file did not
+   exist → head 404 on every page. Generated 180×180 from icon-512
+   (identical composition).
+5. www.intactic.net served the same pages under a second origin
+   (duplicate content, split link equity) → 308 to the apex via
+   next.config redirects() with a `has` host condition.
+6. Cache contract — public/_headers (Workers static assets):
+   `/_next/static/*` → `max-age=31536000, immutable` (content-hashed, so a
+   new deploy is a new URL — a stale page can never load a stale asset);
+   brand assets 30d, favicon 7d, unhashed imagery 1d — all
+   must-revalidate. HTML stays `no-store` from the worker (unchanged).
+   NOTE: /products/* was deliberately NOT given a rule — those paths are
+   pages (worker-served, no-store) and the pattern would be ambiguous.
+
+**Re-audit result:** HIGH 0, MEDIUM 0 — 31 routes, 47/47 sitemap URLs live,
+0 dead links, 85/85 images with alts, 0 duplicate titles/descriptions,
+all titles ≤60, all descriptions ≤165. SEO HEAD probe: ALL PASS. tsc clean.
+
+**Deferred (noted, not fixed this pass):** /industries hero-OG cards are
+1600×1000 (1.6:1, not 1.91:1) — a D9 phase-2 rebuild at 1200×630 would make
+every share card pixel-perfect; the selim portrait OG (254 KB) could drop
+to ~30 KB with the palette-PNG pipeline.

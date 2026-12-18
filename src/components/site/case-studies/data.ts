@@ -62,7 +62,7 @@ export const CASE_STUDIES_PAGE: CaseStudiesPageData = {
   meta: {
     title: "Case Studies — The evidence, in production",
     description:
-      "How Intactic designs, builds and operates real platforms — one case study at a time. Multivendor e-commerce, edge infrastructure and the discipline behind every launch.",
+      "How Intactic designs, builds and operates real platforms — one case study at a time: multivendor e-commerce, edge infrastructure, offline-first AI.",
   },
   hero: {
     breadcrumb: "Case Studies",
@@ -214,7 +214,7 @@ export const CHATTA_METRO_CASE = {
   meta: {
     title: "Chatta Metro — multivendor e-commerce, case study",
     description:
-      "How Intactic built Chatta Metro: a 25-page multivendor e-commerce platform for Chattogram — 0% commission vendor onboarding, one reusable storefront template for every seller, Cloudflare Workers edge delivery and Neon serverless Postgres with automated weekly backups.",
+      "How Intactic built Chatta Metro: multivendor e-commerce for Chattogram — 0% commission vendor onboarding, Cloudflare Workers edge delivery, Neon Postgres.",
   },
 
   hero: {
@@ -363,7 +363,7 @@ export const SHAMLAI_CASE: CaseStudyDetail = {
   meta: {
     title: "Shamlai — offline-first Bengali POS, case study",
     description:
-      "How Intactic built Shamlai: an offline-first Bengali POS and বাকির-খাতা SaaS for Bangladesh's small shops — one atomic 7-table transaction per sale, AI grounded in the shop's own data, and the whole platform on Cloudflare's native bindings.",
+      "How Intactic built Shamlai: an offline-first Bengali POS and বাকির-খাতা SaaS for Bangladesh's small shops — atomic transactions, shop-data-grounded AI.",
   },
 
   hero: {
@@ -524,9 +524,9 @@ export const AINANGON_CASE: CaseStudyDetail = {
   liveLabel: "Visit ainangon.com",
 
   meta: {
-    title: "Ainangon — AI chamber management & Legal AI, case study",
+    title: "Ainangon — AI chamber management, case study",
     description:
-      "How Intactic built Ainangon: Bangladesh's first AI-driven chamber management system and Legal AI — live cause lists, judgment synthesis, statute-true calculators and a 1,687-law corpus in Bangla and English, offline-first.",
+      "How Intactic built Ainangon: Bangladesh's first AI-driven chamber management system and Legal AI — a 1,687-law corpus in Bangla and English, offline-first.",
   },
 
   hero: {

@@ -29,6 +29,22 @@ const nextConfig: NextConfig = {
     ignoreBuildErrors: true,
   },
   reactStrictMode: false,
+  // ── www → apex (SEO audit, work log 101): www.intactic.net is a second
+  // custom_domain on the same worker and served the SAME pages under a
+  // second origin — a duplicate-content split (two indexable hosts, split
+  // link equity). The canonical tags already pointed at the apex; this 308
+  // collapses every www request onto one host. permanent → cacheable by
+  // browsers/CDN, and the `has` host condition keeps apex traffic untouched.
+  async redirects() {
+    return [
+      {
+        source: "/:path*",
+        has: [{ type: "host", value: "www.intactic.net" }],
+        destination: "https://intactic.net/:path*",
+        permanent: true,
+      },
+    ];
+  },
 };
 
 export default nextConfig;

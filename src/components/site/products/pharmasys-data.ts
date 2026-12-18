@@ -45,7 +45,7 @@ export const PHARMASYS_PRODUCT = {
   meta: {
     title: "Pharmasys — AI-driven pharmacy management",
     description:
-      "Pharmasys is Intactic's flagship product: the AI-driven, offline-first pharmacy management system with a 25,929-medicine Bangladeshi database, DGDA regulatory shield and unit-fraction billing. Live at pharmasys.app.",
+      "Pharmasys: AI-driven, offline-first pharmacy management by Intactic — 25,929-medicine Bangladeshi database, DGDA regulatory shield, unit-fraction billing.",
   },
 
   /* ── HERO — minimal by design (the home flagship recipe: title, one

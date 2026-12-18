@@ -43,7 +43,7 @@ export const AINANGON_PRODUCT = {
   meta: {
     title: "Ainangon — AI chamber management & Legal AI",
     description:
-      "Ainangon is Intactic's flagship product: Bangladesh's first AI-driven chamber management system and Legal AI — live cause lists, judgment synthesis, statute-true calculators and the complete law library. Live at ainangon.com.",
+      "Ainangon: Bangladesh's first AI chamber management and Legal AI by Intactic — cause lists, judgment synthesis, statute-true calculators. Live at ainangon.com.",
   },
 
   /* ── HERO — minimal by design (the home flagship recipe: title, one

@@ -1,0 +1,38 @@
+# Cache contract (SEO audit, work log 101 — client request 2026-12-18:
+# "পুরোনো ক্যাশ যেনো না দেখায় সব সেটাপ করো").
+
+# HTML pages are all force-dynamic and already leave the worker as
+# `private, no-cache, no-store, must-revalidate` — the edge and browsers
+# never hold a stale page. These rules close the remaining vector: the
+# STATIC layer ( Workers assets ) which served everything as
+# `max-age=0, must-revalidate` before, and could answer from an old
+# object during a deploy window.
+
+# 1. Hashed build output — IMMUTABLE. Next writes a content hash into the
+#    filename, so a new deploy is a NEW URL: a stale HTML can never load a
+#    stale JS/CSS/font. One year, immutable.
+/_next/static/*
+  Cache-Control: public, max-age=31536000, immutable
+
+# 2. Brand assets — unhashed, but effectively never change; 30 days at the
+#    edge, then etag revalidation (any future replacement propagates by
+#    bumping the URL or after the TTL).
+/og-image.png
+  Cache-Control: public, max-age=2592000, must-revalidate
+/apple-icon.png
+  Cache-Control: public, max-age=2592000, must-revalidate
+/icon-192.png
+  Cache-Control: public, max-age=2592000, must-revalidate
+/icon-512.png
+  Cache-Control: public, max-age=2592000, must-revalidate
+/favicon.ico
+  Cache-Control: public, max-age=604800, must-revalidate
+/logo.svg
+  Cache-Control: public, max-age=2592000, must-revalidate
+
+# 3. Unhashed site imagery (industry art, product shots, team portraits) —
+#    one day, revalidated; admin-uploaded replacements surface within a day.
+/images/*
+  Cache-Control: public, max-age=86400, must-revalidate
+/case-studies/*
+  Cache-Control: public, max-age=86400, must-revalidate

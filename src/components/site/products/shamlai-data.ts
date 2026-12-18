@@ -30,7 +30,7 @@ export const SHAMLAI_PRODUCT = {
   meta: {
     title: "Shamlai — AI-powered shop management",
     description:
-      "Shamlai is Intactic's flagship product: an AI-native shop management platform for Bangladeshi retail — Bengali-first POS, the baki khata credit ledger, inventory ERP, staff roles and an offline-first AI manager. Live at shamlai.app.",
+      "Shamlai: AI-native shop management for Bangladeshi retail — Bengali-first POS, baki khata credit ledger, inventory ERP, offline-first. Live at shamlai.app.",
   },
 
   /* ── HERO — deliberately minimal: logo, one headline, one line, two CTAs ── */

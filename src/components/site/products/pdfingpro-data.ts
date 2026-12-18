@@ -47,7 +47,7 @@ export const PDFINGPRO_PRODUCT = {
   meta: {
     title: "Pdfing Pro — privacy-focused PDF tools",
     description:
-      "Pdfing Pro is Intactic's privacy-focused SaaS product: 109 free PDF tools — merge, split, convert, compress, OCR, sign and redact — that run locally in your browser so your files never leave your device. Live at pdfingpro.intactic.net.",
+      "109 free privacy-focused PDF tools by Intactic — merge, split, convert, compress, OCR and sign in your browser; your files never leave your device.",
   },
 
   /* ── HERO — minimal by design (the home flagship recipe: title, one

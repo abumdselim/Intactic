@@ -295,7 +295,7 @@ export const INDUSTRIES: Industry[] = [
       "Practice tools that turn document chaos into a defensible workflow.",
     metaTitle: "Legal tech software & product design",
     metaDescription:
-      "Intactic builds legal technology — matter management, contract automation, document intelligence and client portals — engineered for accuracy, auditability and confidentiality.",
+      "Intactic builds legal technology — matter management, contract automation, document intelligence and client portals — engineered for accuracy and confidentiality.",
     hero: {
       eyebrow: "Industry focus",
       headline: "Legal software where",
@@ -402,7 +402,7 @@ export const INDUSTRIES: Industry[] = [
       "Research and operations software built for traceability and rigor.",
     metaTitle: "Pharma software & product design",
     metaDescription:
-      "Intactic builds pharma software — research data systems, trial support tools, batch traceability and compliance-ready operations — with data integrity engineered in from day one.",
+      "Intactic builds pharma software — research data systems, trial support, batch traceability and compliance-ready operations with data integrity engineered in.",
     hero: {
       eyebrow: "Industry focus",
       headline: "Pharma systems where",
@@ -723,7 +723,7 @@ export const INDUSTRIES: Industry[] = [
       "Product engineering for teams that ship their own platforms.",
     metaTitle: "Software & ITES engineering",
     metaDescription:
-      "Intactic partners with software companies and ITES providers — product engineering, platform modernization, API systems and delivery acceleration under one senior team.",
+      "Intactic partners with software companies and ITES providers — product engineering, platform modernization and API systems under one senior team.",
     hero: {
       eyebrow: "Industry focus",
       headline: "Engineering partners for",
