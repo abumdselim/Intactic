@@ -42,13 +42,21 @@ const nextConfig: NextConfig = {
   // the CSP adds real isolation (no remote code, no framing, no objects)
   // without breaking hydration.
   async headers() {
+    // cloudflareinsights: the client's Cloudflare zone injects the Web
+    // Analytics beacon (beacon.min.js, cookieless RUM) on EVERY response —
+    // work log 102's CSP predated that and blocked it on all 47 routes
+    // (live browser audit 2026-12-18: one console error + one failed
+    // request per page, visible to anyone opening DevTools). Allow only
+    // Cloudflare's own beacon hosts: static.cloudflareinsights.com serves
+    // the script, cloudflareinsights.com receives its POST. Nothing else
+    // opens up — remote code, framing and objects stay blocked.
     const csp = [
       "default-src 'self'",
-      "script-src 'self' 'unsafe-inline'",
+      "script-src 'self' 'unsafe-inline' https://static.cloudflareinsights.com",
       "style-src 'self' 'unsafe-inline'",
       "img-src 'self' data: blob:",
       "font-src 'self' data:",
-      "connect-src 'self'",
+      "connect-src 'self' https://cloudflareinsights.com https://static.cloudflareinsights.com",
       "media-src 'self'",
       "object-src 'none'",
       "base-uri 'self'",
