@@ -24,7 +24,9 @@ import urllib.request
 
 BASES = [
     ("PROD", "https://intactic.net"),
-    ("CANARY", "https://intactic-site.standby-app.workers.dev"),
+    # intactic-site.standby-app.workers.dev (CANARY) is NOT in this repo's
+    # deploy pipeline — it serves a stale standby build from an earlier
+    # experiment and misleads the probe; removed 2026-12-18 (work log 106).
 ]
 SLUGS = ["edtech", "ecommerce", "legaltech", "pharma", "telecom", "retail", "software-ites", "startups"]
 DETAILS = ["edtech", "telecom", "startups"]
@@ -67,7 +69,8 @@ for tag, base in BASES:
     check(f"[{tag}] CSS: .industry-emblem rule present", ".industry-emblem" in css)
     check(f"[{tag}] CSS: emblem zone left-aligned", "justify-content:flex-start" in css.replace(" ", ""))
     check(f"[{tag}] CSS: bold primary tier 3.25",
-          bool(re.search(r"\.emb \.p\{[^}]*stroke-width:calc\(3\.25", css.replace(" ", ""))),
+          # minified CSS is de-spaced first, so ".emb .p" becomes ".emb.p"
+          bool(re.search(r"\.emb\.p\{[^}]*stroke-width:calc\(3\.25", css.replace(" ", ""))),
           f"css_files={len(css_urls)}")
     check(f"[{tag}] CSS: retired mark rules absent", ".ind-plus" not in css)
     check(f"[{tag}] CSS: retired ordinal rule absent", ".industry-ordinal" not in css)

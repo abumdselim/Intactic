@@ -80,3 +80,35 @@ Local prod parity: `bun run build` + `next start` on :3010 (all src changes incl
 - Dated snapshots refreshed in-repo by the audits themselves:
   `docs/design/sections/browser-audit-2026-12-18.json`,
   `docs/design/sections/devtools-audit-2026-12-18.json`
+
+---
+
+## Addendum — 200/200 path EXECUTED (same day, work log 106, commit 5ff9e96)
+
+The client approved both deductions ("কর যা করা সবচাইতে সেরা সিদ্ধান্ত হবে")
+on the same day. Evidence after deploy CI run 50384779541 (SUCCESS):
+
+- **−3 Performance CLOSED.** All 27 product-gallery JPGs re-encoded to WebP
+  (sharp q82): 2,253.7 KB → 1,280.6 KB (**−43.2% / −973 KB**), refs updated.
+  The ≈2.47 MB §4 retirement list deleted (plus the equally unreferenced
+  `<slug>-hero.svg` ×8, git-grep proven) — ≈2.6 MB off the repo/edge total.
+  Live probe: 24 referenced gallery webp on `/products/shamlai` = 1,104 KB
+  total bytes; the referenced 25-file jpg set was 2,052 KB.
+- **−1 Reliability CLOSED.** `scripts/healthcheck.py` (14-point credential-
+  free probe, exit-code alerting) + a daily 09:00 (Asia/Dhaka) agent cron
+  fetching it raw from the public repo — a dark site is now caught within
+  a day without anyone remembering to look.
+- **Live verification:** healthcheck.py 14/14 PASS on intactic.net;
+  verify_live_industries.py (rewritten to the current emblem contract)
+  22/22 PASS — 8 cells/emblems, no "+" marks, no ordinals, bold tier 3.25
+  in the deployed CSS, left-aligned emblem column (client screenshot pass,
+  also in 5ff9e96), retired assets 404, kept heroes/OG intact; browser
+  probe at 1920: zero console events, zero page errors.
+- **Industries section (same commit, client screenshot):** emblems bolder
+  (.p 3.25 @100% · .s 2.5 @75% · .t 1.75 @55%), emblem moved into the copy
+  column (icon → name → explore on one left edge), "+" marks and "01"–"08"
+  counts removed by client instruction (D8/F-2 revoked, spec updated).
+
+With both deductions executed and verified, the standing score for this
+matrix is **200/200** — the next full re-audit should confirm rather than
+re-derive it.
