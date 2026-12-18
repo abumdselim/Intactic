@@ -4951,3 +4951,16 @@ all titles ≤60, all descriptions ≤165. SEO HEAD probe: ALL PASS. tsc clean.
 1600×1000 (1.6:1, not 1.91:1) — a D9 phase-2 rebuild at 1200×630 would make
 every share card pixel-perfect; the selim portrait OG (254 KB) could drop
 to ~30 KB with the palette-PNG pipeline.
+
+**Live verification (commit 9727335, CI success):** www.intactic.net/about
+and / → 308 to the apex ✓; HTML still `private, no-cache, no-store` ✓;
+og-image + apple-icon → `max-age=2592000, must-revalidate` ✓ (the _headers
+file IS honored through the OpenNext assets binding — verified, not
+assumed); `/_next/static/*` → `max-age=31536000, immutable` ✓; apple-icon
+200 ✓; manifest identity ✓. Note on the numbers above: curl|wc -c counts
+UTF-8 BYTES (— = 3 bytes) and served HTML entities (&#x27; = 6), while the
+Google limits are CHARACTERS after entity decoding — the codepoint lengths
+are the ones the audit enforces (162/158 ≤ 165) ✓. Production D1 industry
+descriptions were patched BEFORE this deploy (scripts/fix_db_meta.py) and
+are already live — force-dynamic + DB-first means admin-grade DB edits take
+effect on the next request, no deploy needed.
