@@ -71,12 +71,12 @@ export const SHAMLAI_PRODUCT = {
         "Served from the offline mirror, reconciled on reconnect",
       ],
       desktop: {
-        src: "/products/shamlai/dashboard.jpg",
+        src: "/products/shamlai/dashboard.webp",
         alt: "Shamlai dashboard — today's sales, dues and quick actions in Bengali",
         caption: "Today at a glance — sales, collections, dues, stock alerts, quick actions.",
       },
       mobile: {
-        src: "/products/shamlai/dashboard-mobile.jpg",
+        src: "/products/shamlai/dashboard-mobile.webp",
         alt: "Shamlai dashboard on mobile — KPI cards and AI briefing",
         caption: "The same dashboard, built for the phone first — the way owners actually use it.",
       },
@@ -95,12 +95,12 @@ export const SHAMLAI_PRODUCT = {
         "In-browser barcode scanning via WASM (ZXing) — no native app needed",
       ],
       desktop: {
-        src: "/products/shamlai/pos.jpg",
+        src: "/products/shamlai/pos.webp",
         alt: "Shamlai counter POS — product grid, cart and checkout",
         caption: "Counter POS — the cart, the split between cash and বাকি, the print-ready receipt.",
       },
       mobile: {
-        src: "/products/shamlai/pos-mobile.jpg",
+        src: "/products/shamlai/pos-mobile.webp",
         alt: "Shamlai POS on mobile — a live cart with items and total",
         caption: "A phone is a full counter: a live cart, quantities, total and checkout in one thumb-reach.",
       },
@@ -119,12 +119,12 @@ export const SHAMLAI_PRODUCT = {
         "SMS receipts through local gateways — Greenweb, BulkSMSBD, MimSMS or any custom endpoint",
       ],
       desktop: {
-        src: "/products/shamlai/customer-ledger.jpg",
+        src: "/products/shamlai/customer-ledger.webp",
         alt: "Shamlai baki khata — per-customer credit ledger with totals",
         caption: "কাস্টমার ও ক্রেডিট খাতা — totals, per-customer balances and the collection view.",
       },
       mobile: {
-        src: "/products/shamlai/customer-ledger-mobile.jpg",
+        src: "/products/shamlai/customer-ledger-mobile.webp",
         alt: "Shamlai customer ledger on mobile — dues and collection history",
         caption: "A customer's full credit history, in the owner's pocket at the counter.",
       },
@@ -143,12 +143,12 @@ export const SHAMLAI_PRODUCT = {
         "Low-stock and stock-out alerts with days-of-cover hints",
       ],
       desktop: {
-        src: "/products/shamlai/inventory.jpg",
+        src: "/products/shamlai/inventory.webp",
         alt: "Shamlai inventory — stock levels, costs and restock alerts",
         caption: "The stock room — levels, movements, costs and reorder pressure in one view.",
       },
       mobile: {
-        src: "/products/shamlai/inventory-mobile.jpg",
+        src: "/products/shamlai/inventory-mobile.webp",
         alt: "Shamlai inventory on mobile — stock stats and product list",
         caption: "Stock checks between customers — the ERP condensed for one hand.",
       },
@@ -167,12 +167,12 @@ export const SHAMLAI_PRODUCT = {
         "Product media served from the shop's own R2 gallery",
       ],
       desktop: {
-        src: "/products/shamlai/products.jpg",
+        src: "/products/shamlai/products.webp",
         alt: "Shamlai product catalog — list, variants and categories",
         caption: "The catalog — variants, barcodes, categories and live item counts.",
       },
       desktop2: {
-        src: "/products/shamlai/categories.jpg",
+        src: "/products/shamlai/categories.webp",
         alt: "Shamlai categories management",
         caption: "Categories with live item counts keep the grid navigable at a thousand SKUs.",
       },
@@ -191,7 +191,7 @@ export const SHAMLAI_PRODUCT = {
         "Complete JSON export on every plan — data ownership by policy",
       ],
       desktop: {
-        src: "/products/shamlai/orders.jpg",
+        src: "/products/shamlai/orders.webp",
         alt: "Shamlai orders — the sales book with invoice history",
         caption: "The sales book — every invoice, its items and its payment history.",
       },
@@ -210,7 +210,7 @@ export const SHAMLAI_PRODUCT = {
         "Rolled into P&L automatically — no month-end spreadsheet archaeology",
       ],
       desktop: {
-        src: "/products/shamlai/expenses.jpg",
+        src: "/products/shamlai/expenses.webp",
         alt: "Shamlai expense ledger — categories, totals and entry form",
         caption: "খরচের খাতা — categories, totals and a ten-second entry form.",
       },
@@ -229,7 +229,7 @@ export const SHAMLAI_PRODUCT = {
         "Owner-only visibility enforced by the server, not just hidden in the UI",
       ],
       desktop: {
-        src: "/products/shamlai/finance.jpg",
+        src: "/products/shamlai/finance.webp",
         alt: "Shamlai finance — P&L, revenue and profit trends",
         caption: "লাভ-ক্ষতি — revenue, profit and expense trends in plain Bengali.",
       },
@@ -248,7 +248,7 @@ export const SHAMLAI_PRODUCT = {
         "Bengali numerals and ৳ formatting throughout",
       ],
       desktop: {
-        src: "/products/shamlai/reports.jpg",
+        src: "/products/shamlai/reports.webp",
         alt: "Shamlai reports — daily, weekly and monthly digests",
         caption: "রিপোর্ট — daily, weekly and monthly views already compiled.",
       },
@@ -267,7 +267,7 @@ export const SHAMLAI_PRODUCT = {
         "Three roles out of the box — owner, manager, salesman",
       ],
       desktop: {
-        src: "/products/shamlai/users.jpg",
+        src: "/products/shamlai/users.webp",
         alt: "Shamlai staff management — roles and permissions",
         caption: "স্টাফ ম্যানেজমেন্ট — three roles, server-enforced permissions, audit trail.",
       },
@@ -286,7 +286,7 @@ export const SHAMLAI_PRODUCT = {
         "Business presets + BD SMS gateway engine with test-fire",
       ],
       desktop: {
-        src: "/products/shamlai/settings.jpg",
+        src: "/products/shamlai/settings.webp",
         alt: "Shamlai settings — store profile, branches and SMS gateway",
         caption: "সেটিংস — store profile, branches, receipt footer and the SMS gateway.",
       },
@@ -318,13 +318,13 @@ export const SHAMLAI_PRODUCT = {
     },
   ],
   aiShot: {
-    src: "/products/shamlai/ai-assistant.jpg",
+    src: "/products/shamlai/ai-assistant.webp",
     alt: "Shamlai AI assistant answering a Bengali question with real shop numbers",
     caption:
       "Asked \u201cমোট বাকি কত আছে?\u201d — answered from the live ledger with the tool call shown, not invented.",
   },
   aiMobileShot: {
-    src: "/products/shamlai/assistant-mobile.jpg",
+    src: "/products/shamlai/assistant-mobile.webp",
     alt: "Shamlai AI assistant on mobile — dues breakdown answered in Bengali",
     caption: "The same manager on the phone — dues broken down customer by customer.",
   },
@@ -344,32 +344,32 @@ export const SHAMLAI_PRODUCT = {
   ],
   mobileShots: [
     {
-      src: "/products/shamlai/pos-mobile.jpg",
+      src: "/products/shamlai/pos-mobile.webp",
       alt: "Shamlai POS on mobile — live cart",
       caption: "The counter",
     },
     {
-      src: "/products/shamlai/customers-mobile.jpg",
+      src: "/products/shamlai/customers-mobile.webp",
       alt: "Shamlai dues on mobile — customer list with balances",
       caption: "The ledger",
     },
     {
-      src: "/products/shamlai/assistant-mobile.jpg",
+      src: "/products/shamlai/assistant-mobile.webp",
       alt: "Shamlai AI assistant on mobile",
       caption: "The AI manager",
     },
     {
-      src: "/products/shamlai/dashboard-mobile.jpg",
+      src: "/products/shamlai/dashboard-mobile.webp",
       alt: "Shamlai dashboard on mobile",
       caption: "The morning brief",
     },
     {
-      src: "/products/shamlai/inventory-mobile.jpg",
+      src: "/products/shamlai/inventory-mobile.webp",
       alt: "Shamlai inventory on mobile",
       caption: "The stock room",
     },
     {
-      src: "/products/shamlai/landing-mobile.jpg",
+      src: "/products/shamlai/landing-mobile.webp",
       alt: "Shamlai landing page on mobile",
       caption: "The front door",
     },
@@ -381,25 +381,25 @@ export const SHAMLAI_PRODUCT = {
   kitAccent: "quietly doing its job.",
   kitItems: [
     {
-      src: "/products/shamlai/notifications.jpg",
+      src: "/products/shamlai/notifications.webp",
       alt: "Shamlai notifications center",
       title: "Notification center",
       caption: "Alerts, digests and system messages in one tray.",
     },
     {
-      src: "/products/shamlai/ai-usage.jpg",
+      src: "/products/shamlai/ai-usage.webp",
       alt: "Shamlai AI usage dashboard",
       title: "AI usage console",
       caption: "Per-feature AI consumption, visible and metered.",
     },
     {
-      src: "/products/shamlai/gallery.jpg",
+      src: "/products/shamlai/gallery.webp",
       alt: "Shamlai media gallery",
       title: "Media gallery",
       caption: "Product photos in the shop's own object storage.",
     },
     {
-      src: "/products/shamlai/help.jpg",
+      src: "/products/shamlai/help.webp",
       alt: "Shamlai in-app help center",
       title: "In-app help",
       caption: "Guides in Bengali, one tap from any screen.",

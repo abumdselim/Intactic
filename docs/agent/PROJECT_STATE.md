@@ -1,7 +1,7 @@
 # PROJECT STATE — Intactic (intactic.net)
 
-> Living snapshot for a fresh agent (work log 105, 2026-12-18). The full memory
-> lives in `AGENT_INSTRUCTIONS.md` (§0–§8 + work logs 1–105) and
+> Living snapshot for a fresh agent (work log 106, 2026-12-18). The full memory
+> lives in `AGENT_INSTRUCTIONS.md` (§0–§8 + work logs 1–106) and
 > `FONT_SYSTEM.md` — read both before touching anything; the binding charter
 > is `docs/agent/MASTER_PROMPT.md`.
 
@@ -10,6 +10,25 @@
 - Full site (Next.js 16 + OpenNext/Workers + D1/Prisma SiteControl admin):
   home (9 sections), 8 industry pages, 22 service pages, products, case
   studies, official pages, /selim, 404, admin, CI.
+- **Client pass (work log 106, client request 2026-12-18):**
+  - Industries section per the client's screenshot: emblems BOLDER
+    (tiers .p 3.25 @100% · .s 2.5 @75% · .t 1.75 @55% in the `.emb`
+    contract), emblem moved INTO the copy column (icon → name → explore
+    on one left edge), "+" shelf marks (F-2) and drafting ordinals (D8)
+    REMOVED by client instruction. Verified 1920 + 390 (screenshots,
+    counts, no overflow), console zero.
+  - Performance deductions CLOSED: 27 product gallery JPGs → WebP
+    (sharp q82, −43.2% / −973 KB); §4 retirement list deleted
+    (~2.6 MB, 40 files incl. the unreferenced -hero.svg ×8); page-shell
+    jpg fallback removed (was a guaranteed broken <img> for unknown
+    slugs); verify_live_industries.py rewritten to the emblem contract.
+  - Reliability deduction CLOSED: `scripts/healthcheck.py` (6 routes +
+    404 contract + retired-asset 404s + security headers + weight
+    ceiling, exit-code alerting) + a DAILY 09:00 Asia/Dhaka agent cron
+    (job 579450) fetching the script raw from the public repo.
+  - New retirement candidates left untouched (client's call):
+    shamlai dues-ledger.webp / dashboard-insights.webp /
+    shamlai-wordmark.png (~230 KB, zero refs).
 - **Intro gate (work log 104, client request 2026-12-18)**: the blueprint
   draw-in intro plays ONCE per browser — first entry into the public site,
   on the first screen — and never again (no replay on refresh, on any `<a>`
@@ -44,20 +63,25 @@
 
 ## In progress
 
-- Nothing mid-flight. Work logs 104 (intro gate) + 105 (professional audit
-  198/200 + CSP/lint fixes) are COMMITTED and PUSHED — CI runs
-  50371926410 + 50373382267 both SUCCESS, live-verified on intactic.net.
+- Nothing mid-flight. Work log 106 (client pass: bold left-aligned
+  emblems, marks/ordinals retired, WebP galleries, §4 retirement,
+  healthcheck + daily cron) is COMMITTED and PUSHED — CI status is
+  watched to the end after the push; live re-verification rides the
+  post-deploy probes (healthcheck.py must go 14/14 PASS).
 
 ## Next (client's call)
 
 1. **D9 phase 2** — detail-page heroes (`-hero.webp`) + OG art restyle to the
    emblem language.
-2. **Approve the asset-retirement list** (≈2.47 MB unreferenced art —
-   `industries-integration-report.md` §4) — deletions wait for explicit OK.
-3. Override any D1–D10 decision (cheap: each is one class/token).
+2. Approve the NEW retirement candidates found in log 106 (~230 KB:
+   shamlai dues-ledger.webp, dashboard-insights.webp, shamlai-wordmark.png —
+   zero refs, left untouched).
+3. Override any D1–D10 decision (cheap: each is one class/token) — note D8
+   and F-2 are already client-revoked (log 106).
 4. `/admin` CRUD editor for `service:<slug>` docs (reader wired since log 95).
-5. Update `scripts/verify_live_industries.py` to the emblem contract before
-   the next post-deploy audit (it still describes the retired raster design).
+5. Audit matrix refresh after this deploy: performance −3 and reliability −1
+   are both executed — the re-run should confirm the 200/200 path
+   (docs/audits/PROFESSIONAL_AUDIT_2026-12-18.md).
 
 ## Blockers
 

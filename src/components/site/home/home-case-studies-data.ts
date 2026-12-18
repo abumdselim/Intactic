@@ -44,7 +44,7 @@ export const HOME_CASES_SECTION_DATA: HomeCasesSectionData = {
       tileImage: "/products/shamlai/shamlai-logo.png",
       tileAlt: "Shamlai",
       tileFit: "cover",
-      image: "/products/shamlai/landing.jpg",
+      image: "/products/shamlai/landing.webp",
       imageAlt: "Shamlai app landing screen",
       href: "/case-studies/shamlai",
       stats: [

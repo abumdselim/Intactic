@@ -5171,6 +5171,85 @@ as annoying); and during the animation the live page must never glimpse through
   decides the first frame, not the stream order. Do not "fix" the flash by
   moving the veil; the gate is the mechanism.
 
+## Work log 106 — client pass: bold left-aligned emblems, marks/ordinals retired, WebP galleries, art retirement, daily health-check (client request, 2026-12-18)
+
+**Client brief (one turn):** do what is the best decision on the audit's
+two open items (+3 performance, +1 reliability were pre-approved: "কর যা
+করা সবচাইতে সেরা সিদ্ধান্ত হবে"), push, then the industries section —
+icons bolder, aligned as in the client's screenshot (icon in the copy
+column above the name), and remove the "+" marks and the 1,2,3,4 counts.
+
+**1. Industries section (client screenshot pass):**
+- EMBLEMS BOLDER — the three stroke tiers widened and their opacities
+  raised in the emblem contract (globals.css): .p 2.25→3.25 @100% ·
+  .s 1.5→2.5 @50→75% · .t 1.25→1.75 @30→55%; one-orange-pixel contract
+  and --emb-k scaling unchanged.
+- LEFT-COLUMN ALIGNMENT — the emblem moved into the copy column (same
+  padding classes as the name/CTA, `.industry-emblem` now
+  justify-content: flex-start): each cell reads icon → name → explore
+  link stacked on one left edge, exactly as sketched; it no longer
+  floats centred in the cell.
+- "+" SHELF MARKS RETIRED (was frozen directive F-2, client override) —
+  the four corner spans, the .ind-plus CSS, the per-breakpoint lattice
+  wiring, the :has() orange warm-up and the ind-last-row-* classes all
+  removed (component + CSS).
+- ORDINALS RETIRED (was decision D8, client override) — the "01"… span
+  and .industry-ordinal CSS removed; IndustryCell dropped the now-unused
+  `total` prop.
+- docs/design/sections/industries-emblem-spec.md updated: bold-pass
+  values recorded, D8/F-2 marked client-revoked, alignment contract
+  rewritten.
+
+**2. Performance (+3, the audit's path to full marks):**
+- Product galleries → WebP: all 27 `public/products/shamlai/*.jpg`
+  re-encoded with sharp (quality 82, effort 5, smartSubsample) —
+  2,253.7 KB → 1,280.6 KB, **43.2% lighter (−973 KB)**; PNG logos stay
+  PNG. References updated in shamlai-data.ts (28), shamlai-page.tsx
+  (WIDE_DIMS keys) and home-case-studies-data.ts (landing card).
+- §4 retirement list EXECUTED (client OK): images/industries/<slug>.webp
+  ×8 (221 KB), <slug>.svg ×8 (~64 KB), public/industries/*.jpg ×16
+  (2,252 KB) deleted — plus the equally unreferenced <slug>-hero.svg ×8
+  (git-grep proven, disclosed here). Total ≈ 2.6 MB off the repo/edge
+  on top of the gallery savings.
+- page-shell.tsx fallback FIX: slugs without shipped hero art no longer
+  reference the deleted /industries/<slug>-hero.jpg (the old fallback
+  was a guaranteed broken <img> for admin-created industries); the
+  hero <img> now renders only when HERO_ART has the slug.
+- scripts/verify_live_industries.py REWRITTEN to the current emblem
+  contract (PROJECT_STATE next-item #5): checks 8 cells/emblems, no
+  ind-plus/ordinal, bold tier 3.25 in compiled CSS, hero webp + hero-OG
+  kept, retired paths answer 404.
+- New retirement candidates found but NOT touched (client's call):
+  products/shamlai/dues-ledger.webp + dashboard-insights.webp +
+  shamlai-wordmark.png (~230 KB combined, zero refs).
+
+**3. Reliability (+1): scripts/healthcheck.py + daily cron (job 579450):**
+- scripts/healthcheck.py — credential-free probe: 6 core routes with
+  content markers, the 404 contract, retired assets answering 404,
+  CSP/HSTS/nosniff headers (case-insensitive header lookup — the first
+  draft missed lowercase live names via dict()), home-HTML < 400 KB.
+  Exit 1 on any failure. Against the pre-deploy live site it reports
+  exactly the expected 4 pre-deploy failures (old assets still served),
+  flipping PASS after this deploy.
+- A daily 09:00 (Asia/Dhaka) agent job fetches the script from
+  raw.githubusercontent.com/abumdselim/Intactic/main/scripts/healthcheck.py
+  and runs it; the repo stays public-accessible so no credentials ride
+  the cron.
+
+**Verification:** tsc --noEmit 0 · eslint 0 · next build green ·
+1920 probe: 8 cells, 0 ind-plus, 0 ordinals, 8 emblems, left-aligned
+column as sketched (screenshot), cookie notice unaffected · 390 probe:
+2-col layout intact, scrollWidth == 390 · shamlai route: zero .jpg
+refs, all gallery images load after full scroll (naturalWidth 0 → 0
+broken), console + page errors ZERO · deleted paths 404 locally ·
+hover:hover contract untouched (headless reports hover:none — labels
+show, matching the touch rule; the client's own desktop screenshot
+shows the hover-reveal intact).
+
+**Next:** deploy this commit, then re-run the health check (expect
+14/14 PASS) and the audit matrix refresh (performance −3 and
+reliability −1 both closed → 200/200 path executed).
+
 ## Work log 105 — deploy + full professional audit 198/200 (client request, 2026-12-18)
 
 **Client brief:** commit+push work log 104 with the message, watch the

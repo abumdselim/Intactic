@@ -33,10 +33,10 @@ type ShamlaiProductData = typeof SHAMLAI_PRODUCT;
    captures are 1280x800 except the four 1280x750 first-tour shots;
    phone captures are 480x1039; the hero logo is 640x640. */
 const WIDE_DIMS: Record<string, [number, number]> = {
-  "products.jpg": [1280, 750],
-  "categories.jpg": [1280, 750],
-  "orders.jpg": [1280, 750],
-  "finance.jpg": [1280, 750],
+  "products.webp": [1280, 750],
+  "categories.webp": [1280, 750],
+  "orders.webp": [1280, 750],
+  "finance.webp": [1280, 750],
 };
 const shotDims = (src: string): [number, number] =>
   WIDE_DIMS[src.split("/").pop() ?? ""] ?? [1280, 800];

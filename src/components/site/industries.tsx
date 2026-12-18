@@ -8,9 +8,10 @@ import { IndustryEmblem } from "./industries/emblems";
 import { INDUSTRIES, type Industry } from "./industries/data";
 
 /**
- * "Personalized for every industry." — the "+" SHELF-LATTICE grid, now
- * carrying the IN-HOUSE EMBLEM SYSTEM (client-approved redesign series,
- * 2026-12: prompts 1–3, docs/design/sections/industries-emblem-spec.md):
+ * "Personalized for every industry." — the SHELF grid, now carrying the
+ * IN-HOUSE EMBLEM SYSTEM (client-approved redesign series, 2026-12:
+ * prompts 1–3, docs/design/sections/industries-emblem-spec.md), refined
+ * by the client's 2026-12-18 instruction (screenshot pass):
  *   • EMBLEM CELLS — the raster artwork layer is REPLACED by one scaled
  *     house emblem per industry (128-grid, three stroke tiers, exactly
  *     one orange pixel — emblems.tsx). The cell is a SIZE CONTAINER and
@@ -18,8 +19,20 @@ import { INDUSTRIES, type Industry } from "./industries/data";
  *     never crop and never depends on the cell's aspect ratio — the
  *     ≥1200px one-page shelf can turn cells landscape without cutting
  *     anything (F1 closed). No <img>, no veil, no zoom/brightness.
- *   • DRAFTING ORDINALS (decision D8) — "01"… per cell, ordinal only,
- *     not data: each specimen is numbered on the sheet.
+ *   • BOLD PASS (2026-12-18) — the emblem's three tiers widened and
+ *     their opacities raised (globals.css emblem contract: .p 3.25 @
+ *     100% · .s 2.5 @75% · .t 1.75 @55%) so the glyphs read bolder at
+ *     every size; the one-orange-pixel contract is unchanged.
+ *   • LEFT COLUMN ALIGNMENT (2026-12-18, client sketch) — the emblem
+ *     sits in the SAME left column as the name and the explore link
+ *     (same padding, flex-start), stacked icon → name → CTA; it no
+ *     longer floats centred in the cell.
+ *   • RETIRED BY THE SAME INSTRUCTION — the drafting ordinals
+ *     ("01"…, decision D8) and the "+" shelf-lattice marks (frozen
+ *     directive F-2): the client asked for the counts and the + marks
+ *     to be removed, so both layers are gone (the cells stay
+ *     backgroundless — F-1, F-4…F-11 all still true; the ordinal CSS
+ *     and the ind-plus lattice wiring left globals.css with them).
  *   • NAMES (decision D5) — container-fitted clamp(19px … 30px), ladder
  *     step 600; long names wrap inside the copy zone, never into the
  *     emblem (flex zones, asserted in the verification probes).
@@ -31,18 +44,17 @@ import { INDUSTRIES, type Industry } from "./industries/data";
  *   • CANVAS (decision D7) — the section sits on var(--navy-deep)
  *     (#070f20) via bg-navy-deep; the hard-coded artwork navy #070b1a
  *     is retired everywhere (incl. the header mega-veil token swap).
- *   • FROZEN DIRECTIVES KEPT — backgroundless cells (F-1: no box,
- *     radius, border, background), the 15 "+" shelf marks with the
- *     :has() orange warm-up (F-2), 2 columns on every phone / 4 from
- *     1200px (F-4), one solid orange accent (F-5), no shadows (F-6),
- *     butter-curve transform/opacity motion with full reduced-motion
- *     snapping (F-8), quiet emblems — the lattice stays the section's
- *     one signature element (F-11).
+ *   • KEPT DIRECTIVES — backgroundless cells (F-1: no box, radius,
+ *     border, background), 2 columns on every phone / 4 from 1200px
+ *     (F-4), one solid orange accent (F-5), no shadows (F-6), butter-
+ *     curve transform/opacity motion with full reduced-motion snapping
+ *     (F-8), quiet emblems — the section's signature is now the emblem
+ *     column itself (F-11, marks layer retired).
  *   • ONE-PAGE SHELF + FLOOR (F-3 + decision D3): at ≥1200px width AND
  *     ≥700px viewport height the shell pins to 100svh (capped 1200px)
- *     and the grid absorbs the leftover height as two fr rows; on
- *     shorter laptop viewports the section flows naturally instead of
- *     squeezing the cells (globals.css owns the media condition).
+ *     and the grid absorbs the leftover height as fr rows; on shorter
+ *     laptop viewports the section flows naturally instead of squeezing
+ *     the cells (globals.css owns the media condition).
  *   • entrance: fade + 16px rise per cell, 70ms stagger, once on
  *     scroll into view — fully disabled under prefers-reduced-motion.
  */
@@ -126,23 +138,16 @@ function useRevealLine(count: number, margins: number[]) {
 function IndustryCell({
   ind,
   index,
-  total,
   shown,
   setRef,
 }: {
   ind: Industry;
   index: number;
-  total: number;
   shown: boolean;
   setRef: (el: HTMLElement | null) => void;
 }) {
   const reduce = useReducedMotion();
   const state = reduce || shown ? "show" : "hidden";
-  /* last-row membership per breakpoint (2-col phones / 4-col PC) — the
-     count-agnostic hook for the "+" lattice's bl marks (globals.css);
-     with fewer cells than a row every cell IS the last row */
-  const lastRow2 = index >= total - 2 ? "ind-last-row-2" : "";
-  const lastRow4 = index >= total - 4 ? "ind-last-row-4" : "";
 
   return (
     <motion.div
@@ -151,26 +156,23 @@ function IndustryCell({
       initial={state}
       animate={state}
       custom={index}
-      className={`industry-slot relative w-full ${lastRow2} ${lastRow4}`.trim()}
+      className="industry-slot relative w-full"
     >
       {/* the cell — a size container: NO box, NO radius, NO background,
-          NO border (F-1); emblem / ordinal / copy live in flex zones so
-          nothing can ever overlap (asserted in the verification probes) */}
+          NO border (F-1); emblem / copy live in flex zones so nothing
+          can ever overlap (asserted in the verification probes) */}
       <Link
         href={`/industries/${ind.slug}`}
         className="industry-cell group relative flex aspect-[4/5] flex-col overflow-hidden"
       >
-        {/* drafting ordinal (D8) — position on the sheet, not data */}
+        {/* the emblem — sized from the cell (container-query clamp),
+            LEFT-ALIGNED into the copy column (client sketch, 2026-12-18:
+            the same padding as the name/CTA below, icon → name → arrow
+            stacked); decorative by contract */}
         <span
           aria-hidden="true"
-          className="industry-ordinal px-3.5 pt-3.5 md:px-5 md:pt-5 xl:px-6 xl:pt-6"
+          className="industry-emblem px-3.5 pt-3.5 md:px-5 md:pt-5 xl:px-6 xl:pt-6"
         >
-          {String(index + 1).padStart(2, "0")}
-        </span>
-
-        {/* the emblem — sized from the cell (container-query clamp),
-            centred in the free zone; decorative by contract */}
-        <span className="industry-emblem" aria-hidden="true">
           <IndustryEmblem iconKey={ind.icon} />
         </span>
 
@@ -187,15 +189,6 @@ function IndustryCell({
           </span>
         </div>
       </Link>
-
-      {/* the "+" shelf marks — four around every cell, one mark per grid
-          point (globals.css .ind-plus shows each corner exactly once);
-          rendered OUTSIDE the Link (overflow-hidden would clip half of
-          an edge mark); bright solid white, pointer-events none */}
-      <span aria-hidden="true" className="ind-plus ind-plus-tl" />
-      <span aria-hidden="true" className="ind-plus ind-plus-tr" />
-      <span aria-hidden="true" className="ind-plus ind-plus-bl" />
-      <span aria-hidden="true" className="ind-plus ind-plus-br" />
     </motion.div>
   );
 }
@@ -253,18 +246,16 @@ export function Industries({ items = INDUSTRIES }: { items?: Industry[] }) {
           </motion.p>
         </div>
 
-        {/* the "+" shelf lattice — backgroundless emblem cells
-            edge-to-edge: 2 columns on every device, 4 from 1200px; the
-            bright-white "+" marks live in globals.css (.industries-grid
-            / .ind-plus) — 56–72px of breathing room between header and
-            grid */}
+        {/* the shelf grid — backgroundless emblem cells edge-to-edge:
+            2 columns on every device, 4 from 1200px (the retired "+"
+            lattice's mark wiring left globals.css with the marks);
+            56–72px of breathing room between header and grid */}
         <div className="industries-grid mt-[56px] grid grid-cols-2 md:mt-[72px]">
           {items.map((ind, i) => (
             <IndustryCell
               key={ind.slug}
               ind={ind}
               index={i}
-              total={items.length}
               shown={isShown(i + 2)}
               setRef={setRef(i + 2)}
             />

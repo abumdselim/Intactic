@@ -330,10 +330,8 @@ html[data-intro="skip"] [data-intro-veil] {
   border-bottom: 1px dotted rgba(12, 22, 44, 0.22);
 }
 
-/* ≥1200px — the client's 4-column PC floor (unchanged, 2026-12-03):
-   4 columns + the outer-edge "+" trim (the right edge of every 4th cell
-   and the bottom edge of the 2nd row carry the marks that close the
-   lattice) */
+/* ≥1200px — the client's 4-column PC floor (unchanged, 2026-12-03;
+   the retired "+" trim note left with the marks layer, 2026-12-18) */
 @media (min-width: 1200px) {
   .industries-grid {
     grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -389,105 +387,35 @@ html[data-intro="skip"] [data-intro-veil] {
   }
 }
 
-/* ── Industries grid — "+" SHELF-LATTICE system (client redesign,
-   2026-12-08, refinement of the line pass: "বক্স ডীজাইনের বদলে… + চিহ্নের
-   অনুকরণে শেলফ স্ট্র্যাকচার ডীজাইন জাস্ট সিম্পল + এর মত করে এর চার দিকে
-   চার টা এভাবে করে। এবং এই ইন্ড্রাস্ট্রি সেকশনটার ব্যকগ্রাউন্ড একদম প্রতিটা
-   ইন্ড্রাস্ট্রি কার্ড গুলোতে যে ব্যকগ্রাউন্ড আছে সেই ব্যকগ্রাউন্ডেই করবে… আইকন
-   গুলোকে একেবারে শুন্যে ভাসছে অর্থাত একেবারে ব্যাকগ্রাউন্ডলেস মনে হবে") ──
-   Two moves, one visual idea:
-   1. BACKGROUNDLESS CELLS — the section canvas is var(--navy-deep)
-      (#070f20 — decision D7, work log 99; the raster era's hard-coded
-      artwork navy #070b1a retired) and the cells sit transparent: every
-      emblem floats in the void. No box, no radius, no border, no gap.
-   2. "+" SHELF MARKS — the boxes/lines are replaced by a lattice of
-      simple bright-white "+" marks at EVERY grid point (each cell's
-      four corners; PC 4×2 = 5×3 = 15 marks, mobile 2×4 = 3×5 = 15 —
-      count-agnostic for admin-created industries, see the last-row
-      classes below) — the shelf structure drawn with the client's "+"
-      glyph. Each mark
-      is two crossing 1px bars (crisper than a font glyph at any zoom).
-   Each cell renders its four corners as spans; nth-child rules show
-   each lattice point EXACTLY ONCE (tl of every cell covers the
-   interior, tr of the last column, bl of the last row, br of the final
-   cell) — shared corners never double-draw. Tailwind v4 sorts custom
-   breakpoints BEFORE the named ones, so these unlayered rules are the
-   deterministic home for both the 1200px 4-column floor AND the
-   per-breakpoint mark wiring; the column counts stay in Tailwind. */
+/* ── Industries grid — SHELF system (client redesign, 2026-12-08,
+   refined 2026-12-18: the "+" shelf-lattice mark layer is RETIRED by
+   the client's instruction — "+ mark, 1,2,3,4 count remove"; the
+   drafting ordinals (D8) left with it, and the one-page PC pin (F-3 +
+   D3) and the column floors are unchanged) ──
+   The one visual idea that stays: BACKGROUNDLESS CELLS — the section
+   canvas is var(--navy-deep) (#070f20 — decision D7, work log 99) and
+   the cells sit transparent: every emblem floats in the void. No box,
+   no radius, no border, no gap, no marks.
+   Tailwind v4 sorts custom breakpoints BEFORE the named ones, so this
+   unlayered rule is the deterministic home for the 1200px 4-column
+   floor; the column counts stay in Tailwind. */
 .industries-grid {
   gap: 0;
 }
 
-/* the "+" mark itself — bright solid white, two crossing hairlines */
-.ind-plus {
-  position: absolute;
-  width: 13px;
-  height: 13px;
-  z-index: 20;
-  pointer-events: none;
-}
-.ind-plus::before,
-.ind-plus::after {
-  content: "";
-  position: absolute;
-  background-color: #ffffff;
-}
-.ind-plus::before {
-  left: 0;
-  right: 0;
-  top: 6px;
-  height: 1px;
-}
-.ind-plus::after {
-  top: 0;
-  bottom: 0;
-  left: 6px;
-  width: 1px;
-}
-/* corner placement — centered ON the grid point (half the mark rides
-   outside the cell edge, the crop-mark look of a shelf lattice) */
-.ind-plus-tl { top: 0; left: 0; transform: translate(-50%, -50%); }
-.ind-plus-tr { top: 0; right: 0; transform: translate(50%, -50%); }
-.ind-plus-bl { bottom: 0; left: 0; transform: translate(-50%, 50%); }
-.ind-plus-br { bottom: 0; right: 0; transform: translate(50%, 50%); }
-/* every lattice point exactly once: default = tl only; the LAST-ROW
-   membership is count-agnostic — the component marks the cells that
-   sit in the final row per breakpoint (ind-last-row-2 = 2-col phones,
-   ind-last-row-4 = the 1200px 4-col floor), so admin-created
-   industries past 8 keep a correct shelf (hostile-review fix,
-   Prompt 5 — the old nth-child(n + 7) / (n + 5) rules assumed exactly
-   8 cells). TR stays nth-child (last COLUMN is count-agnostic) and BR
-   rides the final cell. */
-.industries-grid .ind-plus-tr,
-.industries-grid .ind-plus-bl,
-.industries-grid .ind-plus-br {
-  display: none;
-}
-/* ≤1199px — 2 columns: last-column cells add tr, last row adds bl,
-   the final cell closes the bottom-right point */
-@media (max-width: 1199.98px) {
-  .industries-grid > *:nth-child(2n) .ind-plus-tr { display: block; }
-  .industries-grid > .ind-last-row-2 .ind-plus-bl { display: block; }
-  .industries-grid > *:last-child .ind-plus-br { display: block; }
-}
-/* ≥1200px — 4 columns */
-@media (min-width: 1200px) {
-  .industries-grid > *:nth-child(4n) .ind-plus-tr { display: block; }
-  .industries-grid > .ind-last-row-4 .ind-plus-bl { display: block; }
-  .industries-grid > *:last-child .ind-plus-br { display: block; }
-}
-
 /* ── Industry cells — EMBLEM anatomy (redesign series, prompts 1–3;
-   docs/design/sections/industries-emblem-spec.md) ──
+   docs/design/sections/industries-emblem-spec.md; 2026-12-18 client
+   pass: ordinals + "+" marks removed, emblem moved into the copy
+   column, tiers widened) ──
    A cell separates from the canvas by NOTHING (F-1: no box, radius,
-   border, background — the shelf "+" marks above are the only
-   structure). The raster layer is GONE: the cell is a SIZE CONTAINER
-   and its emblem is sized FROM the cell, so nothing can crop at any
-   cell shape (F1 closed) and admin industries render the generic
-   emblem instead of a broken raster (F9 closed). Zones (ordinal ·
-   emblem · copy) are flex areas — nothing can overlap. No shadows,
-   as everywhere on the site. Keyboard focus = a solid orange ring
-   INSIDE the cell (offset −3px). */
+   border, background — the mark layers are retired with the raster
+   layer). The raster layer is GONE: the cell is a SIZE CONTAINER and
+   its emblem is sized FROM the cell, so nothing can crop at any cell
+   shape (F1 closed) and admin industries render the generic emblem
+   instead of a broken raster (F9 closed). Zones (emblem · copy) are
+   flex areas — nothing can overlap. No shadows, as everywhere on the
+   site. Keyboard focus = a solid orange ring INSIDE the cell
+   (offset −3px). */
 .industry-cell {
   container-type: size;
 }
@@ -496,27 +424,21 @@ html[data-intro="skip"] [data-intro-veil] {
   outline-offset: -3px;
 }
 
-/* drafting ordinal (D8) — the specimen number on the sheet */
-.industry-ordinal {
-  font-size: 11px;
-  font-weight: 500;
-  letter-spacing: 0.18em;
-  color: rgb(255 255 255 / 0.5);
-}
-
-/* emblem zone — centred in the free space between ordinal and copy;
-   the flex share shrinks on small cells, and the ZONE ITSELF is the
-   emblem's size container, so the emblem is sized from the space that
-   actually remains (measured refinement of the Prompt 1 formula: 46cqh
-   of the whole cell ignored the ordinal+copy footprint and grazed the
-   copy block on short pinned cells — 1366×768 probes). */
+/* emblem zone — LEFT-ALIGNED into the copy column (client sketch,
+   2026-12-18: the emblem shares the name/CTA padding from the TSX
+   classes and stacks icon → name → explore link); vertically centred
+   in the free space above the copy. The ZONE is the emblem's size
+   container, so the emblem is sized from the space that actually
+   remains (measured refinement of the Prompt 1 formula: 46cqh of the
+   whole cell ignored the copy footprint and grazed the copy block on
+   short pinned cells — 1366×768 probes). */
 .industry-emblem {
   display: flex;
   min-height: 0;
   flex: 1 1 0%;
   width: 100%;
   align-items: center;
-  justify-content: center;
+  justify-content: flex-start;
   container-type: size;
 }
 /* emblem sizing — fixed fallback first (browsers without container
@@ -596,29 +518,12 @@ html[data-intro="skip"] [data-intro-veil] {
   transform: translateX(4px);
 }
 
-/* Shelf response — the four "+" marks around the pointed cell warm
-   from white to the brand orange (light corporate motion pass, client
-   request 2026-12-08: "হালকা কিন্তু কর্পোরেট গ্রেড একদম মডার্ন এন্ড
-   সিম্পল মোশন — ইন্টারেক্টিভনেস থাকলে সাইট জীবন্ত লাগে"): the shelf
-   itself lights up around the industry you're reading. The marks sit
-   OUTSIDE the cell's overflow-hidden clip (they are siblings of the
-   Link inside the .industry-slot wrapper), so an :has() bridge from
-   the slot carries the hover/focus state over to them. */
-.industry-slot .ind-plus::before,
-.industry-slot .ind-plus::after {
-  transition: background-color 0.45s cubic-bezier(0.22, 1, 0.36, 1);
-}
-@supports selector(:has(*)) {
-  .industry-slot:has(.industry-cell:hover) .ind-plus::before,
-  .industry-slot:has(.industry-cell:hover) .ind-plus::after,
-  .industry-slot:has(.industry-cell:focus-visible) .ind-plus::before,
-  .industry-slot:has(.industry-cell:focus-visible) .ind-plus::after {
-    background-color: var(--orange-brand);
-  }
-}
-
 /* ── Industries EMBLEM CONTRACT (Prompt 2 — Icon Language Spec v1,
-   docs/design/sections/industries-emblem-spec.md §4) ──
+   docs/design/sections/industries-emblem-spec.md §4; BOLD PASS
+   2026-12-18, client: "eigula icon aro bold hote hbe" — the three
+   tiers widened and their opacities raised so the glyphs read bolder
+   at every rendered size: .p 2.25→3.25 @100% · .s 1.5→2.5 @50→75% ·
+   .t 1.25→1.75 @30→55%; the one-orange-pixel contract is unchanged) ──
    The emblem components (industries/emblems.tsx) draw on currentColor:
    three stroke tiers scaled by --emb-k (the ≤80px .emb-sm bracket bumps
    the multiplier so hairlines never drop sub-pixel on phones), exactly
@@ -635,21 +540,21 @@ html[data-intro="skip"] [data-intro-veil] {
 }
 .emb .p {
   stroke: currentColor;
-  stroke-width: calc(2.25 * var(--emb-k));
+  stroke-width: calc(3.25 * var(--emb-k));
   stroke-linecap: round;
   stroke-linejoin: round;
 }
 .emb .s {
   stroke: currentColor;
-  stroke-opacity: 0.5;
-  stroke-width: calc(1.5 * var(--emb-k));
+  stroke-opacity: 0.75;
+  stroke-width: calc(2.5 * var(--emb-k));
   stroke-linecap: round;
   stroke-linejoin: round;
 }
 .emb .t {
   stroke: currentColor;
-  stroke-opacity: 0.3;
-  stroke-width: calc(1.25 * var(--emb-k));
+  stroke-opacity: 0.55;
+  stroke-width: calc(1.75 * var(--emb-k));
   stroke-linecap: round;
   stroke-linejoin: round;
 }
@@ -745,10 +650,10 @@ html[data-intro="skip"] [data-intro-veil] {
    2026-12-08): the auto-scrolling ticker strip left the hero fold; its
    rules are removed with it. ── */
 
-/* prefers-reduced-motion — no copy rise, no mark warm, no label slide,
-   no arrow slide (the accent states themselves still apply, instantly;
-   the emblem contract carries its own reduced-motion guards). Targets
-   the LIVE class names only — the retired raster selectors
+/* prefers-reduced-motion — no copy rise, no label slide, no arrow
+   slide (the accent states themselves still apply, instantly; the
+   emblem contract carries its own reduced-motion guards). Targets the
+   LIVE class names only — the retired raster selectors
    (.industry-cell img) are gone with the artwork layer. */
 @media (prefers-reduced-motion: reduce) {
   .industry-cell,
@@ -756,8 +661,6 @@ html[data-intro="skip"] [data-intro-veil] {
   .industry-cell .explore-pill,
   .industry-cell .explore-pill svg,
   .industry-cell .explore-label,
-  .industry-slot .ind-plus::before,
-  .industry-slot .ind-plus::after,
   .hero-ghost-pill,
   .hero-ghost-pill svg {
     transition: none;

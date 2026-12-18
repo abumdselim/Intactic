@@ -6,6 +6,23 @@
 > Decisions D1–D10 record the Series' recommended (R) answers, adopted under the
 > client's standing stepwise-execution directive; the client can override any of
 > them and Prompt 2/3 work is structured so a swap is cheap.
+>
+> **UPDATE 2026-12-18 (client screenshot pass — shipped in work log 106):**
+> the client exercised exactly that override right, three moves:
+> 1. **D8 REVOKED** — the drafting ordinals ("01"…) are REMOVED (client:
+>    "1,2,3,4, count should be removed"). `.industry-ordinal` CSS + span gone.
+> 2. **F-2 REVOKED** — the "+" shelf-lattice mark layer is REMOVED (client:
+>    "+ mark should be removed"): corner spans, `.ind-plus` CSS, per-breakpoint
+>    wiring, the `:has()` orange warm-up and the `ind-last-row-*` classes.
+>    The backgroundless cells (F-1) and column floors (F-4) are unchanged.
+> 3. **BOLD PASS + LEFT-COLUMN ALIGNMENT** — tiers widened/raised
+>    (.p 3.25 @100% · .s 2.5 @75% · .t 1.75 @55%, `--emb-k` scaling and the
+>    one-orange-pixel contract unchanged) and the emblem moved INTO the copy
+>    column (`.industry-emblem` justify-content: flex-start + the copy's
+>    padding classes): each cell now stacks icon → name → explore link on one
+>    left edge, per the client's annotated screenshot. Sections below still
+>    describe the original approved design; where this update contradicts
+>    them, THIS update wins.
 
 ## 1. Request brief (charter §2)
 
@@ -178,9 +195,9 @@ centred between ordinal and copy             top edge and copy top edge
 | D3 | One-page PC pin | **Keep pin, add floor:** pin applies only at `(min-width:1200px) and (min-height:700px)`; below, section flows naturally with a ≥320px cell floor (R) | drop floor = delete one media condition |
 | D4 | Per-cell CTA | **Arrow always visible; label on hover/focus; always visible on `(hover:none)`** (R) | restore 8 labels = one class change |
 | D5 | Name size | **Container-fitted clamp(19px, min(10.5cqw, 18cqh), 30px)** (R) | restore 19/25/32 ramp = one class change |
-| D6 | "+" mark strength | **Keep 100% white** (current client-approved state); 70% variant rendered in the lab for the record | one CSS value |
+| D6 | "+" mark strength | **Keep 100% white** (current client-approved state); 70% variant rendered in the lab for the record — **SUPERSEDED 2026-12-18: the whole "+" layer is removed (client request, work log 106)** | one CSS value |
 | D7 | Section canvas | **Unify to `--navy-deep`**; every hard-coded `#070b1a` replaced (incl. the 1-line header mega-veil diff, behaviour untouched) (R) | revert = one value per site |
-| D8 | Ordinal micro-index | **Yes — "01–08", ordinal only, not data** (R) | remove one element |
+| D8 | Ordinal micro-index | **Yes — "01–08", ordinal only, not data** (R) — **REVOKED 2026-12-18: client asked for the counts to be removed; ordinals deleted (work log 106)** | remove one element |
 | D9 | Detail-page heroes | **Phase 2 — untouched now** (R) | follow-up prompt series |
 | D10 | Admin emblem picker | **Small select (8 emblems + generic) in the add/edit flow with server-side allow-list validation** (R) | fallback-only = skip the select |
 

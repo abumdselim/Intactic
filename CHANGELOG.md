@@ -1,5 +1,38 @@
 # Changelog
 
+## 2026-12-18 — Client pass: bold left-aligned emblems + WebP galleries + art retirement + daily health-check (work log 106)
+
+### Changed (client screenshot pass — industries section)
+- Emblems read BOLDER: stroke tiers widened and opacities raised in the
+  `.emb` contract (.p 3.25 @100% · .s 2.5 @75% · .t 1.75 @55%); the
+  one-orange-pixel contract is unchanged.
+- The emblem now sits IN the copy column (same padding as the name/CTA,
+  left-aligned): each cell stacks icon → name → explore link on one left
+  edge, exactly as the client's annotated screenshot.
+- The "+" shelf-lattice marks (frozen directive F-2) and the drafting
+  ordinals "01"–"08" (decision D8) are REMOVED per client instruction —
+  corner spans, `.ind-plus`/`.industry-ordinal` CSS, per-breakpoint
+  wiring and the `:has()` warm-up all retired; backgroundless cells and
+  column floors unchanged.
+
+### Performance (closes the audit's −3)
+- All 27 product-gallery captures re-encoded JPG → WebP (sharp, q82):
+  2,253.7 KB → 1,280.6 KB (−43.2%); references updated across
+  shamlai-data/shamlai-page/home-case-studies.
+- The ≈2.6 MB unreferenced-art retirement list (industries-integration
+  report §4, client-approved) executed: images/industries `<slug>.webp` ×8,
+  `<slug>.svg` ×8, `<slug>-hero.svg` ×8, `public/industries/*.jpg` ×16.
+- page-shell.tsx no longer references the deleted jpg fallback (was a
+  guaranteed broken `<img>` for admin-created industries).
+- scripts/verify_live_industries.py rewritten to the current emblem
+  contract (bold tier, no marks/ordinals, retired paths 404).
+
+### Added (closes the audit's −1)
+- scripts/healthcheck.py — credential-free production probe (6 routes +
+  markers, 404 contract, retired-asset 404s, CSP/HSTS/nosniff, home-HTML
+  weight ceiling; exit 1 on failure) + a daily 09:00 (Asia/Dhaka) agent
+  cron that fetches and runs it against intactic.net.
+
 ## 2026-12-18 — Deployment watch + full professional audit 198/200 (work log 105)
 
 ### Fixed

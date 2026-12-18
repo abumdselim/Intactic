@@ -36,8 +36,10 @@ import { TrailArrow } from "../icons";
 /** Hero art + honest alt text for the approved isometric illustration
  *  set (art pack v2, 2026-12-03: one glass pedestal, one hero object,
  *  navy + brand orange only — 1600×1000, 16:10). Slugs without shipped
- *  artwork keep the previous photo set; admin-created industries have
- *  neither, same as before. */
+ *  artwork render no hero <img> at all (retirement pass 2026-12-18:
+ *  the /industries/<slug>-hero.jpg fallback set is deleted and never
+ *  existed for admin-created slugs); admin-created industries have
+ *  neither art, same as before. */
 const HERO_ART: Record<string, string> = {
   edtech: "Isometric illustration of a graduation cap on a stack of books atop a glass pedestal",
   ecommerce: "Isometric illustration of a parcel with an amber tape band beside a payment card on a glass pedestal",
@@ -159,19 +161,23 @@ function HeroSection({ industry }: { industry: Industry }) {
             hairline border alone. */}
         <div className="relative mx-auto w-full max-w-[520px] md:mx-0 md:justify-self-end">
           <div className="overflow-hidden rounded-3xl border border-white/10">
-            {/* hero illustration — that industry's visual identity */}
-            <img
-              src={
-                HERO_ART[industry.slug]
-                  ? `/images/industries/${industry.slug}-hero.webp`
-                  : `/industries/${industry.slug}-hero.jpg`
-              }
-              alt={HERO_ART[industry.slug] ?? `${industry.name} — professional context`}
-              width={1600}
-              height={1000}
-              draggable={false}
-              className="aspect-[16/10] w-full select-none object-cover"
-            />
+            {/* hero illustration — that industry's visual identity.
+                Retirement pass (2026-12-18, client OK): sectors WITHOUT
+                shipped hero art no longer reference the retired
+                /industries/<slug>-hero.jpg fallback (the file set is
+                deleted and the old path never existed for admin-created
+                slugs — the <img> was a guaranteed broken request); the
+                panel simply starts at the SVG scene / stat strip. */}
+            {HERO_ART[industry.slug] && (
+              <img
+                src={`/images/industries/${industry.slug}-hero.webp`}
+                alt={HERO_ART[industry.slug]}
+                width={1600}
+                height={1000}
+                draggable={false}
+                className="aspect-[16/10] w-full select-none object-cover"
+              />
+            )}
             {/* SVG scene — that industry's story in miniature, drawn in
                 the brand language; sits on its own navy canvas so the
                 thumbnail and the scene read as one composed panel.

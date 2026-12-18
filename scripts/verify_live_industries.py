@@ -1,16 +1,25 @@
 #!/usr/bin/env python3
-"""Live verification of the industries redesign — run on the client's behalf.
+"""Live verification of the industries design — run on the client's behalf.
 
-Checks the DEPLOYED Cloudflare Workers site after the PR #1 merge:
-- home: 200, 8 industry cards, 8 card WebPs, 8 Explore-more pills,
-  refined blurb/pill classes, compiled CSS carries the solid-white
-  pill wipe + var(--navy) + white card border + no glow shadow
-- detail pages: 200 + v2 hero WebP
-- card image asset: 200 + image/webp
+Updated to the CURRENT emblem contract (2026-12-18; the retired raster
+card design of PR #1 is long gone, and the 2026-12-18 client pass
+removed the "+" marks and drafting ordinals, moved the emblem into the
+copy column and widened the stroke tiers):
+
+- home: 200, 8 industry cells, 8 emblem SVGs, 8 Explore-more links,
+  heading present, NO "+" shelf marks (ind-plus), NO ordinals
+  (industry-ordinal)
+- compiled CSS: emblem contract present with the BOLD tiers (.emb .p
+  at 3.25), .industry-emblem left-aligned (flex-start), and the retired
+  mark/ordinal rules absent
+- detail pages: 200 + shipped v2 hero WebP + hero-OG JPEG (kept assets)
+- retired assets: the deleted groups answer 404
+  (images/industries/<slug>.webp, /industries/<slug>.jpg)
 - untouched pages: /products, /contact 200
 """
 import re
 import sys
+import urllib.error
 import urllib.request
 
 BASES = [
@@ -19,7 +28,6 @@ BASES = [
 ]
 SLUGS = ["edtech", "ecommerce", "legaltech", "pharma", "telecom", "retail", "software-ites", "startups"]
 DETAILS = ["edtech", "telecom", "startups"]
-BLURB_CLASS = "line-clamp-2 max-w-[30ch] text-[13px] font-normal leading-[1.5] text-white"
 
 PASS, FAIL = [], []
 
@@ -35,57 +43,52 @@ def check(name, ok, detail=""):
     print(f"{'PASS' if ok else 'FAIL'}  {name}" + (f"  [{detail}]" if detail else ""))
 
 
-WHITE_WIPE = re.compile(r"linear-gradient\(93deg,\s*#[fF]{3,6}\s*,\s*#[fF]{3,6}\)")
-
 for tag, base in BASES:
     # ---------- home ----------
     st, ct, body = get(base + "/")
     html = body.decode("utf-8", "replace")
     check(f"[{tag}] home 200", st == 200, f"status={st} type={ct}")
-    cards = html.count("industry-card")
-    check(f"[{tag}] 8 industry cards", cards == 8, f"count={cards}")
-    webps = set(re.findall(r"images/industries/([a-z-]+)\.webp", html)) & set(SLUGS)
-    check(f"[{tag}] all 8 card WebPs referenced", webps == set(SLUGS), f"found={sorted(webps)}")
+    cells = html.count("industry-cell")
+    check(f"[{tag}] 8 industry cells", cells == 8, f"count={cells}")
+    emblems = html.count('class="emb')
+    check(f"[{tag}] 8 emblem SVGs", emblems == 8, f"count={emblems}")
     explore = html.count("Explore more")
-    check(f"[{tag}] 8 Explore-more pills", explore == 8, f"count={explore}")
-    check(f"[{tag}] blurb class: regular 400 + bright white", BLURB_CLASS in html)
-    pill_border = html.count("border-white/35")
-    check(f"[{tag}] pill border white/35 on all 8", pill_border == 8, f"count={pill_border}")
+    check(f"[{tag}] 8 Explore-more links", explore == 8, f"count={explore}")
     check(f"[{tag}] section heading present", "Personalized for" in html and "every industry." in html)
+    check(f"[{tag}] + marks removed", "ind-plus" not in html)
+    check(f"[{tag}] ordinals removed", "industry-ordinal" not in html)
 
-    # ---------- compiled CSS: the client refinements ----------
+    # ---------- compiled CSS: the emblem contract ----------
     css_urls = re.findall(r'href="(/_next/static/(?:css|chunks)/[^"]+\.css)"', html)
     css = ""
     for u in css_urls:
         _, _, b = get(base + u)
         css += b.decode("utf-8", "replace")
-    check(f"[{tag}] CSS: .explore-pill rule present", ".explore-pill" in css)
-    check(f"[{tag}] CSS: pill hover wipe = solid WHITE gradient",
-          bool(WHITE_WIPE.search(css)),
+    check(f"[{tag}] CSS: .industry-emblem rule present", ".industry-emblem" in css)
+    check(f"[{tag}] CSS: emblem zone left-aligned", "justify-content:flex-start" in css.replace(" ", ""))
+    check(f"[{tag}] CSS: bold primary tier 3.25",
+          bool(re.search(r"\.emb \.p\{[^}]*stroke-width:calc\(3\.25", css.replace(" ", ""))),
           f"css_files={len(css_urls)}")
-    check(f"[{tag}] CSS: pill text uses var(--navy)", "var(--navy)" in css)
-    check(f"[{tag}] CSS: --navy defined as #0c162c",
-          bool(re.search(r"--navy:\s*#0c162c", css)))
-    icard = css.split(".industry-card")[1][:500] if ".industry-card" in css else ""
-    check(f"[{tag}] CSS: card border is white",
-          "border" in icard and ("#fff" in icard or "#FFF" in icard),
-          icard[:80].replace("\n", " "))
-    check(f"[{tag}] CSS: card no box-shadow at rest", "box-shadow" not in icard)
-    check(f"[{tag}] CSS: old accent glow removed everywhere",
-          "0 20px 60px" not in css)
+    check(f"[{tag}] CSS: retired mark rules absent", ".ind-plus" not in css)
+    check(f"[{tag}] CSS: retired ordinal rule absent", ".industry-ordinal" not in css)
 
-    # ---------- card image asset ----------
-    st, ct, b = get(base + "/images/industries/edtech.webp")
-    check(f"[{tag}] card image edtech.webp", st == 200 and "image/webp" in ct and len(b) > 10000,
-          f"status={st} type={ct} bytes={len(b)}")
+    # ---------- retired assets answer 404 ----------
+    for path in ["/images/industries/edtech.webp", "/industries/edtech.jpg"]:
+        try:
+            st, _, _ = get(base + path)
+        except urllib.error.HTTPError as e:
+            st = e.code
+        check(f"[{tag}] retired asset 404: {path}", st == 404, f"status={st}")
 
     if tag == "PROD":
-        # ---------- detail pages (v2 heroes) ----------
+        # ---------- detail pages (kept hero assets) ----------
         for slug in DETAILS:
             st, _, db = get(f"{base}/industries/{slug}")
             h = db.decode("utf-8", "replace")
-            check(f"[PROD] /industries/{slug} 200 + v2 hero",
+            check(f"[PROD] /industries/{slug} 200 + hero webp",
                   st == 200 and f"images/industries/{slug}-hero.webp" in h, f"status={st}")
+            check(f"[PROD] /industries/{slug} hero-OG present",
+                  f"images/industries/{slug}-hero-og.jpg" in h)
         # ---------- untouched pages ----------
         for p in ["/products", "/contact"]:
             st, _, _ = get(base + p)

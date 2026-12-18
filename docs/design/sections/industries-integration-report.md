@@ -56,21 +56,32 @@
 | CLS | — | structurally 0 — no async media in the section (not CWV-measured; reported unmeasured) |
 | JS added | — | none beyond the cells' existing framer usage (emblems are pure SVG, registry is plain data) |
 
-## 4. Asset retirement list (⛔ NOT deleted — client approval pending)
+## 4. Asset retirement list — ✅ EXECUTED 2026-12-18 (client OK, work log 106)
 
-Grep evidence (post-recomposition, full `src/` sweep):
+All three groups below were `git rm`'d in the work-log-106 commit, plus the
+equally unreferenced `public/images/industries/<slug>-hero.svg` ×8 (same
+zero-reference evidence, disclosed in the work log). CORRECTION to the row
+below: the "fallback paths are GONE" claim was stale — `page-shell.tsx:167`
+still carried a `/industries/<slug>-hero.jpg` fallback (a guaranteed broken
+`<img>` for admin-created industries); that code path was removed in the same
+commit, gated on `HERO_ART`. `scripts/verify_live_industries.py` (rewritten to
+the emblem contract in the same commit) now asserts the retired paths answer
+404. New zero-ref candidates found during the pass (NOT deleted, client's
+call): `products/shamlai/dues-ledger.webp`, `dashboard-insights.webp`,
+`shamlai-wordmark.png` (~230 KB).
+
+Original list (evidence preserved):
 
 | Asset | Size | References after redesign | Verdict |
 |---|---|---|---|
-| `public/images/industries/<slug>.webp` ×8 | 221 KB | **0** (was `industries.tsx:132` only) | DELETE candidate |
-| `public/images/industries/<slug>.svg` ×8 | ~64 KB | **0** (never referenced in code) | DELETE candidate |
-| `public/industries/<slug>.jpg` + `<slug>-hero.jpg` ×16 | **2,252 KB** | **0** real references — the old fallback paths (`industries.tsx:133`, `page-shell.tsx:167`) are GONE with the raster layer; these files were only reachable as runtime fallbacks for admin slugs that never matched | DELETE candidate |
-| `public/images/industries/<slug>-hero.webp` ×8 | 248 KB | `page-shell.tsx:166` (detail heroes) | KEEP (phase 2 / D9) |
-| `public/images/industries/<slug>-hero-og.jpg` ×8 | 646 KB | `[slug]/page.tsx:45` (OG tags) | KEEP (phase 2 / D9) |
+| `public/images/industries/<slug>.webp` ×8 | 221 KB | **0** (was `industries.tsx:132` only) | DELETED 2026-12-18 |
+| `public/images/industries/<slug>.svg` ×8 | ~64 KB | **0** (never referenced in code) | DELETED 2026-12-18 |
+| `public/industries/<slug>.jpg` + `<slug>-hero.jpg` ×16 | **2,252 KB** | **0 real references** — page-shell's jpg fallback (stale claim: still present until work log 106) was only reachable for admin slugs that never matched | DELETED 2026-12-18 |
+| `public/images/industries/<slug>-hero.webp` ×8 | 248 KB | `page-shell.tsx` (detail heroes) | KEEP |
+| `public/images/industries/<slug>-hero-og.jpg` ×8 | 646 KB | `[slug]/page.tsx` (OG tags) | KEEP |
 
-Total immediate retirement potential if approved: **≈ 2.47 MB** off the repo/edge.
-Deletion command (when approved): `git rm` the three groups above + a
-`next build` + the standard deploy path.
+Total retired 2026-12-18: **≈ 2.6 MB** off the repo/edge (221 + 64 + 2,252 KB
++ the disclosed hero.svg ×8 ≈ 64 KB).
 
 ## 5. Dead code / SEO / security
 
