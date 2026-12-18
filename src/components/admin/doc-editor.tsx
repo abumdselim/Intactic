@@ -3,6 +3,10 @@
 import { useMemo, useState } from "react";
 import Link from "next/link";
 import {
+  EMBLEM_KEYS,
+  EMBLEM_LABELS,
+} from "@/components/site/industries/emblem-keys";
+import {
   Check,
   ChevronDown,
   ExternalLink,
@@ -214,6 +218,48 @@ function ImageControl({
   );
 }
 
+/* ── emblem field (D10 — redesign series Prompt 4) ─────────────── */
+
+/** The Industry.icon picker for industry docs: the nine emblem choices
+    (eight sectors + the generic drafting sheet) as a small select. A
+    legacy value outside the emblem set stays selectable so nothing
+    changes silently — the server allow-list (actions.ts) still accepts
+    the historical keys, and unknown values render the generic emblem
+    on the site (never broken art). */
+function EmblemControl({
+  value,
+  onChange,
+}: {
+  value: string;
+  onChange: (v: string) => void;
+}) {
+  const known = EMBLEM_KEYS.find((k) => k === value);
+  return (
+    <div>
+      <select
+        value={known ? value : ""}
+        onChange={(e) => onChange(e.target.value)}
+        className={INPUT}
+      >
+        {!known && value.trim() && (
+          <option value="">
+            {value} (custom — renders the generic emblem)
+          </option>
+        )}
+        {EMBLEM_KEYS.map((k) => (
+          <option key={k} value={k}>
+            {EMBLEM_LABELS[k]}
+          </option>
+        ))}
+      </select>
+      <span className="mt-0.5 block text-[10.5px] text-ink/40">
+        icon · emblem — the drafting emblem on the home shelf (unknown →
+        generic)
+      </span>
+    </div>
+  );
+}
+
 /* ── recursive renderer ────────────────────────────────────────── */
 
 function ValueNode({
@@ -221,13 +267,23 @@ function ValueNode({
   value,
   depth,
   onChange,
+  docKey,
 }: {
   name: string;
   value: Json;
   depth: number;
   onChange: (v: Json) => void;
+  docKey: string;
 }) {
   if (typeof value === "string") {
+    if (name === "icon" && docKey.startsWith("industry:")) {
+      return (
+        <div>
+          <FieldLabel text={labelFor(name)} hint="emblem" />
+          <EmblemControl value={value} onChange={(v) => onChange(v)} />
+        </div>
+      );
+    }
     if (isImageField(name, value)) {
       return (
         <div>
@@ -330,6 +386,7 @@ function ValueNode({
           onChange={onChange}
           depth={depth}
           template={rows[0]}
+          docKey={docKey}
         />
       </div>
     );
@@ -370,6 +427,7 @@ function ValueNode({
                 value={v}
                 depth={depth + 1}
                 onChange={(nv) => onChange({ ...value, [k]: nv })}
+                docKey={docKey}
               />
             ))}
           </div>
@@ -404,11 +462,13 @@ function RowList({
   onChange,
   depth,
   template,
+  docKey,
 }: {
   rows: Record<string, Json>[];
   onChange: (v: Json) => void;
   depth: number;
   template: Record<string, Json>;
+  docKey: string;
 }) {
   const [openIdx, setOpenIdx] = useState<number | null>(null);
   const rowTitle = (row: Record<string, Json>, i: number) => {
@@ -475,6 +535,7 @@ function RowList({
                     next[i] = { ...row, [k]: nv };
                     onChange(next);
                   }}
+                  docKey={docKey}
                 />
               ))}
             </div>
@@ -613,6 +674,7 @@ export function DocEditor({
               value={v}
               depth={1}
               onChange={(nv) => setDoc({ ...(doc as object), [k]: nv })}
+              docKey={docKey}
             />
           </section>
         ))}

@@ -8,6 +8,7 @@ import {
   HOMEPAGE_SECTION_DEFAULTS,
 } from "@/lib/content";
 import { findEntry } from "@/lib/admin-content";
+import { EMBLEM_ICON_ALLOW_LIST } from "@/components/site/industries/emblem-keys";
 import {
   assertAdmin,
   bumpSessionEpoch,
@@ -256,6 +257,26 @@ export async function saveDocAction(key: string, dataJson: string) {
   }
   const parsed = JSON.parse(dataJson); // throws on invalid JSON
   assertDocShape(parsed);
+  /* D10 (redesign series Prompt 4): Industry.icon must be a key the
+     emblem/pictogram system knows — the picker offers the nine emblems,
+     the allow-list also accepts the historical 24px pictogram keys, and
+     anything else is rejected BEFORE it can reach the site (the public
+     renderer would fall back to the generic emblem anyway, but a save
+     should never carry a value the admin did not choose). */
+  if (
+    key.startsWith("industry:") &&
+    parsed &&
+    typeof parsed === "object" &&
+    !Array.isArray(parsed) &&
+    "icon" in parsed
+  ) {
+    const icon = (parsed as Record<string, unknown>).icon;
+    if (typeof icon !== "string" || !EMBLEM_ICON_ALLOW_LIST.has(icon)) {
+      throw new Error(
+        "Unknown industry emblem — pick one from the emblem list (the generic emblem is the safe fallback)."
+      );
+    }
+  }
   await db.contentDoc.upsert({
     where: { key },
     create: { key, dataJson, published: true },
