@@ -1,0 +1,209 @@
+{
+  "rows": [
+    {
+      "route": "/",
+      "title": "Intactic | Intelligence for the Next Move",
+      "ogTitle": "Intactic | Intelligence for the Next Move",
+      "ogImage": "https://intactic.net/og-image.png",
+      "canonical": "https://intactic.net",
+      "probs": []
+    },
+    {
+      "route": "/about",
+      "title": "About Us — Design-Led Software Company in Bangladesh | Intactic",
+      "ogTitle": "About Us — Design-Led Software Company in Bangladesh",
+      "ogImage": "https://intactic.net/og-image.png",
+      "canonical": "https://intactic.net/about",
+      "probs": []
+    },
+    {
+      "route": "/contact",
+      "title": "Contact — Start a project | Intactic",
+      "ogTitle": "Contact — Start a project",
+      "ogImage": "https://intactic.net/og-image.png",
+      "canonical": "https://intactic.net/contact",
+      "probs": []
+    },
+    {
+      "route": "/services",
+      "title": "Services — Design, Development &amp; AI | Intactic",
+      "ogTitle": "Services — Design, Development &amp; AI",
+      "ogImage": "https://intactic.net/og-image.png",
+      "canonical": "https://intactic.net/services",
+      "probs": []
+    },
+    {
+      "route": "/products",
+      "title": "Products — SaaS Platforms Built, Run &amp; Scaled In-House | Intactic",
+      "ogTitle": "Products — SaaS Platforms Built, Run &amp; Scaled In-House",
+      "ogImage": "https://intactic.net/og-image.png",
+      "canonical": "https://intactic.net/products",
+      "probs": []
+    },
+    {
+      "route": "/case-studies",
+      "title": "Case Studies — The evidence, in production | Intactic",
+      "ogTitle": "Case Studies — The evidence, in production",
+      "ogImage": "https://intactic.net/og-image.png",
+      "canonical": "https://intactic.net/case-studies",
+      "probs": []
+    },
+    {
+      "route": "/products/ainangon",
+      "title": "Ainangon — AI chamber management &amp; Legal AI | Intactic",
+      "ogTitle": "Ainangon — AI chamber management &amp; Legal AI",
+      "ogImage": "https://intactic.net/og-image.png",
+      "canonical": "https://intactic.net/products/ainangon",
+      "probs": []
+    },
+    {
+      "route": "/products/shamlai",
+      "title": "Shamlai — AI-powered shop management | Intactic",
+      "ogTitle": "Shamlai — AI-powered shop management",
+      "ogImage": "https://intactic.net/og-image.png",
+      "canonical": "https://intactic.net/products/shamlai",
+      "probs": []
+    },
+    {
+      "route": "/products/pdfingpro",
+      "title": "Pdfing Pro — privacy-focused PDF tools | Intactic",
+      "ogTitle": "Pdfing Pro — privacy-focused PDF tools",
+      "ogImage": "https://intactic.net/og-image.png",
+      "canonical": "https://intactic.net/products/pdfingpro",
+      "probs": []
+    },
+    {
+      "route": "/products/pharmasys",
+      "title": "Pharmasys — AI-driven pharmacy management | Intactic",
+      "ogTitle": "Pharmasys — AI-driven pharmacy management",
+      "ogImage": "https://intactic.net/og-image.png",
+      "canonical": "https://intactic.net/products/pharmasys",
+      "probs": []
+    },
+    {
+      "route": "/case-studies/chattametro",
+      "title": "Chatta Metro — multivendor e-commerce, case study | Intactic",
+      "ogTitle": "Chatta Metro — multivendor e-commerce, case study",
+      "ogImage": "https://intactic.net/og-image.png",
+      "canonical": "https://intactic.net/case-studies/chattametro",
+      "probs": []
+    },
+    {
+      "route": "/case-studies/shamlai",
+      "title": "Shamlai — offline-first Bengali POS, case study | Intactic",
+      "ogTitle": "Shamlai — offline-first Bengali POS, case study",
+      "ogImage": "https://intactic.net/og-image.png",
+      "canonical": "https://intactic.net/case-studies/shamlai",
+      "probs": []
+    },
+    {
+      "route": "/case-studies/ainangon",
+      "title": "Ainangon — AI chamber management &amp; Legal AI, case study | Intactic",
+      "ogTitle": "Ainangon — AI chamber management &amp; Legal AI, case study",
+      "ogImage": "https://intactic.net/og-image.png",
+      "canonical": "https://intactic.net/case-studies/ainangon",
+      "probs": []
+    },
+    {
+      "route": "/industries/edtech",
+      "title": "EdTech software &amp; product design | Intactic",
+      "ogTitle": "EdTech software &amp; product design | Intactic",
+      "ogImage": "https://intactic.net/images/industries/edtech-hero-og.jpg",
+      "canonical": "https://intactic.net/industries/edtech",
+      "probs": []
+    },
+    {
+      "route": "/industries/ecommerce",
+      "title": "E-commerce software &amp; product design | Intactic",
+      "ogTitle": "E-commerce software &amp; product design | Intactic",
+      "ogImage": "https://intactic.net/images/industries/ecommerce-hero-og.jpg",
+      "canonical": "https://intactic.net/industries/ecommerce",
+      "probs": []
+    },
+    {
+      "route": "/industries/legaltech",
+      "title": "Legal tech software &amp; product design | Intactic",
+      "ogTitle": "Legal tech software &amp; product design | Intactic",
+      "ogImage": "https://intactic.net/images/industries/legaltech-hero-og.jpg",
+      "canonical": "https://intactic.net/industries/legaltech",
+      "probs": []
+    },
+    {
+      "route": "/industries/pharma",
+      "title": "Pharma software &amp; product design | Intactic",
+      "ogTitle": "Pharma software &amp; product design | Intactic",
+      "ogImage": "https://intactic.net/images/industries/pharma-hero-og.jpg",
+      "canonical": "https://intactic.net/industries/pharma",
+      "probs": []
+    },
+    {
+      "route": "/industries/telecom",
+      "title": "Telecom software &amp; product design | Intactic",
+      "ogTitle": "Telecom software &amp; product design | Intactic",
+      "ogImage": "https://intactic.net/images/industries/telecom-hero-og.jpg",
+      "canonical": "https://intactic.net/industries/telecom",
+      "probs": []
+    },
+    {
+      "route": "/industries/retail",
+      "title": "Retail software &amp; product design | Intactic",
+      "ogTitle": "Retail software &amp; product design | Intactic",
+      "ogImage": "https://intactic.net/images/industries/retail-hero-og.jpg",
+      "canonical": "https://intactic.net/industries/retail",
+      "probs": []
+    },
+    {
+      "route": "/industries/software-ites",
+      "title": "Software &amp; ITES engineering | Intactic",
+      "ogTitle": "Software &amp; ITES engineering | Intactic",
+      "ogImage": "https://intactic.net/images/industries/software-ites-hero-og.jpg",
+      "canonical": "https://intactic.net/industries/software-ites",
+      "probs": []
+    },
+    {
+      "route": "/industries/startups",
+      "title": "Startup software &amp; product design | Intactic",
+      "ogTitle": "Startup software &amp; product design | Intactic",
+      "ogImage": "https://intactic.net/images/industries/startups-hero-og.jpg",
+      "canonical": "https://intactic.net/industries/startups",
+      "probs": []
+    },
+    {
+      "route": "/selim",
+      "title": "Abu Md. Selim — Founder of Intactic",
+      "ogTitle": "Abu Md. Selim — Founder of Intactic",
+      "ogImage": "https://intactic.net/images/team/selim-portrait-og.png",
+      "canonical": "https://intactic.net/selim",
+      "probs": []
+    },
+    {
+      "route": "/cookies",
+      "title": "Cookies Policy | Intactic",
+      "ogTitle": "Cookies Policy",
+      "ogImage": "https://intactic.net/og-image.png",
+      "canonical": "https://intactic.net/cookies",
+      "probs": []
+    },
+    {
+      "route": "/privacy",
+      "title": "Privacy Policy | Intactic",
+      "ogTitle": "Privacy Policy",
+      "ogImage": "https://intactic.net/og-image.png",
+      "canonical": "https://intactic.net/privacy",
+      "probs": []
+    },
+    {
+      "route": "/terms",
+      "title": "Terms &amp; Conditions | Intactic",
+      "ogTitle": "Terms &amp; Conditions",
+      "ogImage": "https://intactic.net/og-image.png",
+      "canonical": "https://intactic.net/terms",
+      "probs": []
+    }
+  ],
+  "og": {
+    "w": 1200,
+    "h": 630,
+    "kb": "18.0"
+  }
+}

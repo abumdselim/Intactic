@@ -4840,3 +4840,64 @@ design) must be updated to the emblem contract.
 **Next steps (client's call):** D9 phase 2 (detail-page heroes restyle +
 OG), approve the retirement list (≈2.47 MB), override any D1–D10 answer,
 and the standing admin-CRUD editor for `service:<slug>` docs (log 95).
+
+## Work log 100 — main OG + site-wide title/metadata contract (client request, 2026-12-18)
+
+**Trigger (client, Bangla):** the approved brand lockup ("Intactic" mark +
+wordmark + "INTELLIGENCE FOR THE NEXT MOVE" on #0c162c) becomes THE share
+card; on Google and on every share the MAIN TITLE must read **"Intactic |
+Intelligence for the Next Move"**; pages without a dedicated OG show this
+main OG; the OG must be clean, HD-sharp AND size-optimized; and the whole
+site's SEO lifted with trending/relevant keywords for a Bangladeshi software
+company (home + global reality).
+
+**OG image (rebuilt from source, not a screenshot):** the lockup is composed
+from the repo's OWN traced vectors (logo.tsx MARK_SQUARES + WORDMARK_PATH,
+IoU 0.997 trace) on the sampled navy #0c162c, tagline set as vector text in
+the site's real Plus Jakarta Sans (latin woff2, weight 300, textLength-fit to
+the lockup width). Rendered headless at deviceScaleFactor 2 (2400×1260) →
+lanczos downsample → **1200×630 palette PNG, 18.0 KB** (was 298.7 KB — 94%
+smaller; JPEG q92 alternative was 33.8 KB and loses to the palette PNG on
+both size and crispness). Builder committed:
+`scripts/build-og-image.mjs` (single source of truth = logo.tsx; rerunnable).
+Composition proportions measured off the client's artwork (lockup 62% width,
+optical centre 48%, tagline baseline 68%).
+
+**Title contract:** layout default + home absolute + og:title + twitter:title
+= "Intactic | Intelligence for the Next Move"; template switched to
+"%s | Intactic" (client's pipe style); every inner page renders
+"<Page> | Intactic" (verified in the served HTML of 25 routes).
+
+**OG fallback contract (verified per route):** product pages' dashboard
+screenshots (1280×800, off the 1200×630 spec) and the case-study "OGs"
+(square logo 3792×3404/288 KB, 640×640, 1400×284) were retired from the
+metadata — those routes now inherit the MAIN OG with their own page titles;
+/industries/[slug] keeps its approved hero-OG cards and (new) falls back to
+the main OG for admin-created industries whose `-hero.jpg` never existed;
+og:title on industry pages aligned to the "| Intactic" template;
+/selim keeps its dedicated 1200×630 portrait. og:image:alt everywhere =
+"Intactic — Intelligence for the Next Move." (seo.ts DEFAULT_OG_ALT).
+
+**Keyword pass (honest — nothing invented):** layout/home description now
+carries "software development company in Dhaka, Bangladesh", "custom
+software, SaaS platforms, mobile apps and AI products", "startups and
+enterprises in Bangladesh and worldwide"; keywords list expanded with the
+Bangladesh + global reality set (software company in Bangladesh/Dhaka,
+SaaS product development, mobile app development company Bangladesh, AI
+development company Bangladesh, offshore software development, UI/UX design
+agency Bangladesh, enterprise software solutions); About title/description
+keywordized; JSON-LD Organization gained "slogan" + Bangladesh-bearing
+description. Sitemap (47 URLs, dynamic) + robots.txt verified live.
+
+**Verification:** `scripts/verify_seo_head.mjs` — 25 routes × (title,
+og:title, og:image, og:image:alt, og:site_name, og:type, twitter:card,
+canonical, description) + the OG file itself (dimensions/bytes/type):
+**ALL PASS** (results: docs/design/sections/seo-head-probe.json). tsc + eslint
+clean; production build clean.
+
+**NOT changed:** visible site copy (the tagline lives in metadata + JSON-LD
+until the client orders an on-page brand update); /selim's absolute title
+(dedicated card by design); the industry hero-OG art (phase 2, D9).
+**Note:** production serves the new OG after the CI run on this push; Facebook/
+LinkedIn/WhatsApp cache OG images per URL — use their debuggers (Sharing
+Debugger / Post Inspector) to force a re-scrape if an old card shows.

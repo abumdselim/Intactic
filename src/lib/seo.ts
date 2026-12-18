@@ -29,7 +29,7 @@ const DEFAULT_OG_IMAGE = {
   height: 630,
 };
 
-const DEFAULT_OG_ALT = "Intactic — Software, crafted with precision.";
+const DEFAULT_OG_ALT = "Intactic — Intelligence for the Next Move.";
 
 type OgImage = {
   url: string;

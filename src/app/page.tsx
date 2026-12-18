@@ -17,17 +17,17 @@ export async function generateMetadata(): Promise<Metadata> {
     "/",
     finalizeMetadata({
       title: {
-        absolute: "Intactic — Software Design & Development Company",
+        absolute: "Intactic | Intelligence for the Next Move",
       },
       description:
-        "Intactic is a design-led software company in Dhaka, Bangladesh. We design, engineer and scale digital products, SaaS platforms, mobile apps and custom software for ambitious teams worldwide.",
+        "Intactic is a design-led software development company in Dhaka, Bangladesh. We design, engineer and scale custom software, SaaS platforms, mobile apps and AI products for startups and enterprises in Bangladesh and worldwide.",
       alternates: { canonical: "/" },
       openGraph: {
         type: "website",
         url: "/",
-        title: "Intactic — Software Design & Development Company",
+        title: "Intactic | Intelligence for the Next Move",
         description:
-          "A design-led software company crafting end-to-end digital products — strategy, experience design, engineering and AI, from first sketch to production and beyond.",
+          "Intactic is a design-led software development company in Dhaka, Bangladesh — custom software, SaaS platforms, mobile apps and AI products, from first sketch to production and beyond.",
       },
     })
   );

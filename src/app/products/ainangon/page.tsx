@@ -21,7 +21,9 @@ export async function generateMetadata(): Promise<Metadata> {
     openGraph: {
       title,
       description,
-      images: [{ url: "/products/ainangon/app-dashboard.png", width: 1280, height: 800 }],
+      /* OG image: the main branded banner (lib/seo.ts fallback) — the
+         dashboard screenshot is 1280×800, off the 1200×630 share-card spec;
+         a dedicated card can come back as a designed asset later. */
     },
   }));
 }

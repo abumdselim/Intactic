@@ -31,13 +31,9 @@ export async function generateMetadata({
       ? {
           title: c.meta.title,
           description: c.meta.description,
-          images: [
-            {
-              url: c.heroImage.src,
-              width: c.heroImage.width,
-              height: c.heroImage.height,
-            },
-          ],
+          /* OG image: the main branded banner (lib/seo.ts fallback) — the
+             case-study hero/logo files are square or oversized, off the
+             1200×630 share-card spec. */
         }
       : undefined,
   }));

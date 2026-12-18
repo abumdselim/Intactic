@@ -37,21 +37,22 @@ export async function generateMetadata({
     description: industry.metaDescription,
     alternates: { canonical: `/industries/${industry.slug}` },
     openGraph: {
-      title: `${industry.metaTitle} — Intactic`,
+      title: `${industry.metaTitle} | Intactic`,
       description: industry.metaDescription,
-      images: [
-        HERO_OG[industry.slug]
-          ? {
-              url: `/images/industries/${industry.slug}-hero-og.jpg`,
-              width: 1600,
-              height: 1000,
-            }
-          : {
-              url: `/industries/${industry.slug}-hero.jpg`,
-              width: 1600,
-              height: 900,
-            },
-      ],
+      /* the approved hero-OG card when the sector has one; industries
+         created in the admin (no shipped art) fall back to the MAIN OG —
+         the old /industries/<slug>-hero.jpg path never existed for them */
+      ...(HERO_OG[industry.slug]
+        ? {
+            images: [
+              {
+                url: `/images/industries/${industry.slug}-hero-og.jpg`,
+                width: 1600,
+                height: 1000,
+              },
+            ],
+          }
+        : {}),
     },
   }));
 }

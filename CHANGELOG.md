@@ -1,5 +1,26 @@
 # Changelog
 
+## 2026-12-18 — Main OG image + site-wide title/metadata contract (work log 100)
+
+### Added
+- The brand lockup as THE main OG image — rebuilt from the traced brand
+  vectors at 1200×630, HD-crisp, **18 KB** palette PNG (−94% vs the old
+  299 KB banner); builder `scripts/build-og-image.mjs` regenerates it from
+  source.
+- Main-title contract: "Intactic | Intelligence for the Next Move" on the
+  home page, og:title, twitter:title and every route without its own title;
+  inner pages render "<Page> | Intactic".
+- "slogan" + Bangladesh-bearing description in the Organization JSON-LD;
+  expanded Bangladesh/global keyword set in the site metadata.
+- `scripts/verify_seo_head.mjs` — 25-route metadata contract probe.
+
+### Changed
+- OG fallback: product and case-study routes retired their off-spec
+  dashboard/logo "OGs" (1280×800 screenshots, square logos) and inherit the
+  main branded card; industry pages without shipped hero art also fall back
+  (admin-created industries no longer reference non-existent hero JPEGs);
+  industry og:titles aligned to the pipe template.
+- About/Products metadata keywordized; OG alt text updated site-wide.
 ## 2026-12-18 — Industries section: emblem system + recomposition (work log 99)
 
 ### Added

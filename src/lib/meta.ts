@@ -14,7 +14,7 @@ import { getDb } from "@/lib/db";
  *   override = { title?, description?, ogImage?, noindex? }
  *
  *   • title       → replaces the page title (verbatim; the layout's
- *                   " — Intactic" template still applies, keeping the
+ *                   " | Intactic" template still applies, keeping the
  *                   site-wide branding consistent)
  *   • description → replaces the meta description (and OG/twitter)
  *   • ogImage     → replaces the OG image (site path or absolute URL;

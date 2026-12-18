@@ -56,11 +56,13 @@ const manrope = Manrope({
  *   • metadataBase — every relative URL (OG images, canonical, sitemap)
  *     resolves against the production origin (the Cloudflare Pages domain
  *     of the deploy workflow)
- *   • title template — every page renders "<Page> — Intactic"; the home
- *     page carries the full keyword-bearing default
+ *   • title template — every page renders "<Page> | Intactic"; the home
+ *     page (and any route without its own title) carries the client's
+ *     MAIN TITLE: "Intactic | Intelligence for the Next Move"
  *   • openGraph + twitter — one shared 1200x630 branded banner
- *     (public/og-image.png, rendered with the real traced mark + the
- *     brand gradient pill)
+ *     (public/og-image.png — the brand lockup rebuilt from the traced
+ *     vectors, 18 KB palette PNG; pages without a dedicated OG image
+ *     inherit it automatically via lib/seo.ts finalizeMetadata)
  *   • icons — favicon.ico + 192/512 PNGs here; app/icon.png and
  *     app/apple-icon.png are auto-injected by Next file conventions
  *     (regenerated from the client's uploaded mark, 2026-12-03)
@@ -77,22 +79,31 @@ export const viewport: Viewport = { themeColor: "#070f20" };
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: "Intactic — Software Design & Development Company in Bangladesh",
-    template: "%s — Intactic",
+    /* The MAIN TITLE (client request, 2026-12-18): "Intactic | Intelligence
+       for the Next Move" — this is what Google and every share sheet shows
+       for the home page and for any route that carries no title of its own.
+       Inner pages keep the same pipe style via the template. */
+    default: "Intactic | Intelligence for the Next Move",
+    template: "%s | Intactic",
   },
   description:
-    "Intactic is a design-led software company in Dhaka, Bangladesh. We design, engineer and scale digital products, SaaS platforms, mobile apps and custom software for ambitious teams worldwide.",
+    "Intactic is a design-led software development company in Dhaka, Bangladesh. We design, engineer and scale custom software, SaaS platforms, mobile apps and AI products for startups and enterprises in Bangladesh and worldwide.",
   keywords: [
     "Intactic",
-    "software company Bangladesh",
-    "software company Dhaka",
-    "product design agency",
-    "custom software development",
-    "web application development",
-    "SaaS development company",
-    "mobile app development",
-    "UI UX design agency",
-    "AI product development",
+    "Intactic Group",
+    "Intelligence for the Next Move",
+    "software company in Bangladesh",
+    "software development company Bangladesh",
+    "software company in Dhaka",
+    "custom software development company",
+    "SaaS product development company",
+    "mobile app development company Bangladesh",
+    "AI development company Bangladesh",
+    "web application development company",
+    "UI UX design agency Bangladesh",
+    "offshore software development Bangladesh",
+    "enterprise software solutions",
+    "digital product design and development",
   ],
   applicationName: "Intactic",
   authors: [{ name: "Intactic Group", url: SITE_URL }],
@@ -105,15 +116,15 @@ export const metadata: Metadata = {
     url: SITE_URL,
     siteName: "Intactic",
     locale: "en_US",
-    title: "Intactic — Software Design & Development Company",
+    title: "Intactic | Intelligence for the Next Move",
     description:
-      "A design-led software company crafting end-to-end digital products — strategy, experience design, engineering and AI, from first sketch to production and beyond.",
+      "Intactic is a design-led software development company in Dhaka, Bangladesh — custom software, SaaS platforms, mobile apps and AI products, from first sketch to production and beyond.",
     images: [
       {
         url: "/og-image.png",
         width: 1200,
         height: 630,
-        alt: "Intactic — Software, crafted with precision.",
+        alt: "Intactic — Intelligence for the Next Move.",
         type: "image/png",
       },
     ],
@@ -122,9 +133,9 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     site: SITE_URL,
     creator: "@getintactic",
-    title: "Intactic — Software Design & Development Company",
+    title: "Intactic | Intelligence for the Next Move",
     description:
-      "A design-led software company crafting end-to-end digital products — from first sketch to production and beyond.",
+      "Intactic is a design-led software development company in Dhaka, Bangladesh — custom software, SaaS platforms, mobile apps and AI products, from first sketch to production and beyond.",
     images: ["/og-image.png"],
   },
   robots: {
@@ -167,7 +178,8 @@ const jsonLd = {
         height: 512,
       },
       description:
-        "Intactic is a design-led software company crafting end-to-end digital products — from first sketch to production and beyond.",
+        "Intactic is a design-led software development company in Dhaka, Bangladesh — custom software, SaaS platforms, mobile apps and AI products for clients in Bangladesh and worldwide.",
+      slogan: "Intelligence for the Next Move",
       email: "hello@intactic.net",
       contactPoint: {
         "@type": "ContactPoint",
