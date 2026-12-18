@@ -161,7 +161,7 @@ export const NAV_LINKS: {
         icon: "spark",
         href: "/case-studies/ainangon",
       },
-      { label: "Industries", tagline: "Where we ship most", icon: "industries", href: "/#industries" },
+      { label: "Industries", tagline: "Where we ship most", icon: "industries", href: "/industries" },
     ],
   },
   {

@@ -858,7 +858,7 @@ function PlatformSection({ p }: { p: AinangonProductData }) {
 const RELATED = [
   { label: "Shamlai — AI shop management", href: "/products/shamlai" },
   { label: "All products", href: "/products" },
-  { label: "Industries", href: "/#industries" },
+  { label: "Industries", href: "/industries" },
   { label: "Contact", href: "/contact" },
 ];
 

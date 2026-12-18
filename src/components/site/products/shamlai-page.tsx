@@ -643,7 +643,7 @@ function RealitiesSection({ p }: { p: ShamlaiProductData }) {
 const RELATED = [
   { label: "All products", href: "/products" },
   { label: "Capabilities", href: "/#capabilities" },
-  { label: "Industries", href: "/#industries" },
+  { label: "Industries", href: "/industries" },
   { label: "Contact", href: "/contact" },
 ];
 
