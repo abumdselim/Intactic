@@ -5237,8 +5237,9 @@ column above the name), and remove the "+" marks and the 1,2,3,4 counts.
   03:00 UTC (09:00 Asia/Dhaka) GitHub Actions schedule + workflow_dispatch,
   running the script from the checked-out commit; a failure turns into a
   red run that emails the repo owner. The monitor itself was PROVEN the
-  same day via a manual dispatch run (green) — see the work-log commit
-  for the run id. No credentials ride the workflow (public probe).
+  same day via a manual dispatch run — run 50386026205, job/step
+  "Run production health-check (14-point probe)" SUCCESS. No credentials
+  ride the workflow (public probe).
 
 **Verification:** tsc --noEmit 0 · eslint 0 · next build green ·
 1920 probe: 8 cells, 0 ind-plus, 0 ordinals, 8 emblems, left-aligned

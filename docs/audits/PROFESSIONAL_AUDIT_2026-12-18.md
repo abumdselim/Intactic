@@ -98,7 +98,7 @@ on the same day. Evidence after deploy CI run 50384779541 (SUCCESS):
   free probe, exit-code alerting) + `.github/workflows/healthcheck.yml` —
   a daily 03:00 UTC (09:00 Asia/Dhaka) GitHub Actions schedule whose
   failures email the repo owner; proven the same day with a manual
-  workflow_dispatch run. A dark site is now caught within a day without
+  workflow_dispatch run (run 50386026205, 14-point probe step SUCCESS). A dark site is now caught within a day without
   anyone remembering to look. (Honest note: an agent-side cron was not
   provisionable — the scheduler tool is unavailable in this sandbox
   session; the repo workflow replaces it, pinned to the checked-out
