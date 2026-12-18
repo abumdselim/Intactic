@@ -30,8 +30,10 @@
 ### Added (closes the audit's −1)
 - scripts/healthcheck.py — credential-free production probe (6 routes +
   markers, 404 contract, retired-asset 404s, CSP/HSTS/nosniff, home-HTML
-  weight ceiling; exit 1 on failure) + a daily 09:00 (Asia/Dhaka) agent
-  cron that fetches and runs it against intactic.net.
+  weight ceiling; exit 1 on failure) + `.github/workflows/healthcheck.yml`
+  — a daily 03:00 UTC (09:00 Asia/Dhaka) GitHub Actions schedule that
+  runs it and emails the repo owner on failure (also fireable on demand
+  from the Actions tab).
 
 ## 2026-12-18 — Deployment watch + full professional audit 198/200 (work log 105)
 

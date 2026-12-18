@@ -1,0 +1,27 @@
+name: Daily health-check
+
+# The audit's −1 Reliability closure (work log 106): the site's health is
+# probed EVERY DAY without anyone remembering to look, and a failure turns
+# into a red run that emails the repo owner (GitHub's default "send
+# notifications for failed workflow runs" behaviour).
+#
+#   03:00 UTC = 09:00 Asia/Dhaka (the client's morning)
+#
+# The probe is credential-free (scripts/healthcheck.py — read-only GETs
+# against intactic.net), so no secrets ride this workflow. It can also be
+# fired on demand from the Actions tab (workflow_dispatch).
+
+on:
+  schedule:
+    - cron: "0 3 * * *"
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  healthcheck:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Run production health-check (14-point probe)
+        run: python3 scripts/healthcheck.py

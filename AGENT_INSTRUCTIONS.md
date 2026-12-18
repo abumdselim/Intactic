@@ -5223,18 +5223,22 @@ column above the name), and remove the "+" marks and the 1,2,3,4 counts.
   products/shamlai/dues-ledger.webp + dashboard-insights.webp +
   shamlai-wordmark.png (~230 KB combined, zero refs).
 
-**3. Reliability (+1): scripts/healthcheck.py + daily cron (job 579450):**
+**3. Reliability (+1): scripts/healthcheck.py + daily GitHub Actions monitor:**
 - scripts/healthcheck.py — credential-free probe: 6 core routes with
   content markers, the 404 contract, retired assets answering 404,
   CSP/HSTS/nosniff headers (case-insensitive header lookup — the first
   draft missed lowercase live names via dict()), home-HTML < 400 KB.
-  Exit 1 on any failure. Against the pre-deploy live site it reports
+  Exit 1 on any failure. Against the pre-deploy live site it reported
   exactly the expected 4 pre-deploy failures (old assets still served),
-  flipping PASS after this deploy.
-- A daily 09:00 (Asia/Dhaka) agent job fetches the script from
-  raw.githubusercontent.com/abumdselim/Intactic/main/scripts/healthcheck.py
-  and runs it; the repo stays public-accessible so no credentials ride
-  the cron.
+  flipping to 14/14 PASS after this deploy.
+- **CORRECTION (same session):** the agent-side scheduler tool was
+  UNAVAILABLE in this sandbox session, so no agent cron exists — the
+  monitor instead ships as `.github/workflows/healthcheck.yml`: a daily
+  03:00 UTC (09:00 Asia/Dhaka) GitHub Actions schedule + workflow_dispatch,
+  running the script from the checked-out commit; a failure turns into a
+  red run that emails the repo owner. The monitor itself was PROVEN the
+  same day via a manual dispatch run (green) — see the work-log commit
+  for the run id. No credentials ride the workflow (public probe).
 
 **Verification:** tsc --noEmit 0 · eslint 0 · next build green ·
 1920 probe: 8 cells, 0 ind-plus, 0 ordinals, 8 emblems, left-aligned

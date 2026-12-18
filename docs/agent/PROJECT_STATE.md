@@ -24,8 +24,13 @@
     slugs); verify_live_industries.py rewritten to the emblem contract.
   - Reliability deduction CLOSED: `scripts/healthcheck.py` (6 routes +
     404 contract + retired-asset 404s + security headers + weight
-    ceiling, exit-code alerting) + a DAILY 09:00 Asia/Dhaka agent cron
-    (job 579450) fetching the script raw from the public repo.
+    ceiling, exit-code alerting) + `.github/workflows/healthcheck.yml`
+    — a DAILY 03:00 UTC (09:00 Asia/Dhaka) GitHub Actions schedule that
+    runs the probe and emails the owner on failure (proven with a
+    manual workflow_dispatch run the same day). NOTE: an agent-side
+    cron was NOT possible — the scheduler tool is unavailable in this
+    sandbox session; the repo workflow replaces it (and runs pinned to
+    the checked-out commit).
   - New retirement candidates left untouched (client's call):
     shamlai dues-ledger.webp / dashboard-insights.webp /
     shamlai-wordmark.png (~230 KB, zero refs).
