@@ -1,0 +1,104 @@
+{
+  "generatedBy": "scripts/build-emblem-lab.mjs",
+  "emblems": [
+    {
+      "component": "EmblemEdtech",
+      "key": "edtech",
+      "label": "EdTech",
+      "elements": 7,
+      "bytes": 420,
+      "snap": [
+        2,
+        2
+      ]
+    },
+    {
+      "component": "EmblemEcommerce",
+      "key": "ecommerce",
+      "label": "E-Commerce",
+      "elements": 4,
+      "bytes": 298,
+      "snap": [
+        3,
+        -3
+      ]
+    },
+    {
+      "component": "EmblemLegaltech",
+      "key": "legaltech",
+      "label": "Legal Tech",
+      "elements": 7,
+      "bytes": 348,
+      "snap": [
+        -2,
+        3
+      ]
+    },
+    {
+      "component": "EmblemPharma",
+      "key": "pharma",
+      "label": "Pharma",
+      "elements": 5,
+      "bytes": 304,
+      "snap": [
+        -2,
+        3
+      ]
+    },
+    {
+      "component": "EmblemTelecom",
+      "key": "telecom",
+      "label": "Telecom",
+      "elements": 7,
+      "bytes": 476,
+      "snap": [
+        0,
+        -3
+      ]
+    },
+    {
+      "component": "EmblemRetail",
+      "key": "retail",
+      "label": "Retail",
+      "elements": 7,
+      "bytes": 421,
+      "snap": [
+        2,
+        -2
+      ]
+    },
+    {
+      "component": "EmblemSoftwareItes",
+      "key": "software-ites",
+      "label": "Software & ITES",
+      "elements": 5,
+      "bytes": 277,
+      "snap": [
+        3,
+        0
+      ]
+    },
+    {
+      "component": "EmblemStartups",
+      "key": "startups",
+      "label": "Startups",
+      "elements": 6,
+      "bytes": 500,
+      "snap": [
+        2,
+        -2
+      ]
+    },
+    {
+      "component": "EmblemGeneric",
+      "key": "generic",
+      "label": "Generic (fallback)",
+      "elements": 3,
+      "bytes": 208,
+      "snap": [
+        0,
+        0
+      ]
+    }
+  ]
+}

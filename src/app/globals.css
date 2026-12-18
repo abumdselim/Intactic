@@ -474,6 +474,83 @@
   }
 }
 
+/* ── Industries EMBLEM CONTRACT (Prompt 2 — Icon Language Spec v1,
+   docs/design/sections/industries-emblem-spec.md §4) ──
+   The emblem components (industries/emblems.tsx) draw on currentColor:
+   three stroke tiers scaled by --emb-k (the ≤80px .emb-sm bracket bumps
+   the multiplier so hairlines never drop sub-pixel on phones), exactly
+   one accent pixel in the brand orange, and per-emblem hover vectors
+   via --snap-x/--snap-y (transform/opacity only, butter curve). The
+   .industry-cell rules light the emblem up when its cell is
+   hovered/focused (inert until the Prompt 3 recomposition seats a .emb
+   inside a cell). Reduced motion snaps everything. */
+.emb {
+  --emb-k: 1;
+}
+.emb-sm {
+  --emb-k: 1.5;
+}
+.emb .p {
+  stroke: currentColor;
+  stroke-width: calc(2.25 * var(--emb-k));
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.emb .s {
+  stroke: currentColor;
+  stroke-opacity: 0.5;
+  stroke-width: calc(1.5 * var(--emb-k));
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.emb .t {
+  stroke: currentColor;
+  stroke-opacity: 0.3;
+  stroke-width: calc(1.25 * var(--emb-k));
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.emb .a {
+  fill: var(--orange-brand);
+  stroke: none;
+}
+.emb .s,
+.emb .t,
+.emb .a {
+  transition:
+    transform 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+    stroke-opacity 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.emb .a {
+  transition-duration: 0.6s;
+}
+.industry-cell:hover .emb .a,
+.industry-cell:focus-visible .emb .a {
+  transform: translate(var(--snap-x, 3px), var(--snap-y, -3px));
+}
+.industry-cell:hover .emb .s,
+.industry-cell:hover .emb .t,
+.industry-cell:focus-visible .emb .s,
+.industry-cell:focus-visible .emb .t {
+  transform: translate(var(--drift-x, 0px), var(--drift-y, 0px));
+  stroke-opacity: 0.8;
+}
+@media (prefers-reduced-motion: reduce) {
+  .emb .s,
+  .emb .t,
+  .emb .a {
+    transition: none;
+  }
+  .industry-cell:hover .emb .a,
+  .industry-cell:focus-visible .emb .a,
+  .industry-cell:hover .emb .s,
+  .industry-cell:hover .emb .t,
+  .industry-cell:focus-visible .emb .s,
+  .industry-cell:focus-visible .emb .t {
+    transform: none;
+  }
+}
+
 /* ── Hero CTA pair — corporate polish pass (client request, 2026-12-08) ── */
 /* The secondary hero pill ("Explore our products") borrows the industry
    Explore-more wipe VERBATIM: outlined white/35 at rest, wipes solid

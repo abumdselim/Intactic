@@ -1,0 +1,418 @@
+{
+  "gates": {
+    "G6": true,
+    "G7": true,
+    "G1": "squint screenshot rendered (visual read required)",
+    "G2": "tier classes enforced in source scan (see G5 rows)",
+    "G3": "see per-emblem rows",
+    "G4": "see per-emblem rows",
+    "G5": "see per-emblem rows"
+  },
+  "emblems": [
+    {
+      "key": "edtech",
+      "bbox": {
+        "x": 20,
+        "y": 22,
+        "w": 88.5,
+        "h": 84.8
+      },
+      "center": {
+        "x": 0.25,
+        "y": 0.4
+      },
+      "inLive": true,
+      "cOK": true
+    },
+    {
+      "key": "edtech",
+      "bbox": {
+        "x": 20,
+        "y": 22,
+        "w": 88.5,
+        "h": 84.8
+      },
+      "center": {
+        "x": 0.25,
+        "y": 0.4
+      },
+      "inLive": true,
+      "cOK": true
+    },
+    {
+      "key": "edtech",
+      "bbox": {
+        "x": 20,
+        "y": 22,
+        "w": 88.5,
+        "h": 84.8
+      },
+      "center": {
+        "x": 0.25,
+        "y": 0.4
+      },
+      "inLive": true,
+      "cOK": true
+    },
+    {
+      "key": "ecommerce",
+      "bbox": {
+        "x": 29.89,
+        "y": 19,
+        "w": 68.22,
+        "h": 83
+      },
+      "center": {
+        "x": 0,
+        "y": -3.5
+      },
+      "inLive": true,
+      "cOK": true
+    },
+    {
+      "key": "ecommerce",
+      "bbox": {
+        "x": 29.89,
+        "y": 19,
+        "w": 68.22,
+        "h": 83
+      },
+      "center": {
+        "x": 0,
+        "y": -3.5
+      },
+      "inLive": true,
+      "cOK": true
+    },
+    {
+      "key": "ecommerce",
+      "bbox": {
+        "x": 29.89,
+        "y": 19,
+        "w": 68.22,
+        "h": 83
+      },
+      "center": {
+        "x": 0,
+        "y": -3.5
+      },
+      "inLive": true,
+      "cOK": true
+    },
+    {
+      "key": "legaltech",
+      "bbox": {
+        "x": 16,
+        "y": 35.5,
+        "w": 96,
+        "h": 56.5
+      },
+      "center": {
+        "x": 0,
+        "y": -0.25
+      },
+      "inLive": true,
+      "cOK": true
+    },
+    {
+      "key": "legaltech",
+      "bbox": {
+        "x": 16,
+        "y": 35.5,
+        "w": 96,
+        "h": 56.5
+      },
+      "center": {
+        "x": 0,
+        "y": -0.25
+      },
+      "inLive": true,
+      "cOK": true
+    },
+    {
+      "key": "legaltech",
+      "bbox": {
+        "x": 16,
+        "y": 35.5,
+        "w": 96,
+        "h": 56.5
+      },
+      "center": {
+        "x": 0,
+        "y": -0.25
+      },
+      "inLive": true,
+      "cOK": true
+    },
+    {
+      "key": "pharma",
+      "bbox": {
+        "x": 32.91,
+        "y": 22,
+        "w": 62.19,
+        "h": 84
+      },
+      "center": {
+        "x": 0,
+        "y": 0
+      },
+      "inLive": true,
+      "cOK": true
+    },
+    {
+      "key": "pharma",
+      "bbox": {
+        "x": 32.91,
+        "y": 22,
+        "w": 62.19,
+        "h": 84
+      },
+      "center": {
+        "x": 0,
+        "y": 0
+      },
+      "inLive": true,
+      "cOK": true
+    },
+    {
+      "key": "pharma",
+      "bbox": {
+        "x": 32.91,
+        "y": 22,
+        "w": 62.19,
+        "h": 84
+      },
+      "center": {
+        "x": 0,
+        "y": 0
+      },
+      "inLive": true,
+      "cOK": true
+    },
+    {
+      "key": "telecom",
+      "bbox": {
+        "x": 34.03,
+        "y": 16.8,
+        "w": 59.95,
+        "h": 89.2
+      },
+      "center": {
+        "x": 0,
+        "y": -2.6
+      },
+      "inLive": true,
+      "cOK": true
+    },
+    {
+      "key": "telecom",
+      "bbox": {
+        "x": 34.03,
+        "y": 16.8,
+        "w": 59.95,
+        "h": 89.2
+      },
+      "center": {
+        "x": 0,
+        "y": -2.6
+      },
+      "inLive": true,
+      "cOK": true
+    },
+    {
+      "key": "telecom",
+      "bbox": {
+        "x": 34.03,
+        "y": 16.8,
+        "w": 59.95,
+        "h": 89.2
+      },
+      "center": {
+        "x": 0,
+        "y": -2.6
+      },
+      "inLive": true,
+      "cOK": true
+    },
+    {
+      "key": "retail",
+      "bbox": {
+        "x": 20,
+        "y": 30,
+        "w": 90,
+        "h": 72
+      },
+      "center": {
+        "x": 1,
+        "y": 2
+      },
+      "inLive": true,
+      "cOK": true
+    },
+    {
+      "key": "retail",
+      "bbox": {
+        "x": 20,
+        "y": 30,
+        "w": 90,
+        "h": 72
+      },
+      "center": {
+        "x": 1,
+        "y": 2
+      },
+      "inLive": true,
+      "cOK": true
+    },
+    {
+      "key": "retail",
+      "bbox": {
+        "x": 20,
+        "y": 30,
+        "w": 90,
+        "h": 72
+      },
+      "center": {
+        "x": 1,
+        "y": 2
+      },
+      "inLive": true,
+      "cOK": true
+    },
+    {
+      "key": "software-ites",
+      "bbox": {
+        "x": 20,
+        "y": 24,
+        "w": 88,
+        "h": 82
+      },
+      "center": {
+        "x": 0,
+        "y": 1
+      },
+      "inLive": true,
+      "cOK": true
+    },
+    {
+      "key": "software-ites",
+      "bbox": {
+        "x": 20,
+        "y": 24,
+        "w": 88,
+        "h": 82
+      },
+      "center": {
+        "x": 0,
+        "y": 1
+      },
+      "inLive": true,
+      "cOK": true
+    },
+    {
+      "key": "software-ites",
+      "bbox": {
+        "x": 20,
+        "y": 24,
+        "w": 88,
+        "h": 82
+      },
+      "center": {
+        "x": 0,
+        "y": 1
+      },
+      "inLive": true,
+      "cOK": true
+    },
+    {
+      "key": "startups",
+      "bbox": {
+        "x": 20,
+        "y": 19.8,
+        "w": 90.5,
+        "h": 88.2
+      },
+      "center": {
+        "x": 1.25,
+        "y": -0.1
+      },
+      "inLive": true,
+      "cOK": true
+    },
+    {
+      "key": "startups",
+      "bbox": {
+        "x": 20,
+        "y": 19.8,
+        "w": 90.5,
+        "h": 88.2
+      },
+      "center": {
+        "x": 1.25,
+        "y": -0.1
+      },
+      "inLive": true,
+      "cOK": true
+    },
+    {
+      "key": "startups",
+      "bbox": {
+        "x": 20,
+        "y": 19.8,
+        "w": 90.5,
+        "h": 88.2
+      },
+      "center": {
+        "x": 1.25,
+        "y": -0.1
+      },
+      "inLive": true,
+      "cOK": true
+    },
+    {
+      "key": "generic",
+      "bbox": {
+        "x": 24,
+        "y": 24,
+        "w": 80,
+        "h": 80
+      },
+      "center": {
+        "x": 0,
+        "y": 0
+      },
+      "inLive": true,
+      "cOK": true
+    },
+    {
+      "key": "generic",
+      "bbox": {
+        "x": 24,
+        "y": 24,
+        "w": 80,
+        "h": 80
+      },
+      "center": {
+        "x": 0,
+        "y": 0
+      },
+      "inLive": true,
+      "cOK": true
+    },
+    {
+      "key": "generic",
+      "bbox": {
+        "x": 24,
+        "y": 24,
+        "w": 80,
+        "h": 80
+      },
+      "center": {
+        "x": 0,
+        "y": 0
+      },
+      "inLive": true,
+      "cOK": true
+    }
+  ]
+}
