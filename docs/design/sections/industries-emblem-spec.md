@@ -123,6 +123,13 @@ centred between ordinal and copy             top edge and copy top edge
 - Cell becomes a size container (`container-type: size` on `.industry-cell`).
 - Emblem size: `clamp(56px, min(46cqh, 40cqw), 152px)` — it can never crop
   because it is sized FROM the cell, never object-fit into it (F1 killed).
+  **Measured adjustment (Prompt 3 probes):** sizing from the whole CELL let
+  short pinned cells graze the copy block (the ordinal+copy footprint eats
+  ~120px of cell height). The shipped formula sizes from the EMBLEM ZONE
+  (the zone itself is the size container):
+  `clamp(56px, min(72cqh, 44cqw), 152px)` — same clamps, correct reference
+  frame; verified at 1366×768 and 1200×700 pinned cells (the two probe
+  widths that caught the difference).
 - Ordinal (D8): `01…08` top-left, 11px/500, tracking 0.18em, white/50 — order
   comes from array index, not data.
 - Copy zone: name (D5) + CTA (D4) pinned bottom-left as today; copy is a

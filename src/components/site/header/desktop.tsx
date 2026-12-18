@@ -348,7 +348,7 @@ export function HeaderDesktop({ pinned = false }: { pinned?: boolean }) {
             exit={{ opacity: 0 }}
             transition={reduced ? { duration: 0 } : { duration: 0.3, ease: "easeOut" }}
             onClick={closeNow}
-            className="fixed inset-0 z-40 bg-[#070b1a]/45"
+            className="fixed inset-0 z-40 bg-navy-deep/45"
             style={{ willChange: "opacity" }}
           />
         )}

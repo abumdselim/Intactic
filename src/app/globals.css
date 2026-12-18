@@ -290,9 +290,10 @@
   }
 }
 
-/* ── ONE-PAGE SHELF — ≥1200px (client request, 2026-12-08: "পিসি ভিউতে
-   এই সসেকশনটা যেন এক পেজেই দেখা যায়" — in PC view this whole section
-   must be visible on ONE page) ──
+/* ── ONE-PAGE SHELF — ≥1200px wide AND ≥700px tall (F-3 + decision D3:
+   the client's one-page PC pin keeps the whole section in ONE viewport,
+   with the approved height FLOOR — on shorter laptop viewports the
+   section flows naturally instead of squeezing the cells) ──
    At the 4-column PC floor the section stops being a tall scrolling
    canvas and becomes ONE viewport:
    1. The shell (.industries-shell) is a flex column pinned to the
@@ -305,14 +306,14 @@
    2. The grid takes ALL leftover height (flex: 1, min-height: 0) and
       splits it as two fr rows — the shelf always fills the screen
       edge-to-edge, at any window height.
-   3. Cells drop their 4/5 portrait aspect for h-full: artwork
-      (object-cover, top-anchored — the subject never crops), veil and
-      copy reflow to the row height. Names/Explore/paddings stay the
-      approved Tailwind ramp.
-   Everything ≥1200 lives in ONE unlayered block so the values beat
-   the layered Tailwind utilities deterministically (same pattern as
-   the 4-column rule above). Below 1200px the section is untouched. */
-@media (min-width: 1200px) {
+   3. Cells drop their 4/5 portrait aspect for h-full: the emblem is
+      sized FROM the cell (container-query clamp — emblem anatomy
+      below), so landscape cells crop nothing.
+   Everything ≥1200/≥700 lives in ONE unlayered block so the values
+   beat the layered Tailwind utilities deterministically (same pattern
+   as the 4-column rule above). Below the floor the section is
+   untouched (cells keep their 4/5 portrait rhythm). */
+@media (min-width: 1200px) and (min-height: 700px) {
   .industries-shell {
     height: 100svh;
     max-height: 1200px;
@@ -411,40 +412,117 @@
   .industries-grid > *:last-child .ind-plus-br { display: block; }
 }
 
-/* ── Industry cells — backgroundless interaction system (2026-12-08) ──
-   A cell separates from the canvas by NOTHING — the artwork's own navy
-   IS the canvas — so the shelf "+" marks (rules above) are the only
-   structure. Hover keeps the approved image zoom (the subject never
-   crops — object-cover stays top-anchored in the markup); the old 5px
-   lift stays retired. Nothing casts a shadow, as everywhere on the
-   site. Keyboard focus = a solid orange ring INSIDE the cell (offset
-   −3px). Geometry and typography stay in Tailwind (industries.tsx). */
+/* ── Industry cells — EMBLEM anatomy (redesign series, prompts 1–3;
+   docs/design/sections/industries-emblem-spec.md) ──
+   A cell separates from the canvas by NOTHING (F-1: no box, radius,
+   border, background — the shelf "+" marks above are the only
+   structure). The raster layer is GONE: the cell is a SIZE CONTAINER
+   and its emblem is sized FROM the cell, so nothing can crop at any
+   cell shape (F1 closed) and admin industries render the generic
+   emblem instead of a broken raster (F9 closed). Zones (ordinal ·
+   emblem · copy) are flex areas — nothing can overlap. No shadows,
+   as everywhere on the site. Keyboard focus = a solid orange ring
+   INSIDE the cell (offset −3px). */
+.industry-cell {
+  container-type: size;
+}
 .industry-cell:focus-visible {
   outline: 2px solid var(--orange-brand);
   outline-offset: -3px;
 }
 
-/* Artwork zoom + brightness breath — the subject never crops
-   (object-cover stays top-anchored in the markup); the zoom breathes
-   within the cell and the glowing subject brightens a touch (light
-   corporate motion pass, client request 2026-12-08) */
-.industry-cell img {
-  transition:
-    transform 0.7s cubic-bezier(0.22, 1, 0.36, 1),
-    filter 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+/* drafting ordinal (D8) — the specimen number on the sheet */
+.industry-ordinal {
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  color: rgb(255 255 255 / 0.5);
 }
-.industry-cell:hover img,
-.industry-cell:focus-visible img {
-  transform: scale(1.04);
-  filter: brightness(1.06);
+
+/* emblem zone — centred in the free space between ordinal and copy;
+   the flex share shrinks on small cells, and the ZONE ITSELF is the
+   emblem's size container, so the emblem is sized from the space that
+   actually remains (measured refinement of the Prompt 1 formula: 46cqh
+   of the whole cell ignored the ordinal+copy footprint and grazed the
+   copy block on short pinned cells — 1366×768 probes). */
+.industry-emblem {
+  display: flex;
+  min-height: 0;
+  flex: 1 1 0%;
+  width: 100%;
+  align-items: center;
+  justify-content: center;
+  container-type: size;
+}
+/* emblem sizing — fixed fallback first (browsers without container
+   queries), the container-query clamp under @supports. ≤80px renders
+   pick up the .emb-sm stroke bump from the emblem contract. */
+.industry-emblem .emb {
+  width: 84px;
+  height: 84px;
+}
+@supports (width: 1cqh) {
+  .industry-emblem .emb {
+    width: clamp(56px, min(72cqh, 44cqw), 152px);
+    height: clamp(56px, min(72cqh, 44cqw), 152px);
+  }
+}
+
+/* name (D5) — container-fitted ladder step 3 (600 weight lives in the
+   Tailwind classes); fallback 19px, clamp under @supports. Long names
+   wrap inside the copy block and the emblem zone flexes — no overlap
+   (asserted by the verification probes). */
+.industry-name {
+  font-size: 19px;
+  line-height: 1.2;
+}
+@supports (width: 1cqh) {
+  .industry-name {
+    font-size: clamp(19px, min(10.5cqw, 18cqh), 30px);
+  }
+}
+
+/* copy block — the approved quiet 4px lift on hover/focus */
+.industry-copy {
+  transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.industry-cell:hover .industry-copy,
+.industry-cell:focus-visible .industry-copy {
+  transform: translateY(-4px);
+}
+
+/* CTA label (D4) — the TrailArrow is ALWAYS visible; the "Explore
+   more" label reveals on hover/focus on pointer devices and renders
+   always on touch (hover: none). Space is reserved (opacity reveal),
+   so the hover never shifts layout and the link's accessible name
+   keeps "Explore more" (Series §Prompt 3.4). The FOCUS reveal lives
+   OUTSIDE the hover media — a keyboard user reveals the label whether
+   or not the device has a pointer. */
+.industry-cell .explore-label {
+  transition:
+    opacity 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.industry-cell:focus-visible .explore-label {
+  opacity: 1;
+  transform: none;
+}
+@media (hover: hover) {
+  .industry-cell .explore-label {
+    opacity: 0;
+    transform: translateX(-4px);
+  }
+  .industry-cell:hover .explore-label {
+    opacity: 1;
+    transform: none;
+  }
 }
 
 /* Explore link — the affordance is a bare orange text+arrow link
    (color lives in industries.tsx, text-orange-brand = --orange-brand
-   #ff7a29, the brand's ONE solid accent — client request, 2026-12-08:
-   the amber/yellow family is retired site-wide). The only motion is
-   the house quiet one: the TrailArrow's 4px slide when the cell is
-   hovered/focused. */
+   #ff7a29, the brand's ONE solid accent — client request, 2026-12-08).
+   The only motion is the house quiet one: the TrailArrow's 4px slide
+   when the cell is hovered/focused. */
 .industry-cell .explore-pill svg {
   transition: transform 0.25s ease;
 }
@@ -602,28 +680,27 @@
    2026-12-08): the auto-scrolling ticker strip left the hero fold; its
    rules are removed with it. ── */
 
-/* prefers-reduced-motion — no lift, no zoom, no breath, no mark warm,
-   no copy rise (the accent states themselves still apply, instantly).
-   Targets the LIVE class names (.industry-cell / .industry-slot — the
-   pre-redesign .industry-card selectors were dead rules and are retired) */
+/* prefers-reduced-motion — no copy rise, no mark warm, no label slide,
+   no arrow slide (the accent states themselves still apply, instantly;
+   the emblem contract carries its own reduced-motion guards). Targets
+   the LIVE class names only — the retired raster selectors
+   (.industry-cell img) are gone with the artwork layer. */
 @media (prefers-reduced-motion: reduce) {
   .industry-cell,
-  .industry-cell img,
+  .industry-cell .industry-copy,
   .industry-cell .explore-pill,
   .industry-cell .explore-pill svg,
+  .industry-cell .explore-label,
   .industry-slot .ind-plus::before,
   .industry-slot .ind-plus::after,
   .hero-ghost-pill,
   .hero-ghost-pill svg {
     transition: none;
   }
-  .industry-cell:hover img,
-  .industry-cell:focus-visible img {
-    transform: none;
-    filter: none;
-  }
   .industry-cell:hover .industry-copy,
-  .industry-cell:focus-visible .industry-copy {
+  .industry-cell:focus-visible .industry-copy,
+  .industry-cell:hover .explore-label,
+  .industry-cell:focus-visible .explore-label {
     transform: none;
   }
   .hero-ghost-pill:hover,

@@ -1,62 +1,50 @@
 "use client";
 
 import Link from "next/link";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import { motion, useReducedMotion } from "framer-motion";
 import { TrailArrow } from "./icons";
+import { IndustryEmblem } from "./industries/emblems";
 import { INDUSTRIES, type Industry } from "./industries/data";
 
 /**
- * "Personalized for every industry" — the "+" SHELF-LATTICE grid (client
- * redesign, 2026-12-08, refinement of the line pass: "বক্স ডীজাইনের বদলে…
- * + চিহ্নের অনুকরণে শেলফ স্ট্র্যাকচার ডীজাইন জাস্ট সিম্পল + এর মত করে এর
- * চার দিকে চার টা এভাবে করে। এবং এই ইন্ড্রাস্ট্রি সেকশনটার ব্যকগ্রাউন্ড একদম
- * প্রতিটা ইন্ড্রাস্ট্রি কার্ড গুলোতে যে ব্যকগ্রাউন্ড আছে সেই ব্যকগ্রাউন্ডেই
- * করবে… আইকন গুলোকে একেবারে শুন্যে ভাসছে অর্থাত একেবারে ব্যাকগ্রাউন্ডলেস
- * মনে হবে যেহেতু উভয় কালার এক"):
- *   • BACKGROUNDLESS — the section canvas IS the artwork's own navy
- *     (#070b1a, sampled off the illustration corners): cells are
- *     transparent, no box/radius/border/gap — every glowing subject
- *     floats in the void, its card invisible because both colors are
- *     one. The legibility veil fades into the SAME #070b1a.
- *   • "+" SHELF MARKS — simple bright-white "+" glyphs at EVERY grid
- *     point (each cell's four corners; shared corners render exactly
- *     once via nth-child rules in globals.css .ind-plus) — the shelf
- *     structure, four marks around every cell.
- *   • ONE responsive grid — 2 columns on EVERY phone, 4 columns from
- *     1200px (the ≥1200px refinement lives in globals.css) — the 8
- *     shipped industries read as exactly 2×4 on PC.
- *   • hover discipline: the approved image zoom stays, no lift; the
- *     keyboard focus ring is an orange ring INSIDE the cell.
- *   • artwork discipline: every illustration carries its subject in the
- *     top ~60% with a navy fade reserved below — object-cover with
- *     object-position top center, never cropped; lazy WebP with
- *     intrinsic size + the aspect-ratio box = zero layout shift.
- *   • 2026-12-08 refinement: names a step BIGGER again (19→32px across
- *     the ramp — client: "প্রতিটা নাম আরো বড় করবে ফন্ট সাইজ"); the
- *     Explore affordance is a BARE orange text+arrow (no box, no wipe).
- *   • LIGHT CORPORATE MOTION (client request, 2026-12-08: "কার্ড গুলো
- *     হালকা কিন্তু কর্পোরেট গ্রেড, একদম মডার্ন এন্ড সিম্পল মোশন —
- *     ইন্টারেক্টিভনেস থাকলে সাইট জীবন্ত লাগে"): four quiet moves on
- *     hover/focus, all on the house butter curve — the artwork zoom
- *     (existing) + a soft brightness breath so the glowing subject
- *     pops, the copy block lifts 4px, the TrailArrow slides, and the
- *     four "+" SHELF MARKS around the pointed cell warm to brand
- *     orange (:has() bridge in globals.css — the shelf itself lights
- *     up around the industry you're reading). No lift on the cell, no
- *     shadows — geometry stays put, only light and 4px of travel.
+ * "Personalized for every industry." — the "+" SHELF-LATTICE grid, now
+ * carrying the IN-HOUSE EMBLEM SYSTEM (client-approved redesign series,
+ * 2026-12: prompts 1–3, docs/design/sections/industries-emblem-spec.md):
+ *   • EMBLEM CELLS — the raster artwork layer is REPLACED by one scaled
+ *     house emblem per industry (128-grid, three stroke tiers, exactly
+ *     one orange pixel — emblems.tsx). The cell is a SIZE CONTAINER and
+ *     the emblem is sized FROM the cell (clamp of cq units), so it can
+ *     never crop and never depends on the cell's aspect ratio — the
+ *     ≥1200px one-page shelf can turn cells landscape without cutting
+ *     anything (F1 closed). No <img>, no veil, no zoom/brightness.
+ *   • DRAFTING ORDINALS (decision D8) — "01"… per cell, ordinal only,
+ *     not data: each specimen is numbered on the sheet.
+ *   • NAMES (decision D5) — container-fitted clamp(19px … 30px), ladder
+ *     step 600; long names wrap inside the copy zone, never into the
+ *     emblem (flex zones, asserted in the verification probes).
+ *   • CTA (decision D4) — TrailArrow ALWAYS visible; the "Explore more"
+ *     label reveals on hover/focus on pointer devices and renders
+ *     always under (hover: none). Space is reserved (opacity reveal),
+ *     so the hover never shifts layout and the accessible name stays
+ *     "EdTech Explore more" (Series §Prompt 3.4).
+ *   • CANVAS (decision D7) — the section sits on var(--navy-deep)
+ *     (#070f20) via bg-navy-deep; the hard-coded artwork navy #070b1a
+ *     is retired everywhere (incl. the header mega-veil token swap).
+ *   • FROZEN DIRECTIVES KEPT — backgroundless cells (F-1: no box,
+ *     radius, border, background), the 15 "+" shelf marks with the
+ *     :has() orange warm-up (F-2), 2 columns on every phone / 4 from
+ *     1200px (F-4), one solid orange accent (F-5), no shadows (F-6),
+ *     butter-curve transform/opacity motion with full reduced-motion
+ *     snapping (F-8), quiet emblems — the lattice stays the section's
+ *     one signature element (F-11).
+ *   • ONE-PAGE SHELF + FLOOR (F-3 + decision D3): at ≥1200px width AND
+ *     ≥700px viewport height the shell pins to 100svh (capped 1200px)
+ *     and the grid absorbs the leftover height as two fr rows; on
+ *     shorter laptop viewports the section flows naturally instead of
+ *     squeezing the cells (globals.css owns the media condition).
  *   • entrance: fade + 16px rise per cell, 70ms stagger, once on
  *     scroll into view — fully disabled under prefers-reduced-motion.
- *   • ONE-PAGE SHELF (client request, 2026-12-08: "পিসি ভিউতে এই
- *     সসেকশনটা যেন এক পেজেই দেখা যায়" — in PC view the whole section
- *     must be seen on ONE page): from the 1200px 4-column floor the
- *     shell (.industries-shell) is a 100svh flex column — capped on
- *     very tall monitors, padding-top clearing the floating pill
- *     header — and the grid absorbs the leftover viewport height as
- *     two fr rows while the cells drop their 4/5 aspect for h-full
- *     (globals.css owns every ≥1200 value, unlayered, so the fit is
- *     guaranteed at ANY desktop window height: heading, intro copy and
- *     all 8 industries inside one screen, no intra-section scroll).
- *     Below 1200px nothing changes.
  */
 
 /** Reveal ease — the site-wide butter curve (§2.1.4). */
@@ -80,100 +68,123 @@ const cellReveal = {
   }),
 };
 
-/** Honest alt text for the shipped illustration set, by slug (read off
- * the artwork itself). Admin industries without shipped artwork fall
- * back to the previous photo set with alt="" — the cell text already
- * names the industry. */
-const CARD_ALTS: Record<string, string> = {
-  edtech:
-    "Abstract illustration of a graduation cap above an open book, representing EdTech software.",
-  ecommerce:
-    "Abstract illustration of a shopping bag with a rising trend line, representing e-commerce software.",
-  legaltech:
-    "Abstract illustration of the scales of justice, representing Legal Tech software.",
-  pharma:
-    "Abstract illustration of a laboratory flask with molecules, representing Pharma software.",
-  telecom:
-    "Abstract illustration of a signal tower radiating connection rings, representing Telecom software.",
-  retail:
-    "Abstract illustration of a storefront with a scalloped awning, representing Retail software.",
-  "software-ites":
-    "Abstract illustration of a code window with connected circuit nodes, representing Software & ITES.",
-  startups:
-    "Abstract illustration of a rocket launch beside an orbiting planet, representing Startups software.",
-};
+/**
+ * Reveal-line controller (the work-log-81 pattern, applied to this
+ * section): whileInView rides IntersectionObserver, and the site's
+ * Lenis wheel glide can hop a small element from "fully below" to
+ * "fully above" the viewport in ONE frame — nothing is ever observed,
+ * the element sticks at opacity 0 forever (the client-reported Case
+ * Studies bug, 2026-12-12; reproduced here on the section heading at
+ * 390px during the Prompt 3 probes). ONE passive rAF-throttled
+ * listener measures every registered element per frame: the moment an
+ * element's top crosses its reveal line (viewport bottom − margin) it
+ * flips to shown, and anything a fast glide JUMPED PAST (top already
+ * above the line, incl. restored deep scroll positions) is backfilled
+ * shown the very next frame — nothing can stick hidden. Same variants,
+ * same stagger — the approved entrance look is unchanged.
+ */
+function useRevealLine(count: number, margins: number[]) {
+  const refs = useRef<Array<HTMLElement | null>>(Array(count).fill(null));
+  const [shown, setShown] = useState<Set<number>>(() => new Set());
 
-function IndustryCell({ ind, index }: { ind: Industry; index: number }) {
+  useEffect(() => {
+    let raf = 0;
+    const check = () => {
+      raf = 0;
+      setShown((prev) => {
+        let next: Set<number> | null = null;
+        refs.current.forEach((el, i) => {
+          if (!el || prev.has(i)) return;
+          const r = el.getBoundingClientRect();
+          if (r.top <= innerHeight - margins[i]) {
+            (next ??= new Set(prev)).add(i);
+          }
+        });
+        return next ?? prev;
+      });
+    };
+    const onScroll = () => {
+      if (!raf) raf = requestAnimationFrame(check);
+    };
+    check();
+    addEventListener("scroll", onScroll, { passive: true });
+    addEventListener("resize", onScroll);
+    return () => {
+      removeEventListener("scroll", onScroll);
+      removeEventListener("resize", onScroll);
+      if (raf) cancelAnimationFrame(raf);
+    };
+  }, [count]);
+
+  const setRef = (i: number) => (el: HTMLElement | null) => {
+    refs.current[i] = el;
+  };
+  const isShown = (i: number) => shown.has(i);
+  return { setRef, isShown };
+}
+
+function IndustryCell({
+  ind,
+  index,
+  shown,
+  setRef,
+}: {
+  ind: Industry;
+  index: number;
+  shown: boolean;
+  setRef: (el: HTMLElement | null) => void;
+}) {
   const reduce = useReducedMotion();
-  const artwork = CARD_ALTS[ind.slug];
+  const state = reduce || shown ? "show" : "hidden";
 
   return (
     <motion.div
+      ref={setRef}
       variants={cellReveal}
-      initial={reduce ? "show" : "hidden"}
-      whileInView="show"
-      viewport={{ once: true, margin: "-40px" }}
+      initial={state}
+      animate={state}
       custom={index}
       className="industry-slot relative w-full"
     >
-      {/* the cell itself — NO box, NO radius, NO background: the artwork
-          melts into the section canvas (#070b1a, the illustrations' own
-          navy) and the subject floats in the void */}
+      {/* the cell — a size container: NO box, NO radius, NO background,
+          NO border (F-1); emblem / ordinal / copy live in flex zones so
+          nothing can ever overlap (asserted in the verification probes) */}
       <Link
         href={`/industries/${ind.slug}`}
-        className="industry-cell group relative block aspect-[4/5] overflow-hidden"
+        className="industry-cell group relative flex aspect-[4/5] flex-col overflow-hidden"
       >
-        {/* artwork — absolute, fills the cell, anchored top center so the
-            subject (top ~60%) is never cropped; intrinsic attributes +
-            the aspect-ratio box keep CLS at zero */}
-        <img
-          src={
-            artwork
-              ? `/images/industries/${ind.slug}.webp`
-              : `/industries/${ind.slug}.jpg`
-          }
-          alt={artwork ?? ""}
-          width={1200}
-          height={1500}
-          loading="lazy"
-          decoding="async"
-          draggable={false}
-          className="absolute inset-0 h-full w-full select-none object-cover object-top"
-        />
-
-        {/* legibility veil — fades into the SAME #070b1a as the section
-            canvas (both colors are one, per the client), so the copy
-            always sits on the artwork's own navy fade and the cell edge
-            stays invisible; light on PC, deeper on phones where the
-            compact copy block rides ~15% higher up the cell (mid/top
-            opacity stops stop a to-transparent gradient from fading to
-            nothing exactly at the title line — VLM-flagged, 2026-12-08) */}
-        <div
+        {/* drafting ordinal (D8) — position on the sheet, not data */}
+        <span
           aria-hidden="true"
-          className="absolute inset-x-0 bottom-0 h-[62%] bg-gradient-to-t from-[#070B1A]/95 via-[#070B1A]/55 to-[#070B1A]/20 md:h-[44%] md:from-[#070B1A]/80 md:via-transparent md:to-transparent"
-        />
+          className="industry-ordinal px-3.5 pt-3.5 md:px-5 md:pt-5 xl:px-6 xl:pt-6"
+        >
+          {String(index + 1).padStart(2, "0")}
+        </span>
 
-        {/* copy — pinned to the artwork's navy fade zone; NAME ONLY,
-            a step BIGGER (client request, 2026-12-08) over the bare
-            orange Explore link. Light corporate motion: the block lifts
-            4px on the butter curve while the artwork breathes brighter
-            beneath it (globals.css owns the reduced-motion override). */}
-        <div className="industry-copy absolute inset-x-0 bottom-0 z-10 p-3.5 transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:-translate-y-1 md:p-5 xl:p-6">
-          <h3 className="font-heading text-[19px] font-semibold leading-tight tracking-tight text-white md:text-[25px] xl:text-[32px]">
+        {/* the emblem — sized from the cell (container-query clamp),
+            centred in the free zone; decorative by contract */}
+        <span className="industry-emblem" aria-hidden="true">
+          <IndustryEmblem iconKey={ind.icon} />
+        </span>
+
+        {/* copy zone — pinned to the cell's foot; the name wraps within
+            its own block and the emblem zone flexes, so long names and
+            short cells can never collide */}
+        <div className="industry-copy px-3.5 pb-3.5 md:px-5 md:pb-5 xl:px-6 xl:pb-6">
+          <h3 className="industry-name font-heading font-semibold tracking-tight text-white">
             {ind.name}
           </h3>
-          <span className="explore-pill mt-3 inline-flex w-fit items-center gap-2 text-[11px] font-semibold tracking-wide text-orange-brand md:mt-4 md:text-[13px]">
-            Explore more
+          <span className="explore-pill mt-2 inline-flex w-fit items-center gap-2 text-[11px] font-semibold tracking-wide text-orange-brand md:mt-3 md:text-[13px]">
             <TrailArrow className="h-2 w-3 md:h-2.5 md:w-[18px]" />
+            <span className="explore-label">Explore more</span>
           </span>
         </div>
       </Link>
 
       {/* the "+" shelf marks — four around every cell, one mark per grid
           point (globals.css .ind-plus shows each corner exactly once);
-          rendered OUTSIDE the Link so half of an edge mark can ride
-          beyond the cell without being clipped by the zoom's
-          overflow-hidden; bright solid white, pointer-events none */}
+          rendered OUTSIDE the Link (overflow-hidden would clip half of
+          an edge mark); bright solid white, pointer-events none */}
       <span aria-hidden="true" className="ind-plus ind-plus-tl" />
       <span aria-hidden="true" className="ind-plus ind-plus-tr" />
       <span aria-hidden="true" className="ind-plus ind-plus-bl" />
@@ -184,24 +195,36 @@ function IndustryCell({ ind, index }: { ind: Industry; index: number }) {
 
 // SiteControl (2026-12-03): the home route passes DB-driven industry
 // data; the code data stays the default so the component is safe alone.
+// Admin-created industries without a known icon key render the GENERIC
+// drafting emblem — never a broken raster (F9).
 export function Industries({ items = INDUSTRIES }: { items?: Industry[] }) {
   const reduce = useReducedMotion();
+  /* one reveal-line controller for the whole section (heading ×2 + cells;
+     log-81 backfill semantics — see the hook's doc above) */
+  const { setRef, isShown } = useRevealLine(items.length + 2, [
+    80,
+    80,
+    ...items.map(() => 40),
+  ]);
+  const hState = reduce || isShown(0) ? "show" : "hidden";
+  const pState = reduce || isShown(1) ? "show" : "hidden";
 
   return (
     <section
       id="industries"
       data-header-theme="dark"
-      className="relative overflow-hidden bg-[#070b1a] text-white"
+      className="relative overflow-hidden bg-navy-deep text-white"
     >
       <div className="industries-shell relative mx-auto flex max-w-[1400px] flex-col px-5 py-24 md:px-10 md:py-32">
         {/* header block — display heading left, editorial copy right
-            (unchanged copy and structure) */}
+            (copy unchanged; the intro weight fixed to the FONT_SYSTEM
+            ladder — 400, no font-light) */}
         <div className="grid items-end gap-8 md:grid-cols-[1.35fr_1fr] md:gap-12 lg:gap-16">
           <motion.h2
+            ref={setRef(0)}
             variants={headerReveal}
-            initial={reduce ? "show" : "hidden"}
-            whileInView="show"
-            viewport={{ once: true, margin: "-80px" }}
+            initial={hState}
+            animate={hState}
             custom={0}
             className="font-heading text-4xl font-semibold leading-[1.08] tracking-tight text-white md:text-6xl"
           >
@@ -210,12 +233,12 @@ export function Industries({ items = INDUSTRIES }: { items?: Industry[] }) {
           </motion.h2>
 
           <motion.p
+            ref={setRef(1)}
             variants={headerReveal}
-            initial={reduce ? "show" : "hidden"}
-            whileInView="show"
-            viewport={{ once: true, margin: "-80px" }}
+            initial={pState}
+            animate={pState}
             custom={1}
-            className="max-w-[46ch] font-light leading-relaxed text-white"
+            className="max-w-[46ch] font-normal leading-relaxed text-white"
           >
             Different industries bring different users, workflows,
             regulations and business models. Our approach adapts to your
@@ -223,13 +246,20 @@ export function Industries({ items = INDUSTRIES }: { items?: Industry[] }) {
           </motion.p>
         </div>
 
-        {/* the "+" shelf lattice — backgroundless cells edge-to-edge: 2
-            columns on every device, 4 from 1200px; the bright-white "+"
-            marks live in globals.css (.industries-grid / .ind-plus) —
-            56–72px of breathing room between header and grid */}
+        {/* the "+" shelf lattice — backgroundless emblem cells
+            edge-to-edge: 2 columns on every device, 4 from 1200px; the
+            bright-white "+" marks live in globals.css (.industries-grid
+            / .ind-plus) — 56–72px of breathing room between header and
+            grid */}
         <div className="industries-grid mt-[56px] grid grid-cols-2 md:mt-[72px]">
           {items.map((ind, i) => (
-            <IndustryCell key={ind.slug} ind={ind} index={i} />
+            <IndustryCell
+              key={ind.slug}
+              ind={ind}
+              index={i}
+              shown={isShown(i + 2)}
+              setRef={setRef(i + 2)}
+            />
           ))}
         </div>
       </div>
